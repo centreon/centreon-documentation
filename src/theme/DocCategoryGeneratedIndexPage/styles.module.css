@@ -1,0 +1,249 @@
+/* Hub pages (generated category indexes), following the UX/UI mockup */
+.hub {
+  --hub-line: var(--ifm-color-emphasis-200);
+  --hub-muted: var(--ifm-color-emphasis-700);
+  --hub-icon-bg: rgba(49, 2, 221, 0.08);
+  max-width: 62rem;
+}
+
+html[data-theme='dark'] .hub {
+  --hub-icon-bg: rgba(55, 214, 174, 0.12);
+}
+
+/* Header */
+.header {
+  padding-bottom: 1.5rem;
+  margin-bottom: 1.75rem;
+  border-bottom: 1px solid var(--hub-line);
+}
+
+.eyebrow {
+  margin: 0 0 0.6rem;
+  font-family: var(--ifm-font-family-monospace);
+  font-size: 0.78rem;
+  letter-spacing: 0.14em;
+  color: var(--hub-muted);
+}
+
+.title {
+  margin: 0 0 0.5rem;
+  font-family: var(--ifm-font-family-base);
+  font-size: 2rem;
+  font-weight: 800;
+  letter-spacing: -0.015em;
+}
+
+.description {
+  margin: 0;
+  font-size: 1.05rem;
+  color: var(--hub-muted);
+}
+
+/* Cards */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 1.1rem 1.2rem 1.2rem;
+  border: 1px solid var(--hub-line);
+  border-radius: 10px;
+  background: var(--ifm-background-surface-color);
+  box-shadow: 0 1px 2px rgba(0, 0, 61, 0.05);
+}
+
+.docCard {
+  color: inherit;
+  transition: border-color 0.15s ease;
+}
+
+.docCard:hover {
+  color: inherit;
+  text-decoration: none;
+  border-color: var(--ifm-color-primary);
+}
+
+.cardHeader {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.cardIcon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 7px;
+  background: var(--hub-icon-bg);
+  color: var(--ifm-color-primary);
+}
+
+.cardTitle {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--ifm-font-color-base);
+}
+
+a.cardTitle:hover {
+  color: var(--ifm-color-primary);
+  text-decoration: none;
+}
+
+.count {
+  margin-left: auto;
+  flex: none;
+  padding: 0.05rem 0.55rem;
+  border: 1px solid var(--hub-line);
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--hub-muted);
+  white-space: nowrap;
+}
+
+.cardText {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: var(--hub-muted);
+}
+
+/* Link groups ("Do", "Understand", "Pages") */
+.group ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.35rem;
+}
+
+.group li {
+  margin: 0;
+}
+
+.groupLabel {
+  margin: 0 0 0.35rem;
+  font-family: var(--ifm-font-family-monospace);
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ifm-color-emphasis-600);
+}
+
+.link {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.45rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--ifm-font-color-base);
+}
+
+.linkDo {
+  color: var(--ifm-color-primary);
+}
+
+.link:hover {
+  color: var(--ifm-color-primary);
+  text-decoration: none;
+}
+
+.linkIcon {
+  flex: none;
+  margin-top: 0.15rem;
+  color: var(--ifm-color-primary);
+}
+
+.more {
+  margin-top: auto;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+/* Start here */
+.start {
+  margin-top: 2rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--hub-line);
+}
+
+.startLabel {
+  margin: 0 0 0.75rem;
+  font-family: var(--ifm-font-family-monospace);
+  font-size: 0.75rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--hub-muted);
+}
+
+.startList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.startList li {
+  margin: 0;
+}
+
+.startItem {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  height: 100%;
+  padding: 0.8rem 1rem;
+  border: 1px solid var(--hub-line);
+  border-radius: 10px;
+  color: var(--ifm-font-color-base);
+  font-weight: 600;
+  font-size: 0.925rem;
+  transition: border-color 0.15s ease;
+}
+
+.startItem:hover {
+  color: var(--ifm-font-color-base);
+  text-decoration: none;
+  border-color: var(--ifm-color-primary);
+}
+
+.startStep {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 1.6rem;
+  height: 1.6rem;
+  border-radius: 50%;
+  background: var(--hub-icon-bg);
+  color: var(--ifm-color-primary);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.footer {
+  margin-top: 1.5rem;
+}
+
+@media (max-width: 996px) {
+  .grid,
+  .startList {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .docCard,
+  .startItem {
+    transition: none;
+  }
+}

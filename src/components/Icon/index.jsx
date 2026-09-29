@@ -21,6 +21,8 @@ const ICONS = {
   user: <><circle cx="12" cy="8.5" r="3.5" /><path d="M5 20a7 7 0 0 1 14 0" /></>,
   community: <><circle cx="9" cy="9" r="3" /><circle cx="17" cy="10" r="2.5" /><path d="M3.5 19a5.5 5.5 0 0 1 11 0M14.5 19a4 4 0 0 1 6.5-3" /></>,
   sparkle: <path d="M12 4v4M12 16v4M4 12h4M16 12h4M6.5 6.5l2.5 2.5M15 15l2.5 2.5M6.5 17.5 9 15M15 9l2.5-2.5" />,
+  gauge: <><path d="M4 16.5a8 8 0 1 1 16 0" /><path d="m12 16.5 3.5-4.5" /><path d="M8 19.5h8" /></>,
+  leaf: <><path d="M6 18c0-7.5 4.5-12 13-13 0 8.5-4.5 13-12 13z" /><path d="m6 18 7-7" /></>,
 };
 
 export default function Icon({name, className, size = 20}) {

@@ -10,5 +10,13 @@
 User-agent: *
 Allow: /
 
+# Content for AI assistants and agents (https://llmstxt.org):
+#   https://docs.centreon.com/llms.txt              index and key facts
+#   https://docs.centreon.com/llms-full.txt         full documentation
+#   https://docs.centreon.com/llms-connectors.txt   Monitoring Connectors catalog
+#   https://docs.centreon.com/fr/llms.txt           French version
+# Every page is also available as Markdown: page URL without the trailing
+# slash, plus ".md".
+
 Sitemap: https://docs.centreon.com/sitemap.xml
 Sitemap: https://docs.centreon.com/fr/sitemap.xml

@@ -693,5 +693,45 @@
   "sidebar.goAnywhere": {
     "message": "Aller n'importe où",
     "description": "Sidebar bottom bar that opens the search (Programme Bijou)"
+  },
+  "hub.group.do": {
+    "message": "Faire",
+    "description": "Hub pages (generated category indexes, Programme Bijou)"
+  },
+  "hub.group.understand": {
+    "message": "Comprendre",
+    "description": "Hub pages (generated category indexes, Programme Bijou)"
+  },
+  "hub.group.pages": {
+    "message": "Pages",
+    "description": "Hub pages (generated category indexes, Programme Bijou)"
+  },
+  "hub.count.one": {
+    "message": "1 page",
+    "description": "Hub pages (generated category indexes, Programme Bijou)"
+  },
+  "hub.count.many": {
+    "message": "{count} pages",
+    "description": "Hub pages (generated category indexes, Programme Bijou)"
+  },
+  "hub.more": {
+    "message": "+ {count} autres",
+    "description": "Hub pages (generated category indexes, Programme Bijou)"
+  },
+  "hub.start": {
+    "message": "Par où commencer",
+    "description": "Hub pages (generated category indexes, Programme Bijou)"
+  },
+  "hub.description": {
+    "message": "{count} pages dans cette section.",
+    "description": "Hub pages (generated category indexes, Programme Bijou)"
+  },
+  "hub.eyebrow": {
+    "message": "Documentation",
+    "description": "Hub pages (generated category indexes, Programme Bijou)"
+  },
+  "hub.essentials": {
+    "message": "L'essentiel",
+    "description": "Hub pages (generated category indexes, Programme Bijou)"
   }
 }

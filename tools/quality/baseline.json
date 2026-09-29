@@ -1,0 +1,22 @@
+{
+  "meta.description-missing": 25,
+  "meta.description-short": 481,
+  "meta.description-long": 19,
+  "meta.doc-type-missing": 1256,
+  "content.h1-in-body": 1,
+  "content.heading-skip": 56,
+  "content.obsolete": 3408,
+  "content.term": 178,
+  "image.alt-missing": 2513,
+  "image.heavy": 14,
+  "i18n.fr-missing": 6,
+  "i18n.fr-description-missing": 24,
+  "seo.title-long": 62,
+  "seo.title-duplicate": 224,
+  "seo.description-missing": 226,
+  "seo.og-image-missing": 2794,
+  "seo.h1-count": 2,
+  "geo.jsonld-missing": 236,
+  "geo.markdown-alternate-missing": 2,
+  "perf.html-heavy": 2
+}

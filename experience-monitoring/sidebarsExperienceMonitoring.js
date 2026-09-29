@@ -3,6 +3,7 @@ module.exports = {
     {
       type: 'category',
       label: 'Getting started with Centreon Experience Monitoring',
+      className: 'sidebar-icon sidebar-icon--start',
       link: {
         type: "doc",
         id: "getting-started/welcome",
@@ -61,6 +62,7 @@ module.exports = {
     {
       type: 'category',
       label: 'Setting up Experience Monitoring',
+      className: 'sidebar-icon sidebar-icon--install',
       link: {
         type: 'generated-index',
       },
@@ -74,6 +76,7 @@ module.exports = {
       collapsed: true,
       type: 'category',
       label: 'User journeys (STM)',
+      className: 'sidebar-icon sidebar-icon--journey',
       link: {
         type: "generated-index",
       },
@@ -93,6 +96,7 @@ module.exports = {
       collapsed: true,
       type: 'category',
       label: 'Real User Monitoring (RUM)',
+      className: 'sidebar-icon sidebar-icon--users',
       link: {
         type: "doc",
         id: "rum/rum"
@@ -109,6 +113,7 @@ module.exports = {
       collapsed: true,
       type: 'category',
       label: "Digital sobriety",
+      className: 'sidebar-icon sidebar-icon--leaf',
       link: {
         type: 'generated-index',
       },
@@ -122,6 +127,7 @@ module.exports = {
       collapsed: true,
       type: 'category',
       label: "Business data (Google Analytics/Matomo)",
+      className: 'sidebar-icon sidebar-icon--chart',
       link: {
         type: 'generated-index',
       },
@@ -135,6 +141,7 @@ module.exports = {
       collapsed: true,
       type: 'category',
       label: 'System data (host server health)',
+      className: 'sidebar-icon sidebar-icon--monitor',
       link: {
         type: 'generated-index',
       },
@@ -154,14 +161,15 @@ module.exports = {
         { type: 'doc', id: 'performance-analysis/system-tab-indicators' },
       ],
     },
-    { type: 'doc', id: 'performance-analysis/network-tab-indicators' },
-    { type: 'doc', id: 'how-to-articles/performing-load-tests' },
-    { type: 'doc', id: 'performance-analysis/dashboards' },
-    { type: 'doc', id: 'release-notes' },
+    { type: 'doc', id: 'performance-analysis/network-tab-indicators', className: 'sidebar-icon sidebar-icon--network' },
+    { type: 'doc', id: 'how-to-articles/performing-load-tests', className: 'sidebar-icon sidebar-icon--gauge' },
+    { type: 'doc', id: 'performance-analysis/dashboards', className: 'sidebar-icon sidebar-icon--dashboard' },
+    { type: 'doc', id: 'release-notes', className: 'sidebar-icon sidebar-icon--overview' },
     {
       collapsed: true,
       type: 'category',
       label: 'Resources',
+      className: 'sidebar-icon sidebar-icon--reference',
       link: {
         type: 'generated-index',
       },
