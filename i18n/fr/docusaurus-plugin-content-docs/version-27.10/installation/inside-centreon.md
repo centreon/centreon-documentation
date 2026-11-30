@@ -13,41 +13,52 @@ Voici une présentation des briques qui font marcher Centreon. Pour savoir sur q
 <Tabs groupId="sync">
 <TabItem value="Serveur central avec collecteur" label="Serveur central avec collecteur">
 
-Dans cet exemple, nous avons un serveur central (sans modules Business installés), et un collecteur qui lui est directement rattaché. Les briques du collecteur sont en vert, les autres sont sur le serveur central.
+Dans cet exemple, nous avons un serveur central (sans modules Business installés), et un collecteur qui lui est directement rattaché.
 
 ```mermaid
 flowchart TB
   accTitle: Schéma d'un serveur central avec un collecteur
-  accDescr: Les utilisateurs accèdent au serveur web du serveur central (TCP 80/443). Le serveur web écrit dans les bases MariaDB/MySQL et envoie les ordres à Gorgone. Gorgone pilote l'Engine central et envoie la configuration au Gorgone du collecteur (TCP 5556, ZMQ), qui pilote l'Engine du collecteur. Le cbmod de chaque Engine envoie les données au Broker master (TCP 5669, BBDO). Le Broker master écrit dans les bases MariaDB/MySQL (TCP 3306, SQL) et envoie une copie au Broker RRD (TCP 5670, BBDO). Les deux Engines contrôlent les ressources supervisées.
+  accDescr: Les utilisateurs accèdent au serveur web du serveur central (TCP 80/443). Sur le serveur central, le serveur web écrit dans les bases MariaDB/MySQL et envoie les ordres au Gorgone central. Le Gorgone central pilote l'Engine central, et envoie la configuration au Gorgone du collecteur (TCP 5556, ZMQ), qui pilote l'Engine du collecteur. Le cbmod de chaque Engine envoie les données au Broker central (master) (TCP 5669, BBDO). Le Broker central écrit dans les bases MariaDB/MySQL (TCP 3306, SQL) et envoie une copie au Broker RRD (TCP 5670, BBDO). Les deux Engines contrôlent les ressources supervisées.
 
   users(["Utilisateurs"]):::muted
 
-  %% Serveur central
-  web["Serveur web"]:::component
-  centralGorgone["Gorgone"]:::component
-  centralEngine["Engine + cbmod"]:::component
-  master["Broker master"]:::component
-  rrd["Broker RRD"]:::component
-  db[("Bases MariaDB/MySQL")]:::database
+  subgraph poller["Collecteur"]
+    pollerGorgone["Gorgone du collecteur"]:::component
+    pollerEngine["Engine du collecteur + cbmod"]:::component
+  end
 
-  %% Collecteur
-  pollerGorgone["Gorgone du collecteur"]:::poller
-  pollerEngine["Engine + cbmod du collecteur"]:::poller
+  subgraph central["Serveur central"]
+    web["Serveur web"]:::component
+    centralGorgone["Gorgone central"]:::component
+    centralEngine["Engine central + cbmod"]:::component
+    master["Broker central (master)"]:::component
+    rrd["Broker RRD"]:::component
+    db[("Bases MariaDB/MySQL")]:::database
+  end
 
   resources(["Ressources supervisées"]):::muted
+
+  class central centralZone
+  class poller pollerZone
 
   users -- "TCP 80/443" --> web
   web --> db
   web --> centralGorgone
   centralGorgone --> centralEngine
   centralEngine -- "TCP 5669 · BBDO" --> master
-  master -- "TCP 5670 · BBDO" --> rrd
-  master -- "TCP 3306 · SQL" --> db
+  %% The three links below go to their first node: they are written
+  %% backwards (and their other arrowhead hidden by linkStyle) so that the
+  %% RRD Broker and the databases are drawn above the central Broker, and the
+  %% poller below the central server.
+  rrd <-- "TCP 5670 · BBDO" --> master
+  db <-- "TCP 3306 · SQL" --> master
+  master <-- "TCP 5669 · BBDO" --> pollerEngine
   centralGorgone -- "TCP 5556 · ZMQ" --> pollerGorgone
   pollerGorgone --> pollerEngine
-  pollerEngine -- "TCP 5669 · BBDO" --> master
+  master ~~~ pollerGorgone
   centralEngine -. contrôles .-> resources
   pollerEngine -. contrôles .-> resources
+  linkStyle 5,6,7 marker-end:none
 ```
 
 </TabItem>

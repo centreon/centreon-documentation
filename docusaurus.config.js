@@ -372,7 +372,14 @@ const config = {
         options: {
           // Same font as the text (custom.css): Mermaid measures labels with it.
           fontFamily: "'Red Hat Display', sans-serif",
-          flowchart: { curve: 'basis', htmlLabels: true, padding: 12, wrappingWidth: 220 },
+          flowchart: {
+            curve: 'basis',
+            htmlLabels: true,
+            padding: 12,
+            wrappingWidth: 220,
+            // Room for the title of a group above its first node.
+            subGraphTitleMargin: { top: 6, bottom: 10 },
+          },
         },
       },
       zoom: {
