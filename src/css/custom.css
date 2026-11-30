@@ -137,9 +137,13 @@ html[data-theme='dark'] ul.tabs {
 
 
 /* MAIN CONTAINER */
-@media (min-width:1200px) {
+/* The gap between the sidebar and the content is the same as the gap
+   between the content and the table of contents (32px to its line): the
+   sidebar card stops 9px before the edge of its column, and the content
+   column has a 16px padding, so 9 + 7 + 16 = 32px. */
+@media (min-width: 997px) {
   main[class^="docMainContainer"] {
-    padding-left: 16px;
+    padding-left: 7px;
   }
 }
 
@@ -205,7 +209,7 @@ html .theme-code-block {
 .theme-doc-markdown.markdown {
   font-size: 18px;
 }
-/* Code blocks follow the text size (and the reader's text size setting):
+/* Code blocks follow the text size:
    see --ifm-code-font-size in the "code" section at the end of this file */
 .theme-doc-markdown.markdown pre code {
   font-size: inherit;
@@ -613,13 +617,6 @@ aside.theme-doc-sidebar-container a.menu__link {
   font-size: 0.825rem;
 }
 
-/* A readable text column, as in the mockup */
-.theme-doc-markdown.markdown,
-.theme-doc-breadcrumbs,
-.theme-doc-footer,
-.pagination-nav {
-  max-width: 48rem;
-}
 .theme-doc-markdown.markdown {
   font-size: 15.5px;
 }
@@ -670,6 +667,18 @@ html.docs-wrapper .main-wrapper > div {
   max-width: 1440px;
   margin: 0 auto;
 }
+/* Content pages take the whole window: the sidebar against the left edge,
+   the table of contents against the right edge, and the content in between.
+   The navbar and the footer follow, so that the logo stays above the
+   sidebar. Product landings keep the centered 1440px block. */
+html.docs-wrapper:not(:has([data-product-landing])) .main-wrapper > div,
+html.docs-wrapper:not(:has([data-product-landing])) main .container {
+  max-width: none;
+}
+html.docs-wrapper:not(:has([data-product-landing])) .navbar__inner,
+html.docs-wrapper:not(:has([data-product-landing])) .site-footer__inner {
+  max-width: none;
+}
 /* Product landings: no extra inner container, the content spans the column */
 html:has([data-product-landing]) .main-wrapper main .container {
   max-width: none;
@@ -677,47 +686,6 @@ html:has([data-product-landing]) .main-wrapper main .container {
   padding-right: 1.5rem;
 }
 
-
-/* READER PREFERENCES (text size and content width, set from the "Aa" button
-   of the navbar). Headings are sized in em, so they follow the text size. */
-/* Not on phones and tablets, where the button is hidden: the system text
-   size applies there, and a choice made on a computer must not stick. */
-@media (min-width: 997px) {
-  html[data-reader-font='s'] .theme-doc-markdown.markdown {
-    font-size: 14.5px;
-  }
-  html[data-reader-font='l'] .theme-doc-markdown.markdown {
-    font-size: 17.5px;
-  }
-}
-
-html[data-reader-width='wide'] .theme-doc-markdown.markdown,
-html[data-reader-width='wide'] .theme-doc-breadcrumbs,
-html[data-reader-width='wide'] .theme-doc-footer,
-html[data-reader-width='wide'] .pagination-nav {
-  max-width: 64rem;
-}
-html[data-reader-width='wide'].docs-wrapper:not(:has([data-product-landing])) .main-wrapper > div {
-  max-width: 1760px;
-}
-html[data-reader-width='wide'].docs-wrapper:not(:has([data-product-landing])) .navbar__inner,
-html[data-reader-width='wide'].docs-wrapper:not(:has([data-product-landing])) .site-footer__inner {
-  max-width: calc(1760px - 2 * var(--ifm-navbar-padding-horizontal));
-}
-
-html[data-reader-width='full'] .theme-doc-markdown.markdown,
-html[data-reader-width='full'] .theme-doc-breadcrumbs,
-html[data-reader-width='full'] .theme-doc-footer,
-html[data-reader-width='full'] .pagination-nav {
-  max-width: none;
-}
-html[data-reader-width='full'].docs-wrapper:not(:has([data-product-landing])) .main-wrapper > div {
-  max-width: none;
-}
-html[data-reader-width='full'].docs-wrapper:not(:has([data-product-landing])) .navbar__inner,
-html[data-reader-width='full'].docs-wrapper:not(:has([data-product-landing])) .site-footer__inner {
-  max-width: none;
-}
 
 /* ---------- Doc pages: content next to the right column ---------- */
 /* Breadcrumbs are hidden (they stay in the HTML for search engines) */
@@ -729,23 +697,22 @@ html:has([data-product-landing]) nav.theme-doc-breadcrumbs {
   display: block;
   margin-bottom: 0.75rem;
 }
-/* The content column is only as wide as the text, so the right column sits
-   right next to it (instead of a fixed 75% / 25% split). Docusaurus caps the
-   column with a layered "max-width: 75% !important", which an unlayered rule
-   cannot override: the width is set through flex-basis instead. */
+/* The content column takes all the room left by the table of contents
+   (instead of a fixed 75% / 25% split). Docusaurus caps the column with a
+   layered "max-width: 75% !important", which an unlayered rule cannot
+   override: a min-width, which wins over a smaller max-width, sets its width
+   instead. */
 @media (min-width: 997px) {
+  main .row:has(.theme-doc-toc-desktop) {
+    --doc-toc-width: 16.5rem;
+  }
   main .row:has(.theme-doc-toc-desktop) > .col:first-child {
-    flex: 0 1 calc(48rem + 2 * var(--ifm-spacing-horizontal));
+    flex: 1 1 0;
+    min-width: calc(100% - var(--doc-toc-width));
   }
   main .row:has(.theme-doc-toc-desktop) > .col--3 {
-    flex: 0 0 16.5rem;
-    max-width: 16.5rem;
-  }
-  html[data-reader-width='wide'] main .row:has(.theme-doc-toc-desktop) > .col:first-child {
-    flex-basis: calc(64rem + 2 * var(--ifm-spacing-horizontal));
-  }
-  html[data-reader-width='full'] main .row:has(.theme-doc-toc-desktop) > .col:first-child {
-    flex: 1 1 0;
+    flex: 0 0 var(--doc-toc-width);
+    max-width: var(--doc-toc-width);
   }
   /* Up to ~1370px, the 75% cap of the content column plus the table of
      contents are wider than the row: without this, the table of contents
@@ -757,9 +724,8 @@ html:has([data-product-landing]) nav.theme-doc-breadcrumbs {
 /* Laptops and landscape tablets: a narrower table of contents leaves the text
    a readable width next to the sidebar */
 @media (min-width: 997px) and (max-width: 1279px) {
-  main .row:has(.theme-doc-toc-desktop) > .col--3 {
-    flex-basis: 13rem;
-    max-width: 13rem;
+  main .row:has(.theme-doc-toc-desktop) {
+    --doc-toc-width: 13rem;
   }
 }
 

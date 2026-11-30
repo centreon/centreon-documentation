@@ -106,14 +106,6 @@ const config = {
   trailingSlash: true,
 
   headTags: [
-  // Reader preferences (text size, content width) are applied before the page
-  // renders, so that there is no visible jump. See src/theme/Navbar/ReaderSettings.
-  {
-    tagName: 'script',
-    attributes: { type: 'text/javascript' },
-    innerHTML:
-      `try{var p=JSON.parse(localStorage.getItem('reader-preferences')||'{}');var r=document.documentElement;if(p.font)r.setAttribute('data-reader-font',p.font);if(p.width)r.setAttribute('data-reader-width',p.width)}catch(e){}`,
-  },
   {
     tagName: 'script',
     attributes: { type: 'text/javascript' },
