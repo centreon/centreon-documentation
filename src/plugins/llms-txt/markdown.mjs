@@ -246,6 +246,15 @@ function rewriteCardList(section, context) {
   );
 }
 
+/**
+ * Whether the element is hidden from screen readers (aria-hidden): a visual
+ * duplicate of content given in text elsewhere, such as the legend of an
+ * ArchitectureDiagram (src/components/ArchitectureDiagram).
+ */
+function isAriaHidden(node) {
+  return String(node.properties?.ariaHidden) === 'true';
+}
+
 /** Rewrites one node into the nodes that replace it. */
 function rewriteNode(node, context) {
   if (node.type === 'comment') {
@@ -254,7 +263,7 @@ function rewriteNode(node, context) {
   if (!isElement(node)) {
     return [node];
   }
-  if (DROPPED_TAGS.has(node.tagName) || isFormControl(node) || hasClass(node, 'hash-link')) {
+  if (DROPPED_TAGS.has(node.tagName) || isFormControl(node) || hasClass(node, 'hash-link') || isAriaHidden(node)) {
     return [];
   }
 

@@ -218,6 +218,32 @@ export default function ArchitectureDiagram(props) {
       <figcaption id={`${id}-description`} hidden>
         <p>{props.description}</p>
         <ul>
+          {diagram.zones.map((zone) => (
+            <li key={zone.id}>
+              {zone.title}
+              <ul>
+                {diagram.nodes
+                  .filter((node) => node.zone === zone.id)
+                  .map((node) => (
+                    <li key={node.id}>{node.name}</li>
+                  ))}
+              </ul>
+            </li>
+          ))}
+          {diagram.panels
+            .filter((panel) => panel.items.some((item) => item.label))
+            .map((panel) => (
+              <li key={panel.side}>
+                {panel.title}
+                <ul>
+                  {panel.items.map((item) => (
+                    <li key={item.label}>{item.label}</li>
+                  ))}
+                </ul>
+              </li>
+            ))}
+        </ul>
+        <ul>
           {diagram.flows.map((flow) => (
             <li key={flow.key}>{flow.text}</li>
           ))}

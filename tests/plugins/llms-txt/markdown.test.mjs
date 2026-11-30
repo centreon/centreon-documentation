@@ -114,6 +114,19 @@ describe('Mermaid diagrams', () => {
   });
 });
 
+describe('architecture diagrams', () => {
+  // src/components/ArchitectureDiagram: the drawing and its legend are
+  // dropped, the hidden caption that describes them is kept.
+  it('keeps the caption only', async () => {
+    const figure =
+      '<figure><svg role=img><text>Web server</text></svg>' +
+      '<div aria-hidden=true><span>Flow between Centreon components</span></div>' +
+      '<figcaption hidden><p>Users access the web server.</p><ul><li>Users → Web server (TCP 80/443)</li></ul></figcaption>' +
+      '</figure>';
+    assert.equal(await convert(figure), 'Users access the web server.\n\n- Users → Web server (TCP 80/443)\n');
+  });
+});
+
 describe('admonitions and details', () => {
   const admonition = (inner) =>
     '<div class="theme-admonition theme-admonition-warning admonition_x alert alert--warning">' +
