@@ -1,38 +1,35 @@
----
+﻿---
 id: collector
-title: Configuring an OpenTelemetry collector
+title: Manual collector configuration
+description: "Manually install and configure an OpenTelemetry collector on a host to send logs from several sources to Centreon Log Management, step by step."
 ---
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
-As explained in [What is OpenTelemetry and how is it used by Centreon Log Management?](../getting-started/concepts.md#what-is-opentelemetry-and-how-is-it-used-by-centreon-log-management), you need to install an OpenTelemetry collector on your host to be able to send logs to CLM.
+The [Generating an OTel collector configuration file](./collector-generator.md) page provides a simplified procedure covering certain data sources. If you cannot find the snippet you need in the list of available data sources, use the procedure below.
 
-## How is an OpenTelemetry Collector configured?
+<!-- [Simple collector configurations](opentelemetry-collector.md) provides a configuration file to set up log collection from a Windows machine. The procedure below is better suited to cases where multiple log types are collected on the same host (Windows or Linux). -->
 
-An OpenTelemetry Collector has three main components that are executed one after the other:
+<!-- > **Save time with Centreon templates**
+>
+> Centreon provides [ready-to-use configuration templates for the most common log sources](https://github.com/CentreonLabs/centreon-otel-col-log-template/tree/main). Use them as a starting point to quickly configure your collector. -->
 
-* **Receivers** read data from files or receive data from a stream. They accept logs in various formats and from various sources (e.g., OTLP, syslog, etc).
-* **Processors** let you filter, transform, or enrich data before it leaves the collector.
-* **Exporters** send the logs in OpenTelemetry format to Centreon Log Management.
+If you run into any problems, refer to the [Troubleshooting](collector-troubleshooting.md) page.
 
 <!-- attributs custom
 resource attributes -->
 
-## How can I send logs to Centreon Log Management?
+## Prerequisites
 
-### Prerequisites
+* Generate [a token to authenticate the host to your Centreon Log Management platform](../administration/tokens.md).
+* The endpoint required to connect an OpenTelemetry Collector to your Centreon Log Management platform is `https://otlp.euwest1.obs.mycentreon.com/v1/ingress/otlp/v1/logs`.
 
-* Generate [a token to authenticate the host to your Log Management instance](../administration/tokens.md).
-* The endpoint required to connect an OpenTelemetry Collector to your Log Management instance is `https://api.euwest1.obs.mycentreon.com/v1/ingress/otlp/v1/logs`.
+> Log Management can process log batches up to 5 MiB in size. Beyond that, you will receive a 413 error. (If necessary, use [the **sending_queue.sizer.bytes** parameter in your exporter](https://github.com/open-telemetry/opentelemetry-collector/tree/main/exporter/otlphttpexporter) to adjust the size of your batches.)
 
-> CLM can process log batches up to 5 MiB in size. Beyond that, you will receive a 413 error. (If necessary, use [the **sending_queue.sizer.bytes** parameter in your exporter](https://github.com/open-telemetry/opentelemetry-collector/tree/main/exporter/otlphttpexporter) to adjust the size of your batches.)
-
-### Step 1: Install OpenTelemetry Collector on your host
+## Step 1: Install OpenTelemetry Collector on your host
 
 Use the **otelcol-contrib** packages to install OpenTelemetry Collector on each device from which you want to collect logs.
-
-<!--[en mode agent ou gateway - différence mode agent/mode gateway].-->
 
 <Tabs groupId="os" queryString>
 <TabItem value="Linux" label="Linux">
@@ -41,14 +38,16 @@ Use the **otelcol-contrib** packages to install OpenTelemetry Collector on each 
 <TabItem value="EL" label="EL">
 
 ```shell
-wget https://github.com/open-telemetry/opentelemetry-collector-releases/releases/download/v0.145.0/otelcol-contrib_0.145.0_linux_amd64.rpm 
+wget https://github.com/open-telemetry/opentelemetry-collector-releases/releases/download/v0.145.0/otelcol-contrib_0.145.0_linux_amd64.rpm
+dnf install ./otelcol-contrib_0.145.0_linux_amd64.rpm
 ```
 
 </TabItem>
 <TabItem value="Debian" label="Debian">
 
 ```shell
-wget https://github.com/open-telemetry/opentelemetry-collector-releases/releases/download/v0.145.0/otelcol-contrib_0.145.0_linux_amd64.deb 
+wget https://github.com/open-telemetry/opentelemetry-collector-releases/releases/download/v0.145.0/otelcol-contrib_0.145.0_linux_amd64.deb
+apt install ./otelcol-contrib_0.145.0_linux_amd64.deb
 ```
 
 </TabItem>
@@ -58,13 +57,13 @@ wget https://github.com/open-telemetry/opentelemetry-collector-releases/releases
 <TabItem value="Windows" label="Windows">
 
 ```shell
-https://github.com/open-telemetry/opentelemetry-collector-releases/releases/download/v0.145.0/otelcol-contrib_0.145.0_windows_x64.msi 
+https://github.com/open-telemetry/opentelemetry-collector-releases/releases/download/v0.147.0/otelcol-contrib_0.147.0_windows_x64.msi 
 ```
 
 </TabItem>
 </Tabs>
 
-### Step 2: Define the global parameters of the collector
+## Step 2: Define the global parameters of the collector
 
 1. Edit the **config.yaml** file that was created when you installed the collector:
 
@@ -91,8 +90,8 @@ https://github.com/open-telemetry/opentelemetry-collector-releases/releases/down
 
 2. In this file, enter the global log collection settings specific to this device. These will apply to all log sources for this device.
 
-   * In **endpoint**, enter `https://api.euwest1.obs.mycentreon.com/v1/ingress/otlp/v1/logs`.
-   * in **X-Api-Key**, enter the [token required to authenticate to your CLM instance](../administration/tokens.md).
+   * In **endpoint**, enter `https://otlp.euwest1.obs.mycentreon.com/v1/ingress/otlp`.
+   * In **X-Api-Key**, enter the [token required to authenticate to your Log Management platform](../administration/tokens.md).
 
    Example:
 
@@ -101,9 +100,9 @@ https://github.com/open-telemetry/opentelemetry-collector-releases/releases/down
    # SPDX-License-Identifier: Apache-2.0
    exporters:
      otlphttp/centreon:
-       endpoint: "https://api.euwest1.obs.mycentreon.com/v1/ingress/otlp/v1/logs"
+       endpoint: "https://otlp.euwest1.obs.mycentreon.com/v1/ingress/otlp"
        headers:
-         "X-Api-Key": "<%TOKEN%>"
+         "X-Api-Key": "mytoken"
      debug:
        verbosity: detailed
    processors:
@@ -124,7 +123,7 @@ https://github.com/open-telemetry/opentelemetry-collector-releases/releases/down
 
    > The indentation of the parameters in your YAML file must be identical to that in the example. The indentations are two spaces for each level.
 
-### Step 3: Configure each log source for your host
+## Step 3: Configure each log source for your host
 
 Configure a log source for each desired service (syslog, apache, etc.) in the form of a YAML file.
 
@@ -149,9 +148,9 @@ Configure a log source for each desired service (syslog, apache, etc.) in the fo
 
 2. In this directory, create one file per log source. For example: the **httpd-combined.yaml** and **httpd-error.yaml** files will contain the configuration for the Apache access log and Apache error log, respectively.
 
-3. Retrieve from GitHub the sample file for the log source you want: https://github.com/CentreonLabs/centreon-otel-col-log-template/tree/main.
+3. [Retrieve from GitHub](https://github.com/CentreonLabs/centreon-otel-col-log-template/tree/main) the sample file for the log source you want.
 
-4. On the source device, copy and paste the code snippet into the corresponding file. Save the file. If you are using several log sources for a collector, make sure you define the pipeline only once (in one of the files). The pipeline must mention all your receivers. In our example:
+4. On the source device, copy and paste the code snippet into the corresponding file, and adapt it to your environment and your OS. Save the file. If you are using several log sources for a collector, make sure you define the pipeline only once (in one of the files). The pipeline must mention all your receivers. In our example:
 
     ```shell
     service:
@@ -204,19 +203,3 @@ Configure a log source for each desired service (syslog, apache, etc.) in the fo
 
    </TabItem>
    </Tabs>
-
-## Troubleshooting
-
-Check the status of your collector on the host you want to receive logs from:
-
- ```shell
-journalctl -u otelcol-contrib.service
-```
-
-If you do not receive expected logs in CLM, check that the **otelcol-contrib** user has sufficient rights to read the required files, according to the type of receiver. Example:
-
-```shell
-ls -l /var/log/messages
-id otelcol-contrib
-usermod -aG root otelcol-contrib
-```

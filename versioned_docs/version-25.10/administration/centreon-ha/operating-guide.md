@@ -1,6 +1,7 @@
 ---
 id: operating-guide
 title: Operating guide
+description: "Operate a Centreon HA cluster: check cluster and database replication status, perform manual failovers, test node loss, and view cluster logs."
 ---
 
 > Unless otherwise stated, all commands in this page must be run as `root`.

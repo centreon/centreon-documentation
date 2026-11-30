@@ -1,6 +1,7 @@
 ---
 id: installation
 title: Installation
+description: "Installez le module Centreon Auto Discovery sur le serveur central : installation des paquets, puis finalisation de l'installation depuis l'interface web."
 ---
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';

@@ -1,6 +1,7 @@
 ---
 id: users
 title: Users in Centreon Cloud
+description: "Overview of user roles and rights in Centreon Cloud, and how to create users or remove them from an organization, plus profile settings available to all"
 ---
 
 In Centreon Cloud, users/contacts can:
@@ -23,21 +24,21 @@ There are three roles for users in Centreon Cloud, each with a specific set of r
   * use custom views, performance graphs and dashboards.
 
 * **Editor**. **Editors** can do the same things as **Users**, but they also can:
-  * create hosts and services, meta-services, templates, categories, etc.
+  * create hosts and services, metaservices, templates, categories, etc.
   * disacknowledge an acknowledgement, submit a result, etc.
   * view the list of pollers, export the configuration and access the poller installation command.
   * install Monitoring Connectors.
 
-* **Administrator**. **Administrators** can do the same things as **Editors**, but they can also invite users using the CIAM, create user groups, and [grant users the right to see resources](../administration/resource_access.md).
+* **Administrator**. **Administrators** can do the same things as **Editors**, but they can also invite users using Centreon Hub, create user groups, and [grant users the right to see resources](../administration/resource_access.md).
 
 ## Creating users
 
-Users are managed in [Centreon CIAM](../ciam/ciam.md). Only CIAM Administrators can invite users into an organization (i.e. to a Centreon Cloud platform).
+Users are managed in [Centreon Hub](../users/centreon-hub.md). Only Centreon Hub Administrators can invite users into an organization (i.e. to a Centreon Cloud platform).
 
 Once created, users can be sorted into user groups to accelerate the creation of [resource access rules](../administration/resource_access.md). These are used to define which users can see which resources.
 
 ## Removing a user from an organization
 
-You can remove users from an organization: although they will still exist in the CIAM and will be able to connect to it, they will no longer be able to see this organization, or to access any of this organization's applications, including their Centreon platforms.
+You can remove users from an organization: although they will still exist in Centreon Hub and will be able to connect to it, they will no longer be able to see this organization, or to access any of this organization's applications, including their Centreon platforms.
 
 To remove a user from an organization, go to this organization's user list (**Users > User list**), then click **Remove user** in the **Action** column.

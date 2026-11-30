@@ -1,6 +1,7 @@
 ---
 id: inside-centreon
 title: Inside Centreon
+description: "Understand the internal components of a Centreon platform (Engine, cbmod, Broker, Gorgone, databases, RRD files, web server) and how they work together."
 ---
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';

@@ -1,6 +1,7 @@
 ---
 id: nagios-to-centreon
 title: Nagios Reader vers Centreon CLAPI
+description: "Utilisez le script Nagios Reader to Centreon CLAPI pour convertir des fichiers de configuration Nagios en commandes CLAPI à importer dans Centreon."
 ---
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';

@@ -1,6 +1,7 @@
 ---
 id: sc-opsgenie-events
 title: Opsgenie Events
+description: "Install and configure the Opsgenie Events stream connector to send Centreon host and service status events to Opsgenie as alerts or incidents."
 ---
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
@@ -237,3 +238,7 @@ curl -X POST -H 'content-type: application/json' -H 'Authorization: GenieKey <ap
 
 
 3. Check that the data has been received by Opsgenie.
+
+## Changelog
+
+- [23.02](../stream-connectors-rn.md#2023-02) - New stream connector: New version of the stream connector based on the Centreon stream connectors library.

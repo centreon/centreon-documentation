@@ -1,6 +1,7 @@
 ---
 id: ba-management
 title: Manage Business Activities
+description: "Configure Business Activities in Centreon BAM: choose a calculation method, add indicators (KPIs) and Boolean rules, and group BAs into Business Views."
 ---
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
@@ -407,6 +408,14 @@ Logical expression:
     simulated)
 6.  Enter simulation mode, thus allowing the user to simulate the statuses of
     the defined services
+
+## Specific behavior for acknowledgements
+
+> Acknowledgments apply only to the specific object (BA or KPI).
+
+Acknowledgements apply to Business Activities (BAs) as follows:
+- Acknowledging a BA does not acknowledge its underlying KPIs (whether these KPIs are BAs, services, or meta-services).
+- Acknowledging a KPI does not acknowledge the BA that depends on it.
 
 ## Business View (BV)
 

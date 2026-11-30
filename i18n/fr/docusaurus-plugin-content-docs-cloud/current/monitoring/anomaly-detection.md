@@ -1,6 +1,7 @@
 ---
 id: anomaly-detection
 title: Anomaly Detection
+description: "Comment configurer et utiliser le module Anomaly Detection de Centreon, qui détecte les déviations du comportement normal d'un service"
 ---
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
@@ -36,7 +37,7 @@ pour mettre en évidence les écarts et générer des alertes. Pour ne pas fauss
 
 ### Ajouter votre jeton
 
-1. Récupérez votre jeton dans la page de votre organisation dans le [CIAM](../ciam/ciam.md).
+1. Récupérez votre jeton dans la page de votre organisation dans [Centreon Hub](../users/centreon-hub.md).
 
 2. Rendez-vous dans le menu **Configuration > Services > Anomaly Detection** et
 cliquez sur le bouton **Add Centreon Cloud Token**.

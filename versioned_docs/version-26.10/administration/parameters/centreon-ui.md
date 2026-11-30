@@ -1,6 +1,7 @@
 ---
 id: centreon-ui
 title: Centreon UI
+description: "Configure the general options of the Centreon web interface, such as display and inheritance settings, and set up a proxy for outgoing connections."
 ---
 
 This part covers the configuration of the general options of the Centreon web
@@ -46,11 +47,9 @@ send anonymous information for **Centreon Customer Experience Improvement**
 
 The proxy configuration is mandatory when using the Centreon IT Edition.
 
-![image](../../assets/administration/proxy_configuration.png)
-
 Define the required information:
 
-- **Proxy URL**
+- **Proxy URL** (the URL must include the protocol, http:// or https://)
 - **Proxy port**
 - **Proxy user**
 - **Proxy password**

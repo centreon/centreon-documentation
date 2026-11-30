@@ -1,7 +1,7 @@
 ---
 id: analyze-resources-availability
 title: Analyze resources availability
-description: MBI tutorial
+description: "Generate your first availability report with Centreon MBI: define your need, select a report template, configure a job and retrieve the report."
 ---
 
 This quick-start guide will show you how to use Centreon MBI to generate your first report!

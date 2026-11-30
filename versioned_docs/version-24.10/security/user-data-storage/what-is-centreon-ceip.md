@@ -1,6 +1,7 @@
 ---
 id: what-is-centreon-ceip
 title: What is Centreon CEIP?
+description: "Learn what data the Centreon Customer Experience Improvement Program (CEIP) collects, how it is anonymized and used, and how to configure it."
 ---
 
 Joining the Centreon Customer Experience Improvement Program

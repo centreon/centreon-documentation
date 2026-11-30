@@ -1,6 +1,7 @@
 ---
 id: contacts-templates
 title: Using contact templates
+description: "Create contact templates in Centreon to standardize user settings such as notifications, and apply them to contacts or LDAP imports by inheritance."
 ---
 
 ## Contact Templates

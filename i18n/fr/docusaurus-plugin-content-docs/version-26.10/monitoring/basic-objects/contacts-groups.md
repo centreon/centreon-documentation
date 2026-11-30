@@ -1,6 +1,7 @@
 ---
 id: contacts-groups
 title: Utiliser des groupes de contacts
+description: "Créez des groupes de contacts dans Centreon pour notifier plusieurs utilisateurs depuis un hôte, un service ou une escalade, et pour les groupes d'accès."
 ---
 
 ### Les groupes de contacts
@@ -19,8 +20,6 @@ Responsable de l’application de gestion de la paie...
 ## Créer un groupe de contacts
 
 Rendez-vous dans le menu **Configuration > Users > Contact Groups** et cliquez sur **Add**.
-
-![image](../../assets/configuration/07contactgroup.png)
 
 * Les champs **Contact Group Name** et **Alias** définissent le nom et la description du groupe de contacts.
 * La liste **Linked Contacts** permet d’ajouter les contacts au groupe de contacts.

@@ -1,6 +1,7 @@
 ---
 id: notif-escalation
 title: Escalation
+description: "Configure notification escalations in Centreon to contact different contact groups as an alert persists, and choose the hosts and services they apply to."
 ---
 
 ## Definition

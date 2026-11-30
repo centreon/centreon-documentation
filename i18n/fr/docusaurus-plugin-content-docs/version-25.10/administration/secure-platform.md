@@ -1,6 +1,7 @@
 ---
 id: secure-platform
 title: Sécurisez votre plateforme
+description: "Sécurisez votre plateforme Centreon : changez les mots de passe par défaut, activez SELinux, firewalld et fail2ban, et passez en HTTPS."
 ---
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
@@ -170,7 +171,8 @@ Suivant le type de serveur, installer les paquets avec la commande suivante :
 <TabItem value="MBI server" label="MBI server">
 
    ```shell
-   dnf install centreon-mbi-selinux
+   dnf install centreon-mbi-selinux \
+   centreon-gorgoned-selinux
    ```
 
 </TabItem>
@@ -206,18 +208,26 @@ Avant d'activer SELinux en **mode renforcé**, vous devez vous assurer qu'aucune
 commande suivante :
 
 ```shell
-cat /var/log/audit/audit.log | grep -i denied
+ausearch --start week-ago --message AVC,USER_AVC
 ```
 
 Si des erreurs apparaissent, vous devez les analyser et décider si ces erreurs sont régulières et doivent être ajoutées
 en plus des règles SELinux par défaut de Centreon. Pour ce faire, utilisez la commande suivante pour transformer
 l'erreur en règles SELinux :
 
+Pour analyser les logs :
+
 ```shell
-audit2allow -a
+ausearch --start week-ago --message AVC,USER_AVC | audit2why
+ausearch --start week-ago --message AVC,USER_AVC | audit2allow --module <modulename>
 ```
 
-Exécutez ensuite les règles proposées.
+Pour créer et installer les règles proposées :
+
+```shell
+ausearch --start week-ago --message AVC,USER_AVC | audit2allow -M <modulename>
+semodule -i <modulename>.pp
+```
 
 Si après un certain temps, aucune erreur n'est présente, vous pouvez activer SELinux en mode renforcé en suivant cette
 [procédure](#activer-selinux) avec le mode **enforcing**.
@@ -306,10 +316,10 @@ Ajoutez des règles pour firewalld :
 > La liste des flux réseau nécessaires pour chaque type de serveur est définie
 > [ici](../installation/technical.md#tableaux-des-flux-réseau).
 
-<Tabs groupId="sync">
-<TabItem value="Central / Remote Server" label="Central / Remote Server">
-
 Exécutez les commandes suivantes (changez les numéros de port si vous avez personnalisé ceux-ci) :
+
+<Tabs groupId="sync">
+<TabItem value="Serveur central/Serveur distant" label="Serveur central/Serveur distant">
 
 ```shell
 # For default protocols
@@ -322,12 +332,16 @@ firewall-cmd --zone=public --add-service=snmptrap --permanent
 firewall-cmd --zone=public --add-port=5556/tcp --permanent
 # Centreon Broker
 firewall-cmd --zone=public --add-port=5669/tcp --permanent
+# MariaDB
+firewall-cmd --zone=public --add-port=3306/tcp --permanent
+# CMA
+firewall-cmd --zone=public --add-port=4317/tcp --permanent
+# MAP, if installed on the central server
+firewall-cmd --zone=public --add-port=5758/tcp --permanent
 ```
 
 </TabItem>
-<TabItem value="Poller" label="Poller">
-
-Exécutez les commandes suivantes :
+<TabItem value="Collecteurs" label="Collecteurs">
 
 ```shell
 # For default protocols
@@ -336,10 +350,31 @@ firewall-cmd --zone=public --add-service=snmp --permanent
 firewall-cmd --zone=public --add-service=snmptrap --permanent
 # Centreon Gorgone
 firewall-cmd --zone=public --add-port=5556/tcp --permanent
+# CMA
+firewall-cmd --zone=public --add-port=4317/tcp --permanent
+```
+
+</TabItem>
+<TabItem value="Serveur MAP" label="Serveur MAP">
+
+```shell
+# si HTTP
+firewall-cmd --zone=public --add-port=8081/tcp --permanent
+# si HTTPS
+firewall-cmd --zone=public --add-port=9443/tcp --permanent
+```
+
+</TabItem>
+<TabItem value="Serveur MBI" label="Serveur MBI">
+
+```shell
+firewall-cmd --zone=public --add-port=1234/tcp --permanent
 ```
 
 </TabItem>
 </Tabs>
+
+Si votre plateforme utilise Centreon HA, vous devez également [ouvrir les ports nécessaires au cluster](../installation/installation-of-centreon-ha/prerequisites.md).
 
 Une fois les règles ajoutées, rechargez firewalld:
 
@@ -655,7 +690,7 @@ Maintenant que vous avez votre certificat auto-signé, vous pouvez suivre la pro
 <TabItem value="Alma / RHEL / Oracle Linux 8" label="Alma / RHEL / Oracle Linux 8">
 
 ```shell
-dnf install mod_ssl mod_security openssl
+dnf install mod_ssl openssl
 ```
 
 2. Installez les certificats :
@@ -672,7 +707,7 @@ cp ca_demo.crt /etc/pki/tls/certs/
 <TabItem value="Alma / RHEL / Oracle Linux 9" label="Alma / RHEL / Oracle Linux 9">
 
 ```shell
-dnf install mod_ssl mod_security openssl
+dnf install mod_ssl openssl
 ```
 
 2. Installez les certificats :
@@ -691,7 +726,6 @@ cp ca_demo.crt /etc/pki/tls/certs/
 ```shell
 curl -sSL https://packages.sury.org/apache2/README.txt | sudo bash -x
 apt update
-apt install libapache2-mod-security2
 a2enmod ssl
 a2enmod security2
 systemctl restart apache2
@@ -1419,6 +1453,21 @@ systemctl restart apache2
 </TabItem>
 </Tabs>
 
+4. Mettez à jour l'URL utilisée par Gorgone pour appeler l'API Centreon. Dans le fichier **/etc/centreon-gorgone/config.d/31-centreon-api.yaml**, remplacez **/centreon** par votre nouveau chemin dans la valeur **base_url** :
+
+```yaml
+   gorgone:
+     tpapi:
+       - name: centreonv2
+         base_url: "https://<adresse-du-serveur-central>/monitoring/api/latest/"
+```
+
+5. Redémarrez Gorgone :
+
+```shell
+   systemctl restart gorgoned
+```
+
 ## Activation du http2
 
 Il est possible d'activer le protocole http2 pour améliorer les performances réseaux de Centreon.
@@ -1549,6 +1598,105 @@ systemctl restart apache2
 </TabItem>
 </Tabs>
 
+## Activer mod_security
+
+**mod_security** est un module de sécurité pour Apache qui agit comme un pare-feu d'applications web (WAF).
+
+1. Installez **mod_security** :
+
+<Tabs groupId="sync">
+<TabItem value="Alma / RHEL / Oracle Linux 8" label="Alma / RHEL / Oracle Linux 8">
+
+```shell
+dnf install mod_security
+```
+
+</TabItem>
+<TabItem value="Alma / RHEL / Oracle Linux 9" label="Alma / RHEL / Oracle Linux 9">
+
+```shell
+dnf install mod_security
+```
+
+</TabItem>
+<TabItem value="Debian 12" label="Debian 12">
+
+```shell
+apt install libapache2-mod-security2
+```
+
+</TabItem>
+</Tabs>
+
+2. Éditez le fichier suivant et adaptez les paramètres selon votre choix :
+
+<Tabs groupId="sync">
+<TabItem value="Alma / RHEL / Oracle Linux 8" label="Alma / RHEL / Oracle Linux 8">
+
+```shell
+/etc/httpd/conf.d/mod_security.conf
+```
+
+</TabItem>
+<TabItem value="Alma / RHEL / Oracle Linux 9" label="Alma / RHEL / Oracle Linux 9">
+
+```shell
+/etc/httpd/conf.d/mod_security.conf
+```
+
+</TabItem>
+<TabItem value="Debian 12" label="Debian 12">
+
+```shell
+/etc/modsecurity/mod_security.conf
+```
+
+</TabItem>
+</Tabs>
+
+Nous recommandons la configuration suivante :
+
+```text
+    SecResponseBodyAccess Off
+    SecDebugLog /var/log/httpd/modsec_debug.log
+    SecDebugLogLevel 0
+    SecAuditEngine RelevantOnly
+    SecAuditLogRelevantStatus "^(?:5|4(?!01|4))"
+    SecAuditLogParts ABJDEFHZ
+    SecAuditLogType Serial
+    SecAuditLog /var/log/httpd/modsec_audit.log
+    SecArgumentSeparator &
+    SecCookieFormat 0
+    SecTmpDir /var/lib/mod_security
+    SecDataDir /var/lib/mod_security
+```
+
+3. Redémarrez Apache :
+
+<Tabs groupId="sync">
+<TabItem value="Alma / RHEL / Oracle Linux 8" label="Alma / RHEL / Oracle Linux 8">
+
+```shell
+systemctl restart httpd
+```
+
+</TabItem>
+<TabItem value="Alma / RHEL / Oracle Linux 9" label="Alma / RHEL / Oracle Linux 9">
+
+```shell
+systemctl restart httpd
+```
+
+</TabItem>
+<TabItem value="Debian 12" label="Debian 12">
+
+```shell
+systemctl restart apache2
+```
+
+</TabItem>
+</Tabs>
+
 ## Ajoutez votre certificat à votre navigateur
 
 Si vous utilisez un certificat qui n'est pas fourni par une autorité de confiance, vous devez importer le certificat CA dans votre navigateur.
@@ -1629,3 +1777,33 @@ Les journaux des événements Centreon sont disponibles dans les répertoires su
 
 Centreon propose de sauvegarder la configuration de la plateforme. Pour ce faire, accédez au menu 
 [**Administration > Parameters > Backup**](./backup.md).
+
+## Utiliser un antivirus sur une plateforme Centreon
+
+Cette section s'applique si vous utilisez un logiciel antivirus/EDR pour analyser une plateforme Centreon Infra Monitoring (serveur central, serveur distant, poller, serveur MAP ou MBI). Cela inclut les modules Business.
+
+Voici une liste des services et répertoires qui doivent être exclus de l'analyse antivirus.
+
+### Services à exclure
+
+* centengine
+* cbd
+* centreontrapd
+* gorgoned
+* php-fpm
+* httpd
+
+Si vous utilisez l'un de ces connecteurs, excluez les services suivants :
+
+* vmware: centreon_vmware
+* as400: centreon-as400
+
+### Répertoires à exclure
+
+* /etc/centreon*
+* /var/log/centreon*
+* /var/lib/centreon*
+* /var/cache/centreon*
+* /usr/share/centreon*
+* /var/spool/centreon*
+* /var/lib/mysql

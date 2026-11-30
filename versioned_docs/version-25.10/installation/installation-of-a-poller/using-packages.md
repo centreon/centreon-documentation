@@ -1,6 +1,7 @@
 ---
 id: using-packages
 title: Using packages 
+description: "Install a Centreon poller from RPM or DEB packages, attach it to a central or remote server and secure it, with the main error messages explained."
 ---
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
@@ -355,7 +356,7 @@ dnf install -y centreon-poller
 <TabItem value="Debian 12" label="Debian 12">
 
 ```shell
-apt install -y --no-install-recommends centreon-poller
+apt install -y --no-install-recommends centreon-poller logrotate
 ```
 
 </TabItem>

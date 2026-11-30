@@ -1,6 +1,7 @@
 ---
 id: medias
 title: Medias
+description: "Gérez les médias de Centreon : ajoutez les images qui représentent les ressources ou servent de fond, manuellement ou par synchronisation."
 ---
 
 Les médias sont des images utilisées par l'interface web de Centreon. Ces images

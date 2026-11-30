@@ -1,12 +1,18 @@
 ---
 id: update-centreon-platform
-title: Update a Centreon 25.10 platform
+title: Update a Centreon 26.10 platform
+description: "Update a Centreon 26.10 platform between minor versions: back up your environment, then update the central server, extensions, remote servers, and pollers."
 ---
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
-This chapter describes how to update your Centreon 25.10 platform (i.e. switch from version 25.10.x to version 25.10.y).
+This chapter describes how to update your Centreon 26.10 platform (i.e. switch from version 26.10.x to version 26.10.y).
 
+>After updating your central server, make sure you also update all your remote servers and your pollers.
+>
+> All servers in your architecture must have the same major version of Centreon and, if possible, the same minor version as well.
+>
+> In addition, all servers must use the same [version of the BBDO protocol](../developer/developer-broker-bbdo-switch-versions.md).
 
 ## Before you update
 
@@ -21,13 +27,6 @@ If you use Open Ticket providers with custom configurations, [make a backup of t
 Remove the debuginfo packages before the procedure unless you have a particular use for them.
 
 <Tabs groupId="sync">
-<TabItem value="Alma / RHEL / Oracle Linux 8" label="Alma / RHEL / Oracle Linux 8">
-
-  ```shell
-  dnf remove $(rpm -qa --qf "%{NAME}\n" | grep '^centreon.*debuginfo')
-  ```
-
-</TabItem>
 <TabItem value="Alma / RHEL / Oracle Linux 9" label="Alma / RHEL / Oracle Linux 9">
 
   ```shell
@@ -35,11 +34,41 @@ Remove the debuginfo packages before the procedure unless you have a particular 
   ```
 
 </TabItem>
-<TabItem value="Debian 12" label="Debian 12">
+<TabItem value="Alma / RHEL / Oracle Linux 10" label="Alma / RHEL / Oracle Linux 10">
+
+  ```shell
+  dnf remove $(rpm -qa --qf "%{NAME}\n" | grep '^centreon.*debuginfo')
+  ```
+
+</TabItem>
+<TabItem value="Debian 13" label="Debian 13">
 
   ```shell
  apt remove $(dpkg -l | awk '/^ii/ && $2 ~ /^centreon.*debuginfo/ { print $2 }')
   ```
+
+</TabItem>
+</Tabs>
+
+### Check the repositories
+
+Before upgrading your Centreon platform, make sure the following package repositories are enabled:
+
+<Tabs groupId="sync">
+<TabItem value="EL" label="EL">
+
+* EPEL
+* BaseOS
+* AppStream
+* centreon
+* centreon-modules, if you are using Centreon Business Edition.
+
+</TabItem>
+<TabItem value="Debian 13" label="Debian 13">
+
+* trixie, trixie-updates, trixie-backports and trixie security
+* centreon
+* centreon-modules, if you are using Centreon Business Edition.
 
 </TabItem>
 </Tabs>
@@ -51,21 +80,6 @@ Remove the debuginfo packages before the procedure unless you have a particular 
 Make sure all users are logged out from the Centreon web interface before starting the update procedure.
 
 <Tabs groupId="sync">
-<TabItem value="Alma / RHEL / Oracle Linux 8" label="Alma / RHEL / Oracle Linux 8">
-
-Clean the cache:
-
-  ```shell
-  dnf clean all --enablerepo=*
-  ```
-
-Then upgrade all the components with the following command:
-
-  ```shell
- dnf update centreon\*
-  ```
-
-</TabItem>
 <TabItem value="Alma / RHEL / Oracle Linux 9" label="Alma / RHEL / Oracle Linux 9">
 
 Clean the cache:
@@ -81,7 +95,22 @@ Then upgrade all the components with the following command:
   ```
 
 </TabItem>
-<TabItem value="Debian 12" label="Debian 12">
+<TabItem value="Alma / RHEL / Oracle Linux 10" label="Alma / RHEL / Oracle Linux 10">
+
+Clean the cache:
+
+  ```shell
+  dnf clean all --enablerepo=*
+  ```
+
+Then upgrade all the components with the following command:
+
+  ```shell
+ dnf update centreon\*
+  ```
+
+</TabItem>
+<TabItem value="Debian 13" label="Debian 13">
 
 Clean the cache:
 
@@ -93,7 +122,7 @@ Clean the cache:
 Then upgrade all the components with the following command:
 
   ```shell
-  apt install --only-upgrade centreon
+  apt install --only-upgrade "centreon*"
   ```
 
 </TabItem>
@@ -140,14 +169,14 @@ procedure](../monitoring/monitoring-servers/deploying-a-configuration.md).
   In our case, we have the configuration described below (you need to adapt the procedure to your configuration).
    - address: 10.25.XX.XX
    -  port: 80
-   -  version: 25.10
+   -  version: 26.10
    -  login: Admin
    -  password: xxxxx
 
 2. Enter the following request:
 
   ```shell
-  curl --location --request POST '10.25.XX.XX:80/centreon/api/v25.10/login' \
+  curl --location --request POST '10.25.XX.XX:80/centreon/api/v26.10/login' \
   --header 'Content-Type: application/json' \
   --header 'Accept: application/json' \
   --data '{
@@ -206,22 +235,22 @@ This procedure is the same as to update a Centreon central server.
 
 ## Update the Pollers
 
-<Tabs groupId="sync">
-<TabItem value="Alma / RHEL / Oracle Linux 8" label="Alma / RHEL / Oracle Linux 8">
+<Tabs groupId="poller-update">
+<TabItem value="Using the installation command" label="Using the installation command">
 
-1. Clean the cache:
+You can obtain the command installation for an existing poller from the central server interface.
+Executing the installation command of an existing poller will udpate it.
 
-  ```shell
-  dnf clean all --enablerepo=*
-  ```
+1. Go to the pollers list in **Configuration > Pollers > Pollers**.
 
-2. Then upgrade all the components with the following command:
+2. In the **Actions** column, click on the **Copy installation command** button.
 
-  ```shell
-  dnf update centreon\* --exclude=centreon-plugin*
-  ```
+3. Execute the copied command on your poller to update it.
 
 </TabItem>
+<TabItem value="Manually" label="Manually">
+
+<Tabs groupId="sync">
 <TabItem value="Alma / RHEL / Oracle Linux 9" label="Alma / RHEL / Oracle Linux 9">
 
 1. Clean the cache:
@@ -237,7 +266,22 @@ This procedure is the same as to update a Centreon central server.
   ```
 
 </TabItem>
-<TabItem value="Debian 12" label="Debian 12">
+<TabItem value="Alma / RHEL / Oracle Linux 10" label="Alma / RHEL / Oracle Linux 10">
+
+1. Clean the cache:
+
+  ```shell
+  dnf clean all --enablerepo=*
+  ```
+
+2. Then upgrade all the components with the following command:
+
+  ```shell
+  dnf update centreon\* --exclude=centreon-plugin*
+  ```
+
+</TabItem>
+<TabItem value="Debian 13" label="Debian 13">
 
 1. Clean the cache:
 
@@ -270,21 +314,24 @@ and choose the **Restart** method for the Engine process.
 5. Run the following command:
 
 <Tabs groupId="sync">
-<TabItem value="Alma / RHEL / Oracle Linux 8" label="Alma / RHEL / Oracle Linux 8">
-
-Nothing to do for this OS.
-
-</TabItem>
 <TabItem value="Alma / RHEL / Oracle Linux 9" label="Alma / RHEL / Oracle Linux 9">
 
 Nothing to do for this OS.
 
 </TabItem>
-<TabItem value="Debian 12" label="Debian 12">
+<TabItem value="Alma / RHEL / Oracle Linux 10" label="Alma / RHEL / Oracle Linux 10">
+
+Nothing to do for this OS.
+
+</TabItem>
+<TabItem value="Debian 13" label="Debian 13">
 
   ```shell
   apt-mark unhold centreon-plugin*
   ```
+
+</TabItem>
+</Tabs>
 
 </TabItem>
 </Tabs>
@@ -296,7 +343,7 @@ You can perform an unattended update of your platform using the **unattended.sh*
 1. Download the script using the following command:
 
 ```shell
-curl -L https://download.centreon.com/25.10/unattended.sh -O /tmp/unattended
+curl -L https://raw.githubusercontent.com/centreon/centreon/refs/tags/26.10-latest/centreon/unattended.sh --output /tmp/unattended.sh
 ```
 
 2. Run the script:
@@ -304,17 +351,17 @@ curl -L https://download.centreon.com/25.10/unattended.sh -O /tmp/unattended
 * For a central server:
 
 ```shell
-bash unattended.sh update -t central -v 25.10 -r stable -s -p<my_admin_password> -l DEBUG  2>&1 |tee -a /tmp/unattended-$(date +"%m-%d-%Y-%H%M%S").log
+bash /tmp/unattended.sh update -t central -v 26.10 -r stable -s -p<my_admin_password> -l DEBUG  2>&1 |tee -a /tmp/unattended-$(date +"%m-%d-%Y-%H%M%S").log
 ```
 
 * For a remote server:
 
 ```shell
-bash unattended.sh update -t central -v 25.10 -r stable -s -p<my_admin_password> -l DEBUG  2>&1 |tee -a /tmp/unattended-$(date +"%m-%d-%Y-%H%M%S").log
+bash /tmp/unattended.sh update -t central -v 26.10 -r stable -s -p<my_admin_password> -l DEBUG  2>&1 |tee -a /tmp/unattended-$(date +"%m-%d-%Y-%H%M%S").log
 ```
 
 * For a poller:
 
 ```shell
-bash unattended.sh update -t poller -v 25.10 -r stable -l DEBUG  2>&1 |tee -a /tmp/unattended-$(date +"%m-%d-%Y-%H%M%S").log
+bash /tmp/unattended.sh update -t poller -v 26.10 -r stable -l DEBUG  2>&1 |tee -a /tmp/unattended-$(date +"%m-%d-%Y-%H%M%S").log
 ```

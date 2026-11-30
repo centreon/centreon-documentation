@@ -1,6 +1,7 @@
 ---
 id: downtimes
 title: Planifier un temps d'arrêt
+description: "Planifiez des temps d'arrêt ponctuels ou récurrents dans Centreon pour désactiver les notifications pendant une maintenance et éviter les faux positifs."
 ---
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';

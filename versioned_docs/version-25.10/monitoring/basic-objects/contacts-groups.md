@@ -1,6 +1,7 @@
 ---
 id: contacts-groups
 title: Using contact groups
+description: "Create contact groups in Centreon to notify several users at once from hosts, services, or escalations, and to define access groups for ACLs."
 ---
 
 ### Contact Groups

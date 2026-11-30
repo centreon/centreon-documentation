@@ -1,6 +1,7 @@
 ---
 id: event-log
 title: Event Logs
+description: "View the Centreon event logs to see host and service status changes and the notifications sent, and filter them by period, resource, or group."
 ---
 
 Use event logs to:

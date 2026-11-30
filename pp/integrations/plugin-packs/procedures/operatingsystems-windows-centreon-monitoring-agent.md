@@ -1,6 +1,7 @@
 ---
 id: operatingsystems-windows-centreon-monitoring-agent
 title: Windows CMA
+description: "Monitor Windows servers via the Centreon Monitoring Agent (CMA): CPU, memory, swap, storage, services, processes, event logs, updates, uptime, and more."
 ---
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
@@ -385,7 +386,8 @@ This connector relies on an integration supported by Centreon Engine and does no
 | CRITICALCERTIFICATEEXPIRES   | Thresholds.                                                                                                                                                 | 30:           |           |
 | WARNINGCERTIFICATESDETECTED  | Thresholds.                                                                                                                                                 |               |           |
 | CRITICALCERTIFICATESDETECTED | Thresholds.                                                                                                                                                 |               |           |
-| EXTRAOPTIONS                 | Any extra option you may want to add to the command (E.g. a --verbose flag). All options are listed [here](#available-options) |               |           |
+| EXTRAOPTIONS                 | Any extra option you may want to add to the command (E.g. a --verbose flag). All options are listed [here](#available-options)                              |               |           |
+| TIMEOUT                      | Set timeout for command execution                                                                                                                           | 120           |           |
 
 </TabItem>
 <TabItem value="CMA-Health" label="CMA-Health">
@@ -396,6 +398,7 @@ This connector relies on an integration supported by Centreon Engine and does no
 | CRITICALRUNTIME  | Critical if a check duration is greater than this value (s) |               |           |
 | WARNINGINTERVAL  | Warning if a check interval is greater than this value (s)  |               |           |
 | CRITICALINTERVAL | Critical if a check interval is greater than this value (s) |               |           |
+| TIMEOUT          | Set timeout for command execution                           | 120           |           |
 
 </TabItem>
 <TabItem value="Counter-Generic" label="Counter-Generic">
@@ -411,6 +414,7 @@ This connector relies on an integration supported by Centreon Engine and does no
 | OUTPUTSYNTAX   | Format the output. Place-holders: `{status}`, `{count}`, `{total}`, `{list}`, `{warn_count}`, `{crit_count}`, ... | `{status}: {list}`  |           |
 | USEENGLISH     | Force the use of English counter names, otherwise they'll be in the local language.                               | true                |           |
 | VERBOSE        | Add verbose output in the end.                                                                                    | false               |           |
+| TIMEOUT        | Set timeout for command execution                                                                                 | 120                 |           |
 
 </TabItem>
 <TabItem value="CPU" label="CPU">
@@ -421,6 +425,7 @@ This connector relies on an integration supported by Centreon Engine and does no
 | CRITICALCORE    | Threshold for critical status on core usage in percentage    |               |           |
 | WARNINGAVERAGE  | Threshold for warning status on average usage in percentage  |               |           |
 | CRITICALAVERAGE | Threshold for critical status on average usage in percentage |               |           |
+| TIMEOUT         | Set timeout for command execution                            | 120           |           |
 
 </TabItem>
 <TabItem value="CPU-detailed" label="CPU-detailed">
@@ -439,6 +444,7 @@ This connector relies on an integration supported by Centreon Engine and does no
 | CRITICALCORESYSTEM    | Threshold for critical status on core system usage in percentage    |               |           |
 | WARNINGAVERAGESYSTEM  | Threshold for warning status on average system usage in percentage  |               |           |
 | CRITICALAVERAGESYSTEM | Threshold for critical status on average system usage in percentage |               |           |
+| TIMEOUT               | Set timeout for command execution                                   | 120           |           |
 
 </TabItem>
 <TabItem value="Eventlog-Nscp" label="Eventlog-Nscp">
@@ -458,24 +464,150 @@ This connector relies on an integration supported by Centreon Engine and does no
 | EVENTDETAILSYNTAX | Output format for each event                                                                                                                                  | '\{source\} \{id\}'                                         |           |
 | UNIQUEINDEX       | Unique index for events, events are grouped by this index. For example is two events have the same provider and the same id, only latest is printed to output | \{provider\}\{id\}                                          |           |
 | VERBOSE           | Display all events in long plugins output format (one line per event)                                                                                         | true                                                        |           |
+| TIMEOUT           | Set timeout for command execution                                                                                                                             | 120                                                         |           |
 
 </TabItem>
 <TabItem value="Files-Generic" label="Files-Generic">
 
-| Macro          | Description                                                                                                                                                                        | Default value                                              | Mandatory |
-|:---------------|:-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|:-----------------------------------------------------------|:---------:|
-| PATHS          | Root directory to search files in.                                                                                                                                                 |                                                            |     X     |
-| PATTERN        | Shell-style wildcards pattern to match filenames.                                                                                                                                  | `*.*`                                                      |           |
-| FILTER         | Filter expression to select files for the check. Example: `size > 1M && extension == '.dll'`                                                                                       |                                                            |           |
-| MAXDEPTH       | Max recursion depth (0: top only, 1: include subdirs, -1: recursively include all subdirs).                                                                                        | 0                                                          |           |
-| WARNING        | Minimum WARNING files to set overall status to WARNING.                                                                                                                            |                                                            |           |
-| CRITICAL       | Minimum CRITICAL files to set overall status to CRITICAL.                                                                                                                          |                                                            |           |
-| WARNINGSTATUS  | Filter expression: files matching are considered WARNING.                                                                                                                          |                                                            |           |
-| CRITICALSTATUS | Filter expression: files matching are considered CRITICAL.                                                                                                                         |                                                            |           |
-| DETAILSYNTAX   | Format for each file detail inside `{list}`. Placeholders: `{path}`, `{filename}`, `{size}`, `{creation}`, `{access}`, `{write}`, `{version}`, `{line_count}`, `{extension}`.      | `{name}`                                                   |           |
-| OUTPUTSYNTAX   | Output format string for the overall check result. Placeholders: `{status}`, `{count}`, `{total}`, `{list}`, `{warn_count}`, `{crit_count}`, `{problem_count}`, `{ok_count}`, etc. | `{status}: {problem_count}/{count} files ({problem_list})` |           |
-| OKSYNTAX       | Output if all files are OK.                                                                                                                                                        | `{status}: {ok_count} files found - {ok_list}`             |           |
-| VERBOSE        | Display detailed file info.                                                                                                                                                        | false                                                      |           |
+Checks files in a directory tree, applies filters, and evaluates file metadata (size, timestamps, version, line count, etc.) for monitoring and alerting.
+
+| Macro          | Description                                                                              |  Mandatory  | Allowed values                                                                                                                                                                         | Default value                                              | Examples                             |
+|:---------------|:-----------------------------------------------------------------------------------------|:-----------:|:---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|------------------------------------------------------------|--------------------------------------|
+| PATHS          | Root directory to search files in.                                                       |      X      |                                                                                                                                                                                        |                                                            | path/to/file                         |
+| PATTERN        | Shell-style wildcards pattern to match filenames.<br/>* can be used as a wildcard        |             |                                                                                                                                                                                        | `*.*`                                                      |                                      |
+| MAXDEPTH       | Max recursion depth.                                                                     |             | - 0: top only <br/>- 1: include subdirs <br/>- -1: recursively include all subdirs                                                                                                     | 0                                                          |                                      |
+| OUTPUTSYNTAX   | Output format string for the overall check result.                                       |             | Placeholders: `{status}`, `{count}`, `{total}`, `{list}`, `{warn_count}`, `{warn_list}`, `{crit_count}`, `{crit_list}`, `{problem_count}`, `{problem_list}`, `{ok_count}`, `{ok_list}` | `{status}: {problem_count}/{count} files ({problem_list})` |                                      |     
+| DETAILSYNTAX   | Format for each file detail inside `{list}`.                                             |             | `{path}`, `{filename}`, `{size}`, `{creation}`, `{access}`, `{written}`, `{version}`, `{line_count}`, `{extension}`.                                                                   | `{filename}`                                               |                                      |
+| OKSYNTAX       | Output if all files are OK.                                                              |             |                                                                                                                                                                                        | `{status}: All {count} files are ok`                       |                                      |
+| FILTER         | Filter expression to select files for the check.                                         |             |                                                                                                                                                                                        |                                                            | `size > 1M && extension == '.dll'`   |
+| WARNINGSTATUS  | Filter expression: files matching are considered WARNING.                                |             |                                                                                                                                                                                        | no relevant status change if empty                         |                                      |
+| CRITICALSTATUS | Filter expression: files matching are considered CRITICAL.                               |             |                                                                                                                                                                                        | no relevant status change if empty                         |                                      |
+| WARNING        | WARNING status items count must be strictly higher than this value to trigger WARNING.   |             |                                                                                                                                                                                        | 0                                                          | 0 = at least 1 file to trigger alert |
+| CRITICAL       | CRITICAL status items count must be strictly higher than this value to trigger CRITICAL. |             |                                                                                                                                                                                        | 0                                                          | 0 = at least 1 file to trigger alert |
+| VERBOSE        | Display detailed file info.                                                              |             |                                                                                                                                                                                        | false                                                      |                                      |
+| TIMEOUT        | Set timeout for command execution                                                        |             |                                                                                                                                                                                        | 120                                                        |                                      |
+
+### Filter expressions
+
+> Applies for FILTER, WARNINGSTATUS, CRITICALSTATUS.
+
+Filter syntax is similar to C/SQL:
+
+- Numeric operators: `==`, `!=`, `>`, `<`, `>=`, `<=`
+- Logical: `&&` (AND), `||` (OR)
+- String equality: `==`, `!=` (note: single `=` is **not** valid)
+- IN/NOT IN: `filename in ('myfile.txt')`, `version in ('1.0', '1.1')`
+
+Supported file metadata labels:
+
+- size           (in bytes, supports units: K, Ko, M, Mo, G, Go)
+- line_count     (line counting in txt file)
+- creation       (file age in seconds since creation, supports units : w, d, h, m, s) no unit = s. Unit can’t be composed (ie : 1d3h)
+- access         (file age in seconds since last access, supports units : w, d, h, m, s) no unit = s. Unit can’t be composed (ie : 1d3h)
+- written        (file age in seconds since last modification, supports units : w, d, h, m, s) no unit = s. Unit can’t be composed (ie : 1d3h)
+- filename       (name of the file, string comparison)
+- path           (full file path, string comparison)
+- extension      (file extension, e.g. '.dll')
+- version        (for .exe/.dll files, string comparison)
+
+You can also add this result list filter in WARNINGSTATUS and CRITICALSTATUS:
+
+- count          number of items
+
+
+### Warning and Critical Status
+
+Files matching the WARNINGSTATUS/CRITICALSTATUS filters are considered WARNING/CRITICAL.
+You can combine with WARNING/CRITICAL to require multiple matches before changing the global state.
+
+### Examples
+
+#### Filters
+
+> Applies for FILTER, WARNINGSTATUS, CRITICALSTATUS.
+
+- "size > 50M"                            # File larger than 50 MB
+- "extension == '.bak'"                   # Backup files
+- "size > 200m && extension == '.dll'"    # Large DLLs
+- "count &lt;= 0"                            # No file found
+- "filename in ('myfile.txt')"            # Specific file by name
+- "filename == 'myfile.txt'"              # Specific file by name (alternative)
+
+
+#### File age check
+
+File age can be checked using 3 metadata labels, which can be mixed using logical operators :
+
+- creation       (file age in seconds since creation, supports units : w, d, h, m, s) no unit = s. Unit can’t be composed (ie : 1d3h)
+- access         (file age in seconds since last access, supports units : w, d, h, m, s) no unit = s. Unit can’t be composed (ie : 1d3h)
+- written        (file age in seconds since last modification, supports units : w, d, h, m, s) no unit = s. Unit can’t be composed (ie : 1d3h)
+
+_“I want to trigger a CRITICAL alert if at least one file of my test directory has not be updated since 1 day or more, and WARNING alert if more than 12 hours and less than 1 day”_
+
+```
+PATH= C:/Users/User/Documents/test
+PATTERN= *.*
+MAXDEPTH= -1,
+DETAILSYNTAX= {filename}: {size}
+WARNINGSTATUS= written > 12h
+CRITICALSTATUS= written > 1d
+WARNING= 0
+CRITICAL= 0
+```
+
+#### File size check
+
+_“I want to trigger CRITICAL alert if at least 1 DLLs in System32 (including subdirs without recursivity) size is >100M, and trigger WARNING alert if at least 2 DLLs size is >10M”_
+
+The extension filter can be done using PATTERN or FILTER.
+
+```
+PATH= C:/Windows/System32
+PATTERN= *.dll
+MAXDEPTH= 1,
+OUTPUTSYNTAX= {status}: {problem_count}/{count} DLLs have issues: {problem_list}
+DETAILSYNTAX= {filename}: {size} {version}
+FILTER= extension == '.dll'
+WARNINGSTATUS= size > 10m
+CRITICALSTATUS= size > 100m
+WARNING= 1
+CRITICAL= 0
+```
+
+Note:
+
+- If "line_count" is used in any filter or output, line count calculation will be enabled (may impact performance).
+- Paths, patterns, and filters are case-insensitive on Windows.
+- Use `/` as the path separator instead of `\` (e.g., `C:/Users/...`). Backslashes require extra escaping and may cause errors.
+
+
+#### File presence check
+
+_“I want to trigger a CRITICAL alert if file is not present“_
+
+```
+PATH= C:/Users/User/Documents/test
+PATTERN= myfile.txt
+MAXDEPTH= -1,
+DETAILSYNTAX= {filename}: {size}
+WARNINGSTATUS=
+CRITICALSTATUS= count < 0
+WARNING=
+CRITICAL= 0
+```
+
+_“I want to trigger a CRITICAL alert if at least one file is present“_
+
+```
+PATH= C:/Users/User/Documents/test
+PATTERN= myfile.txt
+MAXDEPTH= -1,
+DETAILSYNTAX= {filename}: {size}
+WARNINGSTATUS=
+CRITICALSTATUS= count > 0
+WARNING=
+CRITICAL= 0
+```
 
 </TabItem>
 <TabItem value="Memory" label="Memory">
@@ -490,18 +622,19 @@ This connector relies on an integration supported by Centreon Engine and does no
 | CRITICALUSAGEPRCT     | Threshold for critical status on physical memory usage in percentage |               |           |
 | WARNINGUSAGEFREEPRCT  | Threshold for warning status on free physical memory in percentage   |               |           |
 | CRITICALUSAGEFREEPRCT | Threshold for critical status on free physical memory in percentage  |               |           |
+| TIMEOUT               | Set timeout for command execution                                    | 120           |           |
 
 </TabItem>
 <TabItem value="Ntp" label="Ntp">
 
-| Macro          | Description                                                                                                                    | Default value | Mandatory |
-|:---------------|:-------------------------------------------------------------------------------------------------------------------------------|:--------------|:---------:|
-| NTPHOSTNAME    | Set the NTP server to use (if not set, we try to find it with w32tm command).                                                  |               |           |
-| NTPPORT        | Set the NTP port (default: 123).                                                                                               |               |           |
-| WARNINGOFFSET  | Thresholds.                                                                                                                    | -1:1          |           |
-| CRITICALOFFSET | Thresholds.                                                                                                                    | -2:2          |           |
-| TIMEOUT        | Set timeout time for 'w32tm' command execution (default: 30 sec).                                                              | 10            |           |
-| EXTRAOPTIONS   | Any extra option you may want to add to the command (E.g. a --verbose flag). All options are listed [here](#available-options) |               |           |
+| Macro          | Description                                                                                                                                                          | Default value | Mandatory |
+|:---------------|:---------------------------------------------------------------------------------------------------------------------------------------------------------------------|:--------------|:---------:|
+| NTPHOSTNAME    | Set the NTP server to use (if not set, we try to find it with w32tm command).                                                                                        |               |           |
+| NTPPORT        | Set the NTP port.                                                                                                                                                    | 123           |           |
+| WARNINGOFFSET  | Time warning threshold range (in seconds), in the format `-n:n` (e.g., `-5:5`). Returns WARNING when the offset is less than -n seconds or greater than n seconds.   | -1:1          |           |
+| CRITICALOFFSET | Time critical threshold range (in seconds), in the format `-n:n` (e.g., `-5:5`). Returns CRITICAL when the offset is less than -n seconds or greater than n seconds. | -2:2          |           |
+| TIMEOUT        | Set timeout time for 'w32tm' command execution                                                                                                                       | 30            |           |
+| EXTRAOPTIONS   | Any extra option you may want to add to the command (E.g. a --verbose flag). All options are listed [here](#available-options)                                       |               |           |
 
 </TabItem>
 <TabItem value="Pending-Reboot" label="Pending-Reboot">
@@ -520,14 +653,15 @@ This connector relies on an integration supported by Centreon Engine and does no
 |:---------------|:-----------------------------------------------------------------|:--------------------------------------|:---------:|
 | PROCESS        | Name of the executable                                           |                                       |     X     |
 | WARNINGSTATUS  | Filter to apply on processes to identify those in WARNING state  | `status != 'started'`                 |           |
-| CRITICALSTATUS | Filter to apply on processes to identify those in CRITICAL state | `status == 'stopped'`                 |           |
+| CRITICALSTATUS | Filter to apply on processes to identify those in CRITICAL state |                                       |           |
 | WARNINGRULES   | Condition to match for the overall status to be WARNING          | `warn_count > 0`                      |           |
-| CRITICALRULES  | Condition to match for the overall status to be CRITICAL         | `crit_count > 0`                      |           |
+| CRITICALRULES  | Condition to match for the overall status to be CRITICAL         | `ok_count <1`                         |           |
 | EMPTYSTATE     | Message to display when no process is found                      | `No files found matching this filter` |           |
 | OUTPUTSYNTAX   | Format of the output when the status is not OK                   | `{status}: {problem_list}`            |           |
 | OKSYNTAX       | Format of the output when the status is OK                       | `{status}: All processes are ok`      |           |
 | DETAILSYNTAX   | How each process is displayed in the output                      | `{exe}={state}`                       |           |
 | VERBOSE        | Display all not ok processes in long output                      | true                                  |           |
+| TIMEOUT        | Set timeout for command execution                                | 120                                   |           |
 
 </TabItem>
 <TabItem value="Services" label="Services">
@@ -550,28 +684,34 @@ This connector relies on an integration supported by Centreon Engine and does no
 | CRITICALTOTALPAUSED  | Number of services in the pause state above which the service goes into the critical state                                                |               |           |
 | WARNINGTOTALSTOPPED  | Number of services in a stopped state above which the service takes on a warning status                                                   |               |           |
 | CRITICALTOTALSTOPPED | Number of services in a stopped state above which the service takes on a critical status                                                  |               |           |
+| TIMEOUT              | Set timeout for command execution                                                                                                         | 120           |           |
+
+> `FILTERNAME`, `EXCLUDENAME`, `FILTERDISPLAY`, and `EXCLUDEDISPLAY` accept regular expressions that are sent to the agent as part of a JSON payload. To match a literal special character (e.g. a `$` in a service name), you must escape it for **both** JSON and regex. For example, to match a service named `SQLAgent$SAGEV12PRD`, use `^SQLAgent\\\\$SAGEV12PRD` (double backslash escaping) or `^SQLAgent\[$\]SAGEV12PRD` (character class).
 
 </TabItem>
 <TabItem value="Services-Auto" label="Services-Auto">
 
-| Macro                | Description                                                                                                                               | Valeur par défaut | Obligatoire |
-|:---------------------|:------------------------------------------------------------------------------------------------------------------------------------------|:------------------|:-----------:|
-| STARTAUTO            | Only services that start automatically will be counted                                                                                    | true              |             |
-| FILTERNAME           | Regex to filter service names                                                                                                             | .*                |             |
-| EXCLUDENAME          | Regex to exclude service names                                                                                                            |                   |             |
-| FILTERDISPLAY        | Regex to filter service display names as they appear in service manager                                                                   |                   |             |
-| EXCLUDEDISPLAY       | Regex to exclude service display names                                                                                                    |                   |             |
-| SERVICE_TYPE         | Regex to filter by service type                                                                                                           | service           |             |
-| START_TYPE           | Regex to filter by service startup type. Can be auto, boot, system, demand, disabledn or empty to match all modes.                        |                   |             |
-| DELAYED              | Regex to filter by delayed startup services. Can be true, false or empty to match all services.                                           |                   |             |
-| WARNINGSTATE         | Regex to match service state that will trigger a warning. States are (stopped, starting, stopping, running, continuing, pausing, paused)  |                   |             |
-| CRITICALSTATE        | Regex to match service state that will trigger a critical. States are (stopped, starting, stopping, running, continuing, pausing, paused) |                   |             |
-| WARNINGTOTALRUNNING  | Running service number threshold below which the service will pass in the warning state                                                   |                   |             |
-| CRITICALTOTALRUNNING | Running service number threshold below which the service will pass in the critical state                                                  |                   |             |
-| WARNINGTOTALPAUSED   | Number of services in the pause state above which the service goes into the warning state                                                 |                   |             |
-| CRITICALTOTALPAUSED  | Number of services in the pause state above which the service goes into the critical state                                                |                   |             |
-| WARNINGTOTALSTOPPED  | Number of services in a stopped state above which the service takes on a warning status                                                   |                   |             |
-| CRITICALTOTALSTOPPED | Number of services in a stopped state above which the service takes on a critical status                                                  |                   |             |
+| Macro                | Description                                                                                                                               | Default value | Mandatory |
+|:---------------------|:------------------------------------------------------------------------------------------------------------------------------------------|:--------------|:---------:|
+| STARTAUTO            | Only services that start automatically will be counted                                                                                    | true          |           |
+| FILTERNAME           | Regex to filter service names                                                                                                             | .*            |           |
+| EXCLUDENAME          | Regex to exclude service names                                                                                                            |               |           |
+| FILTERDISPLAY        | Regex to filter service display names as they appear in service manager                                                                   |               |           |
+| EXCLUDEDISPLAY       | Regex to exclude service display names                                                                                                    |               |           |
+| SERVICE_TYPE         | Regex to filter by service type                                                                                                           | service       |           |
+| START_TYPE           | Regex to filter by service startup type. Can be auto, boot, system, demand, disabledn or empty to match all modes.                        |               |           |
+| DELAYED              | Regex to filter by delayed startup services. Can be true, false or empty to match all services.                                           |               |           |
+| WARNINGSTATE         | Regex to match service state that will trigger a warning. States are (stopped, starting, stopping, running, continuing, pausing, paused)  |               |           |
+| CRITICALSTATE        | Regex to match service state that will trigger a critical. States are (stopped, starting, stopping, running, continuing, pausing, paused) |               |           |
+| WARNINGTOTALRUNNING  | Running service number threshold below which the service will pass in the warning state                                                   |               |           |
+| CRITICALTOTALRUNNING | Running service number threshold below which the service will pass in the critical state                                                  |               |           |
+| WARNINGTOTALPAUSED   | Number of services in the pause state above which the service goes into the warning state                                                 |               |           |
+| CRITICALTOTALPAUSED  | Number of services in the pause state above which the service goes into the critical state                                                |               |           |
+| WARNINGTOTALSTOPPED  | Number of services in a stopped state above which the service takes on a warning status                                                   |               |           |
+| CRITICALTOTALSTOPPED | Number of services in a stopped state above which the service takes on a critical status                                                  |               |           |
+| TIMEOUT              | Set timeout for command execution                                                                                                         | 120           |           |
+
+> `FILTERNAME`, `EXCLUDENAME`, `FILTERDISPLAY`, and `EXCLUDEDISPLAY` accept regular expressions that are sent to the agent as part of a JSON payload. To match a literal special character (e.g. a `$` in a service name), you must escape it for **both** JSON and regex. For example, to match a service named `SQLAgent$SAGEV12PRD`, use `^SQLAgent\\\\$SAGEV12PRD` (double backslash escaping) or `^SQLAgent\[$\]SAGEV12PRD` (character class).
 
 </TabItem>
 <TabItem value="Sessions" label="Sessions">
@@ -602,6 +742,7 @@ This connector relies on an integration supported by Centreon Engine and does no
 | CRITICAL          | Thresholds                                                                                                                                                                                                                                                                                     | 90            |           |
 | FILTERSTORAGETYPE | Case insensitive regex to filter storage type it includes drive type (fixed, network...). Types recognized by agent: hrunknown, hrstoragefixeddisk, hrstorageremovabledisk, hrstoragecompactdisc, hrstorageramdisk, hrstoragenetworkdisk, hrfsunknown, hrfsfat, hrfsntfs, hrfsfat32, hrfsexfat | .*            |           |
 | FILTERFS          | Case insensitive regex to filter filesystem. Example: [C-D]:\\.*                                                                                                                                                                                                                               | .*            |           |
+| TIMEOUT           | Set timeout for command execution                                                                                                                                                                                                                                                              | 120           |           |
 
 </TabItem>
 <TabItem value="Swap" label="Swap">
@@ -616,36 +757,39 @@ This connector relies on an integration supported by Centreon Engine and does no
 | CRITICALSWAPPRCT     | Threshold for critical status on swap memory usage in percentage |               |           |
 | WARNINGSWAPFREEPRCT  | Threshold for warning status on free swap memory in percentage   |               |           |
 | CRITICALSWAPFREEPRCT | Threshold for critical status on free swap memory in percentage  |               |           |
+| TIMEOUT              | Set timeout for command execution                                | 120           |           |
 
 </TabItem>
 <TabItem value="Task-Global" label="Task-Global">
 
-| Macro          | Description                                                                                                   | Default value                                                                                   | Mandatory |
-|:---------------|:--------------------------------------------------------------------------------------------------------------|:------------------------------------------------------------------------------------------------|:---------:|
-| FILTERTASK     | Filter expression that determines which tasks to check.                                                       | `enabled == 1`                                                                                  |     X     |
-| WARNINGSTATUS  | Filter expression that marks a task WARNING.                                                                  | `exit_code != 0`                                                                                |           |
-| CRITICALSTATUS | Filter expression that marks a task CRITICAL.                                                                 | `exit_code < 0 \|\| missed_runs > 2`                                                            |           |
-| WARNING        | Minimum WARNING tasks before overall status is WARNING.                                                       | `1`                                                                                             |           |
-| CRITICAL       | Minimum CRITICAL tasks before overall status is CRITICAL.                                                     | `1`                                                                                             |           |
+| Macro          | Description                                                                                                               | Default value                                                                                   | Mandatory |
+|:---------------|:--------------------------------------------------------------------------------------------------------------------------|:------------------------------------------------------------------------------------------------|:---------:|
+| FILTERTASK     | Filter expression that determines which tasks to check.                                                                   | `enabled == 1`                                                                                  |     X     |
+| WARNINGSTATUS  | Filter expression that marks a task WARNING.                                                                              | `exit_code != 0`                                                                                |           |
+| CRITICALSTATUS | Filter expression that marks a task CRITICAL.                                                                             | `exit_code < 0 \|\| missed_runs > 2`                                                            |           |
+| WARNING        | Minimum WARNING tasks before overall status is WARNING.                                                                   | `1`                                                                                             |           |
+| CRITICAL       | Minimum CRITICAL tasks before overall status is CRITICAL.                                                                 | `1`                                                                                             |           |
 | OUTPUTSYNTAX   | Format the not OK output. Place-holders: `{status}`, `{count}`, `{total}`, `{list}`, `{warn_count}`, `{crit_count}`, etc. | `{status}: {ok_count} Ok - {warn_count} Warning - {crit_count} Critical tasks - {problem_list}` |           |
 | OKSYNTAX       | Format the OK output. Place-holders: `{status}`, `{count}`, `{total}`, `{list}`, `{warn_count}`, `{crit_count}`, etc.     | `{status}: All tasks are ok - {ok_list}`                                                        |           |
-| DETAILSYNTAX   | Format for each task detail inside `{list}`. Place-holders: `{folder}`, `{name}`, `{exit_code}`, etc.                 | `{folder}/{name} exit code: {exit_code}`                                                        |           |
-| VERBOSE        | Add verbose output including detailed task information.                                                       | `false`                                                                                         |           |
+| DETAILSYNTAX   | Format for each task detail inside `{list}`. Place-holders: `{folder}`, `{name}`, `{exit_code}`, etc.                     | `{folder}/{name} exit code: {exit_code}`                                                        |           |
+| VERBOSE        | Add verbose output including detailed task information.                                                                   | `false`                                                                                         |           |
+| TIMEOUT        | Set timeout for command execution                                                                                         | 120                                                                                             |           |
 
 </TabItem>
 <TabItem value="Task-Name" label="Task-Name">
 
-| Macro          | Description                                                                                                             | Default value                                                                                   | Mandatory |
-|:---------------|:------------------------------------------------------------------------------------------------------------------------|:------------------------------------------------------------------------------------------------|:---------:|
-| TASKNAME       | Name of the task to monitor. Omit the task's folder. Example: put `WinSAT` not ` \Microsoft\Windows\Maintenance\WinSAT` |                                                                                                 |    X      |
-| WARNINGSTATUS  | Filter expression that marks a task WARNING.                                                                            | `exit_code != 0`                                                                                |           |
-| CRITICALSTATUS | Filter expression that marks a task CRITICAL.                                                                           | `exit_code < 0 \|\| missed_runs > 2`                                                            |           |
-| WARNING        | Minimum WARNING tasks before overall status is WARNING.                                                                 | `1`                                                                                             |           |
-| CRITICAL       | Minimum CRITICAL tasks before overall status is CRITICAL.                                                               | `1`                                                                                             |           |
-| OUTPUTSYNTAX   | Format the not OK output. Place-holders: `{status}`, `{count}`, `{total}`, `{list}`, `{warn_count}`, `{crit_count}`, etc.           | `{status}: {ok_count} Ok - {warn_count} Warning - {crit_count} Critical tasks - {problem_list}` |           |
-| OKSYNTAX       | Format the OK output. Place-holders: `{status}`, `{count}`, `{total}`, `{list}`, `{warn_count}`, `{crit_count}`, etc.               | `{status}: All tasks are ok - {ok_list}`                                                        |           |
-| DETAILSYNTAX   | Format for each task detail inside `{list}`. Place-holders: `{folder}`, `{name}`, `{exit_code}`, etc.                           | `{folder}/{name} exit code: {exit_code}`                                                        |           |
-| VERBOSE        | Add verbose output including detailed task information.                                                                 | `false`                                                                                         |           |
+| Macro          | Description                                                                                                               | Default value                                                                                   | Mandatory |
+|:---------------|:--------------------------------------------------------------------------------------------------------------------------|:------------------------------------------------------------------------------------------------|:---------:|
+| TASKNAME       | Name of the task to monitor. Omit the task's folder. Example: put `WinSAT` not ` \Microsoft\Windows\Maintenance\WinSAT`   |                                                                                                 |     X     |
+| WARNINGSTATUS  | Filter expression that marks a task WARNING.                                                                              | `exit_code != 0`                                                                                |           |
+| CRITICALSTATUS | Filter expression that marks a task CRITICAL.                                                                             | `exit_code < 0 \|\| missed_runs > 2`                                                            |           |
+| WARNING        | Minimum WARNING tasks before overall status is WARNING.                                                                   | `1`                                                                                             |           |
+| CRITICAL       | Minimum CRITICAL tasks before overall status is CRITICAL.                                                                 | `1`                                                                                             |           |
+| OUTPUTSYNTAX   | Format the not OK output. Place-holders: `{status}`, `{count}`, `{total}`, `{list}`, `{warn_count}`, `{crit_count}`, etc. | `{status}: {ok_count} Ok - {warn_count} Warning - {crit_count} Critical tasks - {problem_list}` |           |
+| OKSYNTAX       | Format the OK output. Place-holders: `{status}`, `{count}`, `{total}`, `{list}`, `{warn_count}`, `{crit_count}`, etc.     | `{status}: All tasks are ok - {ok_list}`                                                        |           |
+| DETAILSYNTAX   | Format for each task detail inside `{list}`. Place-holders: `{folder}`, `{name}`, `{exit_code}`, etc.                     | `{folder}/{name} exit code: {exit_code}`                                                        |           |
+| VERBOSE        | Add verbose output including detailed task information.                                                                   | `false`                                                                                         |           |
+| TIMEOUT        | Set timeout for command execution                                                                                         | 120                                                                                             |           |
 
 </TabItem>
 <TabItem value="Updates" label="Updates">
@@ -662,23 +806,25 @@ This connector relies on an integration supported by Centreon Engine and does no
 
 | Macro          | Description                                                                                          | Default value | Mandatory |
 |:---------------|:-----------------------------------------------------------------------------------------------------|:--------------|:---------:|
-| WARNINGUPTIME  | Warning threshold, if computer has been up for less than this time, service will be in warning state | 3600          |           |
-| CRITICALUPTIME | Critical threshold                                                                                   | 600           |           |
+| WARNINGUPTIME  | Warning threshold, if computer has been up for less than this time, service will be in warning state | 3600:         |           |
+| CRITICALUPTIME | Critical threshold                                                                                   | 600:          |           |
+| TIMEOUT        | Set timeout for command execution                                                                    | 120           |           |
 
 </TabItem>
 <TabItem value="Custom-Script" label="Custom-Script">
 
-| Macro          | Description                                                                                          | Default value | Mandatory |
-|:---------------|:-----------------------------------------------------------------------------------------------------|:--------------|:---------:|
-| CUSTOMCHECK    | Name of the custom check to use                                                                      |               | X         |
-| ARG1           | Extra argument 1 to pass to the custom check command                                                 |               |           |
-| ARG2           | Extra argument 2 to pass to the custom check command                                                 |               |           |
-| ARG3           | Extra argument 3 to pass to the custom check command                                                 |               |           |
-| ARG4           | Extra argument 4 to pass to the custom check command                                                 |               |           |
-| ARG5           | Extra argument 5 to pass to the custom check command                                                 |               |           |
-| ARG6           | Extra argument 6 to pass to the custom check command                                                 |               |           |
-| ARG7           | Extra argument 7 to pass to the custom check command                                                 |               |           |
-| ARG8           | Extra argument 8 to pass to the custom check command                                                 |               |           |
+| Macro       | Description                                                       | Default value | Mandatory |
+|:------------|:------------------------------------------------------------------|:--------------|:---------:|
+| CUSTOMCHECK | Name of the custom check to use                                   |               |     X     |
+| ARG1        | Extra argument 1 to pass to the custom check command              |               |           |
+| ARG2        | Extra argument 2 to pass to the custom check command              |               |           |
+| ARG3        | Extra argument 3 to pass to the custom check command              |               |           |
+| ARG4        | Extra argument 4 to pass to the custom check command              |               |           |
+| ARG5        | Extra argument 5 to pass to the custom check command              |               |           |
+| ARG6        | Extra argument 6 to pass to the custom check command              |               |           |
+| ARG7        | Extra argument 7 to pass to the custom check command              |               |           |
+| ARG8        | Extra argument 8 to pass to the custom check command              |               |           |
+| TIMEOUT     | Set timeout for command execution                                 | 120           |           |
 
 > Commands are defined in a dedicated file on the host.
 > The path to this file is configured via the installer or the registry using the custom_check_file parameter.
@@ -696,12 +842,12 @@ custom_check_2 = /path/to/custom_check_2 -c /arg=$ARG1$
 
 3. [Deploy the configuration](/docs/monitoring/monitoring-servers/deploying-a-configuration). The service appears in the list of services, and on page **Resources Status**. The command that is sent by the connector is displayed in the details panel of the service: it shows the values of the macros.
 
-## How to check in the CLI that the configuration is OK and what are the main options for?
+## How to check in the CLI that the configuration is OK and what are the main options for? (non-native checks only)
 
 Test that the plugin is able to monitor your Windows server by using a command like this one (replace the sample values by yours):
 
 ```cmd
-"C:\Program Files\Centreon\Plugins\centreon_plugins.exe" --plugin os::windows::local::plugin --mode sessions --language='fr' --timeout='30' --use-new-perfdata
+"C:\Program Files\Centreon\Plugins\centreon_plugins.exe" --plugin os::windows::local::plugin --mode sessions --language=fr --timeout=30 --use-new-perfdata
 ```
 
 > NB: This command cannot be run on the pollers, it must be launched directly on the Windows host.
@@ -716,7 +862,7 @@ OK: Sessions created: 0, disconnected: 0, reconnected : 0, current active : 1, c
 
 In most cases, a mode corresponds to a service template. The mode appears in the execution command for the connector.
 In the Centreon interface, you don't need to specify a mode explicitly: its use is implied when you apply a service template.
-However, you will need to specify the correct mode for the template if you want to test the execution command for the 
+However, you will need to specify the correct mode for the template if you want to test the execution command for the
 connector in your terminal.
 
 The plugin brings the following modes:
@@ -750,7 +896,7 @@ All generic options are listed here:
 | --explode-perfdata-max                     | Create a new metric for each metric that comes with a maximum limit. The new metric will be named identically with a '\_max' suffix). Eg: it will split 'used\_prct'=26.93%;0:80;0:90;0;100 into 'used\_prct'=26.93%;0:80;0:90;0;100 'used\_prct\_max'=100%;;;;                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
 | --change-perfdata --extend-perfdata        | Change or extend perfdata. Syntax: --extend-perfdata=searchlabel,newlabel,target\[,\[newuom\],\[min\],\[m ax\]\]  Common examples:      Convert storage free perfdata into used:     --change-perfdata=free,used,invert()      Convert storage free perfdata into used:     --change-perfdata=used,free,invert()      Scale traffic values automatically:     --change-perfdata=traffic,,scale(auto)      Scale traffic values in Mbps:     --change-perfdata=traffic\_in,,scale(Mbps),mbps      Change traffic values in percent:     --change-perfdata=traffic\_in,,percent()                                                                                                                                                                                                                                                                                                                                                                        |
 | --extend-perfdata-group                    | Add new aggregated metrics (min, max, average or sum) for groups of metrics defined by a regex match on the metrics' names. Syntax: --extend-perfdata-group=regex,namesofnewmetrics,calculation\[,\[ne wuom\],\[min\],\[max\]\] regex: regular expression namesofnewmetrics: how the new metrics' names are composed (can use $1, $2... for groups defined by () in regex). calculation: how the values of the new metrics should be calculated newuom (optional): unit of measure for the new metrics min (optional): lowest value the metrics can reach max (optional): highest value the metrics can reach  Common examples:      Sum wrong packets from all interfaces (with interface need     --units-errors=absolute):     --extend-perfdata-group=',packets\_wrong,sum(packets\_(discard     \|error)\_(in\|out))'      Sum traffic by interface:     --extend-perfdata-group='traffic\_in\_(.*),traffic\_$1,sum(traf     fic\_(in\|out)\_$1)' |
-| --change-short-output --change-long-output | Modify the short/long output that is returned by the plugin. Syntax: --change-short-output=pattern~replacement~modifier Most commonly used modifiers are i (case insensitive) and g (replace all occurrences). Eg: adding --change-short-output='OK~Up~gi' will replace all occurrences of 'OK', 'ok', 'Ok' or 'oK' with 'Up'                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
+| --change-short-output --change-long-output | Modify the short/long output that is returned by the plugin. Syntax: --change-short-output=pattern~replacement~modifier Most commonly used modifiers are i (case insensitive) and g (replace all occurrences). Eg: adding --change-short-output='OK\~Up\~gi' will replace all occurrences of 'OK', 'ok', 'Ok' or 'oK' with 'Up'                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
 | --change-exit                              | Replace an exit code with one of your choice. Eg: adding --change-exit=unknown=critical will result in a CRITICAL state instead of an UNKNOWN state.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
 | --range-perfdata                           | Rewrite the ranges displayed in the perfdata. Accepted values: 0: nothing is changed. 1: if the lower value of the range is equal to 0, it is removed. 2: remove the thresholds from the perfdata.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
 | --filter-uom                               | Mask the units when they don't match the given regular expression.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
@@ -982,3 +1128,19 @@ All available options for a given mode can be displayed by adding the
 ```bash
 "C:\Program Files\Centreon\Plugins\centreon_plugins.exe" --plugin=os::windows::local::plugin --mode=certificates --help
 ```
+
+## Changelog
+
+- [26.11](../releases/release-notes.md#2026-11) - Bug fix: Fixed the **NTP** service, which did not work with an empty port: the port now defaults to 123 and the timeout matches the plugin default.
+- [26.09](../releases/release-notes.md#2026-09) - Enhancement: `centreon_plugins.exe` now supports the curl HTTP backend.
+- [26.09](../releases/release-notes.md#2026-09) - Bug fix: Fixed qwinsta parsing failures with specific languages in **sessions** mode.
+- [26.07](../releases/release-notes.md#2026-07) - Enhancement: Added timeout macro to all native CMA checks.
+- [26.07](../releases/release-notes.md#2026-07) - Bug fix: Fixed `CRITICALSTATUS` macro default value.
+- [26.03](../releases/release-notes.md#2026-03) - Breaking change: Handle extended thresholds on CMA native checks.
+- [26.02](../releases/release-notes.md#2026-02) - Enhancement: Added new parameters for the **Services** service template and added a **Custom-Script** service template to run custom commands.
+- [25.12](../releases/release-notes.md#2025-12) - Enhancement: All templates inherit **Generic-Passive-CMA-Service** from **base-generic** to avoid multiple notifications.
+- [25.08](../releases/release-notes.md#2025-08) - Enhancement: Added native checks for **Process**, **Counter**, **Tasksched** and **Files**. Added default timeout service macro, set to 120s.
+- [25.08](../releases/release-notes.md#2025-08) - Breaking change: Converted into stable with the new CMA version leading to breaking changes for earlier versions.
+- [25.04](../releases/release-notes.md#2025-04) - Enhancement: Added new native checks: **cma-health**, **eventlog** and **services**.
+- [24.12](../releases/release-notes.md#2024-12) - Enhancement: Added native checks for CPU, Cpu-detailed, Memory, Storage, Swap and Uptime (requires Collect 24.10.3 or later).
+- [24.10](../releases/release-notes.md#2024-10) - New connector: Initial release of Windows CMA.

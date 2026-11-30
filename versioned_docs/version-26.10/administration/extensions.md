@@ -1,6 +1,7 @@
 ---
 id: extensions
 title: Extensions
+description: "Install, update, and manage Centreon extensions and widgets from the Administration > Extensions > Manager menu after installing their packages."
 ---
 
 Extensions can be used to add additional features to Centreon. It is
@@ -21,9 +22,7 @@ To install an extension:
 
 ![image](../assets/administration/install-imp-1.png)
 
-To install all extensions, click **Install all**:
-
-![image](../assets/administration/install-imp-2.png)
+To install all extensions, click **Install all**.
 
 You can also update all extensions by clicking **Update all**, or manage
 extension by extension.

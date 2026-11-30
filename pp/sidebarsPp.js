@@ -1,6 +1,10 @@
 module.exports = {
   pp: [
     {
+      type: 'doc',
+      id: 'integrations/plugin-packs/welcome',
+    },
+    {
       type: 'category',
       label: 'Getting started with Monitoring Connectors',
       link: {
@@ -22,6 +26,10 @@ module.exports = {
             {
               type: 'doc',
               id: 'integrations/plugin-packs/getting-started/how-to-guides/cma/cma'
+            },
+            {
+              type: 'doc',
+              id: 'integrations/plugin-packs/getting-started/how-to-guides/rust-collections'
             },
             {
               type: 'doc',
@@ -62,31 +70,17 @@ module.exports = {
           id: 'integrations/plugin-packs/releases/release-notes'
         },
         {
-          type: 'category',
-          label: 'Developers Center',
-          link: {
-            type: 'generated-index'
-          },
-          items: [
-            {
-              type: 'doc',
-              id: 'integrations/plugin-packs/dev-resources/introduction'
-            },
-            {
-              type: 'doc',
-              id: 'integrations/plugin-packs/dev-resources/plugins-guidelines'
-            },
-            {
-              type: 'doc',
-              id: 'integrations/plugin-packs/dev-resources/develop-with-centreon-plugins'
-            }
-          ]
+          type: 'doc',
+          id: 'integrations/plugin-packs/getting-started/develop-plugin'
         }
       ]
     },
     {
       type: 'category',
       label: 'Applications',
+      link: {
+        type: 'generated-index'
+      },
       items: [
         {
           type: 'doc',
@@ -131,6 +125,10 @@ module.exports = {
         {
           type: 'doc',
           id: 'integrations/plugin-packs/procedures/applications-voip-asterisk-snmp'
+        },
+        {
+          type: 'doc',
+          id: 'integrations/plugin-packs/procedures/applications-atlassian-statuspage-api'
         },
         {
           type: 'doc',
@@ -190,7 +188,23 @@ module.exports = {
         },
         {
           type: 'doc',
+          id: 'integrations/plugin-packs/procedures/applications-dynamics-ax-cma'
+        },
+        {
+          type: 'doc',
           id: 'integrations/plugin-packs/procedures/applications-dynamics-ax-mssql'
+        },
+        {
+          type: 'doc',
+          id: 'integrations/plugin-packs/procedures/applications-dynamics-ax-nsclient-05-nrpe'
+        },
+        {
+          type: 'doc',
+          id: 'integrations/plugin-packs/procedures/applications-dynamics-365-cma'
+        },
+        {
+          type: 'doc',
+          id: 'integrations/plugin-packs/procedures/applications-dynamics-365-nsclient-05-nrpe'
         },
         {
           type: 'doc',
@@ -374,14 +388,6 @@ module.exports = {
         },
         {
           type: 'doc',
-          id: 'integrations/plugin-packs/procedures/applications-dynamics-ax-nsclient-05-nrpe'
-        },
-        {
-          type: 'doc',
-          id: 'integrations/plugin-packs/procedures/applications-dynamics-365-nsclient-05-nrpe'
-        },
-        {
-          type: 'doc',
           id: 'integrations/plugin-packs/procedures/applications-exchange-2010-nrpe'
         },
         {
@@ -546,6 +552,14 @@ module.exports = {
         },
         {
           type: 'doc',
+          id: 'integrations/plugin-packs/procedures/applications-pvx-restapi'
+        },
+        {
+          type: 'doc',
+          id: 'integrations/plugin-packs/procedures/applications-quadstor-cma'
+        },
+        {
+          type: 'doc',
           id: 'integrations/plugin-packs/procedures/applications-quadstor-nrpe'
         },
         {
@@ -582,6 +596,10 @@ module.exports = {
         },
         {
           type: 'doc',
+          id: 'integrations/plugin-packs/procedures/applications-rubrik-graphql'
+        },
+        {
+          type: 'doc',
           id: 'integrations/plugin-packs/procedures/applications-rudder-restapi'
         },
         {
@@ -614,10 +632,6 @@ module.exports = {
         },
         {
           type: 'doc',
-          id: 'integrations/plugin-packs/procedures/applications-pvx-restapi'
-        },
-        {
-          type: 'doc',
           id: 'integrations/plugin-packs/procedures/applications-skype-2015-mssql'
         },
         {
@@ -643,6 +657,10 @@ module.exports = {
         {
           type: 'doc',
           id: 'integrations/plugin-packs/procedures/applications-squid-snmp'
+        },
+        {
+          type: 'doc',
+          id: 'integrations/plugin-packs/procedures/applications-netbackup-cma'
         },
         {
           type: 'doc',
@@ -678,6 +696,10 @@ module.exports = {
         },
         {
           type: 'doc',
+          id: 'integrations/plugin-packs/procedures/applications-veeam-vbr-restapi'
+        },
+        {
+          type: 'doc',
           id: 'integrations/plugin-packs/procedures/applications-veeam-vbem-restapi'
         },
         {
@@ -691,6 +713,10 @@ module.exports = {
         {
           type: 'doc',
           id: 'integrations/plugin-packs/procedures/applications-veeam-nsclient-05-restapi'
+        },
+        {
+          type: 'doc',
+          id: 'integrations/plugin-packs/procedures/applications-veeam-vone-restapi'
         },
         {
           type: 'doc',
@@ -741,6 +767,9 @@ module.exports = {
     {
       type: 'category',
       label: 'Blockchain',
+      link: {
+        type: 'generated-index'
+      },
       items: [
         {
           type: 'doc',
@@ -759,6 +788,9 @@ module.exports = {
     {
       type: 'category',
       label: 'Centreon',
+      link: {
+        type: 'generated-index'
+      },
       items: [
         {
           type: 'doc',
@@ -770,7 +802,11 @@ module.exports = {
         },
         {
           type: 'doc',
-          id: 'integrations/plugin-packs/procedures/applications-monitoring-centreon-dem-restapi'
+          id: 'integrations/plugin-packs/procedures/applications-monitoring-centreon-experience-monitoring-restapi'
+        },
+        {
+          type: 'doc',
+          id: 'integrations/plugin-packs/procedures/applications-monitoring-centreon-clm-restapi'
         },
         {
           type: 'doc',
@@ -809,6 +845,9 @@ module.exports = {
     {
       type: 'category',
       label: 'Cloud',
+      link: {
+        type: 'generated-index'
+      },
       items: [
         {
           type: 'doc',
@@ -1104,11 +1143,11 @@ module.exports = {
         },
         {
           type: 'doc',
-          id: 'integrations/plugin-packs/procedures/cloud-prometheus-cadvisor-api'
+          id: 'integrations/plugin-packs/procedures/cloud-cadvisor-api'
         },
         {
           type: 'doc',
-          id: 'integrations/plugin-packs/procedures/cloud-cadvisor-api'
+          id: 'integrations/plugin-packs/procedures/cloud-prometheus-cadvisor-api'
         },
         {
           type: 'doc',
@@ -1184,6 +1223,10 @@ module.exports = {
         },
         {
           type: 'doc',
+          id: 'integrations/plugin-packs/procedures/cloud-openshift-api'
+        },
+        {
+          type: 'doc',
           id: 'integrations/plugin-packs/procedures/cloud-openstack-restapi'
         },
         {
@@ -1201,12 +1244,19 @@ module.exports = {
         {
           type: 'doc',
           id: 'integrations/plugin-packs/procedures/cloud-vmware-velocloud-restapi'
+        },
+        {
+          type: 'doc',
+          id: 'integrations/plugin-packs/procedures/cloud-zscaler-ztb-restapi'
         }
       ]
     },
     {
       type: 'category',
       label: 'Database',
+      link: {
+        type: 'generated-index'
+      },
       items: [
         {
           type: 'doc',
@@ -1289,6 +1339,9 @@ module.exports = {
     {
       type: 'category',
       label: 'Hardware-server',
+      link: {
+        type: 'generated-index'
+      },
       items: [
         {
           type: 'doc',
@@ -1301,6 +1354,10 @@ module.exports = {
         {
           type: 'doc',
           id: 'integrations/plugin-packs/procedures/hardware-devices-video-appeartv-snmp'
+        },
+        {
+          type: 'doc',
+          id: 'integrations/plugin-packs/procedures/hardware-devices-camera-avigilon-snmp'
         },
         {
           type: 'doc',
@@ -1317,10 +1374,6 @@ module.exports = {
         {
           type: 'doc',
           id: 'integrations/plugin-packs/procedures/hardware-devices-barco-cs-restapi'
-        },
-        {
-          type: 'doc',
-          id: 'integrations/plugin-packs/procedures/hardware-devices-camera-avigilon-snmp'
         },
         {
           type: 'doc',
@@ -1495,6 +1548,9 @@ module.exports = {
     {
       type: 'category',
       label: 'Network',
+      link: {
+        type: 'generated-index'
+      },
       items: [
         {
           type: 'doc',
@@ -1571,6 +1627,10 @@ module.exports = {
         {
           type: 'doc',
           id: 'integrations/plugin-packs/procedures/network-atto-fibrebridge-snmp'
+        },
+        {
+          type: 'doc',
+          id: 'integrations/plugin-packs/procedures/network-aviat-snmp'
         },
         {
           type: 'doc',
@@ -1658,11 +1718,11 @@ module.exports = {
         },
         {
           type: 'doc',
-          id: 'integrations/plugin-packs/procedures/network-cisco-meraki-snmp'
+          id: 'integrations/plugin-packs/procedures/network-cisco-meraki-restapi'
         },
         {
           type: 'doc',
-          id: 'integrations/plugin-packs/procedures/network-cisco-meraki-restapi'
+          id: 'integrations/plugin-packs/procedures/network-cisco-meraki-snmp'
         },
         {
           type: 'doc',
@@ -1770,11 +1830,11 @@ module.exports = {
         },
         {
           type: 'doc',
-          id: 'integrations/plugin-packs/procedures/network-digi-portserverts-snmp'
+          id: 'integrations/plugin-packs/procedures/network-digi-portservers-snmp'
         },
         {
           type: 'doc',
-          id: 'integrations/plugin-packs/procedures/network-digi-portservers-snmp'
+          id: 'integrations/plugin-packs/procedures/network-digi-portserverts-snmp'
         },
         {
           type: 'doc',
@@ -1922,11 +1982,11 @@ module.exports = {
         },
         {
           type: 'doc',
-          id: 'integrations/plugin-packs/procedures/network-routers-juniper-mseries-snmp'
+          id: 'integrations/plugin-packs/procedures/network-routers-juniper-mseries-netconf'
         },
         {
           type: 'doc',
-          id: 'integrations/plugin-packs/procedures/network-routers-juniper-mseries-netconf'
+          id: 'integrations/plugin-packs/procedures/network-routers-juniper-mseries-snmp'
         },
         {
           type: 'doc',
@@ -1947,6 +2007,10 @@ module.exports = {
         {
           type: 'doc',
           id: 'integrations/plugin-packs/procedures/network-juniper-trapeze-snmp'
+        },
+        {
+          type: 'doc',
+          id: 'integrations/plugin-packs/procedures/network-kairos-snmp'
         },
         {
           type: 'doc',
@@ -1971,6 +2035,10 @@ module.exports = {
         {
           type: 'doc',
           id: 'integrations/plugin-packs/procedures/network-meru-snmp'
+        },
+        {
+          type: 'doc',
+          id: 'integrations/plugin-packs/procedures/hardware-sensors-messpc-ethernetbox-snmp'
         },
         {
           type: 'doc',
@@ -2038,6 +2106,10 @@ module.exports = {
         },
         {
           type: 'doc',
+          id: 'integrations/plugin-packs/procedures/network-firewalls-paloalto-standard-api'
+        },
+        {
+          type: 'doc',
           id: 'integrations/plugin-packs/procedures/network-firewalls-paloalto-standard-snmp'
         },
         {
@@ -2090,10 +2162,6 @@ module.exports = {
         },
         {
           type: 'doc',
-          id: 'integrations/plugin-packs/procedures/network-ruckus-snmp'
-        },
-        {
-          type: 'doc',
           id: 'integrations/plugin-packs/procedures/network-ruckus-icx-snmp'
         },
         {
@@ -2103,6 +2171,10 @@ module.exports = {
         {
           type: 'doc',
           id: 'integrations/plugin-packs/procedures/network-ruckus-smartzone-snmp'
+        },
+        {
+          type: 'doc',
+          id: 'integrations/plugin-packs/procedures/network-ruckus-snmp'
         },
         {
           type: 'doc',
@@ -2198,6 +2270,14 @@ module.exports = {
         },
         {
           type: 'doc',
+          id: 'integrations/plugin-packs/procedures/network-waystream-snmp'
+        },
+        {
+          type: 'doc',
+          id: 'integrations/plugin-packs/procedures/network-westermo-standard-snmp'
+        },
+        {
+          type: 'doc',
           id: 'integrations/plugin-packs/procedures/network-zyxel-snmp'
         }
       ]
@@ -2205,6 +2285,9 @@ module.exports = {
     {
       type: 'category',
       label: 'Operating-system',
+      link: {
+        type: 'generated-index'
+      },
       items: [
         {
           type: 'doc',
@@ -2260,6 +2343,10 @@ module.exports = {
         },
         {
           type: 'doc',
+          id: 'integrations/plugin-packs/procedures/operatingsystems-linux-snmp-rs'
+        },
+        {
+          type: 'doc',
           id: 'integrations/plugin-packs/procedures/operatingsystems-linux-snmpv3'
         },
         {
@@ -2304,6 +2391,10 @@ module.exports = {
         },
         {
           type: 'doc',
+          id: 'integrations/plugin-packs/procedures/operatingsystems-windows-snmp-rs'
+        },
+        {
+          type: 'doc',
           id: 'integrations/plugin-packs/procedures/operatingsystems-windows-telegraf-agent'
         },
         {
@@ -2315,6 +2406,9 @@ module.exports = {
     {
       type: 'category',
       label: 'Printer',
+      link: {
+        type: 'generated-index'
+      },
       items: [
         {
           type: 'doc',
@@ -2325,6 +2419,9 @@ module.exports = {
     {
       type: 'category',
       label: 'Protocol',
+      link: {
+        type: 'generated-index'
+      },
       items: [
         {
           type: 'doc',
@@ -2345,6 +2442,10 @@ module.exports = {
         {
           type: 'doc',
           id: 'integrations/plugin-packs/procedures/applications-protocol-snmp'
+        },
+        {
+          type: 'doc',
+          id: 'integrations/plugin-packs/procedures/applications-protocol-snmp-rs'
         },
         {
           type: 'doc',
@@ -2431,6 +2532,9 @@ module.exports = {
     {
       type: 'category',
       label: 'Sensor',
+      link: {
+        type: 'generated-index'
+      },
       items: [
         {
           type: 'doc',
@@ -2489,6 +2593,9 @@ module.exports = {
     {
       type: 'category',
       label: 'Storage',
+      link: {
+        type: 'generated-index'
+      },
       items: [
         {
           type: 'doc',
@@ -2512,11 +2619,11 @@ module.exports = {
         },
         {
           type: 'doc',
-          id: 'integrations/plugin-packs/procedures/hardware-storage-dell-compellent-snmp'
+          id: 'integrations/plugin-packs/procedures/hardware-storage-dell-compellent-api'
         },
         {
           type: 'doc',
-          id: 'integrations/plugin-packs/procedures/hardware-storage-dell-compellent-api'
+          id: 'integrations/plugin-packs/procedures/hardware-storage-dell-compellent-snmp'
         },
         {
           type: 'doc',
@@ -2568,6 +2675,10 @@ module.exports = {
         },
         {
           type: 'doc',
+          id: 'integrations/plugin-packs/procedures/hardware-storage-emc-symmetrix-cma'
+        },
+        {
+          type: 'doc',
           id: 'integrations/plugin-packs/procedures/hardware-storage-emc-symmetrix-nrpe'
         },
         {
@@ -2593,6 +2704,10 @@ module.exports = {
         {
           type: 'doc',
           id: 'integrations/plugin-packs/procedures/hardware-storage-fujitsu-eternus-dx-ssh'
+        },
+        {
+          type: 'doc',
+          id: 'integrations/plugin-packs/procedures/hardware-storage-hitachi-eseries-cma'
         },
         {
           type: 'doc',
@@ -2740,11 +2855,11 @@ module.exports = {
         },
         {
           type: 'doc',
-          id: 'integrations/plugin-packs/procedures/hardware-storage-nimble-snmp'
+          id: 'integrations/plugin-packs/procedures/hardware-storage-nimble-restapi'
         },
         {
           type: 'doc',
-          id: 'integrations/plugin-packs/procedures/hardware-storage-nimble-restapi'
+          id: 'integrations/plugin-packs/procedures/hardware-storage-nimble-snmp'
         },
         {
           type: 'doc',
@@ -2804,6 +2919,10 @@ module.exports = {
         },
         {
           type: 'doc',
+          id: 'integrations/plugin-packs/procedures/hardware-storage-veritas-nba-ssh'
+        },
+        {
+          type: 'doc',
           id: 'integrations/plugin-packs/procedures/hardware-storage-violin-3000-snmp'
         },
         {
@@ -2815,6 +2934,9 @@ module.exports = {
     {
       type: 'category',
       label: 'Toip-voip',
+      link: {
+        type: 'generated-index'
+      },
       items: [
         {
           type: 'doc',
@@ -2869,6 +2991,9 @@ module.exports = {
     {
       type: 'category',
       label: 'Ups-pdu',
+      link: {
+        type: 'generated-index'
+      },
       items: [
         {
           type: 'doc',
@@ -2971,6 +3096,9 @@ module.exports = {
     {
       type: 'category',
       label: 'Virtualization',
+      link: {
+        type: 'generated-index'
+      },
       items: [
         {
           type: 'doc',
@@ -2990,11 +3118,35 @@ module.exports = {
         },
         {
           type: 'doc',
+          id: 'integrations/plugin-packs/procedures/virtualization-linux-libvirt-cma'
+        },
+        {
+          type: 'doc',
+          id: 'integrations/plugin-packs/procedures/virtualization-linux-libvirt-ssh'
+        },
+        {
+          type: 'doc',
           id: 'integrations/plugin-packs/procedures/virtualization-nutanix-snmp'
         },
         {
           type: 'doc',
           id: 'integrations/plugin-packs/procedures/virtualization-proxmox-ve-restapi'
+        },
+        {
+          type: 'doc',
+          id: 'integrations/plugin-packs/procedures/applications-virtualization-vates-host-restapi'
+        },
+        {
+          type: 'doc',
+          id: 'integrations/plugin-packs/procedures/applications-virtualization-vates-vm-restapi'
+        },
+        {
+          type: 'doc',
+          id: 'integrations/plugin-packs/procedures/applications-virtualization-vates-pool-restapi'
+        },
+        {
+          type: 'doc',
+          id: 'integrations/plugin-packs/procedures/applications-virtualization-vates-xenorchestra-restapi'
         },
         {
           type: 'doc',

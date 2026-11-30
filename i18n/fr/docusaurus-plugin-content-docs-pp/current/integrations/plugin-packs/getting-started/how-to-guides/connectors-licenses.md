@@ -1,6 +1,7 @@
 ---
 id: connectors-licenses
 title: Licences offline/online et connecteurs
+description: "Différences entre licences offline et online pour les connecteurs de supervision Centreon, et installation ou mise à jour des connecteurs dans chaque cas."
 ---
 
 import Tabs from '@theme/Tabs';

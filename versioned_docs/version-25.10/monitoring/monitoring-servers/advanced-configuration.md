@@ -1,6 +1,7 @@
 ---
 id: advanced-configuration
 title: Advanced configuration
+description: "Configure Centreon Broker advanced settings: reverse the data flow to cross a firewall, authenticate flows, and set general, input, and output parameters."
 ---
 
 ## Centreon Broker and the firewall

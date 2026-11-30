@@ -1,6 +1,7 @@
 ---
 id: map-api
-title: MAP API
+title: API MAP
+description: "Automatisez la création et la maintenance des cartes standard avec l'API Centreon MAP : droits nécessaires, authentification et exemples."
 ---
 
 import Tabs from '@theme/Tabs';

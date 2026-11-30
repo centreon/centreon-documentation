@@ -1,6 +1,7 @@
 ---
 id: slack-notifications
 title: Notifications Slack
+description: "Envoyez les notifications Centreon vers un canal Slack : créez un webhook entrant, installez le plugin de notification Slack, puis créez les commandes."
 ---
 
 Vous pouvez poster des notifications directement dans un canal Slack en utilisant un webhook entrant Slack et une commande de notification personnalisée dans Centreon.

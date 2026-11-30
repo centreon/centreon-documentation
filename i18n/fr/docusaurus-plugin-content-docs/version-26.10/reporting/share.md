@@ -1,6 +1,7 @@
 ---
 id: share
 title: Donner accès aux rapports et tâches dans Centreon
+description: "Donnez accès aux tâches et rapports Centreon MBI à des non-administrateurs via les ACL et groupes de tâches, ou envoyez-les par règle de publication."
 ---
 
 * Les administrateurs peuvent voir et modifier toutes les tâches (créées par tous les utilisateurs de la plateforme) et peuvent voir tous les rapports générés.

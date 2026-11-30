@@ -1,6 +1,7 @@
 ---
 id: debug-snmp-traps-management
 title: Déboguer la gestion des traps SNMP
+description: "Déboguez le traitement des traps SNMP dans Centreon en vérifiant chaque maillon de la chaîne : émetteur, pare-feu, snmptrapd, centreontrapd et Engine."
 ---
 
 ## Déboguer les interruptions SNMP

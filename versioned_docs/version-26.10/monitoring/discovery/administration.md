@@ -1,6 +1,7 @@
 ---
 id: administration
 title: Administration
+description: "Update or uninstall the Centreon Auto Discovery module and configure its Gorgone module for distributed architectures, scheduled jobs, and API access."
 ---
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
@@ -10,13 +11,6 @@ import TabItem from '@theme/TabItem';
 1. To update the module, run the following command:
 
 <Tabs groupId="sync">
-<TabItem value="Alma / RHEL / Oracle Linux 8" label="Alma / RHEL / Oracle Linux 8">
-
-``` shell
-dnf update -y centreon-auto-discovery-server
-```
-
-</TabItem>
 <TabItem value="Alma / RHEL / Oracle Linux 9" label="Alma / RHEL / Oracle Linux 9">
 
 ``` shell
@@ -24,7 +18,14 @@ dnf update -y centreon-auto-discovery-server
 ```
 
 </TabItem>
-<TabItem value="Debian 12" label="Debian 12">
+<TabItem value="Alma / RHEL / Oracle Linux 10" label="Alma / RHEL / Oracle Linux 10">
+
+``` shell
+dnf update -y centreon-auto-discovery-server
+```
+
+</TabItem>
+<TabItem value="Debian 13" label="Debian 13">
 
 ``` shell
 apt install --only-upgrade centreon-auto-discovery-server
@@ -40,13 +41,9 @@ products and go to the **Administration > Extensions > Manager** page.
  up to date before updating the **Auto Discovery** module.
 
 4. Click the update icon corresponding to the **Auto Discovery**
-module:
+module.
 
-  ![image](../../assets/monitoring/discovery/update.png)
-
-  The module is now updated:
-
-  ![image](../../assets/monitoring/discovery/install-after.png)
+  The module is now updated.
 
 ## Uninstallation
 
@@ -57,17 +54,11 @@ module:
 products and go to the **Administration > Extensions > Manager** page.
 
 2. Click the delete icon corresponding to the **Auto Discovery**
-module:
+module.
 
-  ![image](../../assets/monitoring/discovery/install-after.png)
+3. A confirmation popup will appear. Confirm the action.
 
-3. A confirmation popup will appear. Confirm the action:
-
-    ![image](../../assets/monitoring/discovery/uninstall-popin.png)
-
-    The module is now uninstalled:
-
-    ![image](../../assets/monitoring/discovery/install-before.png)
+    The module is now uninstalled.
 
 ## Gorgone module configuration
 
@@ -191,12 +182,14 @@ gorgone:
   tpapi:
     - name: centreonv2
       base_url: "http://127.0.0.1/centreon/api/latest/"
-      username: api
+      username: centreon-gorgone
       password: bpltc4aY
     - name: clapi
-      username: cli
+      username: centreon-gorgone
       password: PYNM5kcc
 ```
+
+> If you have [customized the Centreon URI](../../administration/secure-platform.md#custom-uri), replace **/centreon** with your custom path in the **base_url** value.
 
 Access to RestAPI, represented by *centreonv2*, requires credentials of a
 user with *Reach API Configuration* access. It is used for Host Discovery.

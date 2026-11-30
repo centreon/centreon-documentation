@@ -1,6 +1,7 @@
 ---
 id: anomaly-detection
 title: Anomaly detection
+description: "How to configure and use the Centreon Anomaly Detection module, which detects deviations from normal service behavior, and view detected anomalies"
 ---
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
@@ -38,7 +39,7 @@ thresholds to highlight deviations and generate alerts. Data received during dow
 
 ### Add your token
 
-1. Retrieve your token from your organization's page in the [CIAM](../ciam/ciam.md).
+1. Retrieve your token from your organization's page in [Centreon Hub](../users/centreon-hub.md).
 
 2. Go to **Configuration > Services > Anomaly Detection** and click **Add Centreon Cloud Token**.
 

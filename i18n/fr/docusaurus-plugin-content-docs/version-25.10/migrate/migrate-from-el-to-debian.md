@@ -1,6 +1,7 @@
 ---
 id: migrate-from-el-to-debian
 title: Migrer depuis un OS de type EL vers Debian
+description: "Migrez une plateforme Centreon 18.10 ou plus récente d'un OS de type EL, comme CentOS 7, vers Debian sur un nouveau serveur, puis mettez à jour Centreon."
 ---
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
@@ -14,9 +15,7 @@ Cette procédure ne s'applique que dans les conditions suivantes :
 
 Tous les serveurs de votre architecture (serveur central, serveurs distants et collecteurs) doivent avoir la même version majeure de Centreon. Il est également recommandé d'avoir la même version mineure.
 
-> En cas de migration d'une plateforme disposant du système de redondance
-> Centreon, il est nécessaire de contacter le
-> [support Centreon](https://support.centreon.com).
+> Si vous utilisez la HA sur votre plateforme, contactez votre représentant commercial Centreon pour discuter des scénarios de migration possibles.
 
 Avant toute chose, effectuez une sauvegarde de l’ensemble des serveurs de votre plateforme :
 
@@ -225,6 +224,8 @@ Si vous utilisez vos propres plugins personnalisés, synchronisez les répertoir
          username: "@GORGONE_USER@"
          password: "@GORGONE_PASSWORD@"
    ```
+
+   > Si vous avez [personnalisé l'URI de Centreon](../administration/secure-platform.md#uri-personnalisée), remplacez **/centreon** par votre chemin personnalisé dans la valeur **base_url**.
 
 7. [Déployez la configuration](../monitoring/monitoring-servers/deploying-a-configuration.md) de tous vos serveurs de supervision (y compris celle du central).
 

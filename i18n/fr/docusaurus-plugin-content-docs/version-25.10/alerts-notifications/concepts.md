@@ -1,6 +1,7 @@
 ---
 id: concepts
 title: Statuts possibles d'une ressource
+description: "Statuts possibles des hôtes et des services dans Centreon, états d'une ressource et différence entre les types de statut soft et hard."
 ---
 
 Les statuts indiquent la disponibilité d'un hôte, et la disponibilité ou la performance d'un service. Chaque

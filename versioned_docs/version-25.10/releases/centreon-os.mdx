@@ -1,6 +1,7 @@
 ---
 id: centreon-os
 title: Centreon Open Source
+description: "Changelogs for each release of the Centreon open source components in version 25.10, including Centreon Web, Collect, Gorgone, Open Tickets and the agent."
 ---
 
 import ExpandCollapseAll from '@site/src/components/ExpandCollapseAll'; 
@@ -13,13 +14,873 @@ import ExpandCollapseAll from '@site/src/components/ExpandCollapseAll';
 
 | Component | Releases |
 |----------|----------|
-| **Centreon Web** | [25.10.9 (February 25, 2026)](#centreon-web-25109)<br/>[25.10.8 (February 23, 2026)](#centreon-web-25108)<br/>[25.10.7 (February 10, 2026)](#centreon-web-25107)<br/>[25.10.6 (January 29, 2026)](#centreon-web-25106)<br/>[25.10.5 (January 15, 2026)](#centreon-web-25105)<br/>[25.10.4 (December 31, 2025)](#centreon-web-25104)<br/>[25.10.3 (December 23, 2025)](#centreon-web-25103)<br/>[25.10.2 (December 17, 2025)](#centreon-web-25102)<br/>[25.10.1 (November 10, 2025)](#centreon-web-25101)<br/>[25.10.0 (November 4, 2025)](#centreon-web-25100) |
-| **Centreon Collect** | [25.10.3 (February 25, 2026)](#centreon-collect-25103)<br/>[25.10.2 (January 29, 2026)](#centreon-collect-25102)<br/>[25.10.1 (December 17, 2025)](#centreon-collect-25101) |
-| **Centreon Gorgone** |  [25.10.4 (February 25, 2026)](#centreon-gorgone-25104)<br/>[25.10.3 (January 29, 2026)](#centreon-gorgone-25103)<br/>[25.10.2 (December 17, 2025)](#centreon-gorgone-25102)<br/>[25.10.1 (November 17, 2025)](#centreon-gorgone-25101)<br/>[25.10.0 (November 4, 2025)](#centreon-gorgone-25100) |
-| **Centreon Monitoring Agent** | [25.10.3 (February 25, 2026)](#centreon-monitoring-agent-25103)<br/>[25.10.2 (January 29, 2026)](#centreon-monitoring-agent-25102)<br/>[25.10.1 (December 17, 2025)](#centreon-monitoring-agent-25101)<br/>[25.10.0 (November 4, 2025)](#centreon-monitoring-agent-25100)  |
-| **Centreon Open Tickets** | [25.10.4 (February 25, 2026)](#centreon-open-tickets-25104)<br/>[25.10.3 (February 23, 2026)](#centreon-open-tickets-25103)<br/>[25.10.2 (January 29, 2026)](#centreon-open-tickets-25102)<br/>[25.10.1 (December 17, 2025)](#centreon-open-tickets-25101)<br/>[25.10.0 (November 4, 2025)](#centreon-open-tickets-25100) |
-| **Centreon AWIE** | [25.10.5 (Febuary 25, 2026)](#centreon-awie-25105)<br/>[25.10.3 (January 26, 2026)](#centreon-awie-25103)<br/>[25.10.2 (December 31, 2025)](#centreon-awie-25102)<br/>[25.10.1 (December 17, 2025)](#centreon-awie-25101)<br/>[25.10.0 (November 4, 2025)](#centreon-awie-25100) |
-| **Centreon DSM** | [25.10.2 (February 25, 2026)](#centreon-dsm-25102)<br/>[25.10.1 (December 17, 2025)](#centreon-dsm-25101)<br/>[25.10.0 (November 4, 2025)](#centreon-dsm-25100) |
+| **Centreon Web** | [25.10.19 (November 23, 2026)](#centreon-web-251019)<br/>[25.10.18 (September 30, 2026)](#centreon-web-251018)<br/>[25.10.17 (September 2, 2026)](#centreon-web-251017)<br/>[25.10.16 (July 22, 2026)](#centreon-web-251016)<br/>[25.10.15 (June 29, 2026)](#centreon-web-251015)<br/>[25.10.14 (June 9, 2026)](#centreon-web-251014)<br/>[25.10.13 (June 3, 2026)](#centreon-web-251013)<br/>[25.10.12 (May 26, 2026)](#centreon-web-251012)<br/>[25.10.11 (April 28, 2026)](#centreon-web-251011)<br/>[25.10.10 (March 30, 2026)](#centreon-web-251010)<br/>[25.10.9 (February 25, 2026)](#centreon-web-25109)<br/>[25.10.8 (February 23, 2026)](#centreon-web-25108)<br/>[25.10.7 (February 10, 2026)](#centreon-web-25107)<br/>[25.10.6 (January 29, 2026)](#centreon-web-25106)<br/>[25.10.5 (January 15, 2026)](#centreon-web-25105)<br/>[25.10.4 (December 31, 2025)](#centreon-web-25104)<br/>[25.10.3 (December 23, 2025)](#centreon-web-25103)<br/>[25.10.2 (December 17, 2025)](#centreon-web-25102)<br/>[25.10.1 (November 10, 2025)](#centreon-web-25101)<br/>[25.10.0 (November 4, 2025)](#centreon-web-25100) |
+| **Centreon Collect** | [25.10.15 (November 23, 2026)](#centreon-collect-251015)<br/>[25.10.14 (October 16, 2026)](#centreon-collect-251014)<br/>[25.10.13 (September 30, 2026)](#centreon-collect-251013)<br/>[25.10.12 (September 2, 2026)](#centreon-collect-251012)<br/>[25.10.11 (July 22, 2026)](#centreon-collect-251011)<br/>[25.10.10 (July 16, 2026)](#centreon-collect-251010)<br/>[25.10.9 (June 29, 2026)](#centreon-collect-25109)<br/>[25.10.8 (June 8, 2026)](#centreon-collect-25108)<br/>[25.10.7 (June 2, 2026)](#centreon-collect-25107)<br/>[25.10.6 (May 26, 2026)](#centreon-collect-25106)<br/>[25.10.5 (April 28, 2026)](#centreon-collect-25105)<br/>[25.10.4 (March 30, 2026)](#centreon-collect-25104)<br/>[25.10.3 (February 25, 2026)](#centreon-collect-25103)<br/>[25.10.2 (January 29, 2026)](#centreon-collect-25102)<br/>[25.10.1 (December 17, 2025)](#centreon-collect-25101) |
+| **Centreon Common** | [25.10.1 (November 23, 2026)](#centreon-common-25101) |
+| **Centreon Gorgone** |  [25.10.12 (November 26, 2026)](#centreon-gorgone-251012)<br/>[25.10.11 (November 23, 2026)](#centreon-gorgone-251011)<br/>[25.10.10 (September 30, 2026)](#centreon-gorgone-251010)<br/>[25.10.9 (September 2, 2026)](#centreon-gorgone-25109)<br/>[25.10.8 (June 29, 2026)](#centreon-gorgone-25108)<br/>[25.10.7 (May 26, 2026)](#centreon-gorgone-25107)<br/>[25.10.6 (April 28, 2026)](#centreon-gorgone-25106)<br/>[25.10.5 (March 30, 2026)](#centreon-gorgone-25105)<br/>[25.10.4 (February 25, 2026)](#centreon-gorgone-25104)<br/>[25.10.3 (January 29, 2026)](#centreon-gorgone-25103)<br/>[25.10.2 (December 17, 2025)](#centreon-gorgone-25102)<br/>[25.10.1 (November 17, 2025)](#centreon-gorgone-25101)<br/>[25.10.0 (November 4, 2025)](#centreon-gorgone-25100) |
+| **Centreon Monitoring Agent** | [25.10.11 (November 23, 2026)](#centreon-monitoring-agent-251011)<br/>[25.10.10 (September 30, 2026)](#centreon-monitoring-agent-251010)<br/>[25.10.9 (September 2, 2026)](#centreon-monitoring-agent-25109)<br/>[25.10.8 (July 22, 2026)](#centreon-monitoring-agent-25108)<br/>[25.10.7 (June 29, 2026)](#centreon-monitoring-agent-25107)<br/>[25.10.6 (May 26, 2026)](#centreon-monitoring-agent-25106)<br/>[25.10.5 (April 28, 2026)](#centreon-monitoring-agent-25105)<br/>[25.10.4 (March 30, 2026)](#centreon-monitoring-agent-25104)<br/>[25.10.3 (February 25, 2026)](#centreon-monitoring-agent-25103)<br/>[25.10.2 (January 29, 2026)](#centreon-monitoring-agent-25102)<br/>[25.10.1 (December 17, 2025)](#centreon-monitoring-agent-25101)<br/>[25.10.0 (November 4, 2025)](#centreon-monitoring-agent-25100)  |
+| **Centreon Open Tickets** | [25.10.13 (November 23, 2026)](#centreon-open-tickets-251013)<br/>[25.10.12 (September 30, 2026)](#centreon-open-tickets-251012)<br/>[25.10.11 (September 2, 2026)](#centreon-open-tickets-251011)<br/>[25.10.10 (July 22, 2026)](#centreon-open-tickets-251010)<br/>[25.10.9 (July 3, 2026)](#centreon-open-tickets-25109)<br/>[25.10.8 (June 29, 2026)](#centreon-open-tickets-25108)<br/>[25.10.7 (May 26, 2026)](#centreon-open-tickets-25107)<br/>[25.10.6 (April 28, 2026)](#centreon-open-tickets-25106)<br/>[25.10.5 (March 30, 2026)](#centreon-open-tickets-25105)<br/>[25.10.4 (February 25, 2026)](#centreon-open-tickets-25104)<br/>[25.10.3 (February 23, 2026)](#centreon-open-tickets-25103)<br/>[25.10.2 (January 29, 2026)](#centreon-open-tickets-25102)<br/>[25.10.1 (December 17, 2025)](#centreon-open-tickets-25101)<br/>[25.10.0 (November 4, 2025)](#centreon-open-tickets-25100) |
+| **Centreon AWIE** | [25.10.7 (June 29, 2026)](#centreon-awie-25107)<br/>[25.10.6 (April 28, 2026)](#centreon-awie-25106)<br/>[25.10.5 (Febuary 25, 2026)](#centreon-awie-25105)<br/>[25.10.3 (January 26, 2026)](#centreon-awie-25103)<br/>[25.10.2 (December 31, 2025)](#centreon-awie-25102)<br/>[25.10.1 (December 17, 2025)](#centreon-awie-25101)<br/>[25.10.0 (November 4, 2025)](#centreon-awie-25100) |
+| **Centreon DSM** | [25.10.5 (September 2, 2026)](#centreon-dsm-25105)<br/>[25.10.4 (June 29, 2026)](#centreon-dsm-25104)<br/>[25.10.3 (April 28, 2026)](#centreon-dsm-25103)<br/>[25.10.1 (December 17, 2025)](#centreon-dsm-25101)<br/>[25.10.0 (November 4, 2025)](#centreon-dsm-25100) |
+| **Centreon High Availability** | [25.10.3 (August 6, 2026)](#centreon-high-availability-25103)<br/>[25.10.2 (July 22, 2026)](#centreon-high-availability-25102) |
+
+</details>
+
+## November 26, 2026
+
+### Centreon Gorgone 25.10.12
+
+<details>
+  <summary>Security fixes</summary>
+
+- This release contains security fixes. Details will be available soon on [The Watch](https://thewatch.centreon.com/latest-security-bulletins-64).
+
+</details>
+
+## November 23, 2026
+
+### Centreon Web 25.10.19
+
+<details open>
+  <summary>Enhancements</summary>
+
+- [Administration] The Administration > About page has been updated for a new look. Many useful links have also been added to it.
+- [CMA] The freshness threshold was raised from 120 to 500 seconds to avoid unnecessary re-checks. Custom values will not be modified by the update.
+- [Unattended] Fixed the path to repo files (RPM).
+
+</details>
+
+<details>
+  <summary>Bug fixes</summary>
+
+- [Installation] Fixed an issue with the unattended installation script with the --tls option enabled that caused the script to ignore this option.
+- [API] Listing services with the configuration API no longer fails with an error when some of them are deployed by host group.
+- [API] Non-admin users without host category restrictions can once again search for and list host groups.
+- [Agent Configuration] Creating an agent configuration no longer fails on some pollers.
+- [Agent configuration] Deleting a host no longer stops the poller from collecting data from other hosts using poller-initiated connections.
+- [Configuration] Applying a mass change to host templates now correctly removes the services from the old templates instead of only adding the new ones.
+- [Configuration] Exporting the configuration of pollers with many services is now faster, especially when services use many templates.
+- [Configuration] Non-admin users can now remove any host from a host group; previously some removals were silently ignored despite showing a confirmation message.
+- [Configuration] On new installations, the "Never" time period now stops checks as expected.
+- [Configuration] The API now refuses to add a host when a license's (IT-100) host limit has been reached.
+- [Dashboards] The quick access menu now lists all dashboards, not only search results.
+- [Monitoring] Hosts or services in the legacy status detail page no longer fail to open when a contact or contact group is duplicated in the notification chain.
+- [Performance Graphs] Metaservice graphs now display the metaservice name as their title so they are easier to identify on the page.
+
+</details>
+
+<details>
+  <summary>Security fixes</summary>
+
+- This release contains security fixes. Details will be available soon on [The Watch](https://thewatch.centreon.com/latest-security-bulletins-64).
+
+</details>
+
+
+### Centreon Open Tickets 25.10.13
+
+<details open>
+  <summary>Enhancements</summary>
+
+- [Open Tickets] Add new provider for Matrix42.
+
+</details>
+
+<details>
+  <summary>Bug fixes</summary>
+
+- [Open Tickets] Widget loads faster and no longer overload the database server on large platforms.
+
+</details>
+
+### Centreon Collect 25.10.15
+
+<details>
+  <summary>Bug fixes</summary>
+
+- [Windows] Fixed a build failure with the Windows agent installer when downloading the centreon_plugins.exe binary.
+- [Broker] Fixed an issue where Centreon Broker generated irrelevant RRD update error logs when losing connection to pollers, which could saturate the disk partition.
+- [Engine] Fixed an issue where Centreon Engine would crash during a host check, after a reload that removed services. This only affected setups with environment macros enabled.
+- [Engine] Fixed an issue where Centreon Engine would crash during configuration application when deleting hosts associated with active service downtimes.
+- [Engine] Fixed the installation of centreon-engine and centreon-monitoring-agent on hosts where USERGROUPS_ENAB is set to "No" in /etc/login.defs: the centreon-engine and centreon-monitoring-agent groups are now always created.
+- [Engine] Fixed an issue where centengine did not restart automatically after a package update, requiring a manual service restart.
+- [Reporting] Fixed an issue where canceled downtimes were wrongly included in availability calculations, causing inconsistent reports.
+
+</details>
+
+<details>
+  <summary>Security fixes</summary>
+
+- This release contains security fixes. Details will be available soon on [The Watch](https://thewatch.centreon.com/latest-security-bulletins-64).
+
+</details>
+
+
+### Centreon Common 25.10.1
+
+<details>
+  <summary>Bug fixes</summary>
+
+- [Engine] Fixed an issue where centengine did not restart automatically after a package update, requiring a manual service restart.
+
+</details>
+
+### Centreon Gorgone 25.10.11
+
+<details>
+  <summary>Bug fixes</summary>
+
+- [MBI] Fixed an issue with MBI that caused the rebuild of performance data over a partial date range to fail with a duplicate primary key SQL error.
+- [Config] Enhanced the ETL resilience when handling data directories copied from other hosts.
+- [Gorgone] Fixed a missing whitelist entry that caused "command not allowed" errors when fetching broker stats.json files.
+- [VMWare Connector] Fixed an issue where each configuration export was restarting the centreon_vmware process.
+
+</details>
+
+### Centreon Monitoring Agent 25.10.11
+
+No functional changes for this module in this version.
+
+## October 16, 2026
+
+### Centreon Collect 25.10.14
+
+<details>
+  <summary>Bug fixes</summary>
+
+- [Engine] Fixed passive service freshness issues causing engine hangs, memory growth and flapping with CMA checks.
+
+</details>
+
+## September 30, 2026
+
+### Centreon Web 25.10.18
+
+<details>
+  <summary>Bug fixes</summary>
+
+- [API] API requests containing invalid non-integer values for the page or limit parameters (e.g., ?page=abc) now correctly return an HTTP 400 Bad Request instead of an uncaught HTTP 500 error, ensuring accurate error reporting and preventing critical log pollution.
+- [Administration] API tokens created by LDAP users now display correctly after that user is deleted.
+- [CLAPI] Fixed an issue with the CLAPI export that caused recurrent downtimes with specific monthly periods (other than "First" or "Last" of the month) to be missing.
+- [CMA] Filtering agent configurations by name or poller now returns the matching results instead of a blank page or wrong entries.
+- [Configuration] Changes made in a host's Relations tab are now recorded in the logs like other configuration changes.
+- [Configuration] Temporary export folders are now cleaned up, preventing disk saturation when generating poller configuration.
+- [Dashboards] Acknowledgment and downtime modals in resource table widget now use the configured Monitoring defaults.
+- [Dashboards] The resource table widget now requires an Open Ticket rule when ticket management is enabled.
+- [LDAP] LDAP contact groups are now removed during synchronization when deleted from the server or excluded by filter changes.
+- [Performance Graphs] Curve thickness set in the curve settings now applies to the on-screen graph, matching the PNG export.
+- [Unattended] Prioritize stable plugin repositories for debian unattended installation.
+- [Upgrade] Upgrades no longer enable flapping detection or disable service checks on down hosts, so your engine settings are preserved.
+- [Web] Fixed an issue where some actions would fail when Centreon is accessed through a server with a short name.
+- [Web] Fixed connection failures when the database uses a custom port, which was ignored in favor of the default port 3306.
+
+</details>
+
+<details>
+  <summary>Security fixes</summary>
+
+- This release contains security fixes. More details on [our community platform The Watch](https://thewatch.centreon.com/latest-security-bulletins-64).
+
+</details>
+
+
+### Centreon Open Tickets 25.10.12
+
+<details>
+  <summary>Bug fixes</summary>
+
+- [Open Tickets] Category and group lists now load correctly with the GLPI provider on GLPI 9.5 and later.
+
+</details>
+
+<details>
+  <summary>Security fixes</summary>
+
+- This release contains security fixes. More details on [our community platform The Watch](https://thewatch.centreon.com/latest-security-bulletins-64).
+
+</details>
+
+
+### Centreon Collect 25.10.13
+
+<details>
+  <summary>Bug fixes</summary>
+
+- [BA] Fixed an issue where inherited downtimes were not properly propagated to 'worst'-type Business Activities.
+- [Broker] Fixed an issue causing broker to hang on stop with certain database and output configurations.
+
+</details>
+
+### Centreon Gorgone 25.10.10
+
+<details>
+  <summary>Security fixes</summary>
+
+- This release contains security fixes. More details on [our community platform The Watch](https://thewatch.centreon.com/latest-security-bulletins-64).
+
+</details>
+
+
+### Centreon Monitoring Agent 25.10.10
+
+<details open>
+  <summary>Enhancements</summary>
+
+- [BA] Fixed an issue where icons configured for Business Activities were not showing up properly.
+
+</details>
+
+## September 2, 2026
+
+### Centreon Web 25.10.17
+
+<details open>
+  <summary>Enhancements</summary>
+
+- [Administration] PHP log verbosity is now controlled solely by the APP_DEBUG setting.
+- [Dashboards] Added a Notes column and an Action column to the Resource table widget.
+- [Resource Status] The CSV export now includes host and service IDs for easier correlation with the API and external tools.
+
+</details>
+
+<details>
+  <summary>Bug fixes</summary>
+
+- [SNMP Traps] Fixed a duplicated section header in SNMP traps configuration form.
+- [API] Internal API calls now follow the configured base URL scheme, fixing failures when Centreon runs behind a TLS-terminating proxy.
+- [Administration] Fixed the OpenID Connect trusted client addresses filter, which was reversed and blocked allowlisted IPs while letting others through.
+- [CLAPI] Enforces a mandatory email on user creation, fixing errors that broke the user list in Authentication settings.
+- [Configuration] Editing a host or host template no longer triggers a 404 error when loading the check command default values.
+- [Configuration] Fixed an issue where a failed Broker configuration save could erase the existing configuration.
+- [Configuration] Fixed an issue where mass change allowed moving a service to a host that already had a service with the same name.
+- [Configuration] Fixed an issue when saving configuration while the database name contained a hyphen or dollar sign.
+- [Configuration] The severity "Level" field now enforces the valid 1–127 range instead of showing a blank page.
+- [Dashboard] Fixed a crash in the Business Activity Availability widget when selecting a Business Activity.
+- [Dashboard] Fixed a crash in the Business Activity Diagram widget when selecting a Business Activity.
+- [Dashboard] Fixed duplicate host and service severity levels appearing in dashboard resource table widgets.
+- [Dashboards] Interacting with a widget (pagination, page size, display view, map navigation) no longer switches the dashboard to edit mode.
+- [Export] Fixed an issue with passwords being encrypted in the exported configuration files, which could prevent Broker from starting.
+- [Monitoring] Clicking a resource in Custom Views or legacy pages now opens its details panel instead of showing an error.
+- [My Account] Users whose password never expires or is exempt from the expiration policy can access their profile page again.
+- [Resource Status] Selected resources are now deselected after a check action.
+- [Web] Deprecation logs are now disabled by default, preventing the log file from growing uncontrollably and filling the disk.
+
+</details>
+
+### Centreon Open Tickets 25.10.11
+
+<details>
+  <summary>Bug fixes</summary>
+
+- [Open Tickets] ACL-restricted accounts can now view logs again, which previously failed with an SQL error.
+- [Open Tickets] Fixed “Insufficient privileges” error when opening a ticket from a Custom View without notification rules access.
+
+</details>
+
+### Centreon DSM 25.10.5
+
+No functional changes for this module in this version.
+
+### Centreon Collect 25.10.12
+
+<details open>
+  <summary>Enhancements</summary>
+
+- [Broker] Added event queue size enforcement to prevent out-of-memory on reverse connections when the client stops reading.
+
+</details>
+
+<details>
+  <summary>Bug fixes</summary>
+
+- After deployment and the end of a downtime period, a service and its resource are still marked as acknowledged even though the downtime has ended.
+- [Broker] Fixed a thread-safety issue in LUA curl global initialization by protecting it with a mutex.
+- [Broker] Fixed a deadlock in mysql_connection::stop() caused by a race condition between the failover and run threads.
+- [Engine] Fixed missing error handling when pidfd_open fails, masking the real cause of process failures.
+
+</details>
+
+### Centreon Gorgone 25.10.9
+
+<details>
+  <summary>Bug fixes</summary>
+
+- Fixed an issue in the Gorgone MBI ETL where renaming a hostgroup, host category, or service category mid-month caused monthly availability rows to be split per dimension version, resulting in double-counted alert totals and incorrect MTBF/MTRS values in reports.
+- Gorgone sqlite database now give back disk space after cleaning operation.
+
+</details>
+
+### Centreon Monitoring Agent 25.10.9
+
+<details open>
+  <summary>Enhancements</summary>
+
+- [CMA] Added dynamic reload of custom_check.ini so command updates take effect without restarting the agent.
+- [CMA] Added support for a native checks timeout parameter that overrides the global check_timeout setting.
+
+</details>
+
+<details>
+  <summary>Bug fixes</summary>
+
+- [CMA] Fixed check_file status not returning to OK after a previously detected file was removed.
+
+</details>
+
+## August 6, 2026
+
+### Centreon High Availability 25.10.3
+
+<details>
+  <summary>Bug fixes</summary>
+
+- Fixed an issue with the GPG signing of the centreon-ha-common and centreon-ha-web RPM packages.
+
+</details>
+
+## July 22, 2026 
+
+### Centreon Web 25.10.16
+
+<details open>
+  <summary>Enhancements</summary>
+
+- [Web] Added structured logging for all command/query bus dispatches and uncaught exceptions on the new kernel.
+- [Administration] Centreon Web is now able to connect to the database using TLS 1.3.
+- [Dashboards] Status grid widget: a new filter based on the resource state (unhandled, acknowledged, in downtime, flapping) has been added for the condensed view.
+- [Resource status] Performance has been drastically improved for many search use cases.
+- [Upgrade] A dedicated upgrade.log file now fully traces upgrades, making them easier to troubleshoot.
+- [Web] A new logging system has been implemented for centreon-web.
+
+</details>
+
+<details>
+  <summary>Bug fixes</summary>
+
+- [API] Fixed an issue where duplicate host templates were silently accepted by the service template API.
+- [Configuration] Fixed an issue where the '_' character was no longer valid in address definitions.
+- [Configuration] Fixed stream connector (lua) parameters disappearing after deleting one of them in a Broker configuration.
+- [Configuration] Fixed the incorrect Centreon Monitoring Agent install command for pollers that caused a 404 error.
+- [Dashboards] It is now possible for users to share a dashboard with:
+   * contact groups part of a common acl access group.
+   * individual contacts listed in the contact groups they belong to.
+- [Graphs] Non-admin users can now export metaservice performance graphs as CSV.
+- [Installation] Fixed an issue where the installation wizard would not appear after a fresh install.
+- [Resource status] Fixed an error where resources had a severity level above 100.
+- [Resource status]  Fixed an issue where filters did not return results when a host group name contained spaces around a hyphen.
+- [Web] Fixed an issue causing SSO logout to fail due to an invalid format in SSO logout request.
+- [Web] Fixed an issue in the extension manager where typing in the search bar or using type/status filters had no effect.
+
+</details>
+
+### Centreon Open Tickets 25.10.10
+
+<details>
+  <summary>Bug fixes</summary>
+
+- [Open tickets] Fixed “insufficient privileges” error occurring when opening a ticket from a custom view without notification rules access.
+
+</details>
+
+### Centreon Collect 25.10.11
+
+<details open>
+  <summary>Enhancements</summary>
+
+- **vcpkg** has been upgraded.
+
+</details>
+
+<details>
+  <summary>Bug fixes</summary>
+
+- [Broker] Fixed an issue where cbd was storing old connections that no longer existed.
+- [Broker] Fixed an issue where centreon-broker could lose monitoring data during database purge operations caused by a MariaDB 10.11.11 regression (empty error packets).
+- [Centengine] Fixed time periods being applied only on exception days instead of their normal schedule.
+- [Packaging] Added missing **libcentreon_pb_bbdo.so.debug** file to Collect .
+
+</details>
+
+### Centreon Monitoring Agent 25.10.8
+
+<details open>
+  <summary>Enhancements</summary>
+
+- [CMA] Time periods are now correctly taken into account for check scheduling and freshness calculations.
+
+</details>
+
+<details>
+  <summary>Bug fixes</summary>
+
+- [CMA] Fixed an issue where the agent failed to start with hostnames less than 5 characters long.
+- [Packaging] Added missing **libcentreon_pb_bbdo.so.debug** file to CMA.
+
+</details>
+
+### Centreon High Availability 25.10.2
+
+<details>
+  <summary>Bug fixes</summary>
+
+- [Packaging] Added a dependency to the **bc** package.
+- [Packaging] The **centreon** user can now reload **cbd-sql** and **cbd** together.
+
+</details>
+
+## July 16, 2026
+
+### Centreon Collect 25.10.10
+
+<details>
+  <summary>Bug fixes</summary>
+
+- [Broker] Fixed a crash caused by a dangling pointer that occurred when the cache file grew and was moved to a new location in memory.
+
+</details>
+
+## July 3, 2026
+
+### Centreon Open Tickets 25.10.9
+
+<details>
+  <summary>Security fixes</summary>
+
+- This release contains security fixes. More details on [our community platform The Watch](https://thewatch.centreon.com/latest-security-bulletins-64).
+
+</details>
+
+## June 29, 2026
+
+### Centreon Web 25.10.15
+
+<details open>
+  <summary>Enhancements</summary>
+
+- Updated Symfony components.
+- [Configuration] Users can now add the log level of the event_script broker output from the broker configuration page
+- [Report] Corrected an issue with the "Hostgroup-graphs-v2" report. The report no longer fails to page break when displaying a large number of services.
+- [Upgrade] Made the APIv2 update endpoint fully compatible with the upgrade endpoint.
+- [VMware Connector] The VMware connector no longer restarts at every configuration export if its associated configuration wasn't changed.
+
+</details>
+
+<details>
+  <summary>Bug fixes</summary>
+
+- [API] Fixed an issue that occurred when saving the host edition/creation form.
+- [API] Replaced an incorrect error message (The HTTP status code "10" is not valid) that was displayed when the database connection timed out.
+- [CLAPI] Fixed an issue that resulted in a PHP error when using the APPLYCFG command while Anomaly Detection was configured.
+- [Configuration] Fixed an issue with the export configuration button located in the top counter that would occasionally saturate the file system.
+- [Configuration] Fixed an issue where configuration for Centreon trapd could not be pushed on pollers.
+- [Configuration] The agent installation command no longer fails for pollers with empty certificate fields.
+- [Custom Views] Removed unnecessary PHP warnings on the host-monitoring and service-monitoring widgets.
+- [Dashboards] Fixed an issue with the Single Metric widget that resulted in a 404 error when using metrics that contained slashes in their name.
+- [Dashboards] Optimized the widgets reload rates to avoid lag.
+- [Dashboards] It is now possible for users to share a dashboard with contact groups that are part of a common ACL access group and individual contacts listed in the contact groups they belongs to.
+- [Monitoring] Removed unnecessary PHP warnings on the service details page.
+- [Monitoring] Removed unnecessary PHP warnings triggered by "Add Downtime" action from Service/Host details pages.
+- [Navigation] Fixed an issue in legacy pages where applying a filter to a specific resource would incorrectly redirect the user to the Resource Status page.
+- [Packaging] Fixed an issue with missing commands that resulted in the cache not being rebuilt.
+- [Upgrade] Fixed an issue where upgrade to version 25.10.10 failed when the central broker configuration was not linked to the broker daemon, as commonly configured on HA platforms.
+
+</details>
+
+### Centreon Open Tickets 25.10.8
+
+<details open>
+  <summary>Enhancements</summary>
+
+- Updated Symfony components.
+
+</details>
+
+<details>
+  <summary>Bug fixes</summary>
+
+- Fixed an issue where tickets were lost when custom variables were modified after ticket creation.
+
+</details>
+
+### Centreon AWIE 25.10.7
+
+<details open>
+  <summary>Enhancements</summary>
+
+- Updated Symfony components.
+
+</details>
+
+### Centreon DSM 25.10.4
+
+<details open>
+  <summary>Enhancements</summary>
+
+- Updated Symfony components.
+
+</details>
+
+### Centreon Collect 25.10.9
+
+<details>
+  <summary>Bug fixes</summary>
+
+- [Broker] Fixed an issue that occurred when moving a host or a service to a different poller, causing it to be removed from the cache.
+- [Centengine] Fixed an issue where using time period with an exception as a template for another time period caused the new one to only be active during the exception.
+
+</details>
+
+### Centreon Gorgone 25.10.8
+
+<details>
+  <summary>Bug fixes</summary>
+
+- Fixed an issue where invalid data could crash the Autodiscovery module.
+- Fixed an issue where configuration for centreon trapd could not be pushed on pollers.
+- [ETL] Fixed a critical ETL failure path that resulted in empty reports and corrected calculation logic.
+
+</details>
+
+### Centreon Monitoring Agent 25.10.7
+
+<details open>
+  <summary>Enhancements</summary>
+
+- [CMA] Installer now handles the upgrade of existing instances.
+
+</details>
+
+<details>
+  <summary>Bug fixes</summary>
+
+- [CMA] Fixed the Swap value on Windows Server 2025 hosts.
+
+</details>
+
+## June 9, 2026
+
+### Centreon Web 25.10.14
+
+<details>
+  <summary>Bug fixes</summary>
+
+- [Configuration] When creating a new service group, the service selection lists are no longer empty.
+
+</details>
+
+## June 8, 2026
+
+### Centreon Collect 25.10.8
+
+<details>
+  <summary>Bug fixes</summary>
+
+- [Configuration] Unresolved/empty macros whithin macros are now ignored unless surrounded by `{{ }}`.
+
+</details>
+
+## June 3, 2026
+
+### Centreon Web 25.10.13
+
+<details>
+  <summary>Bug fixes</summary>
+
+- [Remote Server] Fixed an issue where exporting the configuration of a remote server would reset certain settings and ACLs for that server.
+
+</details>
+
+## June 2, 2026
+
+### Centreon Collect 25.10.7
+
+<details open>
+  <summary>Bug fixes</summary>
+
+- [configuration] Fixed an issue where the '$' character in a macro was removed.
+
+</details>
+
+## May 26, 2026
+
+### Centreon Web 25.10.12
+
+<details open>
+  <summary>Enhancements</summary>
+
+- TLS configuration is now exported from .env to broker json files.
+- [Configuration] Added a dedicated window to ease the deployment of CMA.
+- [Configuration] Disabled the Agent Type selector when editing an existing agent configuration.
+- [Configuration] Removed an obsolete gorgone error message from the configuration log that appeared when exporting the configuration of a remote poller.
+- [Performance] Improved ACL calculations by removing the dependency to an outdated class on legacy pages.
+
+</details>
+
+<details>
+  <summary>Bug fixes</summary>
+
+- Fixed an issue where adding image linked to a host group with a dot in the directory name would result in an error.
+- [API] Fixed an issue where filtering on a hostgroup in a host search would not show all relevant host groups. The same issue was found and fixed for categories.
+- [APIv2] Fixed an issue with the API response not displaying all the requested elements.
+- [Authentication] Fixed authentication failures with SAML. Please manually verify your SAML comparison settings if you previously used a non-default configuration.
+- [CLAPI] Fixed an issue where CG objects were not displaying a "members" column.
+- [Centreon-Backup] Fixed a mysqldump error 1045 that appeared when the user did not have LOCK TABLES permissions.
+- [Configuration] Fixed an issue where Centreon Engine statistics were no longer displayed.
+- [Configuration] Fixed an issue where empty/undefined inherited command macros were saved on final resource.
+- [Custom Views] Fixed an issue where the number of hosts and services displayed in some widgets was incorrect for non-admin users.
+- [Event Logs] Fixed an issue where restricted users saw no results in the Event Log despite having assigned resources.
+- [Logs] Fixed an issue where insufficient user permissions triggered excessive PHP warnings, potentially causing disk space issues.
+- [Resource Status] Fixed an issue where the Status column would disappear when navigating to the Resource Status page from a Dashboard "Resource Table" widget.
+- [Systemd] Allow php-fpm to write in /usr/share/centreon.
+- [Upgrade from 24.10.x] Fixed an issue with additional_connector_configuration that resulted in ab SQL error, blocking the upgrade entirely .
+- [Virtual metrics] Fixed an error when adding or editing a virtual metric with “VDEF” as the “DEF Type”.
+
+</details>
+
+### Centreon Open Tickets 25.10.7
+
+<details open>
+  <summary>Enhancements</summary>
+
+- [Performance] Improved ACL calculations by removing the dependency to an outdated class on legacy pages.
+
+</details>
+
+<details>
+  <summary>Bug fixes</summary>
+
+- Resolved incorrect redirections to status pages when initiated from the Open ticket widgets.
+- [EasyVistaRest provider] Fixed ticket creation errors for custom database setups.
+
+</details>
+
+### Centreon Collect 25.10.6
+
+<details open>
+  <summary>Enhancements</summary>
+
+- [Broker] Enhanced cache reliability for stream connectors.
+- [Configuration] Macros can now be used inside custom macros (recursive).
+
+</details>
+
+<details>
+  <summary>Bug fixes</summary>
+
+- [Notifications] Fixed an issue where escalations would not be sent to the relevant users.
+
+</details>
+
+### Centreon Gorgone 25.10.7
+
+<details>
+  <summary>Bug fixes</summary>
+
+- [ETL] Updated database scripts to ensure DB tables support metric names longer than 255 characters, preventing crashes during data processing.
+
+</details>
+
+### Centreon Monitoring Agent 25.10.6
+
+<details open>
+  <summary>Enhancements</summary>
+
+- [Broker] Enhanced cache reliability for stream connectors.
+
+</details>
+
+<details>
+  <summary>Bug fixes</summary>
+
+- [CMA] Fixed an issue with the certificate being saved in an incorrect location.
+
+</details>
+
+## April 28, 2026
+
+### Centreon Web 25.10.11
+
+<details open>
+  <summary>Enhancements</summary>
+
+- [Install/Upgrade] If a dedicated token & agent configuration do not yet exist when doing a fresh install/upgrading a platform, they will now be automatically created.
+- [Pollers] If a dedicated token & agent configuration do not yet exist when when a new poller is added, they will now be automatically created.
+- [API] Added a new endpoint to GET Host Template.
+- [API] Added a new endpoint to GET Host.
+- [API] Added a new endpoint to GET Service Template.
+- [API] Added a new endpoint to GET Services.
+- [API] Added a new endpoint to GET Service Severities.
+- [API] Added a new endpoint to GET and DELETE medias.
+- [API] Added a new endpoint to GET and UPDATE Service Category.
+- [API] Added a new endpoint to GET and UPDATE Service Groups.
+- [Authentication] Specified the list of special characters accepted when creating a password.
+- [Configuration] Improved host selection when creating hostgroups: search results are no longer reset when a host is added and clicking "Select all" no longer removes previously selected hosts.
+- [Performance] Improved the SQL query construction for better performance in Resource Status.
+- [Performance] Removed the deprecated row-counting method and removed an unnecessary SQL join to optimize queries in Resource Status.
+
+</details>
+
+<details>
+  <summary>Bug fixes</summary>
+
+- [API] Fixed an issue with host edition/creation making API calls.
+- [API] Fixed an issue where `otel_server` block was added to `otl_server.json` when only 'Connection initiated by poller' was active in TLS mode.
+- [ACL] Fixed an issue that allowed users to see hosts belonging to hostgroups they had lost access to.
+- [API] Fixed an issue where adding a host or a service wouldn't trigger an ACL recalculation.
+- [MCP] Fixed an issue that resulted in an SQL syntax error when calling the 'GET' API endpoints with certain parameters.
+- [Administration] Fixed an issue where unlocking a locked contact would fail with an SQL syntax error.
+- [Authentication] Fixed an issue with SAML authentication that caused several API call failure messages and a error 500. Please manually verify your SAML comparison settings if you previously used a non-default configuration.
+- [CEIP] Fixed an issue where database name was hardcoded, causing multiple SQL errors.
+- [Configuration] Fixed an issue that caused exporting the configuration to be slower on 25.10.
+- [Configuration] Fixed an issue where unlinking a host template from a host did not unlink it from the service by host page.
+- [Dashboards] Duplicate entries are now removed from the metric selection.
+- [Event Logs] Fixed an issue in filter dropdowns where the service list failed to update based on the selected host.
+- [Graph] Legend names now display correctly instead of showing the "Default" placeholder.
+- [Login] Fixed an issue on login autofill when using Safari that caused the the username field to remain empty.
+- [Remote server] Fixed an issue where tasks were not correctly imported.
+- [Upgrade 24.10.x] Fixed missing column 'parameters' in additional_connector_configuration.
+- [WEB] Fixed console error from css MIME type.
+
+</details>
+
+### Centreon Open Tickets 25.10.6
+
+<details open>
+  <summary>Enhancements</summary>
+
+- [ITSM] Ivanti ITSM is now officially supported.
+
+</details>
+
+<details>
+  <summary>Bug fixes</summary>
+
+- [Services] Fixed an issue where moving a service between hosts would leave remains of the old configuration in some tables used by Open Ticket.
+- [Performance] Improved ticket management performance in the Resource Table widget in dashboards.
+
+</details>
+
+### Centreon Collect 25.10.5
+
+<details open>
+  <summary>Enhancements</summary>
+
+- Broker is now able to handle secure TLS connections.
+- [CMA] The CMA agent can now retrieve the certificate automatically generated by the poller.
+
+</details>
+
+<details>
+  <summary>Bug fixes</summary>
+
+- Fixed an issue occurring with the perl connector when plugin output was longer than 4096 bytes.
+
+</details>
+
+### Centreon Gorgone 25.10.6
+
+<details>
+  <summary>Bug fixes</summary>
+
+- [Config] Fixed an issue that caused application crashes when a service had no associated category. These services are now automatically assigned to a "NoCategory" dimension, just like hosts.
+- [Packaging] The **centreon-common** package is no longer installed when installing **centreon-gorgone**.
+
+</details>
+
+### Centreon Monitoring Agent 25.10.5
+
+<details open>
+  <summary>Enhancements</summary>
+
+- [CMA] The CMA agent can now retrieve the certificate automatically generated by the poller.
+
+</details>
+
+### Centreon AWIE 25.10.6
+
+- No functional changes for this module in this version.
+
+### Centreon DSM 25.10.3
+
+- No functional changes for this module in this version.
+
+## March 30, 2026
+
+### Centreon Web 25.10.10
+
+<details open>
+  <summary>Enhancements</summary>
+
+- [CMA] Hosts can now be automaticaly created when the option for it is checked in Agent configuration.
+- [Dashboards] Status Chart widget - Added the ability to filter by the state of resources (in downtime, acknowledged, flapping).
+- [Image Administration] You can now upload images weighing up to 5 MB.
+
+</details>
+
+<details>
+  <summary>Bug fixes</summary>
+
+- [CMA] Fixed an issue during the remote server upgrade, regarding the event_script output for CMA.
+- [API] Fixed an issue where LDAP users configured to reach the API realtime would get their permission revoked after requesting a login token.
+- [API] The API no longer returns "null" when trying to acces the /monitoring/servers endpoint (it will now returns the IP address of the pollers).
+- [Administration] Fixed an issue where additional configuration wasn't updated after deleting a user.
+- [Administration] Fixed pagination issues on the LDAP page.
+- [Authentication] Changed the default setting for "Requested Authentication Context" to Disabled in SAML/SSO configurations.
+- [Configuration] Allowed horizontal resize on select type fields.
+- [Configuration] Fixed an issue on additional configuration when changing vCenter name.
+- [Configuration] Fixed an issue on macro decryption (use engine-context instead of .env when encrypting).
+- [Configuration] Fixed an issue where .mib import logs were unreadable.
+- [Configuration] Fixed an issue where changes to the "Broker module configuration file" field weren’t applied.
+- [Configuration] Listing pages now display the total count and the range of visible elements.
+- [Configuration] Macros defined on a parent resource are now preserved when a child resource overrides its value.
+- [Custom Views] Fixed an SQL error that occurred when renaming a widget.
+- [Custom Views] Fixed an issue where exporting data for Service Monitoring widgets included all services in the configuration instead of just the selected resources.
+- [Custom Views] Fixed an issue with large platforms where the CSV export in the Service Monitoring widget failed.
+- [Installation] Fixed an issue with the mariadb password setup.
+- [Resource Status] Fixed an issue that caused the Centreon interface to crash when trying to display the graph of a service without any performance data available.
+- [Resource Status] Fixed an issue with PNG exports.
+- [Resource Status] Fixed an issue with the CSV export not taking into consideration the applied filters.
+
+</details>
+
+### Centreon Open Tickets 25.10.5
+
+<details>
+  <summary>Bug fixes</summary>
+
+- [Dashboards] Resource Table widget - Fixed an issue occurring when the ticket ID is not a numeric value.
+- [Dashboards] Resource Table widget - Fixed several issues occurring when using Easy Vista Rest API provider.
+
+</details>
+
+### Centreon Collect 25.10.4
+
+<details>
+  <summary>Bug fixes</summary>
+
+- [CMA] Fixed an issue where peer name was not in the peer certificate, while correctly configured in the self-signed certificate.
+
+</details>
+
+### Centreon Gorgone 25.10.5
+
+<details>
+  <summary>Bug fixes</summary>
+
+- Fixed an issue with partitioning and data duplication during the rebuild process.
+
+</details>
+
+### Centreon Monitoring Agent 25.10.4
+
+<details open>
+  <summary>Enhancements</summary>
+
+- [CMA] A new “Host template" parameter is available in CMA configuration, and used for Host registration.
+- [CMA] Added a Linux script to ease agent download & deployment.
+- [CMA] Added a Windows script to ease agent download & deployment.
+- [CMA] File native checks can now trigger alerts on empty result set.
+- [CMA] Improved wording for the outpute of the CMA installation script.
 
 </details>
 
@@ -30,7 +891,7 @@ import ExpandCollapseAll from '@site/src/components/ExpandCollapseAll';
 <details open>
   <summary>Enhancements</summary>
 
-- [CA] CA certificate-related columns have been created in the instances database.
+- [CA] CA certificate-related columns have been created in the instances database. 
 - [Configuration] Provided a script to adapt the threshold format for CMA native checks.
 - [Dashboards] Resource Table widget - Options are now available to enable/disable ticket creation (for hosts and services).
 - [Pollers] Dedicated token & agent configuration are now automatically created when adding a Poller/Remote Server.

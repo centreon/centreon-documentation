@@ -1,6 +1,7 @@
 ---
 id: other
 title: Autres actions
+description: "Ajoutez des commentaires aux hôtes et services dans Centreon, activez ou désactivez leurs contrôles et notifications, et reprogrammez un contrôle immédiat."
 ---
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';

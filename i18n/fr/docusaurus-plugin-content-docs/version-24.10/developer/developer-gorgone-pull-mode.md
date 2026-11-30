@@ -1,6 +1,7 @@
 ---
 id: developer-gorgone-pull-mode
 title : Configurer Gorgone en mode pull
+description: "Configurez Centreon Gorgone en mode pull pour qu'un collecteur derrière un pare-feu se connecte au serveur central, avec les prérequis et la configuration."
 ---
 
 Cette procédure décrit comment configurer Gorgone entre un collecteur distant et un serveur central.

@@ -1,6 +1,7 @@
 ---
 id: monitor-mysql-server
 title: Monitor a MySQL or MariaDB database
+description: "Monitor a MySQL or MariaDB database with Centreon: create a user with the required privileges, install the connector, then create and deploy the host."
 ---
 
 import Tabs from '@theme/Tabs';
@@ -31,13 +32,6 @@ GRANT SELECT ON *.* TO 'username'@'IP_POLLER';
 Install the following plugin on the poller that will monitor your database:
 
 <Tabs groupId="sync">
-<TabItem value="Alma / RHEL / Oracle Linux 8" label="Alma / RHEL / Oracle Linux 8">
-
-``` shell
-dnf install centreon-plugin-Applications-Databases-Mysql
-```
-
-</TabItem>
 <TabItem value="Alma / RHEL / Oracle Linux 9" label="Alma / RHEL / Oracle Linux 9">
 
 ``` shell
@@ -45,7 +39,14 @@ dnf install centreon-plugin-Applications-Databases-Mysql
 ```
 
 </TabItem>
-<TabItem value="Debian 12" label="Debian 12">
+<TabItem value="Alma / RHEL / Oracle Linux 10" label="Alma / RHEL / Oracle Linux 10">
+
+``` shell
+dnf install centreon-plugin-Applications-Databases-Mysql
+```
+
+</TabItem>
+<TabItem value="Debian 13" label="Debian 13">
 
 ```shell
 apt install centreon-plugin-applications-databases-mysql
@@ -62,20 +63,22 @@ Go to **Configuration > Connectors > Monitoring Connectors** and install the **M
 
 ![image](../assets/getting-started/quick_start_mysql_0.gif)
 
+:::note
+This animation may show an earlier version of the interface. The steps described remain valid.
+:::
+
 ## Set up the host and deploy the configuration
 
-1. Go to **Configuration > Hosts > Hosts** and click **Add**:
-
-  ![image](../assets/getting-started/quick_start_mysql_1a.gif)
+1. Go to **Configuration > Hosts > Hosts** and click **Add**.
 
 2. Input the following information:
 
-  * The name of your server
-  * A description of your server
-  * Its IP address
-  * Select the poller that will monitor the database (leave "Central" if you have no other poller)
+  * The name of your server in the **Name** field
+  * A description of your server in the **Alias** field
+  * Its IP address in the **Address** field
+  * In the **Monitoring server** list, select the poller that will monitor the database (leave "Central" if you have no other poller)
 
-3. Click the **+ Add New Entry** button for the **Templates** field and select the **App-DB-MySQL-custom** template:
+3. Click **+ Add a new entry** in the **Templates** field and select the **App-DB-MySQL-custom** template:
 
   ![image](../assets/getting-started/quick_start_mysql_1a.png)
 
@@ -86,12 +89,10 @@ Go to **Configuration > Connectors > Monitoring Connectors** and install the **M
   Fill in the value of following macros:
 
   * **MYSQLUSERNAME**: the name of the user that will connect to the database.
-  * **MySQLPASSWORD**: the password associated with this user.
-  * **MySQLPORT**: the listening port of the database, by default 3306.
+  * **MYSQLPASSWORD**: the password associated with this user.
+  * **MYSQLPORT**: the listening port of the database, by default 3306.
 
-5. Click **Save**. Your device has been added to the list of hosts:
-
-  ![image](../assets/getting-started/quick_start_mysql_2.png)
+5. Click **Save**. Your device has been added to the list of hosts.
 
 6. Go to **Configuration > Services > Services by host**. A set of indicators has been deployed automatically:
 
@@ -104,3 +105,7 @@ for the **Service Status** filter. At first, the resources appear with the statu
  which means that no checks have been executed yet. After a few minutes, the first results of the monitoring appear:
 
   ![image](../assets/getting-started/quick_start_mysql_4.gif)
+
+  :::note
+  This animation may show an earlier version of the interface. The steps described remain valid.
+  :::

@@ -1,6 +1,7 @@
 ---
 id: event-handler
 title: Auto Remediation
+description: "Configurez des gestionnaires d'évènements dans Centreon pour lancer des scripts d'auto-remédiation lors d'un changement d'état d'un hôte ou d'un service."
 ---
 
 ## Introduction

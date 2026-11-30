@@ -1,6 +1,7 @@
 ---
 id: which-install
 title: Quelle installation choisir ?
+description: "Choisissez comment installer Centreon : machine virtuelle pour tester ou utiliser IT-100, ou paquets RPM et DEB pour une installation en production."
 ---
 
 Centreon propose plusieurs modes d'installation. Lequel choisir ?

@@ -1,6 +1,7 @@
 ---
 id: developer-gorgone-rebound-mode
 title : Configurer Gorgone en mode rebound
+description: "Configurez Centreon Gorgone en mode rebound pour relayer la communication entre un collecteur distant et le serveur central via un serveur intermédiaire."
 ---
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';

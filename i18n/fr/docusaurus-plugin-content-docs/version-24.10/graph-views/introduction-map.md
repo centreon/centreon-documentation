@@ -1,6 +1,7 @@
 ---
 id: introduction-map
 title: Introduction à Centreon MAP
+description: "Centreon MAP vous permet de créer, personnaliser, consulter et partager des cartes de votre infrastructure supervisée dans l'interface web Centreon."
 ---
 
 Centreon MAP est une solution intégralement disponible dans l'interface web Centreon tout en vous proposant la meilleure expérience possible pour créer, visualiser et partager des représentations graphiques de votre infrastructure supervisée.
@@ -8,7 +9,7 @@ Centreon MAP est une solution intégralement disponible dans l'interface web Cen
 > Centreon MAP est une **extension** Centreon qui nécessite une [licence](../administration/licenses.md) valide.
 > Pour en acquérir une et récupérer les dépôts nécessaires, contactez [Centreon](mailto:sales@centreon.com).
 
-> **À partir de Centreon 24.10, MAP Legacy n'est plus disponible.** Que vous utilisiez encore MAP Legacy ou non, consultez la page [Fin de vie de MAP Legacy](https://docs.centreon.com/fr/docs/graph-views/map-legacy-eol/).
+> **À partir de Centreon 24.10, MAP Legacy n'est plus disponible.** Que vous utilisiez encore MAP Legacy ou non, consultez la page [Fin de vie de MAP Legacy](map-legacy-eol.md).
 
 > Vous pouvez consulter la procédure de gestion des vues à l'aide de l'API REST de Centreon MAP [ici](https://docs-api.centreon.com/api/centreon-map/24.10/).
 
@@ -38,7 +39,7 @@ Les procédures suivantes permettent de gérer et d'utiliser Centreon MAP.
   - [Mettre à jour MAP](map-web-update.md) décrit la procédure de mise à jour de MAP.
   - [Gérer les droits d'accès dans MAP](map-web-manage.md) décrit les différents droits et permissions sur les cartes.
   - [Problèmes connus dans MAP](map-web-known-issues.md) est une liste d'incidents que vous pouvez rencontrer en utilisant MAP.
-  - [Dépannage de MAP](map-web-troubleshooting.md) vous aide à résoudre certains incidents survenant dans MAP.
+  - [Dépanner MAP](map-web-troubleshooting.md) vous aide à résoudre certains incidents survenant dans MAP.
 
 ### Utiliser MAP
   - [Gérer les cartes dans MAP](map-web-manage.md) vous donne des informations sur la manière de gérer des cartes à partir de l'interface Centreon MAP.

@@ -1,6 +1,7 @@
 ---
 id: widgets
 title: Widgets
+description: "Utilisez le widget Live Business Activity Status sur la page d'accueil Centreon pour lister les activités métier avec leur statut et leur niveau actuels."
 ---
 
 ## Live Business Activity Status

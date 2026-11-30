@@ -1,6 +1,7 @@
 ---
 id: developer-gorgone-rebound-mode
 title : Configuring Gorgone in rebound mode
+description: "Configure Centreon Gorgone rebound mode to relay communication between a remote poller and the central server through a third server acting as a relay."
 ---
 
 import Tabs from '@theme/Tabs';

@@ -1,6 +1,7 @@
 ---
 id: hosts-create
 title: Mettre un hôte en supervision
+description: "Mettez un hôte en supervision dans Centreon en lui appliquant le modèle d'un connecteur de supervision, manuellement ou par découverte, puis déployez."
 ---
 
 Un hôte est toute entité possédant une adresse IP correspondant à une ressource du système d’informations. Exemples : Un

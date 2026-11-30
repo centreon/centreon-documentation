@@ -1,6 +1,7 @@
 ---
 id: lifecycle
 title: Politique de cycle de vie des solutions
+description: "Comprenez la numérotation des versions Centreon, leur fréquence de publication et la durée de maintenance et de correctifs de sécurité de chaque version."
 ---
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
@@ -36,17 +37,17 @@ version.
 
 Le cycle de vie d'une version est divisé en 3 phases :
 
-1. Première phase : bogues de toute criticité (minor, major, critical, blocking) et correction de sécurité seront traités par priorité. Des améliorations fonctionnelles seront ajoutées.
-2. Seconde phase : bogues et correction de sécurité de criticité major, critical et blocking seront traités par priorité.
-3. Troisième phase : bogues et correction de sécurité de criticité blocking seront traités par priorité.
+1. **Première phase** : les bugs de toute criticité (Minor, Major, Blocker) et les vulnérabilités de toute sévérité CVSS (Critique, Élevée, Moyenne, Faible) sont corrigés selon leur priorité. Des améliorations fonctionnelles sont ajoutées.
+2. **Deuxième phase** : les bugs de criticité Major et Blocker, ainsi que les vulnérabilités de toute sévérité CVSS (Critique, Élevée, Moyenne, Faible), sont corrigés selon leur priorité.
+3. **Troisième phase** : les bugs de criticité Blocker, ainsi que les vulnérabilités de sévérité Critique et Élevée, sont corrigés selon leur priorité. Les vulnérabilités de sévérité Moyenne et Faible ne sont pas corrigées sur cette version. Une vulnérabilité dont le délai de remédiation dépasse la date de fin de support de la version n'est pas corrigée sur cette version : passez à une version supportée pour bénéficier du correctif.
 
-> La priorisation des bogues est faite par l'équipe produit Centreon.
+> La sévérité des vulnérabilités suit le score CVSS v3 et son [plan de remédiation](../security/security.md#notation-des-vulnérabilités). La criticité des bugs (Minor, Major, Blocker) est évaluée par l'équipe Produit Centreon.
 
 La première phase du cycle de vie commence le jour de la sortie de la version.
 
 La deuxième phase d'une version commence lorsque la prochaine version majeure est disponible. Par exemple, la publication de Centreon 25.10 lance la deuxième phase de Centreon 24.10.
 
-La troisième phase d'une version commence lorsque la deuxième version majeure suivante est disponible. Par exemple, la sortie de Centreon 26.10 lance la troisième phase de Centreon 24.10 et la deuxième phase de Centreon 25.10.
+La troisième phase d'une version commence lorsque la deuxième version majeure suivante est disponible. Par exemple, la sortie de Centreon 26.10 lance la troisième phase de Centreon 24.10 et de Centreon 25.10.
 
 ### Schéma
 
@@ -69,14 +70,13 @@ version.
 
 Jusqu'à la version 21.04 incluse, les versions étaient supportées pendant 18 mois. Le cycle de vie d'une version est divisé en 3 phases :
 
-1.  Première phase : bogues de toute criticité (minor, major, critical,
+1.  Première phase : bugs de toute criticité (minor, major, critical,
     blocking) et correction de sécurité seront traités par priorité
-2.  Seconde phase : bogues et correction de sécurité de criticité major,
+2.  Seconde phase : bugs et correction de sécurité de criticité major,
     critical et blocking seront traités par priorité.
 3. Troisième phase : bogues et correction de sécurité de criticité blocking seront traités par priorité.
 
 > La priorisation des bogues est faite par l'équipe produit
-> Centreon.
 
 La première phase du cycle de vie commence le jour de la sortie de la version.
 
@@ -92,13 +92,12 @@ troisième phase de Centreon 20.04 et la deuxième phase de Centreon 20.10.
 
 À partir de la version 21.10, les versions sont supportées pendant 2 ans. Le cycle de vie d'une version est divisé en 2 phases de douze mois chacune.
 
-1.  Première phase : bogues de toute criticité (minor, major, critical,
+1.  Première phase : bugs de toute criticité (minor, major, critical,
     blocking) et correction de sécurité seront traités par priorité
-2.  Seconde phase : bogues et correction de sécurité de criticité major,
+2.  Seconde phase : bugs et correction de sécurité de criticité major,
     critical et blocking seront traités par priorité.
 
-> La priorisation des bogues est faite par l'équipe produit
-> Centreon.
+> La priorisation des bogues est faite par l'équipe produit Centreon.
 
 ### Schéma
 
@@ -117,7 +116,7 @@ Le schéma suivant présente le cycle de vie des produits Centreon jusqu'à la v
 | Produit        | Sortie       | Date de fin de support    | État                |
 |----------------|--------------|---------------------------|---------------------|
 | Centreon 24.10 | 10/2024      | 10/2027                   | Supportée           |
-| Centreon 24.04 | 04/2024      | 04/2026                   | Supportée           |
+| Centreon 24.04 | 04/2024      | 04/2026                   | Plus supportée      |
 | Centreon 23.10 | 10/2023      | 10/2025                   | Plus supportée      |
 | Centreon 23.04 | 04/2023      | 04/2025                   | Plus supportée      |
 | Centreon 22.10 | 10/2022      | 10/2024                   | Plus supportée      |

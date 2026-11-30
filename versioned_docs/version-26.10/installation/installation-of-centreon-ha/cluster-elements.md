@@ -1,6 +1,7 @@
 ---
 id: cluster-elements
 title: Elements of a Centreon HA cluster
+description: "Learn what makes up a Centreon HA cluster: central and database nodes, quorum device, processes managed by the cluster, and active and passive node roles."
 ---
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
@@ -30,9 +31,9 @@ Centreon HA consists of a set of clustering tools on top of twin Centreon centra
 
 * Pollers, which do the actual monitoring.
 
-* A "central [VIP](https://docs.centreon.com/docs/resources/glossary/#vip)" to which the pollers send the collected data, so that the VIP can forward the data to the current active central node.
+* A "central Virtual IP" to which the pollers send the collected data, so that the VIP can forward the data to the current active central node.
 
-* A "database VIP" to which the active central node sends the data, so that the VIP can forward the data to the current active database node.
+* A "database Virtual IP" to which the active central node sends the data, so that the VIP can forward the data to the current active database node.
 
 ## What processes are managed by Centreon HA?
 
@@ -79,6 +80,8 @@ All these resources are described in the table below.
 | `ms_mysql-master`       | location             | Defines which database is the active node            |
 | `vip_mysql`             | primitive service    | VIP address for the database cluster                 |
 
-## Active/passive nodes or master/slave nodes?
+## Active/passive nodes, master/slave, promoted/demoted
 
-In this chapter, we will refer to active/passive nodes. You may notice that the output of some commands use the terms master and slave: these are Pacemaker and Corosync terms. Master means the active node and slave the passive node.
+In this chapter, we will refer to active/passive nodes. You may notice that for old versions of Pacemaker/Corosync, the output of some commands use the terms master and slave: these are Pacemaker and Corosync terms. Master means the active node and slave the passive node. More recent versions of Pacemaker/Corosync use the terms "Promoted/demoted".
+
+> Note that some commands, options or outputs may differ with your version of Pacemaker/Corosync. Refer to the official documentation of your version.

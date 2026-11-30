@@ -1,6 +1,7 @@
 ---
 id: loginpwd
 title: Configurer une authentification locale
+description: "Autorisez les utilisateurs à accéder à l'interface Centreon avec l'authentification locale et définissez la politique de sécurité des mots de passe."
 ---
 
 ## Autoriser les utilisateurs à accéder à Centreon

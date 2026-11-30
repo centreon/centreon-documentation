@@ -1,6 +1,7 @@
 ---
 id: ticketing
 title: Configuring Open Tickets
+description: "Configure Centreon Open Tickets: add a provider, set up hosts, services, and widgets, open or close tickets, and define lists, rules, and commands."
 ---
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
@@ -65,7 +66,8 @@ To use **Open Ticket**, you must add it into a dashboard.
 2. Fill in the properties.
 
 3. Set the parameters for your tickets in the **Ticket management** section.
-   - Define if you want to display **Resources with no tickets** or **Resources linked to a ticket**.
+   - In **Rule (ticket provider)**, you can define if you want to display **Resources with no tickets** or **Resources linked to a ticket**.
+   - In **Display ticket creation buttons**, you can **Enable ticket creation for hosts** and **Enable ticket creation for services**.
 
 4. Save your changes.
 

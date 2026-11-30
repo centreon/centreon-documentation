@@ -1,6 +1,7 @@
 ---
 id: gorgone
 title: Gorgone
+description: "Configure the parameters Centreon uses to communicate with Gorgone, including connection settings and the characters removed from forwarded commands."
 ---
 
 This lets you set the parameters needed by Centreon to interact with Gorgone.

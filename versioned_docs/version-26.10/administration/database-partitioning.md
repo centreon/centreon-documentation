@@ -1,6 +1,7 @@
 ---
 id: database-partitioning
 title: Database partitioning
+description: "Configure partitioning of the Centreon storage database tables in MariaDB, migrate unpartitioned tables, and monitor the partitioning operation."
 ---
 
 ## Overview
@@ -64,9 +65,7 @@ systemctl restart mariadb
 
 ## Configuration
 
-The data retention time is programmed in the **Administration > Parameters > Options** menu:
-
-![image](../assets/administration/partitioning-configuration.png)
+The data retention time is programmed in the **Administration > Parameters > Options** menu.
 
 The setting is as follows:
 

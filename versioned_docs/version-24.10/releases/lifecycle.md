@@ -1,6 +1,7 @@
 ---
 id: lifecycle
 title: Product lifecycle policy
+description: "Learn how Centreon versions are numbered, how often they are released and how long each version receives maintenance and security updates."
 ---
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
@@ -35,19 +36,17 @@ Minor versions, with bug fixes and minor improvements will be released on a mont
 
 The lifecycle of a version is divided into three phases:
 
-1.  First phase: Bugs of all severity levels (minor, major, critical, blocker)
-    and security issues are fixed according to their priority. Functional enhancements are added.
-2.  Second phase: Major, critical bugs and blockers, or security issues are
-    fixed according to their priority.
-3.  Third phase: Blockers or security issues are fixed according to their priority.
+1.  **First phase**: Bugs of all severity levels (Minor, Major, Blocker) and vulnerabilities of all CVSS severities (Critical, High, Medium, Low) are fixed according to their priority. Functional enhancements are added.
+2.  **Second phase**: Major and Blocker bugs, and vulnerabilities of all CVSS severities (Critical, High, Medium, Low), are fixed according to their priority.
+3.  **Third phase**: Blocker bugs, and Critical and High vulnerabilities, are fixed according to their priority. Medium and Low vulnerabilities are not fixed on that version. A vulnerability whose remediation deadline falls after the version's end of support is not fixed on that version: upgrade to a supported version to get the fix.
 
-> The prioritization is determined by Centreon’s Product team.
+> Vulnerability severity follows the CVSS v3 score and its [remediation plan](../security/security.md#vulnerability-scoring). Bug severity (Minor, Major, Blocker) is assessed by Centreon's product team.
 
 The first phase of the lifecycle begins on the day of a version release.
 
 The second phase of a version begins when the next major version is available. For example, the release of Centreon 25.10 triggers the second phase of Centreon 24.10.
 
-The third phase of a version begins when the second next major version is available. For example, the release of Centreon 26.10 triggers the third phase of Centreon 24.10 and the second phase of Centreon 25.10.
+The third phase of a version begins when the second next major version is available. For example, the release of Centreon 26.10 triggers the third phase of Centreon 24.10 and of Centreon 25.10.
 
 ### Version lifecycle diagram
 
@@ -121,7 +120,7 @@ This diagram outlines the Centreon version lifecycle policy until version 24.04:
 | Product        | Release      | End of support| State               |
 |----------------|--------------|---------------|---------------------|
 | Centreon 24.10 | 10/2024      | 10/2027       | Supported           |
-| Centreon 24.04 | 04/2024      | 04/2026       | Supported           |
+| Centreon 24.04 | 04/2024      | 04/2026       | No longer supported |
 | Centreon 23.10 | 10/2023      | 10/2025       | No longer supported |
 | Centreon 23.04 | 04/2023      | 04/2025       | No longer supported |
 | Centreon 22.10 | 10/2022      | 10/2024       | No longer supported |

@@ -1,6 +1,7 @@
 ---
 id: categories
 title: Catégories et criticités
+description: "Classez hôtes et services par catégories pour filtrer les vues et définir des droits via les ACL, et créez des criticités pour les prioriser dans Centreon."
 ---
 
 Les catégories vous permettent :

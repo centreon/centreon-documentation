@@ -1,6 +1,7 @@
 ---
 id: monitoring-with-snmp-traps
 title: Monitoring SNMP Traps
+description: "Créez des services passifs pour superviser des traps SNMP dans Centreon, personnalisez la sortie, routez les traps ou ignorez-les en maintenance."
 ---
 
 ## Configuration de la supervision

@@ -1,6 +1,7 @@
 ---
 id: telegraf
 title: Telegraf
+description: "Installez, configurez et déployez l'agent Telegraf avec le processeur OpenTelemetry de Centreon pour superviser vos hôtes Linux et Windows."
 ---
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';

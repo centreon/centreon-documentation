@@ -1,6 +1,7 @@
 ---
 id: acknowledge
 title: Acknowledging an alert
+description: "How to acknowledge an alert on a host or service to stop notifications until it recovers, its effect on Business Activities, and how to disacknowledge it"
 ---
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
@@ -29,6 +30,14 @@ of disk.
 > corrected; this can only take effect when the check returns to its
 > nominal state.
 
+### Specific behavior for Business Activities
+
+> If you are using the **Business Activity Monitoring** module, acknowledgments apply only to the specific object (BA or KPI).
+
+Acknowledgements apply to Business Activities (BAs) as follows:
+- Acknowledging a BA does not acknowledge its underlying KPIs (whether these KPIs are BAs, services, or metaservices).
+- Acknowledging a KPI does not acknowledge the BA that depends on it.
+
 ### Practice
 
 To acknowledge an alert:
@@ -36,6 +45,7 @@ To acknowledge an alert:
 1. Go to **Monitoring > Resources Status**.
 2. Use one of the following methods:
     - Select the object(s) that you want to acknowledge, then click the **Acknowledge** button above the list of resources.
+    - Click on the resource to open its details panel and click the **Acknowledge** button below the tabs.
     - Hover over the resource you want to acknowledge, then click the **Acknowledge** icon that appears on the left.
 
         ![image](../assets/alerts/resources-status/ack-hover.gif)

@@ -1,6 +1,7 @@
 ---
 id: report-development
 title: Créer des rapports personnalisés
+description: "Développez des modèles de rapports Centreon MBI avec BIRT : concepts clés, espace de travail, projet, connexion aux bases de données et développement."
 ---
 
 Compatibilité : BIRT 4.20.0+

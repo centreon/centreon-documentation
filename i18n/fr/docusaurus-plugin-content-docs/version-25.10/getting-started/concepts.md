@@ -1,6 +1,7 @@
 ---
 id: concepts
 title: Bases de la supervision
+description: "Bases de la supervision avec Centreon : hôtes, services et métriques, collecte des données par les plugins et Centreon Engine, consultation des ressources."
 ---
 
 ## Que supervise Centreon?

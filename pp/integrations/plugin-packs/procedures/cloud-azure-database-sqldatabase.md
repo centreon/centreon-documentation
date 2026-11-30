@@ -1,9 +1,16 @@
 ---
 id: cloud-azure-database-sqldatabase
 title: Azure SQL Database
+description: "Monitor Azure SQL Database via the Azure Monitor API or Azure CLI: CPU, memory, storage, sessions, connections, deadlocks, and workers."
 ---
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
+
+## Connector dependencies
+
+The following monitoring connectors will be installed when you install the **Azure SQL Database** connector through the
+**Configuration > Connectors > Monitoring Connectors** menu:
+* [Base Pack](./base-generic.md)
 
 ## Pack assets
 
@@ -244,9 +251,9 @@ yum install centreon-plugin-Cloud-Azure-Database-SqlDatabase-Api
 | AZURECLIENTID      | Set Azure client ID                                                                                                        |                   | X           |
 | AZURECLIENTSECRET  | Set Azure client secret                                                                                                    |                   | X           |
 | AZURECUSTOMMODE    | When a plugin offers several ways (CLI, library, etc.) to get information the desired one must be defined with this option | api               |             |
-| AZURERESOURCE      | Set resource name or ID (required). It is the database name                                                                |                   |             |
+| AZURERESOURCE      | Set resource name or ID (required). It is the database name                                                                |                   | X           |
 | AZURERESOURCEGROUP | Set resource group (required if resource's name is used)                                                                   |                   |             |
-| AZURESQLSERVERNAME | Set resource name or ID. It is the database name.                                                                      |                   | X           |
+| AZURESQLSERVERNAME | Set server name (required if resource's name is used)                                                                      |                   |             |
 | AZURESUBSCRIPTION  | Set Azure subscription (required if logged to several subscriptions)                                                       |                   | X           |
 | AZURETENANT        | Set Azure tenant ID                                                                                                        |                   | X           |
 | PROXYURL           | Proxy URL if any                                                                                                           |                   |             |
@@ -261,9 +268,9 @@ yum install centreon-plugin-Cloud-Azure-Database-SqlDatabase-Api
 | Macro              | Description                                                                                                                | Default value     | Mandatory   |
 |:-------------------|:---------------------------------------------------------------------------------------------------------------------------|:------------------|:-----------:|
 | AZURECUSTOMMODE    | When a plugin offers several ways (CLI, library, etc.) to get information the desired one must be defined with this option | api               |             |
-| AZURERESOURCE      | Set resource name or id. It is the database name.                                                                |                   |             |
+| AZURERESOURCE      | Set resource name or ID. It is the database name.                                                                |                   | X           |
 | AZURERESOURCEGROUP | Set resource group (required if resource's name is used)                                                                   |                   |             |
-| AZURESQLSERVERNAME | Set server name (required if resource's name is used)                                                                      |                   | X           |
+| AZURESQLSERVERNAME | Set server name (required if resource's name is used)                                                                      |                   |             |
 | AZURESUBSCRIPTION  | Set Azure subscription (required if logged to several subscriptions)                                                       |                   | X           |
 | PROXYURL           | Proxy URL if any                                                                                                           |                   |             |
 | EXTRAOPTIONS       | Any extra option you may want to add to every command (a --verbose flag for example). All options are listed [here](#available-options).                       |                   |             |
@@ -274,7 +281,9 @@ yum install centreon-plugin-Cloud-Azure-Database-SqlDatabase-Api
 > Two methods can be used to define the authentication:
 >
 > * Full ID of the Resource (`/subscriptions/<subscription_id>/resourceGroups/<resourcegroup_id>/providers/XXXXX/XXXXX/<resource_name>`) in the **AZURERESOURCE** macro.
-> * Resource name in the **AZURERESOURCE** macro, and resource group name in the **AZURERESOURCEGROUP** macro.
+> * Resource name in the **AZURERESOURCE** macro, resource group name in the
+>   **AZURERESOURCEGROUP** macro, and server name in the **AZURESQLSERVERNAME**
+>   macro.
 
 5. [Deploy the configuration](/docs/monitoring/monitoring-servers/deploying-a-configuration). The host appears in the list of hosts, and on the **Resources Status** page. The command that is sent by the connector is displayed in the details panel of the host: it shows the values of the macros.
 
@@ -367,11 +376,16 @@ yum install centreon-plugin-Cloud-Azure-Database-SqlDatabase-Api
 
 | Macro                | Description                                                                                        | Default value     | Mandatory   |
 |:---------------------|:---------------------------------------------------------------------------------------------------|:------------------|:-----------:|
+| FILTER_METRIC        | Define metrics to exclude from queries.                                                             |               |           |
 | WARNINGUSAGEBYTES    | Warning threshold for usage-bytes                                                                   |                   |             |
 | CRITICALUSAGEBYTES   | Critical threshold for usage-bytes                                                                  |                   |             |
 | WARNINGUSAGEPERCENT  | Warning threshold for usage-percent                                                                 |                   |             |
 | CRITICALUSAGEPERCENT | Critical threshold for usage-percent                                                                |                   |             |
 | EXTRAOPTIONS         | Any extra option you may want to add to the command (a --verbose flag for example). All options are listed [here](#available-options). |                   |             |
+
+> By default, the storage mode of this monitoring connector queries the storage and storage_percent metrics.
+> Note that the storage_percent metric (Data space used percent) is not available for data warehouses and hyperscale databases. Using this metric on these environments will cause the plugin to report a "Bad Request" error.
+> For these environments, add storage_percent to the `FILTER_METRIC` macro to exclude it from the query and use this mode successfully.
 
 </TabItem>
 <TabItem value="Workers" label="Workers">
@@ -492,7 +506,7 @@ All generic options are listed here:
 | --explode-perfdata-max                     | Create a new metric for each metric that comes with a maximum limit. The new metric will be named identically with a '\_max' suffix). Example: it will split 'used\_prct'=26.93%;0:80;0:90;0;100 into 'used\_prct'=26.93%;0:80;0:90;0;100 'used\_prct\_max'=100%;;;;                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
 | --change-perfdata --extend-perfdata        | Change or extend perfdata. Syntax: --extend-perfdata=searchlabel,newlabel,target\[,\[newuom\],\[min\],\[m ax\]\]  Common examples:      Convert storage free perfdata into used:     --change-perfdata='free,used,invert()'      Convert storage free perfdata into used:     --change-perfdata='used,free,invert()'      Scale traffic values automatically:     --change-perfdata='traffic,,scale(auto)'      Scale traffic values in Mbps:     --change-perfdata='traffic\_in,,scale(Mbps),mbps'      Change traffic values in percent:     --change-perfdata='traffic\_in,,percent()'                                                                                                                                                                                                                                                                                                                                                                |
 | --extend-perfdata-group                    | Add new aggregated metrics (min, max, average or sum) for groups of metrics defined by a regex match on the metrics' names. Syntax: --extend-perfdata-group=regex,namesofnewmetrics,calculation\[,\[ne wuom\],\[min\],\[max\]\] regex: regular expression namesofnewmetrics: how the new metrics' names are composed (can use $1, $2... for groups defined by () in regex). calculation: how the values of the new metrics should be calculated newuom (optional): unit of measure for the new metrics min (optional): lowest value the metrics can reach max (optional): highest value the metrics can reach  Common examples:      Sum wrong packets from all interfaces (with interface need     --units-errors=absolute):     --extend-perfdata-group=',packets\_wrong,sum(packets\_(discard     \|error)\_(in\|out))'      Sum traffic by interface:     --extend-perfdata-group='traffic\_in\_(.*),traffic\_$1,sum(traf     fic\_(in\|out)\_$1)'   |
-| --change-short-output --change-long-output | Modify the short/long output that is returned by the plugin. Syntax: --change-short-output=pattern~replacement~modifier Most commonly used modifiers are i (case insensitive) and g (replace all occurrences). Example: adding --change-short-output='OK~Up~gi' will replace all occurrences of 'OK', 'ok', 'Ok' or 'oK' with 'Up'                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
+| --change-short-output --change-long-output | Modify the short/long output that is returned by the plugin. Syntax: --change-short-output=pattern~replacement~modifier Most commonly used modifiers are i (case insensitive) and g (replace all occurrences). Example: adding --change-short-output='OK\~Up\~gi' will replace all occurrences of 'OK', 'ok', 'Ok' or 'oK' with 'Up'                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
 | --change-exit                              | Replace an exit code with one of your choice. Example: adding --change-exit=unknown=critical will result in a CRITICAL state instead of an UNKNOWN state.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
 | --range-perfdata                           | Rewrite the ranges displayed in the perfdata. Accepted values: 0: nothing is changed. 1: if the lower value of the range is equal to 0, it is removed. 2: remove the thresholds from the perfdata.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
 | --filter-uom                               | Mask the units when they don't match the given regular expression.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
@@ -626,6 +640,7 @@ All available options for each service template are listed below:
 |:------------------|:----------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | --resource        | Set resource name or ID (required).                                                                                                                                   |
 | --resource-group  | Set resource group (required if resource's name is used).                                                                                                             |
+| --server          | Set server name (required if resource's name is used).                                                                                                                |
 | --warning-status  | Define the conditions to match for the status to be WARNING (default: '').  You can use the following variables: %\{status\}, %\{summary\}                                |
 | --critical-status | Define the conditions to match for the status to be CRITICAL (default: '%\{status\} =~ /^Unavailable$/').  You can use the following variables: %\{status\}, %\{summary\}   |
 | --unknown-status  | Define the conditions to match for the status to be UNKNOWN (default: '%\{status\} =~ /^Unknown$/').  You can use the following variables: %\{status\}, %\{summary\}        |
@@ -657,6 +672,7 @@ All available options for each service template are listed below:
 
 | Option           | Description                                                            |
 |:-----------------|:-----------------------------------------------------------------------|
+| --filter-metric          | Define metrics to exclude from queries.  By default, the storage mode of this monitoring connector queries the `storage` and `storage\_percent` metrics, no metrics are excluded.  Note that the `storage\_percent` metric (Data space used percent) is not available for `data warehouses` and `hyperscale` databases. Using this metric on these environments will cause the plugin to report a "Bad Request" error.  For these environments, you must use `--filter-metric=storage\_percent` to use this mode successfully. |
 | --resource       | Set resource name or ID (required). It is the database name.           |
 | --resource-group | Set resource group (required if resource's name is used).              |
 | --server         | Set server name (required if resource's name is used).                 |
@@ -687,3 +703,15 @@ All available options for a given mode can be displayed by adding the
 	--custommode='azcli' \
 	--help
 ```
+
+## Changelog
+
+- [26.10](../releases/release-notes.md#2026-10) - Bug fix: Fixed an issue with **health** mode by adding the `--server` option. This was causing an invalid Azure Resource ID and resulted in a host being permanently DOWN / ResourceNotFound.
+- [26.07](../releases/release-notes.md#2026-07) - Enhancement: Changed host status checks output.
+- [26.06](../releases/release-notes.md#2026-06) - Enhancement: Updated help section on **storage** mode.
+- [25.08](../releases/release-notes.md#2025-08) - Bug fix: Fixed host discovery issue.
+- [24.09](../releases/release-notes.md#2024-09) - Bug fix: Added the missing `--server` option in some checks.
+- [24.04](../releases/release-notes.md#2024-04) - Bug fix: Fixed the Cloud-Azure-Database-SqlDatabase-Api-Cpu command.
+- [23.07](../releases/release-notes.md#2023-07) - Enhancement: Added CPU and Memory monitoring.
+- [23.02](../releases/release-notes.md#2023-02) - Enhancement: Added EXTRAOPTIONS on health template.
+- [22.01](../releases/release-notes.md#2022-01) - Breaking change: Rewrite and extend.

@@ -1,6 +1,7 @@
 ---
 id: notif-advanced
 title: To go further
+description: "Customize the commands Centreon uses to send notifications to contacts, and forward monitoring events to third-party tools with stream connectors."
 ---
 
 ## Commands

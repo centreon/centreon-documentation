@@ -8,10 +8,6 @@ module.exports = {
         id: 'getting-started/welcome'
       },
        items: [
-                {
-          type: 'doc',
-          id: 'getting-started/beta'
-        },
         {
           type: 'doc',
           id: 'getting-started/observability'
@@ -36,21 +32,37 @@ module.exports = {
           items: [
         {
           type: 'doc',
-          id: 'ciam'
+          id: 'centreon-hub'
+        },
+        {
+          type: 'doc',
+          id: 'user-rights'
         }
        ]
     },
     {
           "collapsed": true,
           "type": "category",
-          "label": "Sending logs to CLM",
+          "label": "Sending logs to Centreon Log Management",
           "link": {
             "type": "generated-index",
           },
           items: [
         {
           type: 'doc',
+          id: 'collector/opentelemetry-collector'
+        },
+        {
+          type: 'doc',
+          id: 'collector/collector-generator'
+        },
+        {
+          type: 'doc',
           id: 'collector/collector'
+        },
+        {
+          type: 'doc',
+          id: 'collector/collector-troubleshooting'
         }
        ]
     },
@@ -59,12 +71,13 @@ module.exports = {
           "type": "category",
           "label": "Exploring and analyzing logs",
           "link": {
-            "type": "generated-index",
+            "type": "doc",
+            "id": "explore-analyze"
           },
           items: [
         {
           type: 'doc',
-          id: 'explore-analyze'
+          id: 'log-explorer'
         },
         {
           type: 'doc',
@@ -79,7 +92,7 @@ module.exports = {
         {
           "collapsed": true,
           "type": "category",
-          "label": "Managing alerts",
+          "label": "Managing alerts and notifications",
           "link": {
             "type": "generated-index",
           },
@@ -87,6 +100,24 @@ module.exports = {
         {
           type: 'doc',
           id: 'alert-events'
+        },
+        {
+          type: 'doc',
+          id: 'notifications'
+        }
+       ]
+    },
+        {
+          "collapsed": true,
+          "type": "category",
+          "label": "Integrations",
+          "link": {
+            "type": "generated-index",
+          },
+          items: [
+        {
+          type: 'doc',
+          id: 'integrations/mcp-server'
         }
        ]
     },

@@ -1,6 +1,7 @@
 ---
 id: deploying-a-configuration
 title: Déployer une configuration
+description: "Exportez et déployez vos modifications de configuration Centreon vers le serveur central, les serveurs distants et les collecteurs, ou en export rapide."
 ---
 
 Lorsque vous créez, supprimez ou modifiez des objets via le menu

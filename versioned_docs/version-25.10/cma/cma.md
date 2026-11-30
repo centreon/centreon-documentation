@@ -1,6 +1,7 @@
 ---
 id: cma
 title: Introduction to CMA
+description: "Introduction to Centreon Monitoring Agent (CMA): when to use an agent, supported OSs and applications, check periods, and how the host and poller interact."
 ---
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
@@ -34,8 +35,9 @@ The CMA can be installed on and monitor the following OSs:
 
 * RHEL/Oracle Linux/Alma Linux 8
 * RHEL/Oracle Linux/Alma Linux 9
-* Debian 11
+* RHEL/Oracle Linux/Alma Linux 10
 * Debian 12
+* Debian 13
 * Ubuntu 22.04/24.04 LTS
 
 </TabItem>
@@ -54,17 +56,28 @@ The CMA can be installed on and monitor the following OSs:
 ## Applications you can monitor with CMA
 
 * Included with the Centreon connectors:
-   * [**Veeam**](/pp/integrations/plugin-packs/procedures/applications-veeam-centreon-monitoring-agent)
-   * [**Microsoft Active Directory**](/pp/integrations/plugin-packs/procedures/infrastructure-active-directory-centreon-monitoring-agent)
+
+   * [**Hitachi E Series**](/pp/integrations/plugin-packs/procedures/hardware-storage-hitachi-eseries-cma)
    * [**Hyper-V 2012**](/pp/integrations/plugin-packs/procedures/virtualization-hyperv-2012-cma)
-   * [**Microsoft Exchange**](/pp/integrations/plugin-packs/procedures/applications-exchange-cma)
-   * [**Microsoft Cluster Server**](/pp/integrations/plugin-packs/procedures/applications-mscs-cma)
-   * [**Microsoft WSUS**](/pp/integrations/plugin-packs/procedures/applications-wsus-cma)
    * [**Linux**](/pp/integrations/plugin-packs/procedures/operatingsystems-linux-centreon-monitoring-agent)
-   * [**Windows**](/pp/integrations/plugin-packs/procedures/operatingsystems-windows-centreon-monitoring-agent).
+   * [**Linux Libvirt**](/pp/integrations/plugin-packs/procedures/virtualization-linux-libvirt-cma)
+   * [**Microsoft Active Directory**](/pp/integrations/plugin-packs/procedures/infrastructure-active-directory-centreon-monitoring-agent)
+   * [**Microsoft Cluster Server**](/pp/integrations/plugin-packs/procedures/applications-mscs-cma)
+   * [**Microsoft Exchange**](/pp/integrations/plugin-packs/procedures/applications-exchange-cma)
    * [**Microsoft SCCM**](/pp/integrations/plugin-packs/procedures/applications-sccm-cma)
+   * [**Microsoft WSUS**](/pp/integrations/plugin-packs/procedures/applications-wsus-cma)
+   * [**Veeam**](/pp/integrations/plugin-packs/procedures/applications-veeam-centreon-monitoring-agent)
+   * [**Windows**](/pp/integrations/plugin-packs/procedures/operatingsystems-windows-centreon-monitoring-agent).
 
 * You can also [develop your own plugins](cma-custom.md).
+
+## Check period
+
+Hosts monitored by CMA can optionally be assigned a [check period](../monitoring/basic-objects/timeperiods.md). When configured, this period is propagated by Centreon Engine to the agent, which uses it to decide whether a scheduled check should run at any given moment.
+
+> **Timezone alignment constraint**: the timezone of the monitored host machine must be identical to that of the poller (Centreon Engine). A timezone mismatch will cause incorrect behavior in both check scheduling and freshness calculation, without any error message on the engine side.
+
+For full details and the behavior matrix, see [Check period and CMA](../monitoring/basic-objects/timeperiods.md#check-period-and-cma).
 
 ## How do the host and the poller interact?
 
@@ -83,8 +96,8 @@ The two connection directions can be combined within the same poller, depending 
 
 The connection between the poller and the agent must be secure in production. You must use:
 
-- [a TLS connection with certificates](cma-certificates.md)
-- [an authentication token](cma-setup.md#create-an-authentication-token).
+- [a TLS connection with certificates](cma-certificates.md). Certificates will be generated automatically if you use the [automatic installation procedure](cma-setup.md).
+- [an authentication token](cma-setup-manual.md#create-an-authentication-token).
 
 ### Operating diagram
 

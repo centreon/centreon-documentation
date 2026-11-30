@@ -1,6 +1,7 @@
 ---
 id: pluginpacks
 title: Utiliser des connecteurs de supervision
+description: "Installez, utilisez, mettez à jour et désinstallez les connecteurs de supervision Centreon et leurs sondes pour superviser votre infrastructure."
 ---
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
@@ -35,13 +36,6 @@ recommandé de rester à jour sur ce composant.
 Pour mettre à jour le module, lancez la commande :
 
 <Tabs groupId="sync">
-<TabItem value="Alma / RHEL / Oracle Linux 8" label="Alma / RHEL / Oracle Linux 8">
-
-```shell
-dnf update centreon-pp-manager
-```
-
-</TabItem>
 <TabItem value="Alma / RHEL / Oracle Linux 9" label="Alma / RHEL / Oracle Linux 9">
 
 ```shell
@@ -49,7 +43,14 @@ dnf update centreon-pp-manager
 ```
 
 </TabItem>
-<TabItem value="Debian 12" label="Debian 12">
+<TabItem value="Alma / RHEL / Oracle Linux 10" label="Alma / RHEL / Oracle Linux 10">
+
+```shell
+dnf update centreon-pp-manager
+```
+
+</TabItem>
+<TabItem value="Debian 13" label="Debian 13">
 
 ```shell
 apt install --only-upgrade centreon-pp-manager
@@ -93,13 +94,6 @@ Un connecteur de supervision s'installe en 4 étapes :
 depuis votre serveur central :
 
 <Tabs groupId="sync">
-<TabItem value="Alma / RHEL / Oracle Linux 8" label="Alma / RHEL / Oracle Linux 8">
-
-```shell
-dnf install centreon-pack-*
-```
-
-</TabItem>
 <TabItem value="Alma / RHEL / Oracle Linux 9" label="Alma / RHEL / Oracle Linux 9">
 
 ```shell
@@ -107,7 +101,14 @@ dnf install centreon-pack-*
 ```
 
 </TabItem>
-<TabItem value="Debian 12" label="Debian 12">
+<TabItem value="Alma / RHEL / Oracle Linux 10" label="Alma / RHEL / Oracle Linux 10">
+
+```shell
+dnf install centreon-pack-*
+```
+
+</TabItem>
+<TabItem value="Debian 13" label="Debian 13">
 
 ```shell
 apt install centreon-pack-*
@@ -134,10 +135,6 @@ de l’installer.
 ![image](../assets/configuration/pluginpacks/install_pp_2.png)
 
 Une fois le pack installé, il apparaîtra avec un contour vert et une coche indiquant qu’il est installé.
-
-| **Avant installation**                                           | **Après installation**                                          |
-|------------------------------------------------------------------|-----------------------------------------------------------------|
-| ![image](../assets/configuration/pluginpacks/before_install.png) | ![image](../assets/configuration/pluginpacks/after_install.png) |
 
 #### Gestion des dépendances
 
@@ -171,13 +168,6 @@ La procédure de supervision comprend une section **Installation** qui vous indi
 La commande d'installation suit le modèle suivant :
 
 <Tabs groupId="sync">
-<TabItem value="Alma / RHEL / Oracle Linux 8" label="Alma / RHEL / Oracle Linux 8">
-
-```shell
-dnf install centreon-plugin-$PLUGIN-PACK$
-```
-
-</TabItem>
 <TabItem value="Alma / RHEL / Oracle Linux 9" label="Alma / RHEL / Oracle Linux 9">
 
 ```shell
@@ -185,7 +175,14 @@ dnf install centreon-plugin-$PLUGIN-PACK$
 ```
 
 </TabItem>
-<TabItem value="Debian 12" label="Debian 12">
+<TabItem value="Alma / RHEL / Oracle Linux 10" label="Alma / RHEL / Oracle Linux 10">
+
+```shell
+dnf install centreon-plugin-$PLUGIN-PACK$
+```
+
+</TabItem>
+<TabItem value="Debian 13" label="Debian 13">
 
 ```shell
 apt install centreon-plugin-$PLUGIN-PACK$
@@ -197,13 +194,6 @@ apt install centreon-plugin-$PLUGIN-PACK$
 dans laquelle ``$PLUGIN-PACK$`` correspond au nom du pack. Exemple :
 
 <Tabs groupId="sync">
-<TabItem value="Alma / RHEL / Oracle Linux 8" label="Alma / RHEL / Oracle Linux 8">
-
-```shell
-dnf install centreon-plugin-Cloud-Aws-Ec2-Api
-```
-
-</TabItem>
 <TabItem value="Alma / RHEL / Oracle Linux 9" label="Alma / RHEL / Oracle Linux 9">
 
 ```shell
@@ -211,7 +201,14 @@ dnf install centreon-plugin-Cloud-Aws-Ec2-Api
 ```
 
 </TabItem>
-<TabItem value="Debian 12" label="Debian 12">
+<TabItem value="Alma / RHEL / Oracle Linux 10" label="Alma / RHEL / Oracle Linux 10">
+
+```shell
+dnf install centreon-plugin-Cloud-Aws-Ec2-Api
+```
+
+</TabItem>
+<TabItem value="Debian 13" label="Debian 13">
 
 ```shell
 apt install centreon-plugin-cloud-aws-ec2-api
@@ -252,18 +249,12 @@ permettant de le mettre à jour. Cliquez sur la flèche pour lancer la mise à j
 
 Confirmez la mise à jour.
 
-![image](../assets/configuration/pluginpacks/update_confirm.png)
-
 Votre pack est maintenant à jour. Vous pouvez maintenant [mettre à jour les plugins](#mettre-à-jour-les-plugins).
-
-![image](../assets/configuration/pluginpacks/update_finish.png)
 
 **Pour mettre à jour tous les packs :**
 
 Vous pouvez également mettre à jour tous les packs en une seule fois : lorsque des mises à jour de packs sont disponibles, un bouton **Tout mettre à jour** apparaît.
 Attention, vous devrez quand même [mettre à jour les plugins](#mettre-à-jour-les-plugins). 
-
-![image](../assets/configuration/pluginpacks/update_all.png)
 
 ### Mettre à jour les plugins
 
@@ -274,13 +265,6 @@ Si **Installation automatique des plugins** est à **OFF**, utilisez la commande
 1. Exécutez la commande suivante sur **tous les collecteurs**:
 
 <Tabs groupId="sync">
-<TabItem value="Alma / RHEL / Oracle Linux 8" label="Alma / RHEL / Oracle Linux 8">
-
-```shell
-dnf update centreon-plugin\*
-```
-
-</TabItem>
 <TabItem value="Alma / RHEL / Oracle Linux 9" label="Alma / RHEL / Oracle Linux 9">
 
 ```shell
@@ -288,7 +272,14 @@ dnf update centreon-plugin\*
 ```
 
 </TabItem>
-<TabItem value="Debian 12" label="Debian 12">
+<TabItem value="Alma / RHEL / Oracle Linux 10" label="Alma / RHEL / Oracle Linux 10">
+
+```shell
+dnf update centreon-plugin\*
+```
+
+</TabItem>
+<TabItem value="Debian 13" label="Debian 13">
 
 ```shell
 apt-get --only-upgrade install centreon-plugin\*
@@ -311,22 +302,14 @@ apt-get --only-upgrade install centreon-plugin\*
 ## Désinstaller un connecteur de supervision
 
 Comme pour l’installation, la désinstallation du pack peut se faire soit en survolant le pack souhaité puis en cliquant
-sur la croix rouge :
-
-![image](../assets/configuration/pluginpacks/uninstall.png)
+sur la croix rouge.
 
 Ou alors en cliquant sur le pack, s’ouvre un pop-up affichant le nom, la version et la description du pack, ainsi qu’une
-croix permettant la désinstallation :
-
-![image](../assets/configuration/pluginpacks/uninstall_2.png)
+croix permettant la désinstallation.
 
 Confirmez la désinstallation.
 
-![image](../assets/configuration/pluginpacks/uninstall_confirm.png)
-
 Votre connecteur de supervision est désinstallé.
-
-![image](../assets/configuration/pluginpacks/uninstall_3.png)
 
 #### Gestion des dépendances
 

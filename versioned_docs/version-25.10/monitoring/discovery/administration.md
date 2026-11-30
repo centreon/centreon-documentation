@@ -1,6 +1,7 @@
 ---
 id: administration
 title: Administration
+description: "Update or uninstall the Centreon Auto Discovery module and configure its Gorgone module for distributed architectures, scheduled jobs, and API access."
 ---
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
@@ -191,12 +192,14 @@ gorgone:
   tpapi:
     - name: centreonv2
       base_url: "http://127.0.0.1/centreon/api/latest/"
-      username: api
+      username: centreon-gorgone
       password: bpltc4aY
     - name: clapi
-      username: cli
+      username: centreon-gorgone
       password: PYNM5kcc
 ```
+
+> If you have [customized the Centreon URI](../../administration/secure-platform.md#custom-uri), replace **/centreon** with your custom path in the **base_url** value.
 
 Access to RestAPI, represented by *centreonv2*, requires credentials of a
 user with *Reach API Configuration* access. It is used for Host Discovery.

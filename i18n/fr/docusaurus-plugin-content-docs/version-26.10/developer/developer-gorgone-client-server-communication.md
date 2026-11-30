@@ -1,6 +1,7 @@
 ---
 id: developer-gorgone-client-server-communication
 title : Gérer la communication client/serveur
+description: "Configurez la communication chiffrée par clés entre clients et serveurs Centreon Gorgone : génération des clés, empreinte JWK et configuration."
 ---
 
 Centreon Gorgone est le composant logiciel qui permet la communication du serveur central vers les collecteurs et les serveurs distants. Gorgone déploie notamment la configuration des moteurs de supervision.
@@ -38,7 +39,7 @@ Copiez la clé publique du serveur dans un répertoire spécifique côté client
 Côté client, exécutez la commande suivante :
 
 ```shell
-$ perl /usr/local/bin/gorgone_key_thumbprint.pl --key-path='/var/spool/centreon/.gorgone/pubkey.pem'
+$ perl /usr/bin/gorgone_key_thumbprint.pl --key-path='/var/spool/centreon/.gorgone/pubkey.pem'
 2019-09-30 11:00:00 - INFO - File '/var/spool/centreon/.gorgone/pubkey.pem' JWK thumbprint: pnI6EWkiTbazjikJXRkLmjml5wvVECYtQduJUjS4QK4
 ```
 

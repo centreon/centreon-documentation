@@ -1,6 +1,7 @@
 ---
 id: cma
 title: Introduction à l'agent CMA
+description: "Présentation de l'agent de supervision Centreon (CMA), ses cas d'usage, les OS et applications supportés, et les modes de connexion"
 ---
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
@@ -34,8 +35,9 @@ L'agent peut être installé sur et superviser les OS suivants :
 
 * RHEL/Oracle Linux/Alma Linux 8
 * RHEL/Oracle Linux/Alma Linux 9
-* Debian 11
+* RHEL/Oracle Linux/Alma Linux 10
 * Debian 12
+* Debian 13
 * Ubuntu 22.04/24.04 LTS
 
 </TabItem>
@@ -55,17 +57,27 @@ L'agent peut être installé sur et superviser les OS suivants :
 
 * Inclus dans les connecteurs Centreon :
 
-   * [**Veeam**](/pp/integrations/plugin-packs/procedures/applications-veeam-centreon-monitoring-agent)
-   * [**Microsoft Active Directory**](/pp/integrations/plugin-packs/procedures/infrastructure-active-directory-centreon-monitoring-agent)
+   * [**Hitachi E Series**](/pp/integrations/plugin-packs/procedures/hardware-storage-hitachi-eseries-cma)
    * [**Hyper-V 2012**](/pp/integrations/plugin-packs/procedures/virtualization-hyperv-2012-cma)
-   * [**Microsoft Exchange**](/pp/integrations/plugin-packs/procedures/applications-exchange-cma)
-   * [**Microsoft Cluster Server**](/pp/integrations/plugin-packs/procedures/applications-mscs-cma)
-   * [**Microsoft WSUS**](/pp/integrations/plugin-packs/procedures/applications-wsus-cma)
    * [**Linux**](/pp/integrations/plugin-packs/procedures/operatingsystems-linux-centreon-monitoring-agent)
-   * [**Windows**](/pp/integrations/plugin-packs/procedures/operatingsystems-windows-centreon-monitoring-agent).
+   * [**Linux Libvirt**](/pp/integrations/plugin-packs/procedures/virtualization-linux-libvirt-cma)
+   * [**Microsoft Active Directory**](/pp/integrations/plugin-packs/procedures/infrastructure-active-directory-centreon-monitoring-agent)
+   * [**Microsoft Cluster Server**](/pp/integrations/plugin-packs/procedures/applications-mscs-cma)
+   * [**Microsoft Exchange**](/pp/integrations/plugin-packs/procedures/applications-exchange-cma)
    * [**Microsoft SCCM**](/pp/integrations/plugin-packs/procedures/applications-sccm-cma)
+   * [**Microsoft WSUS**](/pp/integrations/plugin-packs/procedures/applications-wsus-cma)
+   * [**Veeam**](/pp/integrations/plugin-packs/procedures/applications-veeam-centreon-monitoring-agent)
+   * [**Windows**](/pp/integrations/plugin-packs/procedures/operatingsystems-windows-centreon-monitoring-agent).
 
 * Vous pouvez également [développer vos propres plugins](cma-custom.md).
+
+## Période de contrôle
+
+Les hôtes supervisés par CMA peuvent optionnellement se voir attribuer une [période de contrôle](../monitoring/basic-objects/timeperiods.md). Lorsqu'elle est configurée, cette période est propagée par Centreon Engine à l'agent, qui l'utilise pour décider si un contrôle planifié doit être exécuté ou non à un instant donné.
+
+> **Contrainte d'alignement de fuseau horaire** : le fuseau horaire de la machine hôte supervisée doit être identique à celui du collecteur (Centreon Engine). Un désalignement entraînera un comportement incorrect dans l'ordonnancement des contrôles et dans le calcul de freshness, sans message d'erreur côté engine.
+
+Pour les détails complets et le tableau des comportements, consultez [Période de contrôle et CMA](../monitoring/basic-objects/timeperiods.md#période-de-contrôle-et-cma).
 
 ## Comment interagissent le collecteur et l'hôte?
 
@@ -86,8 +98,8 @@ Les deux sens de connexion peuvent être combinés au sein d'un même collecteur
 
 La connexion entre le collecteur et l'agent doit être sécurisée en production. Vous devez utiliser :
 
-- [une connexion TLS avec certificats](cma-certificates.md)
-- [un jeton d'authentification](cma-setup.md#jeton-dauthentification).
+- [une connexion TLS avec certificats](cma-certificates.md). Les certificats seront générés automatiquement si vous utilisez la [procédure d'installation automatique](cma-setup.md).
+- [un jeton d'authentification](cma-setup-manual.md#jeton-dauthentification).
 
 <!-- 2 options are possible:-->
 <!--* TLS: the certificate is signed by a certification authority and the Common Name (CN) is verified.

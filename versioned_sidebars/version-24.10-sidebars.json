@@ -4,6 +4,7 @@
       "collapsed": true,
       "type": "category",
       "label": "Getting started with Centreon OnPrem",
+      "className": "sidebar-icon sidebar-icon--start",
       "link": {
         "type": "doc",
         "id": "getting-started/welcome"
@@ -85,6 +86,7 @@
     {
       "type": "category",
       "label": "Installation",
+      "className": "sidebar-icon sidebar-icon--install",
       "link": {
         "type": "generated-index"
       },
@@ -214,6 +216,7 @@
     {
       "type": "category",
       "label": "Secure your platform",
+      "className": "sidebar-icon sidebar-icon--security",
       "link": {
         "type": "generated-index"
       },
@@ -231,6 +234,7 @@
     {
       "type": "category",
       "label": "Monitoring resources",
+      "className": "sidebar-icon sidebar-icon--monitor",
       "link": {
         "type": "generated-index"
       },
@@ -245,6 +249,10 @@
             {
               "type": "doc",
               "id": "monitoring/about"
+            },
+            {
+              "type": "doc",
+              "id": "monitoring/active-passive-checks"
             },
             {
               "type": "doc",
@@ -314,7 +322,7 @@
             },
             {
               "type": "doc",
-              "id": "monitoring/basic-objects/meta-services"
+              "id": "monitoring/basic-objects/metaservices"
             }
           ]
         },
@@ -448,6 +456,7 @@
     {
       "type": "category",
       "label": "Managing events and alerts",
+      "className": "sidebar-icon sidebar-icon--alert",
       "link": {
         "type": "generated-index"
       },
@@ -565,19 +574,54 @@
           ]
         },
         {
+              "type": "doc",
+              "id": "alerts-notifications/ticketing-install"
+            },
+         {
           "type": "category",
           "label": "Managing tickets",
           "link": {
-            "type": "generated-index"
+            "type": "doc",
+            "id": "alerts-notifications/ticketing-overview"
           },
           "items": [
             {
               "type": "doc",
-              "id": "alerts-notifications/ticketing-install"
+              "id": "alerts-notifications/ticketing"
+            },
+            {
+              "type": "category",
+              "label": "Customizing tickets",
+              "link": {
+                "type": "doc",
+                "id": "alerts-notifications/ticketing/ticketing-advanced-body"
+              },
+              "items": [
+                {
+                  "type": "doc",
+                  "id": "alerts-notifications/ticketing/ticketing-advanced-smarty-variables"
+                },
+                {
+                  "type": "doc",
+                  "id": "alerts-notifications/ticketing/ticketing-advanced-smarty-functions"
+                },
+                {
+                  "type": "doc",
+                  "id": "alerts-notifications/ticketing/ticketing-advanced-mapping"
+                },
+                {
+                  "type": "doc",
+                  "id": "alerts-notifications/ticketing/glossary"
+                }
+              ]
             },
             {
               "type": "doc",
-              "id": "alerts-notifications/ticketing"
+              "id": "alerts-notifications/ticketing-use"
+            },
+            {
+              "type": "doc",
+              "id": "alerts-notifications/ticketing/ticketing-advanced-architecture"
             }
           ]
         }
@@ -586,6 +630,7 @@
     {
       "type": "category",
       "label": "Managing Centreon users",
+      "className": "sidebar-icon sidebar-icon--users",
       "link": {
         "type": "generated-index"
       },
@@ -619,6 +664,7 @@
     {
       "type": "category",
       "label": "Service Mapping",
+      "className": "sidebar-icon sidebar-icon--dashboard",
       "link": {
         "type": "generated-index"
       },
@@ -686,6 +732,7 @@
     {
       "type": "category",
       "label": "Data Visualization",
+      "className": "sidebar-icon sidebar-icon--dashboard",
       "link": {
         "type": "generated-index"
       },
@@ -732,158 +779,243 @@
           },
           "items": [
             {
-              "type": "doc",
-              "id": "graph-views/introduction-map"
-            },
-            {
               "type": "category",
-              "label": "Information for MAP Legacy users",
+              "label": "Overview",
               "link": {
                 "type": "generated-index"
               },
               "items": [
                 {
                   "type": "doc",
-                  "id": "graph-views/map-legacy-eol"
+                  "id": "graph-views/introduction-map"
                 },
                 {
                   "type": "doc",
-                  "id": "graph-views/upgrading-map-legacy"
-                },
-                {
-                  "type": "doc",
-                  "id": "graph-views/import-into-map-web"
+                  "id": "graph-views/map-architecture"
                 }
               ]
             },
             {
-              "type": "doc",
-              "id": "graph-views/map-web-install"
+              "type": "category",
+              "label": "Setting up MAP",
+              "link": {
+                "type": "generated-index"
+              },
+              "items": [
+                {
+                  "type": "doc",
+                  "id": "graph-views/map-web-install"
+                },
+                {
+                  "type": "doc",
+                  "id": "graph-views/map-web-install-remote"
+                },
+                {
+                  "type": "doc",
+                  "id": "graph-views/secure-your-map-platform"
+                },
+                {
+                  "type": "doc",
+                  "id": "graph-views/map-web-change-port"
+                },
+                {
+                  "type": "doc",
+                  "id": "graph-views/map-web-access"
+                }
+              ]
             },
             {
-              "type": "doc",
-              "id": "graph-views/map-web-install-remote"
+              "type": "category",
+              "label": "Using MAP",
+              "link": {
+                "type": "generated-index"
+              },
+              "items": [
+                {
+                  "type": "doc",
+                  "id": "graph-views/map-web-manage"
+                },
+                {
+                  "type": "doc",
+                  "id": "graph-views/map-web-create-standard-map"
+                },
+                {
+                  "type": "doc",
+                  "id": "graph-views/map-web-create-geoview"
+                },
+                {
+                  "type": "doc",
+                  "id": "graph-views/map-understanding-access"
+                },
+                {
+                  "type": "doc",
+                  "id": "api/map-api"
+                }
+              ]
             },
             {
-              "type": "doc",
-              "id": "graph-views/map-web-update"
+              "type": "category",
+              "label": "Administrating MAP",
+              "link": {
+                "type": "generated-index"
+              },
+              "items": [
+                {
+                  "type": "doc",
+                  "id": "graph-views/map-web-update"
+                },
+                {
+                  "type": "doc",
+                  "id": "graph-views/map-web-upgrade"
+                },
+                {
+                  "type": "doc",
+                  "id": "graph-views/map-web-migrate"
+                },
+                {
+                  "type": "doc",
+                  "id": "graph-views/map-web-backup-restore"
+                },
+                {
+                  "type": "doc",
+                  "id": "graph-views/map-web-monitoring"
+                },
+                {
+                  "type": "doc",
+                  "id": "graph-views/map-web-advanced"
+                }
+              ]
             },
             {
-              "type": "doc",
-              "id": "graph-views/map-web-upgrade"
-            },
-            {
-              "type": "doc",
-              "id": "graph-views/map-web-access"
-            },
-            {
-              "type": "doc",
-              "id": "graph-views/map-web-manage"
-            },
-            {
-              "type": "doc",
-              "id": "graph-views/map-web-create-standard-map"
-            },
-            {
-              "type": "doc",
-              "id": "graph-views/map-web-create-geoview"
-            },
-            {
-              "type": "doc",
-              "id": "graph-views/map-web-migrate"
-            },
-            {
-              "type": "doc",
-              "id": "graph-views/map-web-advanced-configuration"
-            },
-            {
-              "type": "doc",
-              "id": "graph-views/map-web-advanced"
-            },
-            {
-              "type": "doc",
-              "id": "graph-views/map-web-backup-restore"
-            },
-            {
-              "type": "doc",
-              "id": "graph-views/map-web-known-issues"
-            },
-            {
-              "type": "doc",
-              "id": "graph-views/map-web-troubleshooting"
-            },
-            {
-              "type": "doc",
-              "id": "api/map-api"
+              "type": "category",
+              "label": "Fixing MAP issues",
+              "link": {
+                "type": "generated-index"
+              },
+              "items": [
+                {
+                  "type": "category",
+                  "label": "Information for MAP Legacy users",
+                  "link": {
+                    "type": "generated-index"
+                  },
+                  "items": [
+                    {
+                      "type": "doc",
+                      "id": "graph-views/map-legacy-eol"
+                    },
+                    {
+                      "type": "doc",
+                      "id": "graph-views/upgrading-map-legacy"
+                    },
+                    {
+                      "type": "doc",
+                      "id": "graph-views/import-into-map-web"
+                    }
+                  ]
+                },
+                {
+                  "type": "doc",
+                  "id": "graph-views/map-web-known-issues"
+                },
+                {
+                  "type": "doc",
+                  "id": "graph-views/map-web-troubleshooting"
+                }
+              ]
             }
           ]
         },
         {
           "type": "doc",
           "id": "alerts-notifications/custom-views"
+        },
+        {
+          "type": "doc",
+          "id": "alerts-notifications/availability"
         }
       ]
     },
     {
       "type": "category",
-      "label": "Reporting",
+      "label": "Reporting (MBI)",
+      "className": "sidebar-icon sidebar-icon--dashboard",
       "link": {
         "type": "generated-index"
       },
       "items": [
         {
           "type": "doc",
-          "id": "alerts-notifications/availability"
-        },
-        {
-          "type": "doc",
           "id": "reporting/introduction"
         },
         {
+          "type": "doc",
+          "id": "reporting/concepts"
+        },
+        {
+          "type": "doc",
+          "id": "reporting/how-mbi-works"
+        },
+        {
+          "type": "doc",
+          "id": "reporting/installation"
+        },
+        {
           "type": "category",
-          "label": "Guide",
-          "key": "reporting-guide",
+          "label": "Using MBI",
           "link": {
             "type": "generated-index"
           },
           "items": [
             {
               "type": "doc",
-              "id": "reporting/manage-reports"
+              "id": "reporting/preparing-data"
             },
             {
               "type": "doc",
-              "id": "reporting/reports"
+              "id": "reporting/generating-reports"
+            },
+            {
+              "type": "doc",
+              "id": "reporting/reports-publication-rule"
+            },
+            {
+              "type": "doc",
+              "id": "reporting/share"
             },
             {
               "type": "doc",
               "id": "reporting/widgets"
-            },
-            {
-              "type": "doc",
-              "id": "reporting/configure"
-            },
-            {
-              "type": "doc",
-              "id": "reporting/concepts"
-            },
-            {
-              "type": "doc",
-              "id": "reporting/report-development"
             }
           ]
         },
         {
           "type": "category",
-          "label": "Administrate",
-          "key": "reporting-administrate",
+          "label": "Fixing MBI issues",
           "link": {
             "type": "generated-index"
           },
           "items": [
             {
               "type": "doc",
-              "id": "reporting/installation"
+              "id": "reporting/troubleshooting"
+            },
+            {
+              "type": "doc",
+              "id": "reporting/rebuilding-data"
+            }
+          ]
+        },
+        {
+          "type": "category",
+          "label": "MBI administration",
+          "link": {
+            "type": "generated-index"
+          },
+          "items": [
+            {
+              "type": "doc",
+              "id": "reporting/backup-restore"
             },
             {
               "type": "doc",
@@ -899,7 +1031,57 @@
             },
             {
               "type": "doc",
-              "id": "reporting/backup-restore"
+              "id": "reporting/report-development"
+            }
+          ]
+        },
+        {
+          "type": "category",
+          "label": "Available reports",
+          "link": {
+            "type": "doc",
+            "id": "reporting/available-reports/available-reports"
+          },
+          "items": [
+            {
+              "type": "doc",
+              "id": "reporting/available-reports/ba-monitoring-reports"
+            },
+            {
+              "type": "doc",
+              "id": "reporting/available-reports/availability-events-reports"
+            },
+            {
+              "type": "doc",
+              "id": "reporting/available-reports/performance-reports"
+            },
+            {
+              "type": "doc",
+              "id": "reporting/available-reports/storage-reports"
+            },
+            {
+              "type": "doc",
+              "id": "reporting/available-reports/network-reports"
+            },
+            {
+              "type": "doc",
+              "id": "reporting/available-reports/virtualization-reports"
+            },
+            {
+              "type": "doc",
+              "id": "reporting/available-reports/electric-consumption-reports"
+            },
+            {
+              "type": "doc",
+              "id": "reporting/available-reports/profiling-reports"
+            },
+            {
+              "type": "doc",
+              "id": "reporting/available-reports/inventory-configuration-reports"
+            },
+            {
+              "type": "doc",
+              "id": "reporting/available-reports/database-diagnostics-reports"
             }
           ]
         }
@@ -908,6 +1090,7 @@
     {
       "type": "category",
       "label": "Administration",
+      "className": "sidebar-icon sidebar-icon--administer",
       "link": {
         "type": "generated-index"
       },
@@ -1041,6 +1224,7 @@
     {
       "type": "category",
       "label": "Update, Upgrade & Migrate",
+      "className": "sidebar-icon sidebar-icon--install",
       "link": {
         "type": "generated-index"
       },
@@ -1068,6 +1252,10 @@
             {
               "type": "doc",
               "id": "upgrade/introduction"
+            },
+            {
+              "type": "doc",
+              "id": "upgrade/upgrade-matrix"
             },
             {
               "type": "doc",
@@ -1151,17 +1339,23 @@
               "id": "developer/developer-gorgone-migrate-from-centcore"
             }
           ]
+        },
+        {
+          "type": "doc",
+          "id": "upgrade/archived-repos"
         }
       ]
     },
     {
       "type": "link",
       "href": "/pp/integrations/plugin-packs/getting-started/introduction",
-      "label": "Monitoring Connectors"
+      "label": "Monitoring Connectors",
+      "className": "sidebar-icon sidebar-icon--connector"
     },
     {
       "type": "category",
       "label": "Centreon Monitoring Agent",
+      "className": "sidebar-icon sidebar-icon--send",
       "link": {
                 "type": "generated-index"
               },
@@ -1195,6 +1389,7 @@
     {
       "type": "category",
       "label": "Integrations",
+      "className": "sidebar-icon sidebar-icon--extend",
       "link": {
         "type": "doc",
         "id": "integrations/introduction-integrations"
@@ -1208,6 +1403,10 @@
             "id": "integrations/stream-connectors"
           },
           "items": [
+            {
+              "type": "doc",
+              "id": "integrations/stream-connectors-rn"
+            },
             {
               "type": "doc",
               "id": "integrations/event-management/sc-hp-bsm"
@@ -1231,6 +1430,10 @@
             {
               "type": "doc",
               "id": "integrations/data-analytics/sc-elastic-events"
+            },
+            {
+              "type": "doc",
+              "id": "integrations/data-analytics/sc-graphite-metrics"
             },
             {
               "type": "doc",
@@ -1296,7 +1499,7 @@
           "items": [
             {
               "type": "doc",
-              "id": "integrations/itsm/ot-bmc-footprints"
+              "id": "integrations/itsm/ot-bmc-footprints-11"
             },
             {
               "type": "doc",
@@ -1324,6 +1527,10 @@
             },
             {
               "type": "doc",
+              "id": "integrations/itsm/ot-ivanti"
+            },
+            {
+              "type": "doc",
               "id": "integrations/itsm/ot-jira"
             },
             {
@@ -1332,19 +1539,27 @@
             },
             {
               "type": "doc",
+              "id": "integrations/itsm/ot-matrix42"
+            },
+            {
+              "type": "doc",
               "id": "integrations/itsm/ot-otrs-restapi"
             },
             {
               "type": "doc",
-              "id": "integrations/itsm/ot-request-tracker-restapi"
+              "id": "integrations/itsm/ot-request-tracker-2"
             },
             {
               "type": "doc",
-              "id": "integrations/itsm/ot-serena"
+              "id": "integrations/itsm/ot-serena-itsm"
             },
             {
               "type": "doc",
               "id": "integrations/itsm/ot-servicenow"
+            },
+            {
+              "type": "doc",
+              "id": "integrations/itsm/ot-simple"
             }
           ]
         },
@@ -1366,6 +1581,7 @@
     {
       "type": "category",
       "label": "Centreon mobile",
+      "className": "sidebar-icon sidebar-icon--mobile",
       "link": {
         "type": "generated-index"
       },
@@ -1379,6 +1595,7 @@
     {
       "type": "category",
       "label": "API",
+      "className": "sidebar-icon sidebar-icon--extend",
       "link": {
         "type": "generated-index"
       },
@@ -1417,6 +1634,7 @@
     {
       "type": "category",
       "label": "Developer resources",
+      "className": "sidebar-icon sidebar-icon--extend",
       "link": {
         "type": "generated-index"
       },
@@ -1432,6 +1650,10 @@
         {
           "type": "doc",
           "id": "developer/developer-widget"
+        },
+        {
+          "type": "doc",
+          "id": "developer/mcp-server"
         },
         {
           "type": "category",
@@ -1482,6 +1704,7 @@
     {
       "type": "category",
       "label": "Centreon HA",
+      "className": "sidebar-icon sidebar-icon--install",
       "link": {
         "type": "doc",
         "id": "installation/installation-of-centreon-ha/centreon-ha"
@@ -1596,20 +1819,8 @@
     },
     {
       "type": "category",
-      "label": "Monitoring your platform",
-      "link": {
-        "type": "generated-index"
-      },
-      "items": [
-        {
-          "type": "doc",
-          "id": "health/helios"
-        }
-      ]
-    },
-    {
-      "type": "category",
       "label": "Releases",
+      "className": "sidebar-icon sidebar-icon--reference",
       "link": {
         "type": "generated-index"
       },
@@ -1641,6 +1852,7 @@
     {
       "type": "category",
       "label": "Security",
+      "className": "sidebar-icon sidebar-icon--security",
       "link": {
         "type": "generated-index"
       },
@@ -1675,6 +1887,7 @@
     {
       "type": "category",
       "label": "Resources",
+      "className": "sidebar-icon sidebar-icon--reference",
       "link": {
         "type": "generated-index"
       },

@@ -1,6 +1,7 @@
 ---
 id: groups
 title: Groups
+description: "Create host groups and service groups in Centreon to gather objects that share a common property, for use in ACLs, reports, views, and filters."
 ---
 
 ## Description

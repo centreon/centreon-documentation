@@ -1,6 +1,7 @@
 ---
 id: cma
 title: Introduction à l'agent CMA
+description: "Présentation de Centreon Monitoring Agent (CMA) : usages d'un agent, OS et applications supervisés, échanges entre hôte et collecteur."
 ---
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
@@ -34,8 +35,9 @@ L'agent peut être installé sur et superviser les OS suivants :
 
 * RHEL/Oracle Linux/Alma Linux 8
 * RHEL/Oracle Linux/Alma Linux 9
-* Debian 11
+* RHEL/Oracle Linux/Alma Linux 10
 * Debian 12
+* Debian 13
 * Ubuntu 22.04/24.04 LTS
 
 </TabItem>
@@ -55,15 +57,17 @@ L'agent peut être installé sur et superviser les OS suivants :
 
 * Inclus dans les connecteurs Centreon :
 
-   * [**Veeam**](/pp/integrations/plugin-packs/procedures/applications-veeam-centreon-monitoring-agent)
-   * [**Microsoft Active Directory**](/pp/integrations/plugin-packs/procedures/infrastructure-active-directory-centreon-monitoring-agent)
+   * [**Hitachi E Series**](/pp/integrations/plugin-packs/procedures/hardware-storage-hitachi-eseries-cma)
    * [**Hyper-V 2012**](/pp/integrations/plugin-packs/procedures/virtualization-hyperv-2012-cma)
-   * [**Microsoft Exchange**](/pp/integrations/plugin-packs/procedures/applications-exchange-cma)
-   * [**Microsoft Cluster Server**](/pp/integrations/plugin-packs/procedures/applications-mscs-cma)
-   * [**Microsoft WSUS**](/pp/integrations/plugin-packs/procedures/applications-wsus-cma)
    * [**Linux**](/pp/integrations/plugin-packs/procedures/operatingsystems-linux-centreon-monitoring-agent)
-   * [**Windows**](/pp/integrations/plugin-packs/procedures/operatingsystems-windows-centreon-monitoring-agent).
+   * [**Linux Libvirt**](/pp/integrations/plugin-packs/procedures/virtualization-linux-libvirt-cma)
+   * [**Microsoft Active Directory**](/pp/integrations/plugin-packs/procedures/infrastructure-active-directory-centreon-monitoring-agent)
+   * [**Microsoft Cluster Server**](/pp/integrations/plugin-packs/procedures/applications-mscs-cma)
+   * [**Microsoft Exchange**](/pp/integrations/plugin-packs/procedures/applications-exchange-cma)
    * [**Microsoft SCCM**](/pp/integrations/plugin-packs/procedures/applications-sccm-cma)
+   * [**Microsoft WSUS**](/pp/integrations/plugin-packs/procedures/applications-wsus-cma)
+   * [**Veeam**](/pp/integrations/plugin-packs/procedures/applications-veeam-centreon-monitoring-agent)
+   * [**Windows**](/pp/integrations/plugin-packs/procedures/operatingsystems-windows-centreon-monitoring-agent).
 
 * Vous pouvez également [développer vos propres plugins](cma-custom.md).
 
@@ -92,6 +96,34 @@ La connexion entre le collecteur et l'agent doit être sécurisée en production
 <!-- 2 options are possible:-->
 <!--* TLS: the certificate is signed by a certification authority and the Common Name (CN) is verified.
 * TLS insecure: the certification authority and Common Name are not verified (self-signed certificates can be used).-->
+
+### Compatibilité entre les versions de l'agent et du collecteur
+
+À partir de la version 25.10, la sécurisation de la connexion entre l'agent et le collecteur est renforcée : un jeton d'authentification valide est obligatoire dès que l'un des deux composants (l'agent ou le collecteur/la plateforme) est en version 25.10 ou supérieure. En version 24.10, les connexions sans jeton restent tolérées à titre transitoire.
+
+Si vous exploitez un parc avec des agents et des collecteurs de versions différentes (par exemple lors d'une montée de version progressive), le comportement dépend de la version de chaque composant :
+
+| Agent | Collecteur / plateforme | Sans jeton d'authentification | Avec jeton d'authentification valide |
+|---|---|---|---|
+| 24.10 | 24.10 | Autorisé (comportement transitoire) | Fonctionne |
+| 25.10 | 24.10 | Autorisé (comportement transitoire) | Fonctionne |
+| 24.10 | 25.10 | **Refusé** par le collecteur | Fonctionne |
+| 25.10 | 25.10 | **Refusé** par le collecteur | Fonctionne |
+
+> Nous vous recommandons de toujours configurer un jeton d'authentification, quelle que soit la version, afin d'éviter toute interruption de la supervision lors d'une montée de version de la plateforme.
+
+Par ailleurs, certaines fonctionnalités de l'agent introduites en version 25.10 nécessitent un support côté Engine sur le collecteur, et ne fonctionnent donc que si l'agent **et** le collecteur sont tous les deux en version 25.10 ou supérieure :
+
+| Fonctionnalité de l'agent (nouveauté 25.10) | Collecteur **25.10** + agent **24.10** | Collecteur **24.10** + agent **25.10** |
+|---|:---:|:---:|
+| Commandes personnalisées (`custom`) | ❌ | ✅ |
+| Prise en compte des plages horaires de contrôle (timeperiods) | ❌ | ❌ |
+| Gestion des tentatives SOFT/HARD (retry) | ❌ | ❌ |
+| Chiffrement des identifiants (`encrypt::`) | ❌ | ❌ |
+| Auto-enregistrement de l'hôte | ❌ | ❌ |
+| Contrôle forcé (force check) | ❌ | ❌ |
+
+Les contrôles natifs de base (CPU, mémoire, stockage, uptime, services Windows, journal d'événements, process, tâches planifiées, compteurs de performance, etc.) restent disponibles quelle que soit la combinaison de versions.
 
 ### Schéma de fonctionnement
 

@@ -1,6 +1,7 @@
 ---
 id: ticketing
 title: Configuration
+description: "Configurez Centreon Open Tickets : ajoutez un fournisseur, paramétrez hôtes, services et widgets, gérez les tickets et définissez listes et règles."
 ---
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
@@ -67,7 +68,8 @@ Pour utiliser **Open Ticket**, vous devez l'ajouter à un tableau de bord.
 2. Renseignez les propriétés.
 
 3. Définissez les paramètres de vos tickets dans la section **Gestion des tickets**.
-   - Définissez si vous souhaitez afficher les **Ressources sans ticket** ou les **Ressources liées à un ticket**.
+   - Dans **Règle (fournisseur de tickets)**, vous pouvez choisir d'afficher les **Ressources sans ticket** ou les **Ressources liés à un ticket**.
+   - Dans **Afficher les boutons de création de tickets**, vous pouvez **Activer la création de tickets pour les hôtes** et **Activer la création de tickets pour les services**.
 
 4. Enregistrez vos modifications.
 
@@ -76,7 +78,7 @@ Votre tableau de bord affiche maintenant le widget **Tableau des ressources** co
 > Vous pouvez également fermer les tickets directement à partir du widget.
 
 </TabItem>
-<TabItem value="Vues personnalisées (legacy)" label="Vues personnalisées (legacy)">
+<TabItem value="Vues personnalisees (legacy)" label="Vues personnalisées (legacy)">
 
 Pour utiliser le widget, vous devez l'ajouter dans une vue personnalisée. 
 

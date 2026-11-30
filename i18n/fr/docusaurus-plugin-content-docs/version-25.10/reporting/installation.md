@@ -1,6 +1,7 @@
 ---
 id: installation
 title: Installer MBI
+description: "Installez Centreon MBI : architecture et prérequis, installation de l'extension sur le serveur central, puis du serveur de reporting dédié."
 ---
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
@@ -45,13 +46,14 @@ Le schéma ci-dessous met en avant les principaux composants de Centreon MBI :
 Le tableau ci-dessous présente les différents types de flux, par défaut,
 entre le serveur BI dédié, le serveur Centreon et les bases de données :
 
-| **Application** | **Source**               | **Destination**                      | **Port**     | **Protocole**      | **Objet**                                                  |
-|-----------------|--------------------------|--------------------------------------|--------------|--------------------|------------------------------------------------------------|
-| ETL/CBIS        | Reporting server         | Centreon database server             | 3306         | TCP                | Récupérer la configuration et d'autres données de Centreon |
-| SSH             | Reporting server         | Centreon Server                      | 22           | TCP                | Envoyer les rapports générés au serveur central            |
-| CBIS            | Reporting server         | Centreon Server                      | 80/443       | HTTP*/HTTPS        | Authentification et récupération des données               |
-| CBIS            | Centreon                 | Reporting server                     | 1234         | TCP                | Utilisé pour contacter CBIS afin de créer des jobs         |
-| Widgets         | Centreon central server  | Reporting server                     | 3306         | TCP                | Récupération des données agrégées pour les widgets        |
+| **Application** | **Source**               | **Destination**                      | **Port** | **Protocol** |
+|-----------------|--------------------------|--------------------------------------|----------|--------------|
+| ETL/CBIS        | Serveur de reporting     | Serveur de bases de données Centreon | 3306     | TCP          |
+| ETL             | Localhost                | Localhost                            | 8085     | TCP          |
+| SSH             | Serveur de reporting     | Serveur Centreon                     | 22       | TCP          |
+| CBIS            | Serveur de reporting     | Serveur Centreon                     | 80       | HTTP*        |
+| CBIS            | Centreon                 | Serveur de reporting                 | 1234     | TCP          |
+| Widgets         | Serveur central Centreon | Serveur de reporting                 | 3306     | TCP          |
 
 \**Uniquement requis pour les rapports Host-Graph-v2 et Hostgroup-Graph-v2 qui utilisent l'API Centreon pour générer des graphiques.*
 
@@ -121,6 +123,7 @@ Voir les [prérequis logiciels](../installation/prerequisites.md#caractéristiqu
   configuration MariaDB `/etc/mysql/mariadb.cnf`. Elles interrompent l'exécution de longues requêtes et peuvent arrêter les jobs d'ETL ou de génération de rapports :
   - wait_timeout
   - interactive_timeout
+- Lors de la création de l'utilisateur CentreonBI, éxecutez la commande suivante : `adduser centreonBI --force-badname`
 
 #### Utilisateurs et groupes
 
@@ -142,7 +145,7 @@ Voir les [prérequis logiciels](../installation/prerequisites.md#caractéristiqu
 
 #### Couche Matériel
 
-<Tabs groupId="sync">
+<Tabs groupId="sizing" queryString>
 <TabItem value="Jusqu'à 500 hôtes" label="Jusqu'à 500 hôtes">
 
 | Élément                     | Valeur     |
@@ -243,7 +246,27 @@ Votre serveur MBI doit être partitionné de la manière suivante :
 | vg_data |   | Espace libre (non alloué) | 5 Go                               |
 
 </TabItem>
-<TabItem value="Plus de 10 000 hôtes" label="Plus de 10 000 hôtes">
+<TabItem value="Jusqu'à 20 000 hôtes" label="Jusqu'à 20 000 hôtes">
+
+| Élément | Valeur  |
+| ------- | ------- |
+| CPU     | 16 vCPU |
+| RAM     | 64 Go   |
+
+Voici comment votre serveur MBI doit être partitionné :
+
+| Groupe de volumes (LVM) | Partition | Description                         | Taille   |
+| ----------------------- | ------------------- | ----------------------------------- | -------- |
+|                         | /boot               | images de boot                 | 2 Go     |
+| vg_root                 | /                   | racine du système                   | 20 Go    |
+| vg_root                 | swap                | swap             | 8 Go     |
+| vg_root                 | /var/log            | contient tous les fichiers de log | 10 Go    |
+| vg_data                 | /var/lib/mysql      | base de données                     | 8 462 Go |
+| vg_data                 | /var/backup         | répertoire de sauvegarde            | 10 Go    |
+| vg_data                 |                     | espace libre (non alloué)           | 5 Go     |
+
+</TabItem>
+<TabItem value="Plus de 20 000 hôtes" label="Plus de 20 000 hôtes">
 
 Pour de grosses volumétries de données, contactez votre commercial Centreon.
 
@@ -278,7 +301,7 @@ d'au moins 12GB de mémoire vive afin d'utiliser le
 
 > Si vous souhaitez utiliser un répertoire autre que `/var/lib/mysql/`, éditez les variables **datadir** et **tmpdir** du fichier centreon.cnf.
 
-Assurez-vous d'avoir un dossier **tmp** dans **/var/lib/mysql**.
+Assurez-vous que le dossier **tmp** soit créé dans la même partition que **/var/lib/mysql**.
 
 > Ne définissez pas ces optimisations MariaDB/MySQL sur votre serveur de supervision.
 
@@ -1141,6 +1164,8 @@ mysql_secure_installation
 
 - Répondez **oui** à toutes les questions, sauf à "Disallow root login remotely?"
 - Il est obligatoire de définir un mot de passe pour l'utilisateur **root** de la base de données. Vous aurez besoin de ce mot de passe pendant l'[installation web](../installation/web-and-post-installation.md).
+
+> Voir les procédures avancées pour [Sécuriser votre plateforme MBI](../reporting/secure-your-mbi-platform.md).
 
 #### Commencer à configurer
 

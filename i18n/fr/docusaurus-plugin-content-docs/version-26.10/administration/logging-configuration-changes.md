@@ -1,6 +1,7 @@
 ---
 id: logging-configuration-changes
 title: Journalisation des modifications de configuration
+description: "Suivez et auditez les modifications de configuration faites par les utilisateurs Centreon dans Administration > Logs, et activez les logs d'audit."
 ---
 
 ## Principe
@@ -119,6 +120,4 @@ Le tableau ci-dessous définit les colonnes du tableau des modifications :
 
 Pour activer la journalisation des actions utilisateurs, rendez-vous dans le
 menu **Administration > Paramètres > Options** et cocher la case
-**Activer/Désactiver les journaux d'audit**:
-
-![image](../assets/administration/logs_audit_enable.png)
+**Activer/Désactiver les journaux d'audit**.

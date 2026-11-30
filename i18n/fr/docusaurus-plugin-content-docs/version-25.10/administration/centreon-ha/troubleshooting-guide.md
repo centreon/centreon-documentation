@@ -1,6 +1,7 @@
 ---
 id: troubleshooting-guide
 title: Dépanner la HA
+description: "Dépannez un cluster Centreon HA : supprimez les actions en échec affichées dans crm_mon et relancez les ressources qui ne démarrent sur aucun nœud."
 ---
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';

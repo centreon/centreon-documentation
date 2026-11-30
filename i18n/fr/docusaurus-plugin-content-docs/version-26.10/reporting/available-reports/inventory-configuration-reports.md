@@ -1,6 +1,7 @@
 ---
 id: inventory-configuration-reports
 title: Rapports d'inventaire et de configuration
+description: "Rapports d'inventaire Centreon MBI : hôtes et services avec leurs modèles, groupes et catégories, performance des collecteurs et ressources non classées."
 ---
 
 ## Inventaire et configuration

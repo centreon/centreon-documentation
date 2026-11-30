@@ -1,6 +1,7 @@
 ---
 id: share
 title: Giving access to jobs and reports in Centreon
+description: "Give non-admin users access to Centreon MBI jobs and generated reports through ACLs and job groups, or send them reports with a publication rule."
 ---
 
 * Administrators can see and edit all jobs (created by all users on the platform), and can see all generated reports.

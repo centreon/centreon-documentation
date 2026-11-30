@@ -1,6 +1,7 @@
 ---
 id: metrics
 title: Comprendre les métriques
+description: "Comprenez les métriques (données de performance) dans Centreon : format, syntaxe des seuils, définition d'un seuil par métrique et exemples de commandes."
 ---
 
 ## Qu'est-ce qu'une métrique ?

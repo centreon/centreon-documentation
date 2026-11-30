@@ -1,6 +1,7 @@
 ---
 id: services-create
 title: Monitoring a service
+description: "Start monitoring a service on a host in Centreon using templates, service discovery, or the API, then deploy the configuration to apply your changes."
 ---
 
 A service is a check point, or indicator, to be monitored on a host, e.g.: percentage of partition used on a server, ink level in a printer.

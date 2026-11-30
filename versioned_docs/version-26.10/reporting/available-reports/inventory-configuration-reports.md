@@ -1,6 +1,7 @@
 ---
 id: inventory-configuration-reports
 title: Inventory and Configuration reports
+description: "Centreon MBI inventory reports: hosts and services with their templates, groups, and categories, poller performance, and unclassified resources."
 ---
 
 ### Hostgroups-Host-Templates

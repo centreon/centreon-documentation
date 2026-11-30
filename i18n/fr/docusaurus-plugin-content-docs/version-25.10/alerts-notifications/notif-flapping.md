@@ -1,6 +1,7 @@
 ---
 id: notif-flapping
 title: Bagotement (flapping)
+description: "Configurez la détection du bagotement dans Centreon Engine pour que les hôtes et services qui changent souvent de statut n'envoient qu'une notification."
 ---
 
 ## Introduction

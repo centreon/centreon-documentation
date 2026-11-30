@@ -1,6 +1,7 @@
 ---
 id: rest-api-v1
 title: Rest API (v1)
+description: "Utilisez l'API REST v1 de Centreon pour gérer la configuration et récupérer les données temps réel : droits, authentification, codes d'erreur."
 ---
 
 > Cette documentation n'est disponible qu'en anglais.
@@ -1859,10 +1860,10 @@ To delete more than one hostgroup, use the character '|'. Ex:
 
 ### Resource CFG (monitoring engines related macros)
 
-`resourcecfg` objects allow to define macro values that apply to a set of monitoring engines.  
-A `resourcecfg` object defines a macro for one or multiple monitoring engines.  
-The same macro can be defined in multiple `resourcecfg` objects with complementary lists of monitoring engines.  
-More information here: [macros de ressources](../monitoring/basic-objects/macros.md#les-macros-de-ressources)
+`RESOURCECFG` objects allow to define macro values that apply to a set of pollers.  
+A `RESOURCECFG` object defines a macro for one or multiple pollers.  
+The same macro can be defined in multiple `RESOURCECFG` objects with complementary lists of pollers.  
+More information here: [macros globales](../monitoring/basic-objects/macros.md#les-macros-globales)
 
 #### List RESOURCECFG objects
 

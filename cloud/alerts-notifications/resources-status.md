@@ -1,6 +1,7 @@
 ---
 id: resources-status
 title: Resources Status page
+description: "How to use the Resources Status page to view, filter, and search host and service alerts, act on them, and use the detail panel"
 ---
 
 The **Monitoring > Resources Status** page is your main view to track
@@ -25,7 +26,7 @@ You can add or remove columns and sort by the column of your choice.
 Use the **Display view** buttons above the list of resources to define how the list will be displayed. 
 
 - **All**: This view gathers all types of resources in the same list (hosts, services, metaservices, Anomaly Detection services).
-- **View by host**: Displays all hosts. By default, for each host, a summary of the status of all services is displayed in the **Services** column. Click the arrow to the left of the summary to expand the zone and display all the services attached to this host. Meta services are not included in this view.
+- **View by host**: Displays all hosts. By default, for each host, a summary of the status of all services is displayed in the **Services** column. Click the arrow to the left of the summary to expand the zone and display all the services attached to this host. Metaservices are not included in this view.
 - **View by service**: Lists all the services, and shows the host they are attached to in the **Host** column. The list includes metaservices and Anomaly Detection services.
 
 ### Compact or extended view
@@ -248,7 +249,7 @@ Depending on the type of resource, the detail panel displays different informati
 
 The host panel contains the following elements:
 
-- **Details** tab: Detailed information about the host's current status. You can drag and drop tiles to rearrange them.
+- **Details** tab: Detailed information about the host's current status. You can drag and drop tiles to rearrange them. There are also buttons to [**acknowledge an alert**](acknowledge.md), [**set downtime**](downtimes.md) and [**refresh the status**](#refresh-a-status) of the resource below the panel tabs.
 - **Services** tab: A listing of its attached services and their current status (as well as their graphs if the corresponding mode is selected)
 - **Timeline** tab: The timeline of events that occurred for this host
 - **Graph** tab: Graphs for the services for this host

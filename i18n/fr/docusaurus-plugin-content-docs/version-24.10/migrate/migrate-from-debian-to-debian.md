@@ -1,6 +1,7 @@
 ---
 id: migrate-from-debian-to-debian
 title: Migrer depuis Debian 11 vers Debian 12
+description: "Migrez Centreon de Debian 11 vers Debian 12 sur un nouveau serveur : installez le central, synchronisez les données, puis mettez à jour."
 ---
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
@@ -11,9 +12,7 @@ Cette procédure ne s'applique que si vous souhaitez migrer de Debian 11 vers De
 
 Tous les serveurs de votre architecture (serveur central, serveurs distants et collecteurs) doivent avoir la même version majeure de Centreon. Il est également recommandé d'avoir la même version mineure.
 
-> En cas de migration d'une plateforme disposant du système de redondance
-> Centreon, il est nécessaire de contacter le
-> [support Centreon](https://support.centreon.com).
+> Si vous utilisez la HA sur votre plateforme, contactez votre représentant commercial Centreon pour discuter des scénarios de migration possibles.
 
 Avant toute chose, effectuez une sauvegarde de l’ensemble des serveurs de votre plateforme :
 
@@ -221,6 +220,8 @@ Si vous utilisez vos propres plugins personnalisés, synchronisez les répertoir
          username: "@GORGONE_USER@"
          password: "@GORGONE_PASSWORD@"
    ```
+
+   > Si vous avez [personnalisé l'URI de Centreon](../administration/secure-platform.md#uri-personnalisée), remplacez **/centreon** par votre chemin personnalisé dans la valeur **base_url**.
 
 7. [Déployez la configuration](../monitoring/monitoring-servers/deploying-a-configuration.md) de tous vos serveurs de supervision (y compris celle du central).
 

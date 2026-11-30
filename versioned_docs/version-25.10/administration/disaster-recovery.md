@@ -1,6 +1,7 @@
 ---
 id: disaster-recovery
 title: Disaster recovery
+description: "Make your Centreon platform resilient to failure by storing backups on another server for your central server, pollers, and databases."
 ---
 
 For your platform to be resilient to failure, make sure you have backups stored on another server. You can:

@@ -1,6 +1,7 @@
 ---
 id: contacts-groups
 title: Using contact groups
+description: "Create contact groups in Centreon to notify several users at once from hosts, services, or escalations, and to define access groups for ACLs."
 ---
 
 ### Contact Groups
@@ -19,8 +20,6 @@ in charge of the Salary Management application, etc.
 ## Creating a contact group
 
 Go to the **Configuration > Users > Contact Groups** menu and click **Add**
-
-![image](../../assets/configuration/07contactgroup.png)
 
 * The **Contact Group Name** and **Alias** fields define the name and the description of the contact group.
 * The **Linked Contacts** list allows us to add contacts to the contact group.

@@ -1,6 +1,7 @@
 ---
 id: hosts-discovery
 title: Discovering hosts automatically
+description: "Create and manage host discovery jobs in Centreon Auto Discovery with the wizard, mappers, and update policies, then analyze the results to add hosts."
 ---
 
 See also our tutorial on [how to detect AWS EC2 instances](../../getting-started/autodisco-aws.md).
