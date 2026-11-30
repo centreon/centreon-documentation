@@ -8,8 +8,9 @@
   --pl-accent: #3102dd;
   display: grid;
   gap: 1.75rem;
+  /* Aligned on the left, next to the sidebar, like the content pages */
   max-width: 1440px;
-  margin: 0 auto;
+  margin: 0;
   padding: 0.25rem 0 2rem;
 }
 

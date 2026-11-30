@@ -333,19 +333,20 @@ html[data-theme="dark"] .navbar kbd[class^=searchHint] {
   color: rgba(255, 255, 255, 0.8);
 }
 
-/* LAYOUT WIDTH: one width for every page. The navbar, the footer, the
-   homepage, the product landings and the doc pages (sidebar + content + table
-   of contents) all fit in the same centered 1440px block. */
+/* LAYOUT WIDTH: every page starts on the same left line, the one of the
+   logo. The navbar and the footer span the whole window, and frame the page
+   from edge to edge. The doc pages and the product landings put their sidebar
+   against the left edge; the homepage keeps its content within 1440px,
+   aligned on the left. */
 .navbar__inner {
-  max-width: calc(1440px - 2 * var(--ifm-navbar-padding-horizontal));
-  margin: 0 auto;
+  max-width: none;
 }
 /* The footer has no side padding of its own: its content is inset like the
    navbar's (the navbar element carries that padding) */
 html .site-footer__inner {
   width: calc(100% - 2 * var(--ifm-navbar-padding-horizontal));
-  max-width: calc(1440px - 2 * var(--ifm-navbar-padding-horizontal));
-  margin: 0 auto;
+  max-width: none;
+  margin: 0 var(--ifm-navbar-padding-horizontal);
   padding: 0;
 }
 
@@ -661,22 +662,15 @@ aside.theme-doc-sidebar-container a.menu__link {
   max-width: none;
 }
 
-/* Doc pages: the layout root (sidebar, content, table of contents) */
+/* Doc pages and product landings take the whole window: the sidebar against
+   the left edge, and the content next to it. On content pages, the table of
+   contents sits against the right edge and the content fills the room in
+   between; a product landing is aligned on the left (see ProductLanding). */
 html.docs-wrapper .main-wrapper > div {
   width: 100%;
-  max-width: 1440px;
-  margin: 0 auto;
-}
-/* Content pages take the whole window: the sidebar against the left edge,
-   the table of contents against the right edge, and the content in between.
-   The navbar and the footer follow, so that the logo stays above the
-   sidebar. Product landings keep the centered 1440px block. */
-html.docs-wrapper:not(:has([data-product-landing])) .main-wrapper > div,
-html.docs-wrapper:not(:has([data-product-landing])) main .container {
   max-width: none;
 }
-html.docs-wrapper:not(:has([data-product-landing])) .navbar__inner,
-html.docs-wrapper:not(:has([data-product-landing])) .site-footer__inner {
+html.docs-wrapper:not(:has([data-product-landing])) main .container {
   max-width: none;
 }
 /* Product landings: no extra inner container, the content spans the column */
