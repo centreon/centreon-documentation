@@ -56,10 +56,10 @@ dnf install s-nail cyrus-sasl-plain
 apt install postfix bsd-mailx libsasl2-modules
 ```
 
-On Debian, Postfix uses the contents of the `/etc/mailname` file as the domain of the sender address. Make sure this file contains the hostname of the server you are configuring (central server or poller), for example:
+On Debian, Postfix uses the contents of the `/etc/mailname` file as the domain of the sender address. Make sure this file contains the fully qualified domain name (FQDN) of the server you are configuring (central server or poller), for example:
 
 ``` shell
-echo "centreon-poller" > /etc/mailname
+hostname -f > /etc/mailname
 ```
 
 </TabItem>
