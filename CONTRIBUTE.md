@@ -64,3 +64,47 @@ flowchart LR
 * Prefer `flowchart LR` when a diagram has many nodes on one level: the page
   column is narrow.
 * Preview diagrams with the [Mermaid live editor](https://mermaid.live).
+
+#### Architecture diagrams
+
+Mermaid places the boxes itself, and cannot draw a grid where some flows are
+horizontal and others vertical. For an architecture diagram (servers, their
+components and the flows between them), use the `ArchitectureDiagram`
+component: you place each box on a grid, and the positions, the arrows and
+the legend are computed for you.
+
+```jsx
+import ArchitectureDiagram from '@site/src/components/ArchitectureDiagram';
+
+<ArchitectureDiagram
+  title="Central server with a poller"
+  description="What the diagram shows, in one paragraph."
+  left={{ title: 'Users', items: [{ icon: 'users' }] }}
+  zones={[
+    { id: 'central', title: 'Central server', tone: 'blue' },
+    { id: 'poller', title: 'Poller', tone: 'grey' },
+  ]}
+  nodes={[
+    { id: 'web', zone: 'central', col: 1, row: 1, icon: 'globe', label: 'Web server' },
+    { id: 'engine', zone: 'poller', col: 1, row: 1, icon: 'activity', label: 'Poller\nEngine' },
+  ]}
+  right={{ title: 'Monitored\nresources', items: [{ icon: 'server', label: 'Servers' }] }}
+  flows={[
+    { from: 'left', to: 'web', label: 'TCP 80/443' },
+    { from: 'web', to: 'engine' },
+    { from: 'engine', to: 'right', type: 'check', label: 'checks' },
+  ]}
+/>
+```
+
+* Zones are drawn from top to bottom. Their `tone` is `blue`, `grey`, `green`
+  or `purple`.
+* `col` and `row` start at 1 in each zone. `\n` starts a new line in a label.
+* `left` and `right` are optional panels; `from: 'left'` and `to: 'right'`
+  link a flow to them.
+* A flow of `type: 'check'` is dashed. Write the port and protocol of a flow
+  in its `label`.
+* Icons are listed in `src/components/ArchitectureDiagram/icons.js`.
+* Keep the same IDs and grid in the English and French versions: only the
+  texts are translated.
+* Example: `installation/inside-centreon.md`.

@@ -5,6 +5,7 @@ description: "Understand the internal components of a Centreon platform (Engine,
 ---
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
+import ArchitectureDiagram from '@site/src/components/ArchitectureDiagram';
 
 Here are the bricks that make Centreon work. To find out on which port each brick communicates, see the [Tables of network flows](https://docs.centreon.com/docs/installation/technical/#tables-of-network-flows).
 
@@ -15,51 +16,50 @@ Here are the bricks that make Centreon work. To find out on which port each bric
 
 In this example, we have a central server (without any Business modules installed), and a poller that is directly attached to it.
 
-```mermaid
-flowchart TB
-  accTitle: Schema of a central server with a poller
-  accDescr: Users access the web server of the central server (TCP 80/443). On the central server, the web server writes to the MariaDB/MySQL databases and sends orders to the central Gorgone. The central Gorgone drives the central Engine, and sends the configuration to the Gorgone of the poller (TCP 5556, ZMQ), which drives the Engine of the poller. The cbmod of each Engine sends the data to the central Broker (master) (TCP 5669, BBDO). The central Broker writes to the MariaDB/MySQL databases (TCP 3306, SQL) and sends a copy to the RRD Broker (TCP 5670, BBDO). Both Engines check the monitored resources.
-
-  users(["Users"]):::muted
-
-  subgraph poller["Poller"]
-    pollerGorgone["Poller Gorgone"]:::component
-    pollerEngine["Poller Engine + cbmod"]:::component
-  end
-
-  subgraph central["Central server"]
-    web["Web server"]:::component
-    centralGorgone["Central Gorgone"]:::component
-    centralEngine["Central Engine + cbmod"]:::component
-    master["Central Broker (master)"]:::component
-    rrd["RRD Broker"]:::component
-    db[("MariaDB/MySQL databases")]:::database
-  end
-
-  resources(["Monitored resources"]):::muted
-
-  class central centralZone
-  class poller pollerZone
-
-  users -- "TCP 80/443" --> web
-  web --> db
-  web --> centralGorgone
-  centralGorgone --> centralEngine
-  centralEngine -- "TCP 5669 · BBDO" --> master
-  %% The three links below go to their first node: they are written
-  %% backwards (and their other arrowhead hidden by linkStyle) so that the
-  %% RRD Broker and the databases are drawn above the central Broker, and the
-  %% poller below the central server.
-  rrd <-- "TCP 5670 · BBDO" --> master
-  db <-- "TCP 3306 · SQL" --> master
-  master <-- "TCP 5669 · BBDO" --> pollerEngine
-  centralGorgone -- "TCP 5556 · ZMQ" --> pollerGorgone
-  pollerGorgone --> pollerEngine
-  master ~~~ pollerGorgone
-  centralEngine -. checks .-> resources
-  pollerEngine -. checks .-> resources
-  linkStyle 5,6,7 marker-end:none
-```
+<ArchitectureDiagram
+  title="Schema of a central server with a poller"
+  description="Users access the web server of the central server. On the central server, the web server writes to the MariaDB/MySQL databases and sends orders to Gorgone. Gorgone drives Engine, and sends the configuration to the Gorgone of the poller, which drives the Engine of the poller. The cbmod of each Engine sends data to Broker master, which writes to the MariaDB/MySQL databases and sends a copy to the RRD Broker. Both Engines run checks on the monitored resources."
+  left={{ title: 'Users', items: [{ icon: 'users' }, { icon: 'monitor-dot' }] }}
+  zones={[
+    { id: 'central', title: 'Central server', tone: 'blue' },
+    { id: 'poller', title: 'Poller', tone: 'grey' },
+  ]}
+  nodes={[
+    { id: 'web', zone: 'central', col: 1, row: 1, icon: 'globe', label: 'Web server' },
+    { id: 'db', zone: 'central', col: 3, row: 1, icon: 'database', label: 'MariaDB/MySQL\ndatabases' },
+    { id: 'gorgone', zone: 'central', col: 1, row: 2, icon: 'settings', label: 'Gorgone' },
+    { id: 'engine', zone: 'central', col: 2, row: 2, icon: 'activity', label: 'Engine + cbmod' },
+    { id: 'master', zone: 'central', col: 3, row: 2, icon: 'arrow-left-right', label: 'Broker master' },
+    { id: 'rrd', zone: 'central', col: 4, row: 2, icon: 'chart-column', label: 'RRD Broker' },
+    { id: 'pollerGorgone', zone: 'poller', col: 1, row: 1, icon: 'settings', label: 'Poller\nGorgone' },
+    { id: 'pollerEngine', zone: 'poller', col: 3, row: 1, icon: 'activity', label: 'Poller Engine\n+ cbmod' },
+  ]}
+  right={{
+    title: 'Monitored\nresources',
+    items: [
+      { icon: 'sun', label: 'Applications' },
+      { icon: 'monitor', label: 'Workstations' },
+      { icon: 'server', label: 'Servers' },
+      { icon: 'cloud', label: 'Cloud' },
+      { icon: 'network', label: 'Network devices' },
+      { icon: 'database', label: 'Databases' },
+    ],
+  }}
+  flows={[
+    { from: 'left', to: 'web', label: 'TCP 80/443' },
+    { from: 'web', to: 'db' },
+    { from: 'web', to: 'gorgone' },
+    { from: 'gorgone', to: 'engine' },
+    { from: 'engine', to: 'master', label: 'TCP 5669\nBBDO' },
+    { from: 'master', to: 'rrd', label: 'TCP 5670\nBBDO' },
+    { from: 'master', to: 'db', label: 'TCP 3306\nSQL' },
+    { from: 'gorgone', to: 'pollerGorgone', label: 'TCP 5556\nZMQ' },
+    { from: 'pollerGorgone', to: 'pollerEngine' },
+    { from: 'pollerEngine', to: 'master', label: 'TCP 5669\nBBDO' },
+    { from: 'engine', to: 'right', type: 'check', label: 'checks' },
+    { from: 'pollerEngine', to: 'right', type: 'check', label: 'checks' },
+  ]}
+/>
 
 </TabItem>
 </Tabs>
