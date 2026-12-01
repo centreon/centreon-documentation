@@ -131,6 +131,18 @@ export default function ArchitectureDiagram(props) {
   const id = useId().replace(/[^\w-]/g, '');
   const markers = { flow: `${id}-flow`, check: `${id}-check` };
   const legend = ['flow', 'check', 'tag'].filter((item) => diagram.legend.includes(item));
+  // The legend is aligned on the drawing: from the left of the zones to the
+  // right of the last zone or panel, as percentages of the figure width
+  // (the drawing has a margin inside its viewBox).
+  const drawingLeft = Math.min(...diagram.zones.map((zone) => zone.x));
+  const drawingRight = Math.max(
+    ...diagram.zones.map((zone) => zone.x + zone.width),
+    ...diagram.panels.map((panel) => panel.x + panel.width),
+  );
+  const legendInsets = {
+    '--legend-left': `${(drawingLeft / diagram.width) * 100}%`,
+    '--legend-right': `${((diagram.width - drawingRight) / diagram.width) * 100}%`,
+  };
 
   return (
     <figure ref={figure} {...zoom.figureProps} className={`${styles.figure} ${zoom.figureProps.className}`}>
@@ -203,7 +215,7 @@ export default function ArchitectureDiagram(props) {
       </svg>
 
       {legend.length > 0 && (
-        <div className={styles.legend} aria-hidden="true">
+        <div className={styles.legend} style={legendInsets} aria-hidden="true">
           {legend.map((item) => (
             <span key={item}>
               {item === 'tag' ? (

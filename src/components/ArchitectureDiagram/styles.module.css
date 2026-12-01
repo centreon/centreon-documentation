@@ -150,7 +150,7 @@
   flex-wrap: wrap;
   gap: 6px 22px;
   align-items: center;
-  margin: 6px 0 0 15%;
+  margin: 6px var(--legend-right, 0) 0 var(--legend-left, 0);
   padding: 8px 14px;
   border: 1px solid var(--diagram-border);
   border-radius: 6px;
@@ -178,6 +178,7 @@
 
 @media (max-width: 600px) {
   .legend {
+    margin-right: 0;
     margin-left: 0;
   }
 }
