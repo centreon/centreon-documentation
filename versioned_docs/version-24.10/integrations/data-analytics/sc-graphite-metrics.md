@@ -83,16 +83,16 @@ Make sure Graphite is able to receive data sent by Centreon: flows must not be b
 
 8. [Deploy the configuration](../../monitoring/monitoring-servers/deploying-a-configuration.md).
 
-9. Restart **centengine** on all pollers:
-
-   ```shell
-   systemctl restart centengine
-   ```
-
-10. Restart **cbd** on the central server:
+9. Restart **cbd** on the central server:
 
    ```shell
    systemctl restart cbd
+   ```
+
+10. Restart **centengine** on all pollers:
+
+   ```shell
+   systemctl restart centengine
    ```
 
    Graphite should now receive data from Centreon. To test if it is working, see [Test commands: testing the stream connector](#test-commands-testing-the-stream-connector).

@@ -96,16 +96,16 @@ With that in mind, the **sasl.mechanism** parameter becomes **_sc_kafka_sasl.mec
 
 8. [Deploy the configuration](../../monitoring/monitoring-servers/deploying-a-configuration.md).
 
-9. Restart **centengine** on all pollers:
-
-   ```shell
-   systemctl restart centengine
-   ```
-
-10. Restart **cbd** on the central server:
+9. Restart **cbd** on the central server:
 
    ```shell
    systemctl restart cbd
+   ```
+
+10. Restart **centengine** on all pollers:
+
+   ```shell
+   systemctl restart centengine
    ```
 
 Kafka should now receive data from Centreon. To test if it is working, see [Curl commands: testing the stream connector](#curl-commands-testing-the-stream-connector).

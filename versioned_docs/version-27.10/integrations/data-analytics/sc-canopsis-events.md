@@ -119,16 +119,16 @@ another one.
 7. Use the stream connector's optional parameters to [filter or adapt the data you want 
 Centreon to send to Canopsis](#filtering-or-adapting-the-data-you-want-to-send-to-canopsis).
 8. [Deploy the configuration](../../monitoring/monitoring-servers/deploying-a-configuration.md).
-9. Restart **centengine** on all pollers:
-
-   ```shell
-   systemctl restart centengine
-   ```
-
-10. Restart **cbd** on the central server:
+9. Restart **cbd** on the central server:
 
    ```shell
    systemctl restart cbd
+   ```
+
+10. Restart **centengine** on all pollers:
+
+   ```shell
+   systemctl restart centengine
    ```
 
    Canopsis should now receive data from Centreon.

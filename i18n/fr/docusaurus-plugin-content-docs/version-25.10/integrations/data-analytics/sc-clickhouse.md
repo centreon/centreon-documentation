@@ -175,16 +175,16 @@ Assurez-vous que Clickhouse puisse recevoir les données envoyées par Centreon 
 
 8. [Déployez la configuration](../../monitoring/monitoring-servers/deploying-a-configuration.md).
 
-9. Redémarrez **centengine** sur tous les collecteurs :
-
-   ```shell
-   systemctl restart centengine
-   ```
-
-10. Redémarrez **cbd** sur le serveur central :
+9. Redémarrez **cbd** sur le serveur central :
 
    ```shell
    systemctl restart cbd
+   ```
+
+10. Redémarrez **centengine** sur tous les collecteurs :
+
+   ```shell
+   systemctl restart centengine
    ```
 
    Clickhouse reçoit maintenant des données de Centreon. Pour tester le bon fonctionnement de l'intégration, voir [Commandes curl : tester le stream connector](#commandes-curl--tester-le-stream-connector).
