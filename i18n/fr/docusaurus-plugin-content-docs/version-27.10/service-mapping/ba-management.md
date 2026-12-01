@@ -330,9 +330,7 @@ indicateurs à la fois :
 
 ### Création d'un indicateur (KPI)
 
-Il existe plusieurs façons d'ajouter des indicateurs:
-
-![image](../assets/service-mapping/guide/add_kpi_types.png)
+Il existe plusieurs façons d'ajouter des indicateurs.
 
 #### Ajouter un indicateur
 
@@ -340,25 +338,19 @@ Il existe plusieurs façons d'ajouter des indicateurs:
 > indicateurs attachés à des activité métier utilisant le mode de calcul
 > "Impact".
 
-Pour ajouter un indicateur, cliquer sur le lien **Ajouter un KPI** qui dirige
+Pour ajouter un indicateur, cliquer sur le bouton **Ajouter un KPI** qui dirige
 vers un formulaire de saisie.
 
 > L'ajout d'indicateur via ce formulaire n'est valable que pour les
 > activités métier de type IMPACT.
 
-**Mode standard** :
-
 ![image](../assets/service-mapping/guide/kpi_standard.png)
-
-**Mode avancé** :
-
-Il permet de saisir la valeur des impacts manuellement.
 
 | Paramètre                             | Description                                                                         |
 |---------------------------------------|-------------------------------------------------------------------------------------|
-| Mode de configuration                 | Mode de configuration standard ou avancé                                            |
-| Type de KPI                           | Type de KPI (Service, Métaservice, booléen ou une BA)                              |
-| Key Performance Indicator             | Choix du KPI sur la base des objets présents dans **Centreon**                      |
+| Type de KPI                           | Type de KPI : service, méta-service, activité métier ou règle booléenne             |
+| Service, Méta-service, Activité métier ou Règle booléenne | Objet utilisé comme KPI. Le nom de ce champ dépend du type de KPI sélectionné |
+| Mode de configuration                 | **Simple** pour choisir des niveaux d'impact prédéfinis (Weak, Minor, Major, etc.), ou **Avancé** pour saisir la valeur des impacts manuellement |
 | Impact métier pour le statut warning  | Poids d'impact en cas d'état "Warning" ou dégradé, dans la supervision temps réel   |
 | Impact métier pour le statut critique | Poids d'impact en cas d'état "Critical" ou critique, dans la supervision temps réel |
 | Impact métier pour le statut unknown  | Poids d'impact en cas d'état "Unknown" ou inconnu, dans la supervision temps réel   |
@@ -369,14 +361,14 @@ dans le menu dédié (cf explication ci-après)*
 
 #### Ajouter plusieurs KPI
 
-Pour ajouter plusieurs KPI à la fois, cliquer sur le lien **Ajouter
+Pour ajouter plusieurs KPI à la fois, cliquer sur le bouton **Ajouter
 plusieurs KPI** qui dirige vers un formulaire de saisie.
 
 Sélection l'objet à partir duquel vous souhaitez récupérer les services.
 
 | Colonne                                  | Description                                                                                                   |
 |------------------------------------------|---------------------------------------------------------------------------------------------------------------|
-| Mode de configuration                    | Mode de configuration standard ou avancé                                                                      |
+| Mode de configuration                    | Mode de configuration régulier ou avancé                                                                      |
 | Type d'objet                             | Type de l'objet à partir duquel les KPI seront chargés                                                        |
 | Hôte, Groupe d'hôtes, Groupe de services | Selon le type d'objet sélectionné, une liste d'objets sera chargée lors du clic sur le bouton "Récupérer KPI" |
 | Activité(s) métier concernée(s)          | BA auxquelles le KPI est associé, seules les BA utilisant le mode IMPACT sont listées ici                     |
@@ -409,7 +401,7 @@ d'en faire des règles "booléenne".
 | Nom de la règle booléenne                          | Nom du KPI booléen                                                                   |
 | Expression booléenne                               | Expression booléenne (voir après)                                                    |
 | L'impact est appliqué lorque l'expression retourne | Dans quel cas l'impact doit être appliqué: quand l'expression renvoie Vrai ou Faux ? |
-| Commentaires                                       | Commentaires concernant le KPI                                                       |
+| Description                                        | Description du KPI booléen                                                           |
 | Statut                                             | Activé ou désactivé                                                                  |
 
 Expression booléenne :

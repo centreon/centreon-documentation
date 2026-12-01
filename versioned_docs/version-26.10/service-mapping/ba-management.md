@@ -334,28 +334,20 @@ indicators at once:
 > or indicators using another calculation method, go back to the Business
 > Activity page.
 
-There are several ways to create an indicator:
-
-![image](../assets/service-mapping/guide/add_kpi_types.png)
+There are several ways to create an indicator.
 
 #### Add an indicator
 
-To add an indicator, click the **Add a KPI** link, which takes you to the
+To add an indicator, click the **Add a KPI** button, which takes you to the
 following form.
-
-**Simple Mode**:
 
 ![image](../assets/service-mapping/guide/kpi_standard.png)
 
-**Advanced mode**:
-
-To be able to manually define an impact.
-
 | Column          | Description                                                                                                          |
 | ------------------------- | ----------------------------------------------------------------------------- |
-| Configuration Mode        | Configuration mode: regular or advanced                                       |
-| KPI Type                  | KPI type (service, metaservice, boolean rule or a BA)                        |
-| Key Performance Indicator | Choice of KPI based on the objects in Centreon                                |
+| KPI Type                  | KPI type: **Regular Service**, **Meta Service**, **Business Activity** or **Boolean Rule** |
+| Regular Service, Meta Service, Business Activity or Boolean Rule | Object used as KPI. The name of this field depends on the selected KPI type |
+| Configuration Mode        | **Simple** to select predefined impact levels (Weak, Minor, Major, etc.), or **Advanced** to define the impact weights manually |
 | Warning Business Impact   | Impact weight in the event of a *Warning* condition, in real-time monitoring  |
 | Critical Business Impact  | Impact weight in the event of a *Critical* condition, in real-time monitoring |
 | Unknown Business Impact   | Impact weight in the event of an *Unknown* condition, in real-time monitoring |
@@ -366,12 +358,12 @@ the KPI.*
 
 #### Adding multiple KPIs
 
-In order to add multiple KPIs, click the **Add multiple KPIs** link, which takes
+In order to add multiple KPIs, click the **Add multiple KPI** button, which takes
 you to a data entry form.
 
 | Column                            | Description                                                                           |
 | --------------------------------- | ------------------------------------------------------------------------------------- |
-| Configuration Mode                | Configuration mode: Standard or Advanced                                              |
+| Configuration Mode                | Configuration mode: Regular or Advanced                                               |
 | Object Type                       | Type of object from which the indicators will be loaded                               |
 | Hosts, Host Groups, Service group | Depending on the selected object type, a list of objects will be automatically loaded |
 | Linked Business Activity          | BA related to indicators                                                              |
@@ -401,7 +393,7 @@ To create a boolean rule, go to:
 | Boolean name                              | Name of the boolean KPI                              |
 | Expression                                | Logical expression (see below)                       |
 | Impact is applied when expression returns | State of logical expression that triggers the impact |
-| Comments                                  | Comments regarding the boolean KPI                   |
+| Description                               | Description of the boolean KPI                       |
 | Status                                    | Enabled or Disabled                                  |
 
 Logical expression:
