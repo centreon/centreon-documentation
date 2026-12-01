@@ -25,8 +25,7 @@ The key point: **a host's status comes from its own check command, not from its 
 ```mermaid
 flowchart TD
     A["Host check runs<br/>(scheduled or on demand)"] --> B{"Plugin exit code"}
-    B -->|"0 (OK)"| UP["UP"]
-    B -->|"1 (WARNING)"| UP
+    B -->|"0 (OK) or 1 (WARNING)"| UP["UP"]
     B -->|"2 (CRITICAL) or 3 (UNKNOWN)"| C{"State of the parent hosts"}
     C -->|"No parent, or at least one parent UP"| DOWN["DOWN"]
     C -->|"All parents DOWN or UNREACHABLE"| UNR["UNREACHABLE"]

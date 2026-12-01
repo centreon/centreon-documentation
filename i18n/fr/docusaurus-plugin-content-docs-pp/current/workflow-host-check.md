@@ -25,8 +25,7 @@ Cette page explique comment Centreon Engine détermine si un hôte est DISPONIBL
 ```mermaid
 flowchart TD
     A["Exécution du contrôle de l'hôte<br/>(planifié ou à la demande)"] --> B{"Code de retour du plugin"}
-    B -->|"0 (OK)"| UP["DISPONIBLE"]
-    B -->|"1 (ALERTE)"| UP
+    B -->|"0 (OK) ou 1 (ALERTE)"| UP["DISPONIBLE"]
     B -->|"2 (CRITIQUE) ou 3 (INCONNU)"| C{"État des hôtes parents"}
     C -->|"Aucun parent, ou au moins un parent DISPONIBLE"| DOWN["INDISPONIBLE"]
     C -->|"Tous les parents INDISPONIBLES ou INJOIGNABLES"| UNR["INJOIGNABLE"]
