@@ -32,7 +32,7 @@ Vous ne pouvez mettre à jour Centreon que [depuis un OS supporté](upgrade-matr
 
 Pour connaître la version de MariaDB installée sur une machine, tapez la commande suivante :
 
-<Tabs groupId="sync">
+<Tabs groupId="os" queryString>
 <TabItem value="Alma / RHEL / Oracle Linux 9" label="Alma / RHEL / Oracle Linux 9">
 
 ```shell
@@ -157,7 +157,7 @@ Suivez ces étapes pour changer de version mineure de MariaDB (par exemple, pour
 
 1. Mettez à jour MariaDB :
 
-<Tabs groupId="sync">
+<Tabs groupId="os" queryString>
 <TabItem value="Alma / RHEL / Oracle Linux 9" label="Alma / RHEL / Oracle Linux 9">
 
 ```shell

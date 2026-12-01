@@ -91,7 +91,7 @@ This step is also done on the central server.
 
 Make sure the `proxy_wstunnel` Apache module is enabled:
 
-<Tabs groupId="os">
+<Tabs groupId="os" queryString>
 
 <TabItem value="Alma / RHEL / Oracle Linux 9/10" label="Alma / RHEL / Oracle Linux 9/10">
   
@@ -113,7 +113,7 @@ systemctl restart apache2
 
 1. Edit your Apache configuration file. This is located here:
 
-  <Tabs groupId="os">
+  <Tabs groupId="os" queryString>
   <TabItem value="Alma / RHEL / Oracle Linux 9/10" label="Alma / RHEL / Oracle Linux 9/10">
     
   ```shell
@@ -145,7 +145,7 @@ systemctl restart apache2
 
 3. Restart Apache
 
-  <Tabs groupId="os">
+  <Tabs groupId="os" queryString>
   <TabItem value="Alma / RHEL / Oracle Linux 9/10" label="Alma / RHEL / Oracle Linux 9/10">
     
   ```shell

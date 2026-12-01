@@ -20,7 +20,7 @@ The Monitoring Connector **VMware VM** brings a host template:
 
 The connector brings the following service templates (sorted by the host template they are attached to):
 
-<Tabs groupId="sync">
+<Tabs groupId="sync" queryString>
 <TabItem value="Virt-VMWare2-VM-custom" label="Virt-VMWare2-VM-custom">
 
 | Service Alias       | Service Template                                | Service Description                                                       |
@@ -63,7 +63,7 @@ More information about discovering hosts automatically is available on the [dedi
 
 Here is the list of services for this connector, detailing all metrics linked to each service.
 
-<Tabs groupId="sync">
+<Tabs groupId="sync" queryString>
 <TabItem value="Vm-Cpu" label="Vm-Cpu">
 
 | Name                                          | Unit  |
@@ -190,7 +190,7 @@ To monitor VMWare resources, Centreon uses a daemon to connect to and send reque
 
 Install this daemon on each needed poller:
 
-<Tabs groupId="sync">
+<Tabs groupId="sync" queryString>
 <TabItem value="Debian 11 & 12" label="Debian 11 & 12">
 
 - Install the package with necessary tools
@@ -288,7 +288,7 @@ cp ./vsan-sdk-perl/bindings/VIM25Vsanmgmt* /usr/local/share/perl5/VMware/
 
 ### Configure Centreon VMWare Connector
 
-<Tabs groupId="sync">
+<Tabs groupId="sync" queryString>
 <TabItem value="Centreon Cloud and OnPrem from version 24.10" label="Centreon Cloud and OnPrem from version 24.10">
 
 Go to [**Configuration > Connectors > Additional configurations**](../getting-started/how-to-guides/acc.md) to configure the connection to your vCenter.
@@ -385,7 +385,7 @@ instruction below as it is not required to have the connector displayed within t
 If the platform uses an *offline* license, install the package on the **central server**
 with the command corresponding to the operating system's package manager:
 
-<Tabs groupId="sync">
+<Tabs groupId="sync" queryString>
 <TabItem value="Alma / RHEL / Oracle Linux 8" label="Alma / RHEL / Oracle Linux 8">
 
 ```bash
@@ -432,7 +432,7 @@ You still have to manually install the plugin on the poller(s) when:
 
 Use the commands below according to your operating system's package manager:
 
-<Tabs groupId="sync">
+<Tabs groupId="sync" queryString>
 <TabItem value="Alma / RHEL / Oracle Linux 8" label="Alma / RHEL / Oracle Linux 8">
 
 ```bash
@@ -488,7 +488,7 @@ yum install centreon-plugin-Virtualization-Vmware2-Connector-Plugin
 1. If you have used a host template and checked **Create Services linked to the Template too**, the services linked to the template have been created automatically, using the corresponding service templates. Otherwise, [create manually the services you want](/docs/monitoring/basic-objects/services) and apply a service template to them.
 2. Fill in the macros you want (e.g. to change the thresholds for the alerts). Some macros are mandatory (see the table below).
 
-<Tabs groupId="sync">
+<Tabs groupId="sync" queryString>
 <TabItem value="Vm-Cpu" label="Vm-Cpu">
 
 | Macro            | Description                                                                                                                                                                                                                      | Default value                                                                | Mandatory   |
@@ -785,7 +785,7 @@ All generic options are listed here:
 
 All available options for each service template are listed below:
 
-<Tabs groupId="sync">
+<Tabs groupId="sync" queryString>
 <TabItem value="Vm-Cpu" label="Vm-Cpu">
 
 | Option               | Description                                                                                                                                                                                                                        |

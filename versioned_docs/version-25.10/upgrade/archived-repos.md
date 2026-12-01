@@ -17,7 +17,7 @@ The following versions are available in the archived repositories: 22.04, 22.10,
 
 > If you use Business extensions, visit the [support portal](https://support.centreon.com/hc/en-us/categories/10341239833105-Repositories) to get the address of the Business repository for your version.
 
-<Tabs groupId="sync">
+<Tabs groupId="os" queryString>
 <TabItem value="EL" label="EL">
 
 The repository files have the following URL format:

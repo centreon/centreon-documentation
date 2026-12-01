@@ -17,7 +17,7 @@ Les versions suivantes sont disponibles dans les dépôts archivés : 22.04, 22.
 
 > Si vous utilisez des extensions Business, consultez le [portail du support](https://support.centreon.com/hc/en-us/categories/10341239833105-Repositories) pour obtenir l'adresse du dépôt Business correspondant à votre version.
 
-<Tabs groupId="sync">
+<Tabs groupId="os" queryString>
 <TabItem value="EL" label="EL">
 
 Les fichiers de dépôt ont une URL au format suivant :

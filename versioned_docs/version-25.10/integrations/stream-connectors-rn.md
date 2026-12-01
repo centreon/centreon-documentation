@@ -11,7 +11,7 @@ import TabItem from '@theme/TabItem';
 
 ### October {#2026-10}
 
-<Tabs groupId="sync">
+<Tabs groupId="sync" queryString>
 <TabItem value="New Stream connector" label="New Stream connector">
 
 - [**Graphite Metrics**](data-analytics/sc-graphite-metrics.md) - Initial release of Graphite Metrics.
@@ -33,7 +33,7 @@ import TabItem from '@theme/TabItem';
 
 ### August {#2026-08}
 
-<Tabs groupId="sync">
+<Tabs groupId="sync" queryString>
 <TabItem value="Enhancement" label="Enhancement">
 
 - [**Splunk Metrics**](data-analytics/sc-splunk-metrics.md) - Optimized the stream connector to avoid DOS.
@@ -51,7 +51,7 @@ import TabItem from '@theme/TabItem';
 
 ### July {#2026-07}
 
-<Tabs groupId="sync">
+<Tabs groupId="sync" queryString>
 <TabItem value="Enhancement" label="Enhancement">
 
 - [**Clickhouse Metrics**](data-analytics/sc-clickhouse.md) - Added a way for stream connectors to store data. For more technical information, see [PR 205](https://github.com/centreon/centreon-stream-connector-scripts/pull/205).
@@ -72,7 +72,7 @@ import TabItem from '@theme/TabItem';
 
 ### February {#2025-02}
 
-<Tabs groupId="sync">
+<Tabs groupId="sync" queryString>
 <TabItem value="Bug fixes" label="Bug fixes">
 
 - [**Canopsis Events**](data-analytics/sc-canopsis-events.md) - Fixed downtimes.
@@ -87,7 +87,7 @@ import TabItem from '@theme/TabItem';
 
 ### September {#2024-09}
 
-<Tabs groupId="sync">
+<Tabs groupId="sync" queryString>
 <TabItem value="Bug fixes" label="Bug fixes">
 
 - [**Centreon library: sc_flush**](https://github.com/centreon/centreon-stream-connector-scripts/blob/develop/modules/centreon-stream-connectors-lib/sc_flush.lua) - Fixed return code when payload is empty.
@@ -97,7 +97,7 @@ import TabItem from '@theme/TabItem';
 
 ### August {#2024-08}
 
-<Tabs groupId="sync">
+<Tabs groupId="sync" queryString>
 <TabItem value="Bug fixes" label="Bug fixes">
 
 - [**Splunk Metrics**](data-analytics/sc-splunk-metrics.md) - Fixed an issue with **max_buffer_size** parameter in Splunk stream connector.
@@ -116,7 +116,7 @@ import TabItem from '@theme/TabItem';
 
 ### May {#2024-05}
 
-<Tabs groupId="sync">
+<Tabs groupId="sync" queryString>
 <TabItem value="Enhancement" label="Enhancement">
 
 - [**Canopsis Events**](data-analytics/sc-canopsis-events.md) - Enhanced a lot of functionalities to catch up with the new version of Canopsis (24.04).
@@ -129,7 +129,7 @@ import TabItem from '@theme/TabItem';
 
 ### April {#2024-04}
 
-<Tabs groupId="sync">
+<Tabs groupId="sync" queryString>
 <TabItem value="Enhancement" label="Enhancement">
 
 - [**All stream connectors**](https://github.com/centreon/centreon-stream-connector-scripts/blob/develop/modules/docs/README.md) - Added additional debug information when an issue occurs while sending data.
@@ -140,7 +140,7 @@ import TabItem from '@theme/TabItem';
 
 ### February {#2024-02}
 
-<Tabs groupId="sync">
+<Tabs groupId="sync" queryString>
 <TabItem value="New Stream connector" label="New Stream connector">
 
 - [**Clickhouse Metrics**](data-analytics/sc-clickhouse.md) - Initial release of Clickhouse Metrics.
@@ -150,7 +150,7 @@ import TabItem from '@theme/TabItem';
 
 ### January {#2024-01}
 
-<Tabs groupId="sync">
+<Tabs groupId="sync" queryString>
 <TabItem value="Enhancement" label="Enhancement">
 
 - [**Elastic Metrics**](data-analytics/sc-elasticsearch-metrics.md) - Made elastic username and password optional.
@@ -164,7 +164,7 @@ import TabItem from '@theme/TabItem';
 
 ### November {#2023-11}
 
-<Tabs groupId="sync">
+<Tabs groupId="sync" queryString>
 <TabItem value="Breaking-change" label="Breaking-change">
 
 - [**Centreon library: sc_common**](https://github.com/centreon/centreon-stream-connector-scripts/blob/develop/modules/centreon-stream-connectors-lib/sc_common.lua) - Adapted some event types (downtime, acknowledgement and ba_status) to the new bbdo3 protocol (introduced with the Centreon 23.10 release).
@@ -179,7 +179,7 @@ import TabItem from '@theme/TabItem';
 
 ### October {#2023-10}
 
-<Tabs groupId="sync">
+<Tabs groupId="sync" queryString>
 <TabItem value="Enhancement" label="Enhancement">
 
 - [**Centreon library: sc_params**](https://github.com/centreon/centreon-stream-connector-scripts/blob/develop/modules/centreon-stream-connectors-lib/sc_params.lua) - Added a way to handle deprecated parameters like **max_buffer_age**.
@@ -189,7 +189,7 @@ import TabItem from '@theme/TabItem';
 
 ### September {#2023-09}
 
-<Tabs groupId="sync">
+<Tabs groupId="sync" queryString>
 <TabItem value="New Stream connector" label="New Stream connector">
 
 - [**InfluxDB 2 Metrics**](data-analytics/sc-influxdb2-metrics.md) - Initial release of InfluxDB 2 Metrics.
@@ -199,7 +199,7 @@ import TabItem from '@theme/TabItem';
 
 ### July {#2023-07}
 
-<Tabs groupId="sync">
+<Tabs groupId="sync" queryString>
 <TabItem value="Enhancement" label="Enhancement">
 
 - [**Centreon library: sc_params**](https://github.com/centreon/centreon-stream-connector-scripts/blob/develop/modules/centreon-stream-connectors-lib/sc_params.lua) - Added a new **accepted_metrics** parameter to filter metrics that will be sent to metric-oriented stream connectors.
@@ -216,7 +216,7 @@ import TabItem from '@theme/TabItem';
 
 ### February {#2023-02}
 
-<Tabs groupId="sync">
+<Tabs groupId="sync" queryString>
 <TabItem value="New Stream connector" label="New Stream connector">
 
 - [**Opsgenie Events**](event-management/sc-opsgenie.md) - New version of the stream connector based on the Centreon stream connectors library.
@@ -231,7 +231,7 @@ import TabItem from '@theme/TabItem';
 
 ### January {#2023-01}
 
-<Tabs groupId="sync">
+<Tabs groupId="sync" queryString>
 <TabItem value="New Stream connector" label="New Stream connector">
 
 - [**Canopsis Events**](data-analytics/sc-canopsis-events.md) - Initial release of Canopsis Events.
@@ -258,7 +258,7 @@ import TabItem from '@theme/TabItem';
 
 ### December {#2022-12}
 
-<Tabs groupId="sync">
+<Tabs groupId="sync" queryString>
 <TabItem value="Enhancement" label="Enhancement">
 
 - [**Centreon library: sc_flush**](https://github.com/centreon/centreon-stream-connector-scripts/blob/develop/modules/centreon-stream-connectors-lib/sc_flush.lua) - Added a metadata system to the queues, allowing stream connectors to handle each queue in a specific way.
@@ -268,7 +268,7 @@ import TabItem from '@theme/TabItem';
 
 ### August {#2022-08}
 
-<Tabs groupId="sync">
+<Tabs groupId="sync" queryString>
 <TabItem value="Enhancement" label="Enhancement">
 
 - [**All stream connectors**](https://github.com/centreon/centreon-stream-connector-scripts/blob/develop/modules/docs/custom_code.md) - Added the **custom_code_file** parameter: you can now run your own Lua code in a stream connector without modifying it.
@@ -286,7 +286,7 @@ import TabItem from '@theme/TabItem';
 
 ### June {#2022-06}
 
-<Tabs groupId="sync">
+<Tabs groupId="sync" queryString>
 <TabItem value="New Stream connector" label="New Stream connector">
 
 - [**Logstash Events**](data-analytics/sc-logstash-events.md) - Initial release of Logstash Events.
@@ -306,7 +306,7 @@ import TabItem from '@theme/TabItem';
 
 ### May {#2022-05}
 
-<Tabs groupId="sync">
+<Tabs groupId="sync" queryString>
 <TabItem value="New Stream connector" label="New Stream connector">
 
 - [**Datadog Events**](data-analytics/sc-datadog-events.md) - Initial release of Datadog Events.
@@ -338,7 +338,7 @@ import TabItem from '@theme/TabItem';
 
 ### March {#2022-03}
 
-<Tabs groupId="sync">
+<Tabs groupId="sync" queryString>
 <TabItem value="Breaking-change" label="Breaking-change">
 
 - [**All stream connectors**](https://github.com/centreon/centreon-stream-connector-scripts/releases/tag/2.0.0-1) - Overhauled the internal queue system to make it fully compatible with the Centreon Broker queue system. You must update your stream connectors when you update the library.
@@ -362,7 +362,7 @@ import TabItem from '@theme/TabItem';
 
 ### December {#2021-12}
 
-<Tabs groupId="sync">
+<Tabs groupId="sync" queryString>
 <TabItem value="New Stream connector" label="New Stream connector">
 
 - [**Signl4 Events**](event-management/sc-signl4-events.md) - Initial release of Signl4 Events.
@@ -382,7 +382,7 @@ import TabItem from '@theme/TabItem';
 
 ### October {#2021-10}
 
-<Tabs groupId="sync">
+<Tabs groupId="sync" queryString>
 <TabItem value="Enhancement" label="Enhancement">
 
 - [**PagerDuty Events**](event-management/sc-pagerduty-events.md) - New version of the stream connector based on the Centreon stream connectors library.
@@ -405,7 +405,7 @@ import TabItem from '@theme/TabItem';
 
 ### September {#2021-09}
 
-<Tabs groupId="sync">
+<Tabs groupId="sync" queryString>
 <TabItem value="Enhancement" label="Enhancement">
 
 - [**Splunk Events**](data-analytics/sc-splunk-events.md) - Added support for the new proxy and connection parameters.
@@ -430,7 +430,7 @@ import TabItem from '@theme/TabItem';
 
 ### July {#2021-07}
 
-<Tabs groupId="sync">
+<Tabs groupId="sync" queryString>
 <TabItem value="Enhancement" label="Enhancement">
 
 - [**Splunk Events**](data-analytics/sc-splunk-events.md) - New version of the stream connector based on the Centreon stream connectors library.
@@ -445,7 +445,7 @@ import TabItem from '@theme/TabItem';
 
 ### June {#2021-06}
 
-<Tabs groupId="sync">
+<Tabs groupId="sync" queryString>
 <TabItem value="New Stream connector" label="New Stream connector">
 
 - [**Kafka Events**](data-analytics/sc-kafka-events.md) - Initial release of Kafka Events.
@@ -470,7 +470,7 @@ import TabItem from '@theme/TabItem';
 
 ### May {#2021-05}
 
-<Tabs groupId="sync">
+<Tabs groupId="sync" queryString>
 <TabItem value="Enhancement" label="Enhancement">
 
 - [**All stream connectors**](https://github.com/centreon/centreon-stream-connector-scripts/blob/develop/modules/docs/README.md) - First production-ready release of the Centreon stream connectors library.

@@ -37,7 +37,7 @@ Si vous utilisez un fournisseur Open Ticket avec des configurations personnalis�
 
 3. Réalisez les mises à jour logicielle et système :
 
-<Tabs groupId="sync">
+<Tabs groupId="os" queryString>
 <TabItem value="Alma / RHEL / Oracle Linux 8" label="Alma / RHEL / Oracle Linux 8">
 
 ```shell
@@ -105,7 +105,7 @@ dnf update
 
 3. Sur l'ancien serveur, arrêtez la base de données :
 
-   <Tabs groupId="db">
+   <Tabs groupId="db" queryString>
    <TabItem value="MariaDB" label="MariaDB">
 
    ```shell
@@ -170,7 +170,7 @@ dnf update
 
 8. Redémarrez le processus de base de données sur le nouveau serveur :
 
-   <Tabs groupId="db">
+   <Tabs groupId="db" queryString>
    <TabItem value="MariaDB" label="MariaDB">
 
    ```shell
@@ -194,7 +194,7 @@ dnf update
 
 Si vous n'utilisez que des plugins Centreon, réinstallez-les sur le nouveau serveur:
 
-<Tabs groupId="sync">
+<Tabs groupId="os" queryString>
 <TabItem value="Alma / RHEL / Oracle Linux 8" label="Alma / RHEL / Oracle Linux 8">
 
 ```shell

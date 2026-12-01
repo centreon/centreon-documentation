@@ -181,7 +181,7 @@ Note that the MAP web interface has the same requirements as the Centreon web in
 
 ### Disable SELinux
 
-<Tabs groupId="sync">
+<Tabs groupId="os" queryString>
 <TabItem value="Alma / RHEL / Oracle Linux 8" label="Alma / RHEL / Oracle Linux 8">
 
 During installation, SELinux should be disabled. To do this, edit the file **/etc/selinux/config** and replace
@@ -301,7 +301,7 @@ in order to create new Centreon Broker output. It will be revoked later ([at thi
 
 You need to install the Centreon repository:
 
-<Tabs groupId="sync">
+<Tabs groupId="os" queryString>
 <TabItem value="Alma / RHEL / Oracle Linux 8" label="Alma / RHEL / Oracle Linux 8">
 
 First you need to install an EPEL repository:
@@ -391,7 +391,7 @@ Install the Centreon Business repository. You can find this on the
 
 Select the tab according to the database to be used.
 
-<Tabs groupId="sync">
+<Tabs groupId="db" queryString>
 <TabItem value="MariaDB" label="MariaDB"> 
 
 #### MariaDB requirement
@@ -400,7 +400,7 @@ Select the tab according to the database to be used.
 
 First you need to add the MariaDB repository:
 
-<Tabs groupId="sync">
+<Tabs groupId="os" queryString>
 <TabItem value="Alma / RHEL / Oracle Linux 8" label="Alma / RHEL / Oracle Linux 8">
 
 ```shell
@@ -424,7 +424,7 @@ dnf module enable -y mariadb:10.11
 
 Then install MariaDB server:
 
-<Tabs groupId="sync">
+<Tabs groupId="os" queryString>
 <TabItem value="Alma / RHEL / Oracle Linux 8" label="Alma / RHEL / Oracle Linux 8">
 
 ```shell
@@ -487,7 +487,7 @@ mariadb-secure-installation
 
 Depending on your operating system, you may need to add the MySQL repository:
 
-<Tabs groupId="sync">
+<Tabs groupId="os" queryString>
 <TabItem value="Alma / RHEL / Oracle Linux 8" label="Alma / RHEL / Oracle Linux 8">
 
 You have nothing to do, as MySQL 8.0 is already available in the official repository.
@@ -576,7 +576,7 @@ mysql_secure_installation
 
 Then install the centreon-map-engine package:
    
-   <Tabs groupId="sync">
+   <Tabs groupId="os" queryString>
    <TabItem value="Alma / RHEL / Oracle Linux 8" label="Alma / RHEL / Oracle Linux 8">
    
    ```shell
@@ -614,7 +614,7 @@ Then install the centreon-map-engine package:
 
 ### Step 3 - Option 2: MAP Engine server installation on an existing Centreon MAP Legacy server
 
-<Tabs groupId="sync">
+<Tabs groupId="db" queryString>
 <TabItem value="MariaDB" label="MariaDB"> 
 
 > If you already have MAP Legacy and are installing MAP Engine on the same server, you need to perform the following procedure. Otherwise, move to the [step 3 - Option 1: MAP Engine server installation on a new server](#step-3---option-1-map-engine-server-installation-on-a-new-server).
@@ -625,7 +625,7 @@ This procedure is to ensure that the configuration file can be used for both MAP
 
 1. Make a backup of the **map.cnf** file:
 
-   <Tabs groupId="sync">
+   <Tabs groupId="os" queryString>
    <TabItem value="Alma / RHEL / Oracle Linux 8" label="Alma / RHEL / Oracle Linux 8">
    
    ```shell
@@ -651,7 +651,7 @@ This procedure is to ensure that the configuration file can be used for both MAP
 
 2. Install the centreon-map-engine package
    
-   <Tabs groupId="sync">
+   <Tabs groupId="os" queryString>
    <TabItem value="Alma / RHEL / Oracle Linux 8" label="Alma / RHEL / Oracle Linux 8">
    
    ```shell
@@ -677,7 +677,7 @@ This procedure is to ensure that the configuration file can be used for both MAP
 
 3. Retrieve the configuration file backup:
   
-   <Tabs groupId="sync">
+   <Tabs groupId="os" queryString>
    <TabItem value="Alma / RHEL / Oracle Linux 8" label="Alma / RHEL / Oracle Linux 8">
    
    ```shell
@@ -741,7 +741,7 @@ This procedure is to ensure that the configuration file can be used for both MAP
 
 1. Make a backup of the **map.cnf** file:
 
-   <Tabs groupId="sync">
+   <Tabs groupId="os" queryString>
    <TabItem value="Alma / RHEL / Oracle Linux 8" label="Alma / RHEL / Oracle Linux 8">
    
    ```shell
@@ -767,7 +767,7 @@ This procedure is to ensure that the configuration file can be used for both MAP
 
 2. Install the centreon-map-engine package
    
-   <Tabs groupId="sync">
+   <Tabs groupId="os" queryString>
    <TabItem value="Alma / RHEL / Oracle Linux 8" label="Alma / RHEL / Oracle Linux 8">
    
    ```shell
@@ -793,7 +793,7 @@ This procedure is to ensure that the configuration file can be used for both MAP
 
 3. Retrieve the configuration file backup:
   
-   <Tabs groupId="sync">
+   <Tabs groupId="os" queryString>
    <TabItem value="Alma / RHEL / Oracle Linux 8" label="Alma / RHEL / Oracle Linux 8">
    
    ```shell
@@ -859,7 +859,7 @@ max_allowed_packet = 20M
 innodb_log_file_size = 200M
 ```
 
-<Tabs groupId="sync">
+<Tabs groupId="db" queryString>
 <TabItem value="MariaDB" label="MariaDB"> 
 
 Then, restart MariaDB:
@@ -1031,7 +1031,7 @@ Install the Centreon Business repository. You can find this on the
 
 1. From your terminal, run the following command on the central server:
 
-  <Tabs groupId="sync">
+  <Tabs groupId="os" queryString>
   <TabItem value="Alma / RHEL / Oracle Linux 8" label="Alma / RHEL / Oracle Linux 8">
 
   ```shell

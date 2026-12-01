@@ -14,7 +14,7 @@ To be able to install Centreon on servers with no internet access, create a loca
 
 1. Install the repository on your mirror server.
 
-<Tabs groupId="sync">
+<Tabs groupId="os" queryString>
 <TabItem value="Alma / RHEL / Oracle Linux 9" label="Alma / RHEL / Oracle Linux 9">
 
 ```shell

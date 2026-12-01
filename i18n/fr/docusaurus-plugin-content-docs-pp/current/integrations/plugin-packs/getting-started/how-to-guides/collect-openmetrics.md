@@ -14,7 +14,7 @@ d'InfluxData, InfluxDB, et Google Cloud Platform.
 
 ## Installation
 
-<Tabs groupId="sync">
+<Tabs groupId="sync" queryString>
 <TabItem value="Online License" label="Online License">
 
 1.  Installer le code du connecteur sur l'ensemble des collecteurs récupérant

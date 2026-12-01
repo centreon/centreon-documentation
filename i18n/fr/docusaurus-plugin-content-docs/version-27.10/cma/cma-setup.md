@@ -40,7 +40,7 @@ Lorsque l'agent se connecte au collecteur et qu'une **empreinte** (fingerprint) 
 
 L'emplacement de la CA dépend du système d'exploitation de l'hôte :
 
-<Tabs groupId="sync">
+<Tabs groupId="os" queryString>
 <TabItem value="Windows" label="Windows">
 
 La CA est ajoutée au magasin de certificats système **Ordinateur local > Autorités de certification racines de confiance**. Ce magasin n'est pas limité à CMA : toutes les applications de l'hôte qui s'appuient sur le magasin de certificats Windows font confiance à cette CA.
@@ -61,7 +61,7 @@ Le certificat CA du collecteur est valide 10 ans. L'hôte fait confiance à cett
 
 #### Vérifier la CA installée sur l'hôte
 
-<Tabs groupId="sync">
+<Tabs groupId="os" queryString>
 <TabItem value="Windows" label="Windows">
 
 Exécutez la commande suivante dans PowerShell en tant qu'administrateur, en remplaçant **&lt;FINGERPRINT&gt;** par l'empreinte utilisée par l'agent (valeur **fingerprint** de la clé de registre de l'agent) :
@@ -95,7 +95,7 @@ La désinstallation de l'agent ne supprime pas la CA. Pour ne plus faire confian
 
 > Si l'empreinte est toujours définie dans la configuration de l'agent, l'agent récupère à nouveau la CA à son prochain démarrage. Supprimez également l'empreinte, sauf si vous souhaitez que l'agent réinstalle la CA.
 
-<Tabs groupId="sync">
+<Tabs groupId="os" queryString>
 <TabItem value="Windows" label="Windows">
 
 1. Dans PowerShell, en tant qu'administrateur, supprimez la CA du magasin :
@@ -138,7 +138,7 @@ Ces scripts sont téléchargés et récupérés par la commande d'installation d
 > * Windows : `-CustomCheckFile 'C:\Program Files\Centreon\custom_checks.json'`
 > * Linux : `--log-file '/opt/centreon agent/logs/centagent.log'`
 
-<Tabs groupId="sync">
+<Tabs groupId="os" queryString>
 <TabItem value="Windows" label="Windows">
 
 ### Syntaxe

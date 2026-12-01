@@ -21,7 +21,7 @@ Le connecteur de supervision **Azure Cache for Redis** apporte un modèle d'hôt
 Le connecteur apporte les modèles de service suivants
 (classés selon le modèle d'hôte auquel ils sont rattachés) :
 
-<Tabs groupId="sync">
+<Tabs groupId="sync" queryString>
 <TabItem value="Cloud-Azure-Database-Redis-custom" label="Cloud-Azure-Database-Redis-custom">
 
 | Alias            | Modèle de service                                      | Description                                                                 |
@@ -59,7 +59,7 @@ Rendez-vous sur la documentation dédiée pour en savoir plus sur la [découvert
 
 Voici le tableau des services pour ce connecteur, détaillant les métriques rattachées à chaque service.
 
-<Tabs groupId="sync">
+<Tabs groupId="sync" queryString>
 <TabItem value="Cache-Latency" label="Cache-Latency">
 
 | Métrique                         | Unité |
@@ -153,7 +153,7 @@ Au contraire, si la plateforme utilise une licence *offline*, installez le paque
 sur le **serveur central** via la commande correspondant au gestionnaire de paquets
 associé à sa distribution :
 
-<Tabs groupId="sync">
+<Tabs groupId="sync" queryString>
 <TabItem value="Alma / RHEL / Oracle Linux 8" label="Alma / RHEL / Oracle Linux 8">
 
 ```bash
@@ -198,7 +198,7 @@ que vous ne souhaitez pas découvrir des éléments pour la première fois, alor
 
 Utilisez les commandes ci-dessous en fonction du gestionnaire de paquets de votre système d'exploitation :
 
-<Tabs groupId="sync">
+<Tabs groupId="sync" queryString>
 <TabItem value="Alma / RHEL / Oracle Linux 8" label="Alma / RHEL / Oracle Linux 8">
 
 ```bash
@@ -238,7 +238,7 @@ yum install centreon-plugin-Cloud-Azure-Database-Redis-Api
 3. Appliquez le modèle d'hôte **Cloud-Azure-Database-Redis-custom**. Une liste de macros apparaît. Les macros vous permettent de définir comment le connecteur se connectera à la ressource, ainsi que de personnaliser le comportement du connecteur.
 4. Renseignez les macros désirées. Attention, certaines macros sont obligatoires. Par exemple, pour ce connecteur, **AZURECUSTOMMODE** (valeurs possibles : **api** ou **azcli**). En effet, il existe plusieurs modes de communication avec l'équipement supervisé : soit l'outil en ligne de commande azcli, soit une interrogation directe de l'api.
 
-<Tabs groupId="sync">
+<Tabs groupId="sync" queryString>
 <TabItem value="Azure Monitor API" label="Azure Monitor API">
 
 | Macro              | Description                                                                                                                | Valeur par défaut | Obligatoire |
@@ -283,7 +283,7 @@ yum install centreon-plugin-Cloud-Azure-Database-Redis-Api
 1. Si vous avez utilisé un modèle d'hôte et coché la case **Créer aussi les services liés aux modèles**, les services associés au modèle ont été créés automatiquement, avec les modèles de services correspondants. Sinon, [créez les services désirés manuellement](/docs/monitoring/basic-objects/services) et appliquez-leur un modèle de service.
 2. Renseignez les macros désirées (par exemple, ajustez les seuils d'alerte). Les macros indiquées ci-dessous comme requises (**Obligatoire**) doivent être renseignées.
 
-<Tabs groupId="sync">
+<Tabs groupId="sync" queryString>
 <TabItem value="Cache-Latency" label="Cache-Latency">
 
 | Macro                | Description                                                                                                                                        | Valeur par défaut | Obligatoire |
@@ -562,7 +562,7 @@ Les options génériques sont listées ci-dessous :
 
 Les options spécifiques aux **custom modes** sont listées ci-dessous :
 
-<Tabs groupId="sync">
+<Tabs groupId="sync" queryString>
 <TabItem value="api" label="api">
 
 | Option                 | Description                                                                                                                                                                                                                                   |
@@ -626,7 +626,7 @@ Les options spécifiques aux **custom modes** sont listées ci-dessous :
 
 Les options disponibles pour chaque modèle de services sont listées ci-dessous :
 
-<Tabs groupId="sync">
+<Tabs groupId="sync" queryString>
 <TabItem value="Cache-Latency" label="Cache-Latency">
 
 | Option                   | Description                                                 |

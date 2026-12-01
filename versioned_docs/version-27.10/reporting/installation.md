@@ -409,7 +409,7 @@ If the central database uses MySQL, perform the following actions on the server 
 
 1. Perform the following action:
 
-<Tabs groupId="sync">
+<Tabs groupId="os" queryString>
 <TabItem value="Alma / RHEL / Oracle Linux 9" label="Alma / RHEL / Oracle Linux 9">
 
 In the `/etc/my.cnf.d/mysql-server.cnf` file, add: 
@@ -485,7 +485,7 @@ The password can be updated in **Reporting > Monitoring Business Intelligence > 
 
 ### Access to the Central database
 
-<Tabs groupId="sync">
+<Tabs groupId="sync" queryString>
 <TabItem value="Monitoring database on the central server" label="Monitoring database on the central server">
 
 <Tabs groupId="db" queryString>
