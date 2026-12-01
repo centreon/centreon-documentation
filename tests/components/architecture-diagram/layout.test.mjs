@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { layout } from '../../src/components/ArchitectureDiagram/layout.mjs';
+import { layout } from '../../../src/components/ArchitectureDiagram/layout.mjs';
 
 const diagram = {
   left: { title: 'Users', items: [{ icon: 'users' }] },

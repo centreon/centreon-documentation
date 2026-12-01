@@ -2,7 +2,7 @@
  * Layout of an ArchitectureDiagram: turns the description written in the page
  * (zones, nodes on a grid, flows, side panels) into positions and paths in
  * SVG units. Kept apart from the component so that it can be tested without
- * React (tests/components/architecture-diagram.test.mjs).
+ * React (tests/components/architecture-diagram/layout.test.mjs).
  *
  * The page only places the boxes. The flows are routed here: each one takes
  * the shortest path with the fewest turns, at right angles, through the gaps
