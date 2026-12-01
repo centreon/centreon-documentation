@@ -1,7 +1,8 @@
-import React, { useId } from 'react';
+import React, { useId, useRef } from 'react';
 import { translate } from '@docusaurus/Translate';
 import icons from './icons';
 import { layout } from './layout.mjs';
+import { useDiagramZoom } from '../DiagramZoom';
 import styles from './styles.module.css';
 
 /**
@@ -125,12 +126,15 @@ const LEGEND = {
  */
 export default function ArchitectureDiagram(props) {
   const diagram = layout(props);
+  const figure = useRef(null);
+  const zoom = useDiagramZoom(figure);
   const id = useId().replace(/[^\w-]/g, '');
   const markers = { flow: `${id}-flow`, check: `${id}-check` };
   const legend = ['flow', 'check', 'tag'].filter((item) => diagram.legend.includes(item));
 
   return (
-    <figure className={styles.figure}>
+    <figure ref={figure} {...zoom.figureProps} className={`${styles.figure} ${zoom.figureProps.className}`}>
+      {zoom.button}
       <svg
         className={styles.diagram}
         viewBox={`0 0 ${diagram.width} ${diagram.height}`}
@@ -249,6 +253,7 @@ export default function ArchitectureDiagram(props) {
           ))}
         </ul>
       </figcaption>
+      {zoom.overlay}
     </figure>
   );
 }

@@ -1,5 +1,6 @@
 import React, { useEffect, useRef } from 'react';
 import Mermaid from '@theme-original/Mermaid';
+import { useDiagramZoom } from '@site/src/components/DiagramZoom';
 // Adds transition() to d3 selections, which Mermaid uses to show node
 // tooltips on hover. Mermaid gets it through the d3 package, which declares
 // no side effects: the bundler drops it, and hovering a node throws
@@ -34,6 +35,7 @@ function moveGroupTitles(container) {
  */
 export default function MermaidWrapper(props) {
   const ref = useRef(null);
+  const zoom = useDiagramZoom(ref);
 
   // The diagram is drawn asynchronously, and again when the theme changes.
   useEffect(() => {
@@ -48,11 +50,13 @@ export default function MermaidWrapper(props) {
   }, []);
 
   return (
-    <figure className="theme-mermaid" ref={ref}>
+    <figure ref={ref} {...zoom.figureProps} className={`theme-mermaid ${zoom.figureProps.className}`}>
+      {zoom.button}
       <Mermaid {...props} />
       <pre className="theme-mermaid-source language-mermaid" hidden>
         <code className="language-mermaid">{props.value}</code>
       </pre>
+      {zoom.overlay}
     </figure>
   );
 }

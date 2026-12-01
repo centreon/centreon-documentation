@@ -67,12 +67,13 @@ function layoutPanel(side, panel, x) {
   };
 }
 
-// Room taken by the title of a zone, at its top left corner.
+// Room taken by the title of a zone, at its top left corner: the title
+// starts 14px from the zone edge, and its letters are about 6px wide.
 const titleBox = (zone) => ({
   x: zone.x + 8,
-  y: zone.y + 6,
-  right: zone.x + 16 + oneLine(zone.title).length * 7.5,
-  bottom: zone.y + 30,
+  y: zone.y + 8,
+  right: zone.x + 16 + oneLine(zone.title).length * 6,
+  bottom: zone.y + 28,
 });
 
 const overlaps = (a, b) => a.x < b.right && b.x < a.right && a.y < b.bottom && b.y < a.bottom;

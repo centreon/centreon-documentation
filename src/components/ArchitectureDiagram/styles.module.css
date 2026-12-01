@@ -21,22 +21,26 @@
   background: #f4f5f7;
 }
 
+/* Dark theme: the zones are lighter than the page, the boxes lighter than
+   the zones, with a bright border, and the text and the arrows are close to
+   white, so that every level stands out. */
 [data-theme='dark'] .figure {
-  --diagram-panel: #0b0b52;
-  --diagram-border: #2a2a7a;
-  --diagram-blue: #15206a;
-  --diagram-grey: #1c1c55;
-  --diagram-green: #0f2f2a;
-  --diagram-purple: #241a6b;
-  --diagram-node: #0d1250;
-  --diagram-node-text: #e8eaff;
-  --diagram-icon: #8fb4ff;
-  --diagram-title: #e8eaff;
-  --diagram-text: #d4d7ea;
-  --diagram-flow: #9aa0b8;
-  --diagram-check: #8fb4ff;
-  --diagram-tag: #0b0b52;
-  --diagram-tag-border: #3a3a8a;
+  --diagram-panel: #12125e;
+  --diagram-border: #7c83e6;
+  --diagram-zone-border: rgb(255 255 255 / 16%);
+  --diagram-blue: #16307e;
+  --diagram-grey: #262a5c;
+  --diagram-green: #0f4237;
+  --diagram-purple: #33238a;
+  --diagram-node: #2b3290;
+  --diagram-node-text: #ffffff;
+  --diagram-icon: #b9ccff;
+  --diagram-title: #ffffff;
+  --diagram-text: #eef0fb;
+  --diagram-flow: #c9cde6;
+  --diagram-check: #6fd3ff;
+  --diagram-tag: #00003d;
+  --diagram-tag-border: #7c83e6;
 
   background: #00003d;
 }
@@ -56,6 +60,7 @@
 /* Zone tones. */
 .zone {
   fill: var(--diagram-grey);
+  stroke: var(--diagram-zone-border, none);
 }
 
 .blue {
