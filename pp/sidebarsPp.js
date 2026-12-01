@@ -124,7 +124,7 @@ module.exports = {
         {
           type: "doc",
           id: "workflow-host-check",
-        },        
+        },
         {
           type: "doc",
           id: "workflow-service-check",
@@ -221,6 +221,10 @@ module.exports = {
             },
             {
               type: "doc",
+              id: "integrations/plugin-packs/procedures/applications-atlassian-statuspage-api",
+            },
+            {
+              type: "doc",
               id: "integrations/plugin-packs/procedures/applications-awa-jmx",
             },
             {
@@ -277,6 +281,10 @@ module.exports = {
             },
             {
               type: "doc",
+              id: "integrations/plugin-packs/procedures/applications-dynamics-ax-cma",
+            },
+            {
+              type: "doc",
               id: "integrations/plugin-packs/procedures/applications-dynamics-ax-mssql",
             },
             {
@@ -285,11 +293,11 @@ module.exports = {
             },
             {
               type: "doc",
-              id: "integrations/plugin-packs/procedures/applications-dynamics-365-nsclient-05-nrpe",
+              id: "integrations/plugin-packs/procedures/applications-dynamics-365-cma",
             },
             {
               type: "doc",
-              id: "integrations/plugin-packs/procedures/applications-dynamics-365-cma",
+              id: "integrations/plugin-packs/procedures/applications-dynamics-365-nsclient-05-nrpe",
             },
             {
               type: "doc",
@@ -641,6 +649,10 @@ module.exports = {
             },
             {
               type: "doc",
+              id: "integrations/plugin-packs/procedures/applications-quadstor-cma",
+            },
+            {
+              type: "doc",
               id: "integrations/plugin-packs/procedures/applications-quadstor-nrpe",
             },
             {
@@ -774,6 +786,10 @@ module.exports = {
             {
               type: "doc",
               id: "integrations/plugin-packs/procedures/applications-varnish-nrpe",
+            },
+            {
+              type: "doc",
+              id: "integrations/plugin-packs/procedures/applications-veeam-vbr-restapi",
             },
             {
               type: "doc",
@@ -2996,6 +3012,10 @@ module.exports = {
             },
             {
               type: "doc",
+              id: "integrations/plugin-packs/procedures/hardware-storage-veritas-nba-ssh",
+            },
+            {
+              type: "doc",
               id: "integrations/plugin-packs/procedures/hardware-storage-violin-3000-snmp",
             },
             {
@@ -3204,6 +3224,22 @@ module.exports = {
             {
               type: "doc",
               id: "integrations/plugin-packs/procedures/virtualization-proxmox-ve-restapi",
+            },
+            {
+              type: "doc",
+              id: "integrations/plugin-packs/procedures/applications-virtualization-vates-host-restapi",
+            },
+            {
+              type: "doc",
+              id: "integrations/plugin-packs/procedures/applications-virtualization-vates-vm-restapi",
+            },
+            {
+              type: "doc",
+              id: "integrations/plugin-packs/procedures/applications-virtualization-vates-pool-restapi",
+            },
+            {
+              type: "doc",
+              id: "integrations/plugin-packs/procedures/applications-virtualization-vates-xenorchestra-restapi",
             },
             {
               type: "doc",
