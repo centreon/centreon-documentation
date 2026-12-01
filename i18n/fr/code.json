@@ -897,5 +897,25 @@
   "navbar.version.archived": {
     "message": "Versions archivées",
     "description": "navbar.version.archived"
+  },
+  "architectureDiagram.legend.flow": {
+    "message": "Flux entre composants Centreon",
+    "description": "Legend of the solid arrows of an architecture diagram"
+  },
+  "architectureDiagram.legend.check": {
+    "message": "Contrôles vers les ressources supervisées",
+    "description": "Legend of the dashed arrows of an architecture diagram"
+  },
+  "architectureDiagram.legend.tag": {
+    "message": "Port et protocole du flux",
+    "description": "Legend of the labels on the arrows of an architecture diagram"
+  },
+  "diagram.zoom.open": {
+    "message": "Agrandir le schéma",
+    "description": "Button and dialog label to enlarge a diagram"
+  },
+  "diagram.zoom.close": {
+    "message": "Fermer",
+    "description": "Button to close an enlarged diagram"
   }
 }
