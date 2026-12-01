@@ -53,8 +53,6 @@ Nos sondes peuvent interroger votre site sur les ports 80 (HTTP) et 443 (HTTPS) 
 
 </details>
 
-Pour superviser des parcours non publics depuis une [zone STM privée](../configuration/user-journey/stm-zones.md), la machine qui héberge la sonde doit pouvoir ouvrir des connexions HTTPS sortantes vers `exp.mycentreon.com` (port 443). Aucun flux entrant n'est nécessaire. Consultez la [FAQ de la sonde STM](../configuration/user-journey/stm-probe-faq.md) pour la liste complète des flux.
-
 ## [Real User Monitoring (RUM)](../rum/rum-intro.md)
 
 Le Real User Monitoring s'installe comme n'importe quel tag marketing : en insérant un tag JavaScript dans l'élément HEAD de votre site. Pour la procédure complète et les instructions d'installation, consultez [Installer le Real User Monitoring](./real-user-monitoring-installation.md).
