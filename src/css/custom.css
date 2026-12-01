@@ -979,3 +979,25 @@ html:root {
     top: calc(50% - 18px);
   }
 }
+
+/* ---------- Page transitions ---------- */
+/* The content fades in when a page opens: the doc content (the sidebar, the
+   navbar and the table of contents stay still) and the homepage. The
+   elements are mounted again on each navigation, so the animation runs on
+   each page. Off for the readers who ask for less motion. */
+@keyframes page-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .theme-doc-markdown,
+  main.home-page {
+    animation: page-fade-in 0.2s ease-out both;
+  }
+}
