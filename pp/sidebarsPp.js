@@ -1,6 +1,10 @@
 module.exports = {
   pp: [
     {
+      type: 'doc',
+      id: 'integrations/plugin-packs/welcome',
+    },
+    {
       type: 'category',
       label: 'Getting started with Monitoring Connectors',
       link: {
@@ -2912,6 +2916,10 @@ module.exports = {
         {
           type: 'doc',
           id: 'integrations/plugin-packs/procedures/hardware-storage-synology-snmp'
+        },
+        {
+          type: 'doc',
+          id: 'integrations/plugin-packs/procedures/hardware-storage-veritas-nba-ssh'
         },
         {
           type: 'doc',
