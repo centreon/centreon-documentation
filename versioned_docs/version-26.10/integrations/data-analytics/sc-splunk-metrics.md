@@ -94,6 +94,12 @@ The correct sourcetype for the stream connector is "_json". Other useful informa
    systemctl restart centengine
    ```
 
+10. Restart **cbd** on the central server:
+
+   ```shell
+   systemctl restart cbd
+   ```
+
    Splunk should now receive data from Centreon. To test if it is working, see [Curl commands: testing the stream connector](#curl-commands-testing-the-stream-connector).
 
 ### Filtering or adapting the data you want to send to Splunk

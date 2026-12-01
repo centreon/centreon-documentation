@@ -180,6 +180,12 @@ Make sure Clickhouse is able to receive data sent by Centreon: flows must not be
    systemctl restart centengine
    ```
 
+10. Restart **cbd** on the central server:
+
+   ```shell
+   systemctl restart cbd
+   ```
+
    Clickhouse should now receive data from Centreon. To test if it is working, see [Curl commands: testing the stream connector](#curl-commands-testing-the-stream-connector).
 
 ### Filtering or adapting the data you want to send to Clickhouse

@@ -96,6 +96,12 @@ Assurez-vous que InfluxDB 2 puisse recevoir les données envoyées par Centreon 
    systemctl restart centengine
    ```
 
+10. Redémarrez **cbd** sur le serveur central :
+
+   ```shell
+   systemctl restart cbd
+   ```
+
    InfluxDB 2 reçoit maintenant des données de Centreon. Pour tester le bon fonctionnement de l'intégration, voir [Commandes curl : tester le stream connector](#commandes-curl--tester-le-stream-connector).
 
 ### Filtrer ou adapter les données que vous voulez envoyer à InfluxDB 2

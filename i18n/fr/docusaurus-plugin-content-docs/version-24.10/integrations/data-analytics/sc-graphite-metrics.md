@@ -105,6 +105,12 @@ données que vous voulez que Centreon envoie à Graphite](#filtrer-ou-adapter-le
    systemctl restart centengine
    ```
 
+10. Redémarrez **cbd** sur le serveur central :
+
+   ```shell
+   systemctl restart cbd
+   ```
+
    Graphite reçoit maintenant les données de Centreon. Pour tester le bon fonctionnement de l'intégration, voir 
    [Commandes de test : tester le stream connector](#commandes-de-test--tester-le-stream-connector).
 

@@ -94,6 +94,12 @@ Click on the **+Add a new entry** link located below the **Filter category** tab
    systemctl restart centengine
    ```
 
+10. Restart **cbd** on the central server:
+
+   ```shell
+   systemctl restart cbd
+   ```
+
 Datadog should now receive data from Centreon. To test if it is working, see [Curl commands: testing the stream connector](#curl-commands-testing-the-stream-connector).
 
 ### Filtering or adapting the data you want to send to Datadog

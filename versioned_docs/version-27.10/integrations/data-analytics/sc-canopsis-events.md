@@ -125,6 +125,12 @@ Centreon to send to Canopsis](#filtering-or-adapting-the-data-you-want-to-send-t
    systemctl restart centengine
    ```
 
+10. Restart **cbd** on the central server:
+
+   ```shell
+   systemctl restart cbd
+   ```
+
    Canopsis should now receive data from Centreon.
 
 

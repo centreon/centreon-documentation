@@ -89,6 +89,12 @@ Make sure Graphite is able to receive data sent by Centreon: flows must not be b
    systemctl restart centengine
    ```
 
+10. Restart **cbd** on the central server:
+
+   ```shell
+   systemctl restart cbd
+   ```
+
    Graphite should now receive data from Centreon. To test if it is working, see [Test commands: testing the stream connector](#test-commands-testing-the-stream-connector).
 
 ### Filtering or adapting the data you want to send to Graphite

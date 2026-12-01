@@ -127,6 +127,12 @@ données que vous voulez que Centreon envoie à Canopsis](#filtrer-ou-adapter-le
    systemctl restart centengine
    ```
 
+10. Redémarrez **cbd** sur le serveur central :
+
+   ```shell
+   systemctl restart cbd
+   ```
+
    Canopsis reçoit maintenant les données de Centreon.
 
 
