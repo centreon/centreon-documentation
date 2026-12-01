@@ -104,6 +104,9 @@ import ArchitectureDiagram from '@site/src/components/ArchitectureDiagram';
   link a flow to them.
 * A flow of `type: 'check'` is dashed. Write the port and protocol of a flow
   in its `label`.
+* The arrows are routed for you: each one takes the simplest path at right
+  angles, around the boxes, the zone titles and the other arrows. Place the
+  boxes so that the main flows can be straight (same row or same column).
 * Icons are listed in `src/components/ArchitectureDiagram/icons.js`.
 * Keep the same IDs and grid in the English and French versions: only the
   texts are translated.
