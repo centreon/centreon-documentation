@@ -13,7 +13,9 @@ The probes are able to cache their results to cover for an eventual temporary ne
 
 ## Prerequisites
 
-- A machine that can access the application you wish to monitor for hosting the probe. This machine should have at least 2 dedicated logical cores with 3 GHz and 4 GB of RAM (ideally 8 GB). These values are the standard for a single user journey but can be [fine-tuned to fit your needs](./stm-hardware.md).
+- A machine that can run containers, to host the probe. To size it, see [Hardware requirements for STM zone probes](stm-hardware.md).
+- This machine must be able to access the application you wish to monitor.
+- This machine must be allowed outgoing HTTPS connections to the Experience Monitoring platform. The probe needs no incoming connection. For the full list of network flows, see the [STM probe FAQ](stm-probe-faq.md).
 - A user journey configured on the internal application to monitor.
 
 ## Step 1: Create a new STM zone
@@ -36,8 +38,8 @@ Save your token. You will need it to create the probe in the next step.
 
 ## Step 3: Associate a probe to the STM zone
 
-Click **Associate a probe** to the right of your zone. A window with multiple commands opens.
-Execute the Docker command to log in to the registry.
+Click **Associate a probe** to the right of your zone. A window with the probe commands opens.
+The probe image is public: you do not need to log in to the registry to download it.
 
 ## Step 4: Create and launch the probe
 
@@ -82,14 +84,39 @@ Internal probes are not updated automatically, and only the latest version is su
 
 To check which version your probes run, see [Internal probe versions](stm-zones-versions.md).
 
-To update a probe:
+Update the containers of a zone one after the other. With two STM containers, the zone keeps measuring while one of them is updated, without duplicate measurements. With a single STM container, the zone measures nothing during the update.
 
-1. On your organization page, in the **Synthetic Monitoring Zones** tab, click **Associate a probe** to the right of your zone, and execute the Docker command to log in to the registry.
-2. On the machine that hosts the probe, download the latest version of the image. Use the image name that appears in the probe command:
+To update a probe container:
+
+1. On the machine that hosts the probe, download the new version of the image. Use the image name that appears in the probe command, with the right tag:
+
+   - `latest` for the latest version,
+   - the new version number (for example `1.0.5`) if your probe is pinned to a version.
 
    ```shell
-   docker pull <probe image>
+   docker pull <probe image>:<tag>
    ```
 
-3. Stop and remove the container of the current probe.
-4. Execute the probe command again with your probe token, as in [step 4](#step-4-create-and-launch-the-probe). The probe starts with the latest version of the image.
+2. Stop the container, giving it enough time to finish the measurement in progress: at most the polling interval of your longest journey, in seconds. By default, Docker only gives a container 10 seconds to stop, and the measurement of a longer journey would be lost.
+
+   ```shell
+   docker stop -t <seconds> <container>
+   ```
+
+3. Remove the container:
+
+   ```shell
+   docker rm <container>
+   ```
+
+4. Execute the probe command again with your probe token, as in [step 4](#step-4-create-and-launch-the-probe), using the tag of the new version.
+5. Repeat these steps for each container of the zone, including the recommendations probe (the container started with `--run-mode recommendations`). You can update the recommendations probe at any time: the audits that are due run when it restarts.
+6. Check that the update worked: in the **Synthetic Monitoring Zones** tab, the **Version** column shows the new version, and the probe appears as active.
+
+> If the result cache of the probe is not stored on a volume, removing the container also removes the results that were not sent to the platform yet. This has no impact if the platform can be reached. See [Which folders does the probe write to?](stm-probe-faq.md#which-folders-does-the-probe-write-to).
+
+Once all the containers of the zone are updated, you can optionally remove the previous image from the machine to free up disk space, for example:
+
+```shell
+docker image rm <probe image>:<previous version>
+```

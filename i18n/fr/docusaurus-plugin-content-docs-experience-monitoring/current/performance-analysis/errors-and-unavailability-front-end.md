@@ -79,3 +79,15 @@ Activez le mode « lingering » via loginctl pour éviter que les processus de l
 ```shell
 loginctl enable-linger $UID
 ```
+
+### Autres problèmes des zones STM
+
+Ces problèmes ne concernent que les [zones STM](../configuration/user-journey/stm-zones.md).
+
+| Symptôme | Cause | Correction |
+| --- | --- | --- |
+| Trous dans le graphe d'un parcours exécuté depuis une zone privée | La zone n'a pas assez de conteneurs STM pour sa charge. | Ajoutez des conteneurs ou augmentez l'intervalle de mesure des parcours. Consultez [Capacity planning](../configuration/user-journey/stm-hardware.md#capacity-planning). |
+| Un trou dans les mesures à chaque redémarrage ou mise à jour de la sonde | La zone n'a qu'un seul conteneur STM, ou le conteneur n'a pas assez de temps pour s'arrêter et terminer le parcours en cours. | Faites tourner deux conteneurs STM, et prévoyez un délai d'arrêt qui couvre votre parcours le plus long. Consultez [Mettre à jour une sonde](../configuration/user-journey/stm-zones.md#mettre-à-jour-une-sonde). |
+| Scores de performance anormalement bas sur une zone privée | La valeur **CPU/Memory power** du rapport d'audit est inférieure à 1000 : la machine est trop lente pour Lighthouse. | Ne fixez pas `--cpus` sous 1 pour la sonde de recommandations, utilisez un cœur rapide et non partagé, et ne la faites pas tourner à côté de conteneurs STM. Consultez [Computing for a recommendations probe](../configuration/user-journey/stm-hardware.md#computing-for-a-recommendations-probe). |
+| Un parcours est audité deux fois par jour | La zone a deux conteneurs de recommandations. | Ne faites tourner qu'un seul conteneur de recommandations par zone. |
+| La sonde apparaît arrêtée dans l'application | Le conteneur est arrêté, ou la connexion sortante vers la plateforme est bloquée. | Vérifiez le conteneur et ses logs, et vérifiez que les connexions HTTPS sortantes vers `exp.mycentreon.com` sont autorisées. Consultez la [FAQ de la sonde STM](../configuration/user-journey/stm-probe-faq.md). |

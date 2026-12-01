@@ -85,6 +85,7 @@ module.exports = {
         { type: 'doc', id: 'configuration/user-journey/user-journey-notifications' },
         { type: 'doc', id: 'configuration/user-journey/stm-zones' },
         { type: 'doc', id: 'configuration/user-journey/stm-hardware' },
+        { type: 'doc', id: 'configuration/user-journey/stm-probe-faq' },
         { type: 'doc', id: 'configuration/user-journey/stm-zones-versions' },
         { type: 'doc', id: 'configuration/user-journey/user-journey-improve' },
         { type: 'doc', id: 'performance-analysis/errors-and-unavailability-front-end' },

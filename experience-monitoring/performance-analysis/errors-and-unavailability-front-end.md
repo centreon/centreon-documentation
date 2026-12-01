@@ -108,3 +108,15 @@ Set the lingering mode through loginctl to prevent user processes from being kil
 ```shell
 loginctl enable-linger $UID
 ```
+
+### Other STM zone issues
+
+These issues only concern [STM zones](../configuration/user-journey/stm-zones.md).
+
+| Symptom | Cause | Fix |
+| --- | --- | --- |
+| Gaps in the graph of a journey that runs from a private zone | The zone does not have enough STM containers for its load. | Add containers or increase the polling interval of the journeys. See [Capacity planning](../configuration/user-journey/stm-hardware.md#capacity-planning). |
+| A gap in the measurements at each restart or update of the probe | The zone has a single STM container, or the container is not given enough time to stop to finish the journey in progress. | Run two STM containers, and allow a stop time that covers your longest journey. See [Update a probe](../configuration/user-journey/stm-zones.md#update-a-probe). |
+| Unusually low performance scores in a private zone | The **CPU/Memory power** value of the audit report is below 1000: the machine is too slow for Lighthouse. | Do not set `--cpus` below 1 for the recommendations probe, use a fast core that is not shared, and do not run it next to STM containers. See [Computing for a recommendations probe](../configuration/user-journey/stm-hardware.md#computing-for-a-recommendations-probe). |
+| A journey is audited twice a day | The zone has two recommendations containers. | Run only one recommendations container per zone. |
+| The probe appears as stopped in the application | The container is stopped, or the outgoing connection to the platform is blocked. | Check the container and its logs, and check that outgoing HTTPS connections to `exp.mycentreon.com` are allowed. See the [STM probe FAQ](../configuration/user-journey/stm-probe-faq.md). |

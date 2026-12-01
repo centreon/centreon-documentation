@@ -13,7 +13,9 @@ Les sondes peuvent stocker leurs données en cache pour couvrir d'éventuelles c
 
 ## Prérequis
 
-- Une machine pouvant accéder à l'application à superviser pour héberger la sonde. Cette machine devrait avoir au moins deux coeurs logiques de 3 GHz dédiés et 4Go de RAM (8Go dans l'idéal). Ces valeurs sont le standard pour un seul parcours utilisateur mais peuvent être affinées pour répondre à vos besoins.
+- Une machine pouvant faire tourner des conteneurs, pour héberger la sonde. Pour la dimensionner, consultez [Ressources matérielles des sondes des zones STM](stm-hardware.md).
+- Cette machine doit pouvoir accéder à l'application à superviser.
+- Cette machine doit être autorisée à ouvrir des connexions HTTPS sortantes vers la plateforme Experience Monitoring. La sonde n'a besoin d'aucune connexion entrante. Pour la liste complète des flux réseau, consultez la [FAQ de la sonde STM](stm-probe-faq.md).
 - Un parcours utilisateur doit être configuré sur l'application interne à superviser.
 
 ## Étape 1 : Créer une nouvelle zone STM
@@ -36,8 +38,8 @@ Gardez votre jeton. Vous en aurez besoin pour créer la sonde lors de la prochai
 
 ## Étape 3 : Associer une sonde à la zone STM
 
-Cliquez sur **Associer une sonde** à droite de votre zone. Une fenêtre contenant plusieurs commandes s'ouvre.
-Exécutez la commande Docker pour vous connecter au registre.
+Cliquez sur **Associer une sonde** à droite de votre zone. Une fenêtre contenant les commandes de la sonde s'ouvre.
+L'image de la sonde est publique : vous n'avez pas besoin de vous connecter au registre pour la télécharger.
 
 ## Étape 4 : Créer et démarrer la sonde
 
@@ -82,15 +84,40 @@ Les sondes internes ne sont pas mises à jour automatiquement, et seule la derni
 
 Pour savoir dans quelle version sont vos sondes, consultez [Versions de la sonde interne](stm-zones-versions.md).
 
-Pour mettre à jour une sonde :
+Mettez à jour les conteneurs d'une zone l'un après l'autre. Avec deux conteneurs STM, la zone continue de mesurer pendant la mise à jour de l'un d'eux, sans mesure en double. Avec un seul conteneur STM, la zone ne mesure plus rien pendant la mise à jour.
 
-1. Sur la page de votre organisation, dans l'onglet **Zones de Monitoring Synthétique**, cliquez sur **Associer une sonde** à droite de votre zone, puis exécutez la commande Docker de connexion au registre.
-2. Sur la machine qui héberge la sonde, téléchargez la dernière version de l'image. Utilisez le nom de l'image qui figure dans la commande de la sonde :
+Pour mettre à jour un conteneur de sonde :
+
+1. Sur la machine qui héberge la sonde, téléchargez la nouvelle version de l'image. Utilisez le nom de l'image qui figure dans la commande de la sonde, avec le bon tag :
+
+   - `latest` pour la dernière version,
+   - le nouveau numéro de version (par exemple `1.0.5`) si votre sonde est épinglée sur une version.
 
    ```shell
-   docker pull <image de la sonde>
+   docker pull <image de la sonde>:<tag>
    ```
 
-3. Arrêtez et supprimez le conteneur de la sonde actuelle.
-4. Exécutez à nouveau la commande de la sonde avec votre jeton de sonde, comme à l'[étape 4](#étape-4--créer-et-démarrer-la-sonde). La sonde démarre avec la dernière version de l'image.
+2. Arrêtez le conteneur en lui laissant le temps de terminer la mesure en cours : au plus l'intervalle de mesure de votre parcours le plus long, en secondes. Par défaut, Docker ne laisse que 10 secondes à un conteneur pour s'arrêter, et la mesure d'un parcours plus long serait perdue.
+
+   ```shell
+   docker stop -t <secondes> <conteneur>
+   ```
+
+3. Supprimez le conteneur :
+
+   ```shell
+   docker rm <conteneur>
+   ```
+
+4. Exécutez à nouveau la commande de la sonde avec votre jeton de sonde, comme à l'[étape 4](#étape-4--créer-et-démarrer-la-sonde), avec le tag de la nouvelle version.
+5. Répétez ces étapes pour chaque conteneur de la zone, y compris la sonde de recommandations (le conteneur démarré avec `--run-mode recommendations`). Vous pouvez mettre à jour la sonde de recommandations à tout moment : les audits dus sont réalisés à son redémarrage.
+6. Vérifiez la mise à jour : dans l'onglet **Zones de Monitoring Synthétique**, la colonne **Version** affiche la nouvelle version, et la sonde apparaît active.
+
+> Si le cache des résultats de la sonde n'est pas stocké sur un volume, supprimer le conteneur supprime aussi les résultats qui n'ont pas encore été envoyés à la plateforme. C'est sans incidence si la plateforme est joignable. Consultez [Dans quels dossiers la sonde écrit-elle ?](stm-probe-faq.md#which-folders-does-the-probe-write-to).
+
+Une fois tous les conteneurs de la zone mis à jour, vous pouvez supprimer l'image précédente de la machine pour libérer de l'espace disque, par exemple :
+
+```shell
+docker image rm <image de la sonde>:<version précédente>
+```
 
