@@ -18,7 +18,7 @@ Vous ne pouvez pas simplement monter de version depuis une version antérieure �
 > Si vous souhaitez migrer votre serveur Centreon vers Oracle Linux
 > / RHEL 8 ou 9, vous devez suivre la [procédure de migration](../migrate/migrate-from-el-to-el.md). Si vous utilisez la HA sur votre plateforme, contactez votre représentant commercial Centreon pour discuter des scénarios de migration possibles.
 
-> Utilisateurs de la Business edition : MAP Legacy n'est plus disponible dans Centreon 25.10. Si vous utilisiez toujours MAP Legacy, vous devez migrer vers MAP. Consultez la page [Fin de vie de MAP Legacy](https://docs.centreon.com/docs/graph-views/map-legacy-eol/).
+> Utilisateurs de la Business edition : MAP Legacy n'est plus disponible dans Centreon 25.10. Si vous utilisiez toujours MAP Legacy, vous devez migrer vers MAP. Consultez la page [Fin de vie de MAP Legacy](https://docs.centreon.com/fr/docs/24.10/graph-views/map-legacy-eol/).
 
 > Pour effectuer cette procédure, votre version de MariaDB doit être >= 10.3.22.
 > Si cela n'est pas le cas, merci de suivre avant le
@@ -99,7 +99,7 @@ Avant de réaliser la montée de version de votre plateforme Centreon, assurez-v
 
 ### Installer les nouveaux dépôts
 
-1. Sur votre plateforme 20.10, remplacez `https://packages.centreon.com/rpm-standard` ou `https://yum.centreon.com/standard/` par `https://archives.centreon.com/standard/` dans votre configuration YUM (par défaut, `/etc/yum.repos.d/centreon.repo`).
+1. Les paquets de Centreon 20.10 ne sont plus disponibles dans les dépôts Centreon. Pour obtenir la dernière version mineure de Centreon 20.10, [contactez l'équipe support Centreon](https://support.centreon.com).
 
 2. Mettez à jour votre Centreon 20.10 jusqu'à la dernière version mineure.
 
