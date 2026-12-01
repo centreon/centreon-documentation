@@ -194,14 +194,14 @@ Chaque sonde de découverte doit disposer de deux commandes :
 
 ### Commande pour récupérer la liste des attributs XML
 
-Rendez-vous dans le menu **Configuration > Commandes > Découverte** et cliquez sur
+Rendez-vous dans le menu **Configuration > Commandes > Commandes** et cliquez sur
 **Ajouter** pour ajouter une nouvelle commande.
 
 Saisissez les champs suivants :
 
-  - **Command Name** : nom de la commande
+  - **Name** : nom de la commande
   - **Command type** : sélectionnez l’option **Discovery**
-  - **Command Line** : saisissez la ligne de commande pour exécuter la sonde et
+  - **Command line** : saisissez la ligne de commande pour exécuter la sonde et
     récupérer la liste des attributs XML
 
 > Toute commande utilisant les sondes du projet Centreon Plugin doit définir
@@ -232,14 +232,14 @@ Sauvegardez votre commande.
 
 ### Commande pour récupérer la liste des items d'un hôte
 
-Rendez-vous dans le menu **Configuration > Commandes > Découverte** et cliquez sur
+Rendez-vous dans le menu **Configuration > Commandes > Commandes** et cliquez sur
 **Ajouter** pour ajouter une nouvelle commande.
 
 Saisissez les champs suivants :
 
-  - **Command Name** : nom de la commande
+  - **Name** : nom de la commande
   - **Command type** : sélectionnez l’option **Discovery**
-  - **Command Line**: saisir la ligne de commande pour exécuter la sonde et
+  - **Command line** : saisissez la ligne de commande pour exécuter la sonde et
     récupérer la liste des éléments disponibles
 
 ![image](../../assets/configuration/autodisco/command_disco.png)

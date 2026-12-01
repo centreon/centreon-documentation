@@ -189,14 +189,14 @@ For each discovery plugin, you need to define two commands:
 
 ### Command to list available XML attributes
 
-Go to the **Configuration > Commands > Discovery** menu and click the **Add** button to
+Go to the **Configuration > Commands > Commands** menu and click the **Add** button to
 create the first command.
 
 Fill in the fields:
 
-  - **Command Name**: Name of your command
-  - **Command type**: check **Discovery** option
-  - **Command Line**: Define the command to get the list of XML attributes
+  - **Name**: Name of your command
+  - **Command type**: select the **Discovery** option
+  - **Command line**: Define the command to get the list of XML attributes
 
 > All commands using a Centreon Plugin project need to set the **hostname** option,
 > so add **--hostname=127.0.0.1** in your command line
@@ -225,14 +225,14 @@ Save the command.
 
 ### Command to get the list of items on a host
 
-Go to the **Configuration > Commands > Discovery** menu and click the **Add** button to
+Go to the **Configuration > Commands > Commands** menu and click the **Add** button to
 create the first command.
 
 Fill in the fields:
 
-  - **Command Name**: Name of your command
-  - **Command type**: check **Discovery** option
-  - **Command Line**: Define the command to get the list of items.
+  - **Name**: Name of your command
+  - **Command type**: select the **Discovery** option
+  - **Command line**: Define the command to get the list of items.
 
 ![image](../../assets/configuration/autodisco/command_disco.png)
 
