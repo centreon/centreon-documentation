@@ -1,0 +1,184 @@
+.figure {
+  --diagram-panel: #fff;
+  --diagram-border: #e3e5ea;
+  --diagram-blue: #d6e8fc;
+  --diagram-grey: #e9eaee;
+  --diagram-green: #dcf3ea;
+  --diagram-purple: #e9e4fd;
+  --diagram-node: #fff;
+  --diagram-node-text: #14183a;
+  --diagram-icon: #2a5db0;
+  --diagram-title: #14183a;
+  --diagram-text: #2a2e3d;
+  --diagram-flow: #6b7180;
+  --diagram-check: #2a5db0;
+  --diagram-tag: #fff;
+  --diagram-tag-border: #c9ccd4;
+
+  margin: 0 0 var(--ifm-leading);
+  padding: 12px;
+  border-radius: 8px;
+  background: #f4f5f7;
+}
+
+/* Dark theme: the zones are lighter than the page, the boxes lighter than
+   the zones, with a bright border, and the text and the arrows are close to
+   white, so that every level stands out. */
+[data-theme='dark'] .figure {
+  --diagram-panel: #12125e;
+  --diagram-border: #7c83e6;
+  --diagram-zone-border: rgb(255 255 255 / 16%);
+  --diagram-blue: #16307e;
+  --diagram-grey: #262a5c;
+  --diagram-green: #0f4237;
+  --diagram-purple: #33238a;
+  --diagram-node: #2b3290;
+  --diagram-node-text: #ffffff;
+  --diagram-icon: #b9ccff;
+  --diagram-title: #ffffff;
+  --diagram-text: #eef0fb;
+  --diagram-flow: #c9cde6;
+  --diagram-check: #6fd3ff;
+  --diagram-tag: #00003d;
+  --diagram-tag-border: #7c83e6;
+
+  background: #00003d;
+}
+
+.diagram {
+  display: block;
+  width: 100%;
+  height: auto;
+  font-family: var(--ifm-font-family-base);
+}
+
+.panel {
+  fill: var(--diagram-panel);
+  stroke: var(--diagram-border);
+}
+
+/* Zone tones. */
+.zone {
+  fill: var(--diagram-grey);
+  stroke: var(--diagram-zone-border, none);
+}
+
+.blue {
+  fill: var(--diagram-blue);
+}
+
+.grey {
+  fill: var(--diagram-grey);
+}
+
+.green {
+  fill: var(--diagram-green);
+}
+
+.purple {
+  fill: var(--diagram-purple);
+}
+
+.title {
+  font-size: 12.5px;
+  font-weight: 600;
+  fill: var(--diagram-title);
+}
+
+.node rect {
+  fill: var(--diagram-node);
+  stroke: var(--diagram-border);
+  filter: drop-shadow(0 1px 1.5px rgb(0 0 0 / 12%));
+}
+
+.node text {
+  font-size: 10.5px;
+  font-weight: 600;
+  fill: var(--diagram-node-text);
+}
+
+.icon {
+  color: var(--diagram-icon);
+}
+
+.icon * {
+  stroke-width: 1.6;
+}
+
+.itemLabel {
+  font-size: 9.5px;
+  font-weight: 600;
+  fill: var(--diagram-text);
+}
+
+.flow,
+.check {
+  fill: none;
+  stroke-width: 1.2;
+}
+
+.flow {
+  stroke: var(--diagram-flow);
+}
+
+.check {
+  stroke: var(--diagram-check);
+  stroke-dasharray: 4 3;
+}
+
+.flowHead {
+  fill: var(--diagram-flow);
+}
+
+.checkHead {
+  fill: var(--diagram-check);
+}
+
+.tag rect {
+  fill: var(--diagram-tag);
+  stroke: var(--diagram-tag-border);
+}
+
+.tag text {
+  font-size: 8.5px;
+  font-weight: 600;
+  fill: var(--diagram-text);
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 22px;
+  align-items: center;
+  margin: 6px var(--legend-right, 0) 0 var(--legend-left, 0);
+  padding: 8px 14px;
+  border: 1px solid var(--diagram-border);
+  border-radius: 6px;
+  background: var(--diagram-panel);
+  color: var(--diagram-text);
+  font-size: 12px;
+}
+
+.legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.legend svg {
+  overflow: visible;
+}
+
+.legendTag {
+  padding: 1px 6px;
+  border: 1px solid var(--diagram-tag-border);
+  border-radius: 3px;
+  font-size: 10.5px;
+}
+
+@media (max-width: 600px) {
+  .legend {
+    margin-right: 0;
+    margin-left: 0;
+  }
+}
