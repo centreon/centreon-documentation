@@ -11,6 +11,7 @@ import TabItem from '@theme/TabItem';
 The following monitoring connectors will be installed when you install the **Centreon Experience Monitoring (formerly Quanta) Rest API** connector through the
 **Configuration > Connectors > Monitoring Connectors** menu:
 * [Base Pack](./base-generic.md)
+* [Centreon Poller](./applications-monitoring-centreon-poller.md)
 
 ## Pack assets
 
@@ -51,10 +52,10 @@ The connector brings the following service templates (sorted by the host templat
 
 #### Service discovery
 
-| Rule name                                                   | Description                                            |
-|:------------------------------------------------------------|:-------------------------------------------------------|
-| App-Monitoring-Centreon-DEM-Restapi-Userjourneys-Incidents  | Discover user journeys of a site and monitor incidents  |
-| App-Monitoring-Centreon-DEM-Restapi-Userjourneys-Statistics | Discover user journeys on a site and monitor statistics |
+| Rule name                                                   | Description                                                               |
+|:------------------------------------------------------------|:--------------------------------------------------------------------------|
+| App-Monitoring-Centreon-DEM-Restapi-Userjourneys-Incidents  | Discover the user journeys of a site in order to monitor their incidents  |
+| App-Monitoring-Centreon-DEM-Restapi-Userjourneys-Statistics | Discover the user journeys of a site in order to monitor their statistics |
 
 More information about discovering services automatically is available on the [dedicated page](/docs/monitoring/discovery/services-discovery)
 and in the [following chapter](/docs/monitoring/discovery/services-discovery/#discovery-rules).
@@ -66,25 +67,25 @@ Here is the list of services for this connector, detailing all metrics and statu
 <Tabs groupId="sync">
 <TabItem value="RUM Overview" label="RUM Overview">
 
-| Name                                          | Unit  |
-|:----------------------------------------------|:------|
-| *rum*#sessions.count                          | count |
-| *rum*#pageviews.count                         | count |
-| *rum*#bounce.rate.percentage                  | %     |
-| *rum*#ttfb.milliseconds                       | ms    |
-| *rum*#onload.time.milliseconds                | ms    |
-| *rum*#nextpaint.interaction.time.milliseconds | ms    |
-| *rum*#speedindex.time.milliseconds            | ms    |
+| Name                                                        | Unit  |
+|:------------------------------------------------------------|:------|
+| *perspective_value*#sessions.count                          | count |
+| *perspective_value*#pageviews.count                         | count |
+| *perspective_value*#bounce.rate.percentage                  | %     |
+| *perspective_value*#ttfb.milliseconds                       | ms    |
+| *perspective_value*#onload.time.milliseconds                | ms    |
+| *perspective_value*#nextpaint.interaction.time.milliseconds | ms    |
+| *perspective_value*#speedindex.time.milliseconds            | ms    |
 
 </TabItem>
 <TabItem value="Site Performances Overview" label="Site Performances Overview">
 
-| Name                                    | Unit |
-|:----------------------------------------|:-----|
-| performance-score                       | N/A  |
-| digital-sobriety-score                  | N/A  |
-| eco-design-score                        | N/A  |
-| *sites*#perclick.carbon.footprint.gramm | g    |
+| Name                                        | Unit |
+|:--------------------------------------------|:-----|
+| *site_name*#performance.score               |      |
+| *site_name*#digitalsobriety.score           |      |
+| *site_name*#ecodesign.score                 |      |
+| *site_name*#perclick.carbon.footprint.gramm | g    |
 
 </TabItem>
 <TabItem value="User Journey Incidents" label="User Journey Incidents">
@@ -99,16 +100,16 @@ Here is the list of services for this connector, detailing all metrics and statu
 </TabItem>
 <TabItem value="User Journey Statistics" label="User Journey Statistics">
 
-| Name                                           | Unit |
-|:-----------------------------------------------|:-----|
-| journey-performance-score                      | N/A  |
-| *metrics*#journey.herotime.milliseconds        | ms   |
-| *metrics*#journey.speedindex.time.milliseconds | ms   |
-| *metrics*#journey.ttfb.milliseconds            | ms   |
-| interaction-performance-score                  | N/A  |
-| *metrics*#herotime.milliseconds                | ms   |
-| *metrics*#speedindex.time.milliseconds         | ms   |
-| *metrics*#ttfb.milliseconds                    | ms   |
+| Name                                                          | Unit |
+|:--------------------------------------------------------------|:-----|
+| journey\_*journey_name*#journey.performance.score             |      |
+| journey\_*journey_name*#journey.herotime.milliseconds         | ms   |
+| journey\_*journey_name*#journey.speedindex.time.milliseconds  | ms   |
+| journey\_*journey_name*#journey.ttfb.milliseconds             | ms   |
+| interaction\_*interaction_name*#interaction.performance.score |      |
+| interaction\_*interaction_name*#herotime.milliseconds         | ms   |
+| interaction\_*interaction_name*#speedindex.time.milliseconds  | ms   |
+| interaction\_*interaction_name*#ttfb.milliseconds             | ms   |
 
 </TabItem>
 </Tabs>
@@ -234,26 +235,30 @@ yum install centreon-plugin-Applications-Monitoring-Centreon-DEM-Restapi
 <Tabs groupId="sync">
 <TabItem value="RUM Overview" label="RUM Overview">
 
-| Macro                        | Description                                                                                                                                      | Default value | Mandatory |
-|:-----------------------------|:-------------------------------------------------------------------------------------------------------------------------------------------------|:--------------|:---------:|
-| TIMEFRAME                    | Set timeframe in seconds                                                                                                                         | 1800          |           |
-| PERSPECTIVE                  | Set the perspective in which the data will be applied. Can be: 'all', 'url', 'browser', 'country', 'city', 'os'                                  | all           |           |
-| LIMITRESULTS                 | To be used with --perspective. Limit the number of results to be fetched (number of different URLs, browsers, etc...).                           | 10            |           |
-| WARNINGBOUNCERATE            | Warning threshold for bounce rate (in %)                                                                                                         |               |           |
-| CRITICALBOUNCERATE           | Critical threshold for bounce rate (in %)                                                                                                        |               |           |
-| WARNINGINTERACTIONNEXTPAINT  | Warning threshold for time to interaction next paint (in ms)                                                                                     |               |           |
-| CRITICALINTERACTIONNEXTPAINT | Critical threshold for time to interaction next paint (in ms)                                                                                    |               |           |
-| WARNINGONLOAD                | Warning threshold for `onload` time (in ms)                                                                                                      |               |           |
-| CRITICALONLOAD               | Critical threshold for `onload` time (in ms)                                                                                                     |               |           |
-| WARNINGPAGEVIEWS             | Warning threshold for page views (number of page views)                                                                                          |               |           |
-| CRITICALPAGEVIEWS            | Critical threshold for page views (number of page views)                                                                                         |               |           |
-| WARNINGSESSIONS              | Warning threshold for sessions (number of sessions)                                                                                              |               |           |
-| CRITICALSESSIONS             | Critical threshold for sessions (number of sessions)                                                                                             |               |           |
-| WARNINGSPEEDINDEX            | Warning threshold for speed index (in ms)                                                                                                        |               |           |
-| CRITICALSPEEDINDEX           | Critical threshold for speed index (in ms)                                                                                                       |               |           |
-| WARNINGTTFB                  | Warning threshold for time to first byte (in ms)                                                                                                 |               |           |
-| CRITICALTTFB                 | Critical threshold for time to first byte (in ms)                                                                                                |               |           |
-| EXTRAOPTIONS                 | Any extra option you may want to add to the command (a --verbose flag for example). All options are listed [here](#available-options).           |               |           |
+| Macro                        | Description                                                                                                                                                                             | Default value | Mandatory |
+|:-----------------------------|:----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|:--------------|:---------:|
+| TIMEFRAME                    | Set timeframe in seconds                                                                                                                                                                | 1800          |           |
+| PERSPECTIVE                  | Set the perspective in which the data will be applied. Can be: 'all', 'url', 'browser', 'country', 'city', 'os'                                                                         | all           |           |
+| FILTERPERSPECTIVE            | Only fetch the results whose perspective value contains this string, case-sensitive (example: `--perspective=url --filter-perspective='/fr/'`). Cannot be used with `--perspective=all` |               |           |
+| LIMITRESULTS                 | To be used with --perspective. Limit the number of results to be fetched (number of different URLs, browsers, etc...).                                                                  | 10            |           |
+| WARNINGBOUNCERATE            | Warning threshold for bounce rate (in %)                                                                                                                                                |               |           |
+| CRITICALBOUNCERATE           | Critical threshold for bounce rate (in %)                                                                                                                                               |               |           |
+| WARNINGINTERACTIONNEXTPAINT  | Warning threshold for time to interaction next paint (in ms)                                                                                                                            |               |           |
+| CRITICALINTERACTIONNEXTPAINT | Critical threshold for time to interaction next paint (in ms)                                                                                                                           |               |           |
+| WARNINGONLOAD                | Warning threshold for `onload` time (in ms)                                                                                                                                             |               |           |
+| CRITICALONLOAD               | Critical threshold for `onload` time (in ms)                                                                                                                                            |               |           |
+| WARNINGPAGEVIEWS             | Warning threshold for page views (number of page views)                                                                                                                                 |               |           |
+| CRITICALPAGEVIEWS            | Critical threshold for page views (number of page views)                                                                                                                                |               |           |
+| WARNINGSESSIONS              | Warning threshold for sessions (number of sessions)                                                                                                                                     |               |           |
+| CRITICALSESSIONS             | Critical threshold for sessions (number of sessions)                                                                                                                                    |               |           |
+| WARNINGSPEEDINDEX            | Warning threshold for speed index (in ms)                                                                                                                                               |               |           |
+| CRITICALSPEEDINDEX           | Critical threshold for speed index (in ms)                                                                                                                                              |               |           |
+| WARNINGTTFB                  | Warning threshold for time to first byte (in ms)                                                                                                                                        |               |           |
+| CRITICALTTFB                 | Critical threshold for time to first byte (in ms)                                                                                                                                       |               |           |
+| EXTRAOPTIONS                 | Any extra option you may want to add to the command (a --verbose flag for example). All options are listed [here](#available-options).                                                  |               |           |
+
+> With the `country` perspective, **FILTERPERSPECTIVE** applies to the country
+> name (for example `France`), not to its code (`FR`).
 
 </TabItem>
 <TabItem value="Site Performances Overview" label="Site Performances Overview">
@@ -282,12 +287,12 @@ yum install centreon-plugin-Applications-Monitoring-Centreon-DEM-Restapi
 | JOURNEYID                | Set ID of the user journey                                                                                                                                                                |               |     X     |
 | WARNINGINCIDENTDURATION  | Warning threshold for incident duration (in seconds)                                                                                                                                      |               |           |
 | CRITICALINCIDENTDURATION | Critical threshold for incident duration (in seconds)                                                                                                                                     |               |           |
-| WARNINGINCIDENTSTATUS    | Define the conditions to match for the status to be B\<WARNING\>.  You can use the following variables: `%\{status\}`.  Example: `--warning-incident-status='%\{status\} =~ /open/i'`     |               |           |
-| CRITICALINCIDENTSTATUS   | Define the conditions to match for the status to be B\<CRITICAL\>.  You can use the following variables: `%\{status\}`.  Default: `--critical-incident-status='%\{status\} =~ /open/i'`   |               |           |
+| WARNINGINCIDENTSTATUS    | Define the conditions to match for the status to be WARNING. You can use the following variables: `%{status}`. Example: `--warning-incident-status='%{status} =~ /open/i'`                |               |           |
+| CRITICALINCIDENTSTATUS   | Define the conditions to match for the status to be CRITICAL. You can use the following variables: `%{status}`. Default: `--critical-incident-status='%{status} =~ /open/i'`              |               |           |
 | WARNINGINCIDENTSTOTAL    | Warning threshold for incidents total (number of incidents)                                                                                                                               |               |           |
 | CRITICALINCIDENTSTOTAL   | Critical threshold for incidents total (number of incidents)                                                                                                                              |               |           |
-| WARNINGINCIDENTTYPE      | Define the conditions to match for the incident type to be B\<WARNING\>.  You can use the following variables: `%\{type\}`.  Example: `--warning-incident-type='%\{type\} =~ /error/i'`   |               |           |
-| CRITICALINCIDENTTYPE     | Define the conditions to match for the incident type to be B\<CRITICAL\>.  You can use the following variables: `%\{type\}`.  Example: `--critical-incident-type='%\{type\} =~ /error/i'` |               |           |
+| WARNINGINCIDENTTYPE      | Define the conditions to match for the incident type to be WARNING. You can use the following variables: `%{type}`. Example: `--warning-incident-type='%{type} =~ /error/i'`              |               |           |
+| CRITICALINCIDENTTYPE     | Define the conditions to match for the incident type to be CRITICAL. You can use the following variables: `%{type}`. Example: `--critical-incident-type='%{type} =~ /error/i'`            |               |           |
 | EXTRAOPTIONS             | Any extra option you may want to add to the command (a --verbose flag for example). All options are listed [here](#available-options).                                                    |               |           |
 
 </TabItem>
@@ -295,7 +300,7 @@ yum install centreon-plugin-Applications-Monitoring-Centreon-DEM-Restapi
 
 | Macro                               | Description                                                                                                                                                            | Default value | Mandatory |
 |:------------------------------------|:-----------------------------------------------------------------------------------------------------------------------------------------------------------------------|:--------------|:---------:|
-| TIMEFRAME                           | Set timeframe in seconds                                                                                                                                               | 300           |           |
+| TIMEFRAME                           | Set timeframe in seconds. Only the most recent value within the timeframe is kept                                                                                      | 86400         |           |
 | JOURNEYID                           | Set ID of the user journey                                                                                                                                             |               |     X     |
 | WARNINGINTERACTIONHEROTIME          | Warning threshold for interaction hero time (in ms). Only used with `--show-interactions`.                                                                             |               |           |
 | CRITICALINTERACTIONHEROTIME         | Critical threshold for interaction hero time (in ms). Only used with `--show-interactions`.                                                                            |               |           |
@@ -333,7 +338,7 @@ is able to monitor a resource using a command like this one (replace the sample 
 	--api-token='XXX' \
 	--timeout='10' \
 	--site-id='XXX'  \
-	--timeframe='300' \
+	--timeframe='86400' \
 	--journey-id='XXX' \
 	--warning-journey-performance-score='' \
 	--critical-journey-performance-score='' \
@@ -356,7 +361,7 @@ is able to monitor a resource using a command like this one (replace the sample 
 The expected command output is shown below:
 
 ```bash
-OK: User journey is OK | 'metrics1#journey.performance.score'=16818;;;0;100 'metrics2#journey.performance.score'=9864;;;0;100 'metrics1#journey.herotime.milliseconds'=70036ms;;;0; 'metrics2#journey.herotime.milliseconds'=76763ms;;;0; 'metrics1#journey.speedindex.time.milliseconds'=42976ms;;;0; 'metrics2#journey.speedindex.time.milliseconds'=54275ms;;;0; 'metrics1#journey.ttfb.milliseconds'=27667ms;;;0; 'metrics2#journey.ttfb.milliseconds'=43720ms;;;0; 'metrics1#interaction.performance.score'=8904;;;0;100 'metrics2#interaction.performance.score'=7892;;;0;100 'metrics1#herotime.milliseconds'=65803ms;;;0; 'metrics2#herotime.milliseconds'=63904ms;;;0; 'metrics1#speedindex.time.milliseconds'=15168ms;;;0; 'metrics2#speedindex.time.milliseconds'=52058ms;;;0; 'metrics1#ttfb.milliseconds'=89426ms;;;0; 'metrics2#ttfb.milliseconds'=18905ms;;;0; 
+OK: journey "Basic user journey" journey performance score: 76, journey hero time: 35933.10ms, journey speed index: 13754.20ms, journey ttfb: 33.56ms | 'journey_Basic user journey#journey.performance.score'=76;;;0;100 'journey_Basic user journey#journey.herotime.milliseconds'=35933.10ms;;;0; 'journey_Basic user journey#journey.speedindex.time.milliseconds'=13754.20ms;;;0; 'journey_Basic user journey#journey.ttfb.milliseconds'=33.56ms;;;0;
 ```
 
 ### Troubleshooting
@@ -436,7 +441,7 @@ All generic options are listed here:
 | --source-encoding                          | Define the character encoding of the response sent by the monitored resource Default: 'UTF-8'.  \<output\>.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
 | --filter-counters                          | Only display some counters (regexp can be used). Example to check SSL connections only : --filter-counters='^xxxx\|yyyy$'                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
 | --http-peer-addr                           | Set the address you want to connect to. Useful if hostname is only a vhost, to avoid IP resolution.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
-| --proxyurl                                 | Proxy URL. Example: http://my.proxy:3128                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
+| --proxyurl                                 | Proxy URL. Example: `http://my.proxy:3128`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
 | --proxypac                                 | Proxy PAC file (can be a URL or a local file).                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
 | --insecure                                 | Accept insecure SSL connections.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
 | --http-backend                             | Perl library to use for HTTP transactions. Possible values are: lwp (default) and curl.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
@@ -452,7 +457,7 @@ All generic options are listed here:
 | --statefile-format                         | Define the format used to store the cache. Available formats: 'dumper', 'storable', 'json' (default).                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
 | --statefile-key                            | Define the key to encrypt/decrypt the cache.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
 | --statefile-cipher                         | Define the cipher algorithm to encrypt the cache (default: 'AES').                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
-| --hostname                                 | Centreon Experience Monitoring (formerly Quanta) API hostname (default: 'api.quanta.io')                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
+| --hostname                                 | Centreon Experience Monitoring (formerly Quanta) API hostname (default: `exp.mycentreon.com`)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
 | --port                                     | API port (default: 443)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
 | --proto                                    | Specify https if needed (default: 'https')                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
 | --api-path                                 | API URL path (default: '/api/v1')                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
@@ -466,26 +471,27 @@ All available options for each service template are listed below:
 <Tabs groupId="sync">
 <TabItem value="RUM Overview" label="RUM Overview">
 
-| Option                            | Description                                                                                                                           |
-|:----------------------------------|:--------------------------------------------------------------------------------------------------------------------------------------|
-| --site-id                         | Set ID of the site (mandatory option).                                                                                                |
-| --timeframe                       | Set timeframe in seconds (default: 1800).                                                                                             |
-| --perspective                     | Set the perspective in which the data will be applied. Can be: 'all', 'url', 'browser', 'country', 'city', 'os' (default: 'all').     |
-| --limit-results                   | To be used with --perspective. Limit the number of results to be fetched (number of different URLs, browsers, etc...). (default: 10). |
-| --warning-sessions                | Warning threshold for sessions (number of sessions).                                                                                  |
-| --critical-sessions               | Critical threshold for sessions (number of sessions).                                                                                 |
-| --warning-page-views              | Warning threshold for page views (number of page views).                                                                              |
-| --critical-page-views             | Critical threshold for page views (number of page views).                                                                             |
-| --warning-bounce-rate             | Warning threshold for bounce rate (in %).                                                                                             |
-| --critical-bounce-rate            | Critical threshold for bounce rate (in %).                                                                                            |
-| --warning-ttfb                    | Warning threshold for time to first byte (in ms).                                                                                     |
-| --critical-ttfb                   | Critical threshold for time to first byte (in ms).                                                                                    |
-| --warning-onload                  | Warning threshold for `onload` time (in ms).                                                                                          |
-| --critical-onload                 | Critical threshold for `onload` time (in ms).                                                                                         |
-| --warning-interaction-next-paint  | Warning threshold for time to interaction next paint (in ms).                                                                         |
-| --critical-interaction-next-paint | Critical threshold for time to interaction next paint (in ms).                                                                        |
-| --warning-speed-index             | Warning threshold for speed index (in ms).                                                                                            |
-| --critical-speed-index            | Critical threshold for speed index (in ms).                                                                                           |
+| Option                            | Description                                                                                                                                                                              |
+|:----------------------------------|:-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| --site-id                         | Set ID of the site (mandatory option).                                                                                                                                                   |
+| --timeframe                       | Set timeframe in seconds (default: 1800).                                                                                                                                                |
+| --perspective                     | Set the perspective in which the data will be applied. Can be: 'all', 'url', 'browser', 'country', 'city', 'os' (default: 'all').                                                        |
+| --filter-perspective              | Only fetch the results whose perspective value contains this string, case-sensitive (example: `--perspective=url --filter-perspective='/fr/'`). Cannot be used with `--perspective=all`. |
+| --limit-results                   | To be used with --perspective. Limit the number of results to be fetched (number of different URLs, browsers, etc...). (default: 10).                                                    |
+| --warning-sessions                | Warning threshold for sessions (number of sessions).                                                                                                                                     |
+| --critical-sessions               | Critical threshold for sessions (number of sessions).                                                                                                                                    |
+| --warning-page-views              | Warning threshold for page views (number of page views).                                                                                                                                 |
+| --critical-page-views             | Critical threshold for page views (number of page views).                                                                                                                                |
+| --warning-bounce-rate             | Warning threshold for bounce rate (in %).                                                                                                                                                |
+| --critical-bounce-rate            | Critical threshold for bounce rate (in %).                                                                                                                                               |
+| --warning-ttfb                    | Warning threshold for time to first byte (in ms).                                                                                                                                        |
+| --critical-ttfb                   | Critical threshold for time to first byte (in ms).                                                                                                                                       |
+| --warning-onload                  | Warning threshold for `onload` time (in ms).                                                                                                                                             |
+| --critical-onload                 | Critical threshold for `onload` time (in ms).                                                                                                                                            |
+| --warning-interaction-next-paint  | Warning threshold for time to interaction next paint (in ms).                                                                                                                            |
+| --critical-interaction-next-paint | Critical threshold for time to interaction next paint (in ms).                                                                                                                           |
+| --warning-speed-index             | Warning threshold for speed index (in ms).                                                                                                                                               |
+| --critical-speed-index            | Critical threshold for speed index (in ms).                                                                                                                                              |
 
 </TabItem>
 <TabItem value="Site Performances Overview" label="Site Performances Overview">
@@ -514,10 +520,10 @@ All available options for each service template are listed below:
 | --ignore-closed              | Ignore closed incidents.                                                                                                                                                                  |
 | --warning-incidents-total    | Warning threshold for incidents total (number of incidents).                                                                                                                              |
 | --critical-incidents-total   | Critical threshold for incidents total (number of incidents).                                                                                                                             |
-| --warning-incident-status    | Define the conditions to match for the status to be B\<WARNING\>.  You can use the following variables: `%\{status\}`.  Example: `--warning-incident-status='%\{status\} =~ /open/i'`     |
-| --critical-incident-status   | Define the conditions to match for the status to be B\<CRITICAL\>.  You can use the following variables: `%\{status\}`.  Default: `--critical-incident-status='%\{status\} =~ /open/i'`   |
-| --warning-incident-type      | Define the conditions to match for the incident type to be B\<WARNING\>.  You can use the following variables: `%\{type\}`.  Example: `--warning-incident-type='%\{type\} =~ /error/i'`   |
-| --critical-incident-type     | Define the conditions to match for the incident type to be B\<CRITICAL\>.  You can use the following variables: `%\{type\}`.  Example: `--critical-incident-type='%\{type\} =~ /error/i'` |
+| --warning-incident-status    | Define the conditions to match for the status to be WARNING. You can use the following variables: `%{status}`. Example: `--warning-incident-status='%{status} =~ /open/i'`                |
+| --critical-incident-status   | Define the conditions to match for the status to be CRITICAL. You can use the following variables: `%{status}`. Default: `--critical-incident-status='%{status} =~ /open/i'`              |
+| --warning-incident-type      | Define the conditions to match for the incident type to be WARNING. You can use the following variables: `%{type}`. Example: `--warning-incident-type='%{type} =~ /error/i'`              |
+| --critical-incident-type     | Define the conditions to match for the incident type to be CRITICAL. You can use the following variables: `%{type}`. Example: `--critical-incident-type='%{type} =~ /error/i'`            |
 | --warning-incident-duration  | Warning threshold for incident duration (in seconds).                                                                                                                                     |
 | --critical-incident-duration | Critical threshold for incident duration (in seconds).                                                                                                                                    |
 
@@ -529,7 +535,7 @@ All available options for each service template are listed below:
 | --site-id                                | Set ID of the site (mandatory option).                                                                                                                                   |
 | --journey-id                             | Set ID of the user journey (mandatory option).                                                                                                                           |
 | --show-interactions                      | Also monitor interactions (scenario's steps) of a user journey.                                                                                                          |
-| --timeframe                              | Set timeframe in seconds (default: 300).                                                                                                                                 |
+| --timeframe                              | Set timeframe in seconds (default: 86400). Only the most recent value within the timeframe is kept.                                                                      |
 | --warning-journey-performance-score      | Warning threshold for journey performance score (from 0 to 100).                                                                                                         |
 | --critical-journey-performance-score     | Critical threshold for journey performance score (from 0 to 100).                                                                                                        |
 | --warning-journey-hero-time              | Warning threshold for journey hero time (in ms).                                                                                                                         |
