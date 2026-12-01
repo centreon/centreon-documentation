@@ -673,6 +673,17 @@ html.docs-wrapper .main-wrapper > div {
 html.docs-wrapper:not(:has([data-product-landing])) main .container {
   max-width: none;
 }
+/* Readable lines on very wide screens: the content column (text and its
+   padding) is never wider than on a 1920px screen, with or without a table
+   of contents. */
+:root {
+  --doc-content-max-width: 84rem;
+}
+html.docs-wrapper:not(:has([data-product-landing])) .theme-doc-markdown.markdown,
+html.docs-wrapper:not(:has([data-product-landing])) .theme-doc-footer,
+html.docs-wrapper:not(:has([data-product-landing])) .pagination-nav {
+  max-width: calc(var(--doc-content-max-width) - 2 * var(--ifm-spacing-horizontal));
+}
 /* Product landings: no extra inner container, the content spans the column */
 html:has([data-product-landing]) .main-wrapper main .container {
   max-width: none;
@@ -692,21 +703,25 @@ html:has([data-product-landing]) nav.theme-doc-breadcrumbs {
   margin-bottom: 0.75rem;
 }
 /* The content column takes all the room left by the table of contents
-   (instead of a fixed 75% / 25% split). Docusaurus caps the column with a
-   layered "max-width: 75% !important", which an unlayered rule cannot
-   override: a min-width, which wins over a smaller max-width, sets its width
-   instead. */
+   (instead of a fixed 75% / 25% split), up to the width it has on a 1920px
+   screen: beyond, lines would get too long to read, so the column stops
+   growing; it stays next to the sidebar and the table of contents stays
+   against the right edge.
+   Docusaurus caps the column with a layered "max-width: 75% !important",
+   which an unlayered rule cannot override: a min-width, which wins over a
+   smaller max-width, sets its width instead. */
 @media (min-width: 997px) {
   main .row:has(.theme-doc-toc-desktop) {
     --doc-toc-width: 16.5rem;
   }
   main .row:has(.theme-doc-toc-desktop) > .col:first-child {
-    flex: 1 1 0;
-    min-width: calc(100% - var(--doc-toc-width));
+    flex: 0 0 min(calc(100% - var(--doc-toc-width)), var(--doc-content-max-width));
+    min-width: min(calc(100% - var(--doc-toc-width)), var(--doc-content-max-width));
   }
   main .row:has(.theme-doc-toc-desktop) > .col--3 {
     flex: 0 0 var(--doc-toc-width);
     max-width: var(--doc-toc-width);
+    margin-left: auto;
   }
   /* Up to ~1370px, the 75% cap of the content column plus the table of
      contents are wider than the row: without this, the table of contents
