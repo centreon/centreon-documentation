@@ -43,7 +43,7 @@ Nous vous recommandons de chiffrer les communications du serveur web comme celle
 Vous pouvez installer le serveur central avec une base de données locale au serveur, ou
 avec une base de données distante sur un serveur dédié.
 
-<Tabs groupId="sync">
+<Tabs groupId="sync" queryString>
   <TabItem value="Avec une base de données locale" label="Avec une base de données locale">
     <DatabaseLocalInstall />
   </TabItem>
@@ -91,7 +91,7 @@ Vous devez définir le fuseau horaire de PHP.
 > Remplacez **Europe/Paris** par votre fuseau horaire. Vous pouvez trouver la liste des
 > fuseaux horaires pris en charge [ici](http://php.net/manual/en/timezones.php).
 
-<Tabs groupId="os">
+<Tabs groupId="os" queryString>
 <TabItem value="Alma / RHEL / Oracle Linux 9" label="Alma / RHEL / Oracle Linux 9">
 
 Exécutez la commande suivante en tant que `root` :
@@ -144,7 +144,7 @@ systemctl restart php8.4-fpm
 Pour que les services démarrent automatiquement au démarrage du système, exécutez les commandes suivantes
 sur le serveur central :
 
-<Tabs groupId="os">
+<Tabs groupId="os" queryString>
 <TabItem value="Alma / RHEL / Oracle Linux 9" label="Alma / RHEL / Oracle Linux 9">
 
 ```shell
@@ -181,7 +181,7 @@ Exécutez ensuite la commande suivante (sur le serveur central si vous utilisez 
 1. Redémarrez le serveur Apache avec la
 commande suivante :
 
-<Tabs groupId="os">
+<Tabs groupId="os" queryString>
 <TabItem value="Alma / RHEL / Oracle Linux 9" label="Alma / RHEL / Oracle Linux 9">
 
 ```shell

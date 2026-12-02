@@ -24,7 +24,7 @@ Le connecteur de supervision **Oracle Database** apporte 2 modèles d'hôte :
 Le connecteur apporte les modèles de service suivants
 (classés selon le modèle d'hôte auquel ils sont rattachés) :
 
-<Tabs groupId="sync">
+<Tabs groupId="sync" queryString>
 <TabItem value="App-DB-Oracle-custom" label="App-DB-Oracle-custom">
 
 | Alias                   | Modèle de service                            | Description                                                                                                                 | Découverte |
@@ -104,7 +104,7 @@ pour en savoir plus sur la découverte automatique de services et sa [planificat
 
 Voici le tableau des services pour ce connecteur, détaillant les métriques et statuts rattachés à chaque service.
 
-<Tabs groupId="sync">
+<Tabs groupId="sync" queryString>
 <TabItem value="ASM-Diskgroup-Usage-*" label="ASM-Diskgroup-Usage-*">
 
 | Nom                | Unité |
@@ -314,7 +314,7 @@ Voici le tableau des services pour ce connecteur, détaillant les métriques et 
 
 ### Dépendances
 
-<Tabs groupId="sync">
+<Tabs groupId="sync" queryString>
 <TabItem value="Alma / RHEL / Oracle Linux 8 & 9" label="Alma / RHEL / Oracle Linux 8 & 9 ">
 
 ```bash
@@ -362,7 +362,7 @@ Le tableau ci-dessous résume les combinaisons Client/Serveur supportées :
 
 > Pour plus d'informations, consultez la [FAQ officielle Oracle Instant Client](https://www.oracle.com/database/technologies/faq-instant-client.html).
 
-<Tabs groupId="sync">
+<Tabs groupId="sync" queryString>
 <TabItem value="Alma / RHEL / Oracle Linux 8 & 9" label="Alma / RHEL / Oracle Linux 8 & 9">
 
 Se connecter sur [Instant Client Downloads](https://www.oracle.com/database/technologies/instant-client/downloads.html).
@@ -401,7 +401,7 @@ unzip 'instantclient-*.zip'
 
 ### Bibliothèque Perl pour Oracle
 
-<Tabs groupId="sync">
+<Tabs groupId="sync" queryString>
 <TabItem value="Alma / RHEL / Oracle Linux 8 & 9" label="Alma / RHEL / Oracle Linux 8 & 9">
 
 En tant que **root**, exécuter :
@@ -477,7 +477,7 @@ Puis l'installer :
 make install
 ```
 
-<Tabs groupId="sync">
+<Tabs groupId="sync" queryString>
 <TabItem value="Alma / RHEL / Oracle Linux 8 & 9" label="Alma / RHEL / Oracle Linux 8 & 9">
 
 Puis créer le fichier : **/etc/ld.so.conf.d/oracle.conf**. Éditer et ajouter un lien vers la bibliothèque Perl d’Oracle :
@@ -566,7 +566,7 @@ Au contraire, si la plateforme utilise une licence *offline*, installez le paque
 sur le **serveur central** via la commande correspondant au gestionnaire de paquets
 associé à sa distribution :
 
-<Tabs groupId="sync">
+<Tabs groupId="sync" queryString>
 <TabItem value="Alma / RHEL / Oracle Linux 8" label="Alma / RHEL / Oracle Linux 8">
 
 ```bash
@@ -604,7 +604,7 @@ que vous ne souhaitez pas découvrir des éléments pour la première fois, alor
 
 Utilisez les commandes ci-dessous en fonction du gestionnaire de paquets de votre système d'exploitation :
 
-<Tabs groupId="sync">
+<Tabs groupId="sync" queryString>
 <TabItem value="Alma / RHEL / Oracle Linux 8" label="Alma / RHEL / Oracle Linux 8">
 
 ```bash
@@ -632,7 +632,7 @@ apt install centreon-plugin-applications-databases-oracle
 
 ### Utiliser un modèle d'hôte issu du connecteur
 
-<Tabs groupId="sync">
+<Tabs groupId="sync" queryString>
 <TabItem value="App-DB-Oracle-custom" label="App-DB-Oracle-custom">
 
 1. Ajoutez un hôte à Centreon depuis la page **Configuration > Hôtes**.
@@ -676,7 +676,7 @@ apt install centreon-plugin-applications-databases-oracle
 1. Si vous avez utilisé un modèle d'hôte et coché la case **Créer aussi les services liés aux modèles**, les services associés au modèle ont été créés automatiquement, avec les modèles de services correspondants. Sinon, [créez les services désirés manuellement](/docs/monitoring/basic-objects/services) et appliquez-leur un modèle de service.
 2. Renseignez les macros désirées (par exemple, ajustez les seuils d'alerte). Les macros indiquées ci-dessous comme requises (**Obligatoire**) doivent être renseignées.
 
-<Tabs groupId="sync">
+<Tabs groupId="sync" queryString>
 <TabItem value="ASM-Diskgroup-Usage-Generic-Name" label="ASM-Diskgroup-Usage-Generic-Name">
 
 | Macro                | Description                                                                                                                                      | Valeur par défaut | Obligatoire |
@@ -1101,7 +1101,7 @@ Les options génériques sont listées ci-dessous :
 
 Les options disponibles pour chaque modèle de services sont listées ci-dessous :
 
-<Tabs groupId="sync">
+<Tabs groupId="sync" queryString>
 <TabItem value="ASM-Diskgroup-Usage-*" label="ASM-Diskgroup-Usage-*">
 
 | Option                   | Description                                                                                                                                                                                                                                        |

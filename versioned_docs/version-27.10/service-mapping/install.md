@@ -28,7 +28,7 @@ Add the Centreon Business repository. You can find it on the
 
 Then install the package using the following command:
 
-<Tabs groupId="sync">
+<Tabs groupId="os" queryString>
 <TabItem value="Alma / RHEL / Oracle Linux 9" label="Alma / RHEL / Oracle Linux 9">
 
 ``` shell

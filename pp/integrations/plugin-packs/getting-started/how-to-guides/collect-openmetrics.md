@@ -13,7 +13,7 @@ and Google Cloud Platform.
 
 ## Installation
 
-<Tabs groupId="sync">
+<Tabs groupId="sync" queryString>
 <TabItem value="Online License" label="Online License">
 
 1.  Install the plugin on every poller expected to monitor openmetrics:

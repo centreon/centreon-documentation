@@ -29,7 +29,7 @@ hostnamectl set-hostname poller1
 
 #### Dependencies
 
-<Tabs groupId="sync">
+<Tabs groupId="os" queryString>
 <TabItem value="Alma 9" label="Alma 9">
 
 
@@ -108,7 +108,7 @@ apt update && apt install lsb-release ca-certificates apt-transport-https softwa
 
 #### Centreon repository
 
-<Tabs groupId="sync">
+<Tabs groupId="os" queryString>
 <TabItem value="Alma / RHEL / Oracle Linux 9" label="Alma / RHEL / Oracle Linux 9">
 
 ```shell
@@ -150,7 +150,7 @@ apt update
 
 To install the monitoring engine, run the following command:
 
-<Tabs groupId="sync">
+<Tabs groupId="os" queryString>
 <TabItem value="Alma / RHEL / Oracle Linux 9" label="Alma / RHEL / Oracle Linux 9">
 
 ```shell

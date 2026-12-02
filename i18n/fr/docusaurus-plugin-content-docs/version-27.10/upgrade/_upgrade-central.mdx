@@ -20,7 +20,7 @@ export const ArchivedReposNote = ({show, children}) => (show ? <>{children}</> :
 
 </ArchivedReposNote>
 
-<Tabs groupId="sync">
+<Tabs groupId="os" queryString>
 <TabItem value="Alma / RHEL / Oracle Linux 9" label="Alma / RHEL / Oracle Linux 9">
 
 1. Mettez à jour votre Centreon {props.oldCentreonVersion} jusqu'à la dernière version mineure.
@@ -55,7 +55,7 @@ dnf config-manager --add-repo https://packages.centreon.com/rpm-standard/26.10/e
 
 2. Si vous avez installé des extensions Business, supprimez la configuration du dépôt {props.oldCentreonVersion} :
 
-<Tabs groupId="sync">
+<Tabs groupId="os" queryString>
 <TabItem value="Alma / RHEL / Oracle Linux 9" label="Alma / RHEL / Oracle Linux 9">
 
 <CodeBlock language="shell">{`rm /etc/yum.repos.d/centreon-business-${props.oldCentreonVersion}.repo`}</CodeBlock>
@@ -83,7 +83,7 @@ rm /var/lib/centreon-broker/* -f
 
 Centreon 26.10 utilise PHP en version 8.4.
 
-<Tabs groupId="sync">
+<Tabs groupId="os" queryString>
 <TabItem value="Alma / RHEL / Oracle Linux 9" label="Alma / RHEL / Oracle Linux 9">
 
 Vous devez installer le dépôt Remi, puis basculer le flux PHP de la version {props.oldPhpVersion} vers la version 8.4 en exécutant les commandes suivantes :
@@ -106,7 +106,7 @@ Terminez ensuite la montée de version de la solution Centreon.
 
 1. Videz le cache :
 
-<Tabs groupId="sync">
+<Tabs groupId="os" queryString>
 <TabItem value="Alma / RHEL / Oracle Linux 9" label="Alma / RHEL / Oracle Linux 9">
 
 ```shell
@@ -118,7 +118,7 @@ dnf clean all --enablerepo=*
 
 2. Montez ensuite tous les composants de version à l'aide de la commande suivante :
 
-<Tabs groupId="sync">
+<Tabs groupId="os" queryString>
 <TabItem value="Alma / RHEL / Oracle Linux 9" label="Alma / RHEL / Oracle Linux 9">
 
 ```shell
@@ -152,7 +152,7 @@ Voici les fichiers susceptibles d'être concernés. Vous n'aurez pas forcément 
 
 Cette section s'applique uniquement si vous avez personnalisé votre configuration Apache.
 
-<Tabs groupId="sync">
+<Tabs groupId="os" queryString>
 <TabItem value="Alma / RHEL / Oracle Linux 9" label="Alma / RHEL / Oracle Linux 9">
 
 Lors de la montée de version, le fichier de configuration Apache n'est pas mis à jour automatiquement : le nouveau fichier de configuration apporté par le rpm ne remplace pas l'ancien. Vous devez reporter les changements manuellement dans votre fichier de configuration personnalisé.
@@ -245,7 +245,7 @@ AddOutputFilterByType DEFLATE text/html text/plain text/xml text/css text/javasc
 1. Avant de démarrer la montée de version via l'interface web, montez de version le [module Centreon BAM](../service-mapping/upgrade.md), puis rechargez le serveur Apache à l'aide de la
 commande suivante :
 
-   <Tabs groupId="sync">
+   <Tabs groupId="os" queryString>
    <TabItem value="Alma / RHEL / Oracle Linux 9" label="Alma / RHEL / Oracle Linux 9">
 
    ```shell
@@ -257,7 +257,7 @@ commande suivante :
 
 2. Finalisez le processus de montée de version :
 
-   <Tabs groupId="sync">
+   <Tabs groupId="sync" queryString>
    <TabItem value="Avec l'assistant" label="Avec l'assistant">
 
    1. Connectez-vous à l'interface web de Centreon pour poursuivre le processus de mise à jour. Cliquez sur **Next** :
@@ -314,7 +314,7 @@ commande suivante :
 
 4. Mettez à jour les permissions sur les fichiers de configuration de centreon-broker.
 
-   <Tabs groupId="sync">
+   <Tabs groupId="os" queryString>
    <TabItem value="Alma / RHEL / Oracle Linux 9" label="Alma / RHEL / Oracle Linux 9">
 
    ```shell

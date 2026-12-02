@@ -25,7 +25,7 @@ The Monitoring Connector **Azure Load Balancer** brings a host template:
 
 The connector brings the following service templates (sorted by the host template they are attached to):
 
-<Tabs groupId="sync">
+<Tabs groupId="sync" queryString>
 <TabItem value="Cloud-Azure-Network-LoadBalancer-custom" label="Cloud-Azure-Network-LoadBalancer-custom">
 
 | Service Alias            | Service Template                                        | Service Description                                  |
@@ -56,7 +56,7 @@ Go to the corresponding chapter to learn more about [discovering hosts automatic
 
 Here is the list of services for this connector, detailing all metrics and statuses linked to each service.
 
-<Tabs groupId="sync">
+<Tabs groupId="sync" queryString>
 <TabItem value="Datapath-Availability" label="Datapath-Availability">
 
 | Name                                          | Unit  |
@@ -107,7 +107,7 @@ instruction below as it is not required to have the connector displayed within t
 If the platform uses an *offline* license, install the package on the **central server**
 with the command corresponding to the operating system's package manager:
 
-<Tabs groupId="sync">
+<Tabs groupId="sync" queryString>
 <TabItem value="Alma / RHEL / Oracle Linux 8" label="Alma / RHEL / Oracle Linux 8">
 
 ```bash
@@ -154,7 +154,7 @@ You still have to manually install the plugin on the poller(s) when:
 
 Use the commands below according to your operating system's package manager:
 
-<Tabs groupId="sync">
+<Tabs groupId="sync" queryString>
 <TabItem value="Alma / RHEL / Oracle Linux 8" label="Alma / RHEL / Oracle Linux 8">
 
 ```bash
@@ -218,7 +218,7 @@ yum install centreon-plugin-Cloud-Azure-Network-LoadBalancer-Api
 1. If you have used a host template and checked **Create Services linked to the Template too**, the services linked to the template have been created automatically, using the corresponding service templates. Otherwise, [create manually the services you want](/docs/monitoring/basic-objects/services) and apply a service template to them.
 2. Fill in the macros you want (e.g. to change the thresholds for the alerts). Some macros are mandatory (see the table below).
 
-<Tabs groupId="sync">
+<Tabs groupId="sync" queryString>
 <TabItem value="Datapath-Availability" label="Datapath-Availability">
 
 | Macro                                  | Description                                                                                                                                        | Default value     | Mandatory   |
@@ -433,7 +433,7 @@ All generic options are listed here:
 
 All available options for each service template are listed below:
 
-<Tabs groupId="sync">
+<Tabs groupId="sync" queryString>
 <TabItem value="Datapath-Availability" label="Datapath-Availability">
 
 | Option                                      | Description                                                                                                                   |

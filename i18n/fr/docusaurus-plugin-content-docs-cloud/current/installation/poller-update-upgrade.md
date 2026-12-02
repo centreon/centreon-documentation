@@ -13,7 +13,7 @@ Actuellement, il n'est pas nécessaire de monter de version les collecteurs en v
 
 ## Mettre à jour un collecteur vers la dernière version 25.10
 
-<Tabs groupId="sync">
+<Tabs groupId="sync" queryString>
 <TabItem value="Alma / RHEL / Oracle Linux 8" label="Alma / RHEL / Oracle Linux 8">
 
 1. Videz le cache :
@@ -76,7 +76,7 @@ en choisissant la méthode **Redémarrer** pour le processus Engine.
 
 5. Exécutez la commande suivante :
 
-<Tabs groupId="sync">
+<Tabs groupId="sync" queryString>
 <TabItem value="Alma / RHEL / Oracle Linux 8" label="Alma / RHEL / Oracle Linux 8">
 
 Rien à faire pour cet OS.

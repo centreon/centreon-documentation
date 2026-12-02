@@ -49,7 +49,7 @@ Le serveur MCP ne prend pas encore en charge la connexion par OAuth. Vous ne pou
 
 Dans les exemples ci-dessous, remplacez `<organization>` par le nom de votre organisation et `<token>` par votre jeton d'API.
 
-<Tabs groupId="mcp-client">
+<Tabs groupId="mcp-client" queryString>
 <TabItem value="Claude Code" label="Claude Code" default>
 
 Exécutez la commande suivante :

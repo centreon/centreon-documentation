@@ -92,7 +92,7 @@ Afin de récupérer les informations nécessaires via les APIs AWS, il est possi
 
 > **Attention**, il n'est pas possible d'utiliser *paws* si la connexion s'effectue au travers d'un proxy.
 
-<Tabs groupId="sync">
+<Tabs groupId="sync" queryString>
 <TabItem value="perl-Paws-installation" label="perl-Paws-installation">
 
 ```bash
@@ -123,7 +123,7 @@ Au contraire, si la plateforme utilise une licence *offline*, installez le paque
 sur le **serveur central** via la commande correspondant au gestionnaire de paquets
 associé à sa distribution :
 
-<Tabs groupId="sync">
+<Tabs groupId="sync" queryString>
 <TabItem value="Alma / RHEL / Oracle Linux 8" label="Alma / RHEL / Oracle Linux 8">
 
 ```bash
@@ -168,7 +168,7 @@ que vous ne souhaitez pas découvrir des éléments pour la première fois, alor
 
 Utilisez les commandes ci-dessous en fonction du gestionnaire de paquets de votre système d'exploitation :
 
-<Tabs groupId="sync">
+<Tabs groupId="sync" queryString>
 <TabItem value="Alma / RHEL / Oracle Linux 8" label="Alma / RHEL / Oracle Linux 8">
 
 ```bash

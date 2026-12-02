@@ -17,7 +17,7 @@ Centreon MBI is updated in two steps:
 
 1. Update the package, run the following commands:
 
-<Tabs groupId="sync">
+<Tabs groupId="os" queryString>
 <TabItem value="Alma / RHEL / Oracle Linux 9" label="Alma / RHEL / Oracle Linux 9">
 
 ```shell
@@ -65,7 +65,7 @@ systemctl stop gorgoned
 
 Then run the following commands: :
 
-<Tabs groupId="sync">
+<Tabs groupId="os" queryString>
 <TabItem value="Alma / RHEL / Oracle Linux 9" label="Alma / RHEL / Oracle Linux 9">
 
 ```shell
@@ -95,7 +95,7 @@ apt --only-upgrade install centreon-bi\*
 
 You also need to update Centreon Gorgone:
 
-<Tabs groupId="sync">
+<Tabs groupId="os" queryString>
 <TabItem value="Alma / RHEL / Oracle Linux 9" label="Alma / RHEL / Oracle Linux 9">
 
 ```shell

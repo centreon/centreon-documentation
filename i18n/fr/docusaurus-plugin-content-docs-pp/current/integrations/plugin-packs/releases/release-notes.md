@@ -11,7 +11,7 @@ import TabItem from '@theme/TabItem';
 
 ### Novembre {#2026-11}
 
-<Tabs groupId="sync">
+<Tabs groupId="sync" queryString>
 <TabItem value="New connectors" label="New connectors">
 
 - [**Veritas NetBackup Appliance SSH**](../procedures/hardware-storage-veritas-nba-ssh.md) - Initial release.
@@ -77,7 +77,7 @@ import TabItem from '@theme/TabItem';
 
 ### Octobre {#2026-10}
 
-<Tabs groupId="sync">
+<Tabs groupId="sync" queryString>
 <TabItem value="New connectors" label="New connectors">
 
 - [**Atlassian Statuspage API**](../procedures/applications-atlassian-statuspage-api.md) - Initial release.
@@ -117,7 +117,7 @@ import TabItem from '@theme/TabItem';
 > Nous recherchons des utilisateurs prêts à tester cette nouvelle collection sur leurs propres équipements et à nous faire part de leurs retours avant la sortie officielle.
 > Un groupe dédié pour les testeurs bêta est disponible sur The Watch [ici](https://thewatch.centreon.com/latest-news-37/data-driven-monitoring-checks-powered-by-rust-join-the-beta-5974).
 
-<Tabs groupId="sync">
+<Tabs groupId="sync" queryString>
 <TabItem value="New connectors" label="New connectors">
 
 - [**Generic SNMP (Rust)**](../procedures/applications-protocol-snmp-rs.md) - Initial release (experimental).
@@ -152,7 +152,7 @@ import TabItem from '@theme/TabItem';
 
 ### Août {#2026-08}
 
-<Tabs groupId="sync">
+<Tabs groupId="sync" queryString>
 <TabItem value="New connectors" label="New connectors">
 
 - [**Dynamics AX CMA**](../procedures/applications-dynamics-ax-cma.md) - Initial release.
@@ -201,7 +201,7 @@ import TabItem from '@theme/TabItem';
 
 ### Juillet {#2026-07}
 
-<Tabs groupId="sync">
+<Tabs groupId="sync" queryString>
 <TabItem value="New connectors" label="New connectors">
 
 - [**EMC Symmetrix CMA**](../procedures/hardware-storage-emc-symmetrix-cma.md) - Initial release.
@@ -313,7 +313,7 @@ import TabItem from '@theme/TabItem';
 
 > **Attention information importante :** [**Nmap CLI**](../procedures/applications-nmap-cli.md) - `nmap` does not install automatically anymore.
 
-<Tabs groupId="sync">
+<Tabs groupId="sync" queryString>
 <TabItem value="New connectors" label="New connectors">
 
 - [**Centreon Log Management Rest API**](../procedures/applications-monitoring-centreon-clm-restapi.md) - Initial release.
@@ -402,7 +402,7 @@ import TabItem from '@theme/TabItem';
 
 ### Mai {#2026-05}
 
-<Tabs groupId="sync">
+<Tabs groupId="sync" queryString>
 <TabItem value="New connectors" label="New connectors">
 
 - [**MessPC Ehternetbox SNMP**](../procedures/hardware-sensors-messpc-ethernetbox-snmp.md) - Initial release, based on community contribution [PR 6044](https://github.com/centreon/centreon-plugins/pull/6044).
@@ -449,7 +449,7 @@ import TabItem from '@theme/TabItem';
 
 ### Avril {#2026-04}
 
-<Tabs groupId="sync">
+<Tabs groupId="sync" queryString>
 <TabItem value="New connectors" label="New connectors">
 
 - [**Hitachi E Series CMA**](../procedures/hardware-storage-hitachi-eseries-cma.md) - Initial release.
@@ -525,7 +525,7 @@ import TabItem from '@theme/TabItem';
 > Pour la majorité d'entre eux, il s'agit d'une release technique. Si vous ne les trouvez pas dans les onglets ci-dessous, il n'y aura pas d'autre changement mis à part que la version requise du plugin sera disponible sur les plateformes Debian 13 et EL10 pour préparer la future disponibilité de Centreon sur ces OS.
 > Notez également que les paquets à destination d'EL7 seront prochainement archivés étant donné que cette plateforme n'est plus supportée.
 
-<Tabs groupId="sync">
+<Tabs groupId="sync" queryString>
 <TabItem value="New connectors" label="New connectors">
 
 - [**Aviat Networks SNMP**](../procedures/network-aviat-snmp.md) - Initial release.
@@ -567,7 +567,7 @@ import TabItem from '@theme/TabItem';
 
 ### Février {#2026-02}
 
-<Tabs groupId="sync">
+<Tabs groupId="sync" queryString>
 <TabItem value="New connectors" label="New connectors">
 
 - [**Fortinet FortiAuthenticator RestAPI**](../procedures/network-fortinet-fortiauthenticator-restapi.md) - Initial release.
@@ -612,7 +612,7 @@ import TabItem from '@theme/TabItem';
 
 ### Janvier {#2026-01}
 
-<Tabs groupId="sync">
+<Tabs groupId="sync" queryString>
 <TabItem value="New connectors" label="New connectors">
 
 - [**Apache CXF**](../procedures/applications-apache-cxf-jmx.md) - Initial release.
@@ -659,7 +659,7 @@ import TabItem from '@theme/TabItem';
 
 ### Décembre {#2025-12}
 
-<Tabs groupId="sync">
+<Tabs groupId="sync" queryString>
 <TabItem value="New connectors" label="New connectors">
 
 - [**Cato Networks API**](../procedures/network-security-cato-networks-api.md) - Initial release, based on a [The Watch idea](https://thewatch.centreon.com/ideas/create-a-new-cato-network-connector-4025). 
@@ -709,7 +709,7 @@ import TabItem from '@theme/TabItem';
 
 ### Novembre {#2025-11}
 
-<Tabs groupId="sync">
+<Tabs groupId="sync" queryString>
 <TabItem value="New connectors" label="New connectors">
 
 - [**HPE Athonet w/ Prometheus API**](../procedures/network-hpe-athonet-node-exporter-api.md) - Initial release of HPE Athonet w/ Prometheus API.
@@ -770,7 +770,7 @@ import TabItem from '@theme/TabItem';
 
 ### Octobre {#2025-10}
 
-<Tabs groupId="sync">
+<Tabs groupId="sync" queryString>
 <TabItem value="New connectors" label="New connectors">
 
 - [**Microsoft WSUS CMA**](../procedures/applications-wsus-cma.md) - Initial release of WSUS Microsoft CMA.
@@ -813,7 +813,7 @@ import TabItem from '@theme/TabItem';
 
 ### Septembre {#2025-09}
 
-<Tabs groupId="sync">
+<Tabs groupId="sync" queryString>
 <TabItem value="New connectors" label="New connectors">
 
 - [**Hyper-V 2012 CMA**](../procedures/virtualization-hyperv-2012-cma.md) - Initial release of Hyper-V 2012 CMA.
@@ -854,7 +854,7 @@ import TabItem from '@theme/TabItem';
 
 ### Août {#2025-08}
 
-<Tabs groupId="sync">
+<Tabs groupId="sync" queryString>
 <TabItem value="New connectors" label="New connectors">
 
 - [**Forcepoint SNMP**](../procedures/network-firewalls-forcepoint-sdwan-snmp.md) - Initial release of Forcepoint SNMP, based on community contribution [PR 5512](https://github.com/centreon/centreon-plugins/pull/5512) and a [The Watch idea](https://thewatch.centreon.com/ideas/update-stonesoft-forcepoint-plugin-4169).
@@ -944,7 +944,7 @@ import TabItem from '@theme/TabItem';
 
 ### Juillet {#2025-07}
 
-<Tabs groupId="sync">
+<Tabs groupId="sync" queryString>
 <TabItem value="New connectors" label="New connectors">
 
 - [**VMware8 vCenter REST API**](../procedures/applications-virtualization-vmware8-vcenter-restapi.md) - Initial release of VMware8 vCenter REST API.
@@ -979,7 +979,7 @@ import TabItem from '@theme/TabItem';
 
 ### Juin {#2025-06}
 
-<Tabs groupId="sync">
+<Tabs groupId="sync" queryString>
 <TabItem value="New connectors" label="New connectors">
 
 - [**Juniper M-Series Netconf**](../procedures/network-routers-juniper-mseries-netconf.md) - Initial release of Juniper M-series with Netconf.
@@ -1059,7 +1059,7 @@ systemctl restart centreon_vmware
 
 ### Mai {#2025-05}
 
-<Tabs groupId="sync">
+<Tabs groupId="sync" queryString>
 <TabItem value="New connectors" label="New connectors">
 
 - [**F5OS SNMP**](../procedures/operatingsystems-f5os-snmp.md) - Initial release of F5OS SNMP.
@@ -1089,7 +1089,7 @@ systemctl restart centreon_vmware
 
 ### Avril {#2025-04}
 
-<Tabs groupId="sync">
+<Tabs groupId="sync" queryString>
 <TabItem value="New connectors" label="New connectors">
 
 - [**Exense Step REST API**](../procedures/applications-exense-step-restapi.md) - Initial release of Exense Step REST API.
@@ -1134,7 +1134,7 @@ systemctl restart centreon_vmware
 
 ### Mars {#2025-03}
 
-<Tabs groupId="sync">
+<Tabs groupId="sync" queryString>
 <TabItem value="New connectors" label="New connectors">
 
 - [**VMware8 ESX REST API**](../procedures/application-virtualization-vmware8-esx-restapi.md) - Initial release of VMWare 8 ESX.
@@ -1172,7 +1172,7 @@ systemctl restart centreon_vmware
 
 ### Février {#2025-02}
 
-<Tabs groupId="sync">
+<Tabs groupId="sync" queryString>
 <TabItem value="New connectors" label="New connectors">
 
 - [**HAProxy Web**](../procedures/applications-haproxy-web.md) - Initial release of HAProxy Web.
@@ -1201,7 +1201,7 @@ systemctl restart centreon_vmware
 
 ### Janvier {#2025-01}
 
-<Tabs groupId="sync">
+<Tabs groupId="sync" queryString>
 <TabItem value="New connectors" label="New connectors">
 
 - [**Huawei WLC SNMP**](../procedures/network-huawei-wlc-snmp.md) - Initial release of Huawei WLC SNMP from community contribution [PR 5146](https://github.com/centreon/centreon-plugins/pull/5146) and [The Watch idea](https://thewatch.centreon.com/ideas/new-plugin-for-huawei-wlc-controller-2763).
@@ -1268,7 +1268,7 @@ systemctl restart centreon_vmware
 
 ### Décembre {#2024-12}
 
-<Tabs groupId="sync">
+<Tabs groupId="sync" queryString>
 <TabItem value="New connectors" label="New connectors">
 
 - [**AppearTV SNMP**](../procedures/hardware-devices-video-appeartv-snmp.md) - Initial release of AppearTV SNMP.
@@ -1303,7 +1303,7 @@ systemctl restart centreon_vmware
 
 ### Novembre {#2024-11}
 
-<Tabs groupId="sync">
+<Tabs groupId="sync" queryString>
 <TabItem value="Enhancements" label="Enhancements">
 
 - [**Atrica Routeur**](../procedures/network-routers-atrica-snmp.md) - Added service discovery rule for **connections** mode.
@@ -1333,7 +1333,7 @@ systemctl restart centreon_vmware
 
 ### Octobre {#2024-10}
 
-<Tabs groupId="sync">
+<Tabs groupId="sync" queryString>
 <TabItem value="New connectors" label="New connectors">
 
 - [**Linux CMA**](../procedures/operatingsystems-linux-centreon-monitoring-agent.md) - Initial release of Linux CMA.
@@ -1371,7 +1371,7 @@ systemctl restart centreon_vmware
 
 ### Septembre {#2024-09}
 
-<Tabs groupId="sync">
+<Tabs groupId="sync" queryString>
 <TabItem value="New connectors" label="New connectors">
 
 - [**Backbox REST API**](../procedures/network-backbox-restapi.md) - Initial release of Backbox REST API.
@@ -1395,7 +1395,7 @@ systemctl restart centreon_vmware
 
 ### Août {#2024-08}
 
-<Tabs groupId="sync">
+<Tabs groupId="sync" queryString>
 <TabItem value="New connectors" label="New connectors">
 
 - [**HPE Primera REST API**](../procedures/hardware-storage-hpe-primera-restapi.md) - First official release.
@@ -1424,7 +1424,7 @@ systemctl restart centreon_vmware
 
 ### Juillet {#2024-07}
 
-<Tabs groupId="sync">
+<Tabs groupId="sync" queryString>
 <TabItem value="New connectors" label="New connectors">
 
 - [**Linux Telegraf Agent**](../procedures/operatingsystems-linux-telegraf-agent.md) - Initial release of Linux Telegraf Agent.
@@ -1447,7 +1447,7 @@ systemctl restart centreon_vmware
 
 ### Juin {#2024-06}
 
-<Tabs groupId="sync">
+<Tabs groupId="sync" queryString>
 <TabItem value="New connectors" label="New connectors">
 
 - [**Eclipse Mosquitto MQTT**](../procedures/applications-eclipse-mosquitto-mqtt.md) - Initial release of Eclipse Mosquitto MQTT.
@@ -1479,7 +1479,7 @@ systemctl restart centreon_vmware
 
 ### Mai {#2024-05}
 
-<Tabs groupId="sync">
+<Tabs groupId="sync" queryString>
 <TabItem value="New connectors" label="New connectors">
 
 - [**Camera Avigilon SNMP**](../procedures/hardware-devices-camera-avigilon-snmp.md) - Initial release of Avigilon SNMP.
@@ -1501,7 +1501,7 @@ systemctl restart centreon_vmware
 
 ### Avril {#2024-04}
 
-<Tabs groupId="sync">
+<Tabs groupId="sync" queryString>
 <TabItem value="New connectors" label="New connectors">
 
 - [**Azure Database for PostgreSQL**](../procedures/cloud-azure-database-postgresql.md) - First release of Azure PostgreSQL.
@@ -1533,7 +1533,7 @@ systemctl restart centreon_vmware
 
 ### Mars {#2024-03}
 
-<Tabs groupId="sync">
+<Tabs groupId="sync" queryString>
 <TabItem value="New connectors" label="New connectors">
 
 - [**Linux NRPE4**](../procedures/operatingsystems-linux-nrpe4.md) - First release of Linux NRPE4.
@@ -1563,7 +1563,7 @@ systemctl restart centreon_vmware
 
 ### Février {#2024-02}
 
-<Tabs groupId="sync">
+<Tabs groupId="sync" queryString>
 <TabItem value="New connectors" label="New connectors">
 
 - [**Centreon Map Engine**](../procedures/applications-monitoring-centreon-map-engine-actuator.md) - First release of Centreon Map Engine monitoring connector.
@@ -1585,7 +1585,7 @@ systemctl restart centreon_vmware
 
 ### Janvier {#2024-01}
 
-<Tabs groupId="sync">
+<Tabs groupId="sync" queryString>
 <TabItem value="New connectors" label="New connectors">
 
 - [**Avocent ACS 8000**](../procedures/hardware-kvm-avocent-acs-8000-snmp.md) - Initial release of Avocent 8000.
@@ -1608,7 +1608,7 @@ systemctl restart centreon_vmware
 
 ### Décembre {#2023-12}
 
-<Tabs groupId="sync">
+<Tabs groupId="sync" queryString>
 <TabItem value="New connectors" label="New connectors">
 
 - [**Linux SNMP v3**](../procedures/operatingsystems-linux-snmpv3.md) [EXPERIMENTAL] - Initial release of Linux SNMP v3. This experimental plugin contains a host template with native v3 custom macros. Once we'll have gathered some feedback, we'll integrate this template into the [**Linux SNMP**](../procedures/operatingsystems-linux-snmp.md) connector.
@@ -1647,7 +1647,7 @@ systemctl restart centreon_vmware
 
 ### Novembre {#2023-11}
 
-<Tabs groupId="sync">
+<Tabs groupId="sync" queryString>
 <TabItem value="New connectors" label="New connectors">
 
 - [**ChapsVision CrossinG SNMP**](../procedures/network-chapsvision-crossing-snmp.md) - Initial release.
@@ -1685,7 +1685,7 @@ systemctl restart centreon_vmware
 
 ### Octobre {#2023-10}
 
-<Tabs groupId="sync">
+<Tabs groupId="sync" queryString>
 <TabItem value="New connectors" label="New connectors">
 
 - [**Docker SSH**](../procedures/applications-docker-ssh.md) - Initial release.
@@ -1722,7 +1722,7 @@ systemctl restart centreon_vmware
 
 ### Septembre {#2023-09}
 
-<Tabs groupId="sync">
+<Tabs groupId="sync" queryString>
 <TabItem value="New connectors" label="New connectors">
 
 - [**Sahi Pro Rest API**](../procedures/applications-sahipro-restapi.md) - Initial release.
@@ -1765,7 +1765,7 @@ systemctl restart centreon_vmware
 > **Changement majeur concernant les règles de découverte d'hôte** : Host Discovery utilisait des modèles en lecture seule comme modèles par défaut. Désormais ce sont les modèles "-custom", qui sont en lecture-écriture, qui sont utilisés. Par exemple, `generic-active-host-custom` sera utilisé à la place de `generic-active-host`. Voir la section "Breaking changes" pour plus d'informations.
 
 
-<Tabs groupId="sync">
+<Tabs groupId="sync" queryString>
 <TabItem value="New connectors" label="New connectors">
 
 - [**Rittal CMC3 SNMP**](../procedures/hardware-sensors-rittal-cmc3-snmp.md) - Initial release.
@@ -1833,7 +1833,7 @@ systemctl restart centreon_vmware
 
 ### Juillet {#2023-07}
 
-<Tabs groupId="sync">
+<Tabs groupId="sync" queryString>
 <TabItem value="New connectors" label="New connectors">
 
 - [**Fortinet FortiMail SNMP**](../procedures/network-fortinet-fortimail-snmp.md) - Initial release.
@@ -1865,7 +1865,7 @@ systemctl restart centreon_vmware
 
 ### Juin {#2023-06}
 
-<Tabs groupId="sync">
+<Tabs groupId="sync" queryString>
 <TabItem value="New connectors" label="New connectors">
 
 - [**Amazon CloudTrail**](../procedures/cloud-aws-cloudtrail.md) - Initial release.
@@ -1892,7 +1892,7 @@ systemctl restart centreon_vmware
 
 ### Mai {#2023-05}
 
-<Tabs groupId="sync">
+<Tabs groupId="sync" queryString>
 <TabItem value="New connectors" label="New connectors">
 
 - [**Amazon Direct Connect**](../procedures/cloud-aws-directconnect.md) - Initial release.
@@ -1925,7 +1925,7 @@ systemctl restart centreon_vmware
 
 > Dans la page de gestion des connecteurs de supervision, vous constaterez que ceux-ci ont tous été mis à jour. S’ils n’apparaissent pas dans le tableau ci-dessous, aucune modification n’a été faite : il s’agissait seulement de prendre en compte la toute dernière version de leur plugin.
 
-<Tabs groupId="sync">
+<Tabs groupId="sync" queryString>
 <TabItem value="New connectors" label="New connectors">
 
 - [**Aruba CPPM SNMP**](../procedures/network-aruba-cppm-snmp.md) - Initial release.
@@ -1948,7 +1948,7 @@ systemctl restart centreon_vmware
 
 ### Mars {#2023-03}
 
-<Tabs groupId="sync">
+<Tabs groupId="sync" queryString>
 <TabItem value="New connectors" label="New connectors">
 
 - [**Azure Policies States**](../procedures/cloud-azure-policyinsights-policystates.md) - Initial release.
@@ -1975,7 +1975,7 @@ systemctl restart centreon_vmware
 
 ### Février {#2023-02}
 
-<Tabs groupId="sync">
+<Tabs groupId="sync" queryString>
 <TabItem value="New connectors" label="New connectors">
 
 - [**Oracle UCP JMX**](../procedures/applications-oracle-ucp-jmx.md) - Initial release.
@@ -2000,7 +2000,7 @@ systemctl restart centreon_vmware
 
 ### Janvier {#2023-01}
 
-<Tabs groupId="sync">
+<Tabs groupId="sync" queryString>
 <TabItem value="New connectors" label="New connectors">
 
 - [**Talend TMC API**](../procedures/cloud-talend-tmc-api.md) - Initial release.
@@ -2037,7 +2037,7 @@ systemctl restart centreon_vmware
 ### Décembre {#2022-12}
 
 
-<Tabs groupId="sync">
+<Tabs groupId="sync" queryString>
 
 <TabItem value="New connectors" label="New connectors">
 
@@ -2072,7 +2072,7 @@ systemctl restart centreon_vmware
 
 ### Novembre {#2022-11}
 
-<Tabs groupId="sync">
+<Tabs groupId="sync" queryString>
 <TabItem value="New connectors" label="New connectors">
 
 - [**Himoinsa UPS**](../procedures/hardware-ups-himoinsa-snmp.md) - Added Himoinsa Monitoring Connector.
@@ -2114,7 +2114,7 @@ systemctl restart centreon_vmware
 
 ### Octobre {#2022-10}
 
-<Tabs groupId="sync">
+<Tabs groupId="sync" queryString>
 <TabItem value="New connectors" label="New connectors">
 
 - [**VMware VCSA SNMP**](../procedures/applications-vmware-vcsa-snmp.md) - New Pack to check VMWare vCenter Appliance OS with SNMP.
@@ -2163,7 +2163,7 @@ systemctl restart centreon_vmware
 
 ### Septembre {#2022-09}
 
-<Tabs groupId="sync">
+<Tabs groupId="sync" queryString>
 <TabItem value="New connectors" label="New connectors">
 
 - [**AWS Discover**](../procedures/cloud-aws-cloudwatch-discover.md) - Added unified AWS host discovery and add assume-role support.
@@ -2218,7 +2218,7 @@ systemctl restart centreon_vmware
 
 ### Juillet {#2022-07}
 
-<Tabs groupId="sync">
+<Tabs groupId="sync" queryString>
 <TabItem value="New connectors" label="New connectors">
 
 - [**Azure Classic Storage**](../procedures/cloud-azure-classicstorage-storageaccount.md) - Added support for both Azure Storage and Classic Storage and added new metrics.
@@ -2255,7 +2255,7 @@ systemctl restart centreon_vmware
 
 ### Juin {#2022-06}
 
-<Tabs groupId="sync">
+<Tabs groupId="sync" queryString>
 <TabItem value="New connectors" label="New connectors">
 
 - [**Speedtest**](../procedures/applications-monitoring-speedtest.md) - Initial release.
@@ -2306,7 +2306,7 @@ systemctl restart centreon_vmware
 
 ### Mai {#2022-05}
 
-<Tabs groupId="sync">
+<Tabs groupId="sync" queryString>
 <TabItem value="New connectors" label="New connectors">
 
 - [**Azure Database for MariaDB**](../procedures/cloud-azure-database-mariadb.md) - Initial release.
@@ -2343,7 +2343,7 @@ systemctl restart centreon_vmware
 
 ### Avril {#2022-04}
 
-<Tabs groupId="sync">
+<Tabs groupId="sync" queryString>
 <TabItem value="New connectors" label="New connectors">
 
 - [**IP Fabric API**](../procedures/applications-ipfabric-api.md) - Initial release.
@@ -2387,7 +2387,7 @@ systemctl restart centreon_vmware
 
 ### Février {#2022-02}
 
-<Tabs groupId="sync">
+<Tabs groupId="sync" queryString>
 <TabItem value="New connectors" label="New connectors">
 
 - [**Viptela SNMP**](../procedures/network-viptela-snmp.md) - Initial release.
@@ -2421,7 +2421,7 @@ systemctl restart centreon_vmware
 
 ### Janvier {#2022-01}
 
-<Tabs groupId="sync">
+<Tabs groupId="sync" queryString>
 <TabItem value="New connectors" label="New connectors">
 
 - [**Azure Virtual Machine Scale Sets**](../procedures/cloud-azure-compute-vmscalesets.md) - Initial release.

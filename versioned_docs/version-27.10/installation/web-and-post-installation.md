@@ -99,7 +99,7 @@ You can now log in using the **admin** account and [initialize the monitoring](#
 
 Apply the following permissions:
 
-<Tabs groupId="os">
+<Tabs groupId="os" queryString>
 <TabItem value="Alma / RHEL / Oracle Linux 9" label="Alma / RHEL / Oracle Linux 9">
 
 ```shell

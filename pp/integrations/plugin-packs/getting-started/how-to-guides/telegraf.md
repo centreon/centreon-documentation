@@ -30,7 +30,7 @@ Due to Telegraf or Centreon constraints, the following limitations need to be co
 
 ### Install the Monitoring Connector
 
-<Tabs groupId="sync">
+<Tabs groupId="sync" queryString>
 <TabItem value="Linux" label="Linux">
 
 1. On your central server, go to **Configuration > Connectors > Monitoring Connectors**.
@@ -84,10 +84,10 @@ The Telegraf agent is now able to communicate with Centreon. You can set up the 
 
 ### Download and install the agent
 
-<Tabs groupId="sync">
+<Tabs groupId="sync" queryString>
 <TabItem value="Linux" label="Linux">
 
-<Tabs groupId="sync">
+<Tabs groupId="sync" queryString>
 <TabItem value="Alma / RHEL / Oracle Linux 8" label="Alma / RHEL / Oracle Linux 8">
 
 ```bash
@@ -242,7 +242,7 @@ The arguments in this command will allow Telegraf to know where to fetch the con
 
 The Centreon plugin will execute the checks on the host.
 
-<Tabs groupId="sync">
+<Tabs groupId="sync" queryString>
 <TabItem value="Linux" label="Linux">
 
 ##### Enable our plugins repository and install the plugin
@@ -250,7 +250,7 @@ The Centreon plugin will execute the checks on the host.
 This repository will provide you our packaged plugins as well as **the dependencies that are not available in the
 standard distribution repositories**.
 
-<Tabs groupId="sync">
+<Tabs groupId="sync" queryString>
 <TabItem value="Alma / RHEL / Oracle Linux 8" label="Alma / RHEL / Oracle Linux 8">
 
 ```bash
@@ -402,7 +402,7 @@ On the hosts you want to monitor, download and execute the corresponding [packag
 
 ### Create hosts using templates
 
-<Tabs groupId="sync">
+<Tabs groupId="sync" queryString>
 <TabItem value="Linux" label="Linux">
 
 On the central server, [create hosts](/docs/monitoring/basic-objects/hosts) and apply to them the **OS-Linux-Telegraf-Agent-custom** template.
@@ -419,7 +419,7 @@ On the central server, [create hosts](/docs/monitoring/basic-objects/hosts) and 
 
 To let the agent know about the hosts you just created and start monitoring them, run the following command on the host:
 
-<Tabs groupId="sync">
+<Tabs groupId="sync" queryString>
 <TabItem value="Linux" label="Linux">
 
 ```bash
