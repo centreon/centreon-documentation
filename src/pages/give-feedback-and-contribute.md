@@ -16,7 +16,12 @@ There are two ways to help:
 You can send feedback from any page in the documentation. Use whichever option is more convenient:
 
 - **At the bottom of the page**: scroll to the end of the topic and click **Give feedback on this page**.
+
+    ![Feedback button at the bottom of the page](buttons-bottom.png)
+
 - **From anywhere on the page**: click the **?** icon in the bottom-right corner of the screen. It stays there while you scroll, so you don't have to reach the end of a long topic.
+
+    ![Feedback button at the bottom right of the page](buttons-bottom-right.png)
 
 Then tell us what's on your mind. Your feedback is linked to the page you're reading, so you don't need to explain where you are.
 

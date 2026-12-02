@@ -17,7 +17,12 @@ Vous pouvez nous aider de deux façons :
 Vous pouvez envoyer du feedback depuis n'importe quelle page de la documentation. Choisissez l'option la plus pratique :
 
 - **En bas de la page** : faites défiler la page jusqu'à la fin et cliquez sur **Envoyer du feedback sur cette page**.
+
+   ![Boutons de feedback en bas de la page](buttons-bottom.png)
+
 - **Depuis n'importe quel endroit de la page** : cliquez sur l'icône **?** en bas à droite de l'écran. Elle reste visible pendant que vous faites défiler la page : inutile d'aller jusqu'à la fin d'une longue page.
+
+   ![Boutons de feedback en bas à droite de la page](buttons-bottom-right.png)
 
 Ensuite, dites-nous ce que vous avez en tête. Votre feedback est automatiquement associé à la page que vous consultez : vous n'avez pas besoin de préciser où vous êtes.
 
