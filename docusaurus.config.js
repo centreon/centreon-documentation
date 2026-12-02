@@ -574,6 +574,10 @@ const config = {
                 label: 'Download',
                 href: 'https://download.centreon.com/',
               },
+              {
+                label: 'Give feedback and contribute',
+                to: '/give-feedback-and-contribute',
+              },
             ],
           };
 
