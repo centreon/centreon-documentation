@@ -1,4 +1,5 @@
 import { themes as prismThemes } from 'prism-react-renderer';
+import { lastUpdateVcs } from './tools/last-update/index.mjs';
 
 import availableVersions from './versions.json';
 import archivedVersions from './archivedVersions.json';
@@ -87,6 +88,10 @@ const config = {
       ssgWorkerThreads: process.env.DOCUSAURUS_SSG_WORKER_THREADS === '1',
       mdxCrossCompilerCache: process.env.DOCUSAURUS_MDX_CROSS_COMPILER_CACHE === '1',
     },
+    // "Last updated" dates from one read of the Git history, without the
+    // commits that do not change the content (skip-last-update label,
+    // .lastupdate-ignore-revs). See tools/last-update/README.md.
+    experimental_vcs: lastUpdateVcs,
   },
 
   title: 'Centreon Documentation',
