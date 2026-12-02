@@ -105,8 +105,8 @@ Prenons un exemple assez simple : la modélisation d'un cluster de serveurs fron
 
 Cela se fera de haut en bas, dans le même arbre :
 
-- Premièrement, définir la règle de clustering en créant la BA parent "Frontend Cluster"
-- Ensuite, définir ce qu'est un serveur frontal qui fonctionne en ajoutant sous le cluster une BA par serveur frontal
+- Premièrement, définir la règle de clustering en créant la BA parent "Frontend Cluster".
+- Ensuite, définir ce qu'est un serveur frontal qui fonctionne en ajoutant sous le cluster une BA par serveur frontal.
 
 Commençons par créer notre BA principale : le cluster des serveurs frontaux. Nous allons pour cela utiliser la règle
 "Ratio" et définir que ce cluster passera en Critique lorsque plus de 80% des serveurs frontaux seront non-ok.
