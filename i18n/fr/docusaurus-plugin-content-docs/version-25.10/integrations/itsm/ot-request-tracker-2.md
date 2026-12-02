@@ -4,85 +4,85 @@ title: Request Tracker 2
 description: "Configurez le fournisseur Request Tracker de Centreon Open Tickets pour ouvrir des tickets via l'API REST 2.0, avec gestion des champs personnalisés."
 ---
 
-## How it works
+## Fonctionnement
 
-The Request Tracker 2 provider uses the REST API of Request Tracker to retrieve
-data in order to open a ticket.
+Le fournisseur Request Tracker 2 utilise l'API REST de Request Tracker pour récupérer
+les données nécessaires à l'ouverture d'un ticket.
 
 ![architecture](../../assets/integrations/open-tickets/ot-request-tracker2-architecture.png)
 
-## Compatibility
+## Compatibilité
 
-This connector requires at least the version 2.0 of the REST API of Request
-Tracker
+Ce connecteur nécessite au minimum la version 2.0 de l'API REST de Request
+Tracker.
 
-## Feature information
+## Fonctionnalités
 
-| Open ticket | Close ticket (from Centreon to Request Tracker) | Handle custom fields |
+| Ouvrir un ticket | Fermer un ticket (de Centreon vers Request Tracker) | Gérer les champs personnalisés |
 | -- | -- | -- |
 | ✓ | ✘ | ✓ |
 
-## Requirements
+## Prérequis
 
-Before going any further, make sure that you correctly setup
+Avant d'aller plus loin, assurez-vous d'avoir correctement configuré
 [centreon-open-ticket](../../alerts-notifications/ticketing.md)
-into your Centreon instance
+sur votre instance Centreon.
 
-Our provider requires the following parameters:
+Notre fournisseur nécessite les paramètres suivants :
 
-| Parameter | Example of value             |
+| Paramètre | Exemple de valeur            |
 | --------- | ---------------------------- |
 | Address   | 192.168.0.7                  |
 | token     | xxxxxxxxxxxxxxxxxxxxxxxxxxxx |
 | Path      | /REST/2.0/                   |
 | Timeout   | 60                           |
 
-### Network flow
+### Flux réseau
 
-| Source | Destination | Protocol/Port |
+| Source | Destination | Protocole/Port |
 | -- | -- | -- |
-| Centreon central server | Request Tracker | TCP/443 (https) or TCP/80 (http) |
+| Serveur central Centreon | Request Tracker | TCP/443 (https) ou TCP/80 (http) |
 
-### Account
+### Compte
 
-You need the following information:
+Vous avez besoin des informations suivantes :
 
-- Address
-- Token
+- Adresse
+- Jeton
 
-The aforementioned account must be able open a ticket through the **/ticket API endpoint**.
+Ce compte doit pouvoir ouvrir un ticket via l'**endpoint d'API /ticket**.
 
-The connector will also try to access the following API endpoints depending on the configuration of your open ticket rule:
+Selon la configuration de votre règle Open Tickets, le connecteur tentera également d'accéder aux endpoints d'API suivants :
 
 - /queues/all
 - /customfields
 - /customfield
 
-Some test commands that you can run from your Centreon central server are available in the [Test commands](#test-commands) section.
+La section [Commandes de test](#commandes-de-test) présente des commandes de test que vous pouvez exécuter depuis votre serveur central Centreon.
 
-## Retrieved data
+## Données récupérées
 
-This open ticket connector can retrieve the following information from your Request Tracker server:
+Ce connecteur Open Tickets peut récupérer les informations suivantes depuis votre serveur Request Tracker :
 
-- Custom fields
-- Queues
+- Champs personnalisés
+- Files d'attente
 
-> If you need more information regarding retrieved data from an open ticket connector, please read the [retrieved data chapter](../../alerts-notifications/ticketing.md) from the Open Ticket global documentation.
+> Pour plus d'informations sur les données récupérées par un connecteur Open Tickets, consultez le [chapitre sur les données récupérées](../../alerts-notifications/ticketing.md) de la documentation générale d'Open Tickets.
 
-## Additional data
+## Données supplémentaires
 
-This open ticket connector can also send the following information when opening a ticket:
+Ce connecteur Open Tickets peut également envoyer les informations suivantes lors de l'ouverture d'un ticket :
 
-- Requestor
+- Demandeur
 - Cc
 
-Those information are not retrieved from Request Tracker. They are configured in your open ticket rule as [custom lists](../../alerts-notifications/ticketing.md#définition-de-liste).
+Ces informations ne sont pas récupérées depuis Request Tracker. Elles sont configurées dans votre règle Open Tickets sous forme de [listes personnalisées](../../alerts-notifications/ticketing.md#définition-de-liste).
 
-## Test commands
+## Commandes de test
 
-The curl commands listed below must be run from your central server. You need to replace all elements between `<>`. For example `<rt_address>` may be replaced with `my_rt.local`.
+Exécutez les commandes curl ci-dessous depuis votre serveur central. Remplacez tous les éléments entre `<>`. Par exemple, remplacez `<rt_address>` par `my_rt.local`.
 
-### Get queues
+### Récupérer les files d'attente
 
 ```bash
 curl 'https://<rt_address>/REST/2.0/queues/all?fields=id,Name&per_page=100&page=1' \
@@ -90,9 +90,9 @@ curl 'https://<rt_address>/REST/2.0/queues/all?fields=id,Name&per_page=100&page=
 --header 'Authorization: token <token>' \
 ```
 
-### Get custom fields
+### Récupérer les champs personnalisés
 
-List custom fields based on the filter:
+Lister les champs personnalisés correspondant au filtre :
 
 ```bash
 curl 'https://<rt_address>/REST/2.0/customfields?fields=Name' \
@@ -101,7 +101,7 @@ curl 'https://<rt_address>/REST/2.0/customfields?fields=Name' \
 --data '[{"field": "Name","operator":"LIKE","value":"<filter_value>"}]'
 ```
 
-Get custom field information from previous result:
+Récupérer les informations d'un champ personnalisé à partir du résultat précédent :
 
 ```bash
 curl 'https://<rt_address>/REST/2.0/customfield/<customfield_id>' \
@@ -109,9 +109,9 @@ curl 'https://<rt_address>/REST/2.0/customfield/<customfield_id>' \
 --header 'Authorization: token <token>'
 ```
 
-### Open a ticket
+### Ouvrir un ticket
 
-Keep in mind that the data in the command below is just an example and your Request Tracker server may ask you to add mandatory data.
+Les données de la commande ci-dessous ne sont qu'un exemple. Votre serveur Request Tracker peut exiger que vous ajoutiez des données obligatoires.
 
 ```bash
 curl --location 'https://<rt_address>/REST/2.0//Ticket' \

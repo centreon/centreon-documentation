@@ -4,29 +4,29 @@ title: EasyVista API SOAP
 description: "Configurez le fournisseur EasyVista API SOAP de Centreon Open Tickets. Ce fournisseur est obsolète et remplacé par la version API REST d'EasyVista."
 ---
 
-> **SOAP** Service Manager web services are no longer maintained, so we recommend that you use the [**Rest API** version](./ot-easyvista-rest-api.md) to benefit from the latest enhancements and features.
+> Les services web **SOAP** de Service Manager ne sont plus maintenus. Nous vous recommandons donc d'utiliser la [version **API REST**](./ot-easyvista-rest-api.md) pour bénéficier des dernières améliorations et fonctionnalités.
 
-## How it works
+## Fonctionnement
 
-EasyVista open-tickets provider uses the EasyVista SOAP API to open incidents
-about your monitoring alerts.
+Le fournisseur Open Tickets EasyVista utilise l'API SOAP d'EasyVista pour ouvrir des incidents
+à partir de vos alertes de supervision.
 
 ![architecture](../../assets/integrations/open-tickets/ot-easyvista-architecture.png)
 
-## Compatibility
+## Compatibilité
 
-This integration is (at least) compatible with the following EasyVista
-versions:
+Cette intégration est compatible (au minimum) avec les versions d'EasyVista
+suivantes :
 
-**To be determined**
+**À déterminer**
 
-## Requirements
+## Prérequis
 
-You need to [configure Open Tickets](../../alerts-notifications/ticketing.md) in order for resources (hosts and services) to receive a ticket number.
+Vous devez [configurer Open Tickets](../../alerts-notifications/ticketing.md) pour que les ressources (hôtes et services) puissent recevoir un numéro de ticket.
 
-Our provider requires the following parameters:
+Notre fournisseur nécessite les paramètres suivants :
 
-| Parameter       | Example of value          |
+| Paramètre       | Exemple de valeur         |
 | --------------- | ------------------------- |
 | Address         | 192.168.0.27              |
 | Webservice Path | /WebService/SmoBridge.php |
@@ -34,16 +34,16 @@ Our provider requires the following parameters:
 | Password        | MyPassword                |
 | Timeout         | 60                        |
 
-## Possibilities
+## Fonctionnalités
 
-As of now, the provider is able to open a ticket with the following parameters
+Actuellement, le fournisseur peut ouvrir un ticket avec les paramètres suivants :
 
-  - Requestor
-  - Urgency
-  - Severity
+  - Demandeur (Requestor)
+  - Urgence (Urgency)
+  - Sévérité (Severity)
   - Asset
-  - External reference
-  - Phone
-  - Recipient
-  - Origin
+  - Référence externe (External reference)
+  - Téléphone (Phone)
+  - Destinataire (Recipient)
+  - Origine (Origin)
   - CI

@@ -4,11 +4,11 @@ title: ITSM
 description: "Présentation des intégrations ITSM disponibles dans Centreon Cloud pour transformer les alertes de supervision en tickets"
 ---
 
-Transform one or several alerts into case(s) in your favorite ITSM tool. 
-Doing so allows for advanced incident management in a dedicated tool, and to seamlessly 
-integrate Centreon monitoring alerts in your existing processes.
+Transformez une ou plusieurs alertes en tickets dans votre outil ITSM préféré.
+Vous bénéficiez ainsi d'une gestion avancée des incidents dans un outil dédié, et vous intégrez
+facilement les alertes de supervision Centreon à vos processus existants.
 
-Available providers:
+Fournisseurs disponibles :
 
 import DocCardList from '@theme/DocCardList';
 
