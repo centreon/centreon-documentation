@@ -58,7 +58,7 @@ jobs:
     if: >-
       github.event_name == 'push' ||
       (github.event.action != 'closed' && github.event.pull_request.head.repo.full_name == github.repository)
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     outputs:
       slug: ${{ steps.slug.outputs.slug }}
       staging_versions: ${{ steps.sites.outputs.staging_versions }}
@@ -98,7 +98,7 @@ jobs:
     needs: [sites]
     # GitHub-hosted: only the jobs that reach AWS run on the self-hosted
     # documentation runners.
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     strategy:
       # A failed site or locale never cancels the others.
       fail-fast: false
