@@ -3,6 +3,8 @@ title: Envoyer du feedback et contribuer
 description: "Envoyez du feedback sur n'importe quelle page de la documentation grâce au bouton dédié, ou proposez directement une modification sur GitHub en ouvrant une pull request."
 ---
 
+# Envoyez du feedback et contribuez!
+
 Nous écrivons cette documentation pour vous, et vous êtes le mieux placé pour nous dire si elle répond à vos besoins. Vous avez repéré une coquille ? Vous n'avez pas trouvé ce que vous cherchiez ? Vous connaissez une façon plus claire d'expliquer quelque chose ? Dites-le-nous !
 
 Vous pouvez nous aider de deux façons :

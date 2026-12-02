@@ -2,6 +2,7 @@
 title: Give feedback and contribute
 description: "Share feedback on any documentation page with the feedback button, or suggest changes directly by editing the page on GitHub and opening a pull request."
 ---
+# Give feedback and contribute!
 
 We write this documentation for you, and you're the best person to tell us how well it works. Spotted a typo? Couldn't find what you were looking for? Know a better way to explain something? We'd love to hear from you.
 
