@@ -1,28 +1,26 @@
 ---
-title: Envoyer du feedback et contribuer
+title: Envoyer du feedback et faire des suggestions
 description: "Envoyez du feedback sur n'importe quelle page de la documentation grâce au bouton dédié, ou proposez directement une modification sur GitHub en ouvrant une pull request."
 ---
 
-# Envoyez du feedback et contribuez!
+# Envoyez du feedback et faites des suggestions !
 
 Nous écrivons cette documentation pour vous, et vous êtes le mieux placé pour nous dire si elle répond à vos besoins. Vous avez repéré une coquille ? Vous n'avez pas trouvé ce que vous cherchiez ? Vous connaissez une façon plus claire d'expliquer quelque chose ? Dites-le-nous !
 
-Vous pouvez nous aider de deux façons :
-
-- **Envoyer du feedback** : dites-nous ce qui fonctionne et ce qui ne fonctionne pas. Cela ne prend que quelques secondes.
-- **Contribuer** : proposez vous-même une modification de la page sur GitHub.
-
 ## Envoyer du feedback sur une page
 
-Vous pouvez envoyer du feedback depuis n'importe quelle page de la documentation. Choisissez l'option la plus pratique :
+Vous pouvez envoyer du feedback depuis n'importe quelle page de la documentation : utilisez le bouton **Envoyer du feedback sur cette page** en bas de la page.
+
+<details>
+    <summary>Où le trouver</summary>
 
 - **En bas de la page** : faites défiler la page jusqu'à la fin et cliquez sur **Envoyer du feedback sur cette page**.
 
-   ![Boutons de feedback en bas de la page](buttons-bottom.png)
+   ![Boutons de feedback en bas de la page](buttons-bottom.png)
 
-- **Depuis n'importe quel endroit de la page** : cliquez sur l'icône **?** en bas à droite de l'écran. Elle reste visible pendant que vous faites défiler la page : inutile d'aller jusqu'à la fin d'une longue page.
+- **Depuis n'importe quel endroit de la page** : cliquez sur l'icône **?** en bas à droite de l'écran, puis sur le bouton **Envoyer du feedback sur cette page**. Cette icône reste visible pendant que vous faites défiler la page : inutile d'aller jusqu'à la fin d'une longue page.
 
-   ![Boutons de feedback en bas à droite de la page](buttons-bottom-right.png)
+   ![Boutons de feedback en bas à droite de la page](buttons-bottom-right.png)
 
 Ensuite, dites-nous ce que vous avez en tête. Votre feedback est automatiquement associé à la page que vous consultez : vous n'avez pas besoin de préciser où vous êtes.
 
@@ -38,15 +36,20 @@ Tout feedback est le bienvenu, mais plus vous êtes précis, plus nous pouvons a
 
 > **Remarque** : le feedback n'est pas le bon canal pour les demandes de support produit. Si vous avez besoin d'aide pour un problème sur votre plateforme, contactez notre équipe support.
 
-## Contribuer à la documentation
+</details>
+
+## Proposer une modification
 
 Notre documentation est hébergée sur GitHub, et tout le monde peut proposer une modification. Si vous savez exactement ce qu'il faut corriger, modifier la page vous-même est souvent le moyen le plus rapide d'obtenir la correction.
+
+<details>
+    <summary>Comment faire</summary>
 
 ### Avant de commencer
 
 Vous avez besoin d'un [compte GitHub](https://github.com/signup). Il est gratuit et ne se crée qu'une seule fois.
 
-### Proposer une modification
+### Modifier la page
 
 1. Sur la page à modifier, cliquez sur le bouton **Modifier cette page**. Le fichier source de la page s'ouvre sur GitHub.
 2. S'il s'agit de votre première contribution, GitHub vous demande de créer un **fork** du dépôt. Un fork est votre propre copie de la documentation, dans laquelle vous pouvez faire des modifications sans risque. Acceptez pour continuer.
@@ -61,6 +64,8 @@ Et voilà ! Notre équipe documentation relit votre pull request. Nous pouvons 
 - **Restez ciblé** : une pull request par page ou par correction est plus facile à relire que de nombreuses modifications sans lien entre elles.
 - **Expliquez pourquoi** : une ou deux phrases de contexte nous aident à relire votre modification rapidement.
 - **Ne cherchez pas la perfection** : nous vous aiderons volontiers à peaufiner la formulation ou la mise en forme. Une bonne idée compte plus qu'une pull request parfaite.
+
+</details>
 
 ## Merci !
 

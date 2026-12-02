@@ -1,25 +1,23 @@
 ---
-title: Give feedback and contribute
+title: Give feedback and make suggestions
 description: "Share feedback on any documentation page with the feedback button, or suggest changes directly by editing the page on GitHub and opening a pull request."
 ---
-# Give feedback and contribute!
+# Give feedback and make suggestions!
 
 We write this documentation for you, and you're the best person to tell us how well it works. Spotted a typo? Couldn't find what you were looking for? Know a better way to explain something? We'd love to hear from you.
 
-There are two ways to help:
-
-- **Give feedback**: tell us what works and what doesn't. It only takes a few seconds.
-- **Contribute**: suggest a change to the page yourself on GitHub.
-
 ## Give feedback on a page
 
-You can send feedback from any page in the documentation. Use whichever option is more convenient:
+You can send feedback from any page in the documentation: use the **Give feedback on this page** button at the bottom of the page.
+
+<details>
+    <summary>Where to find it</summary>
 
 - **At the bottom of the page**: scroll to the end of the topic and click **Give feedback on this page**.
 
     ![Feedback button at the bottom of the page](buttons-bottom.png)
 
-- **From anywhere on the page**: click the **?** icon in the bottom-right corner of the screen. It stays there while you scroll, so you don't have to reach the end of a long topic.
+- **From anywhere on the page**: click the **?** icon in the bottom-right corner of the screen, then the **Give feedback on this page** button. It stays there while you scroll, so you don't have to reach the end of a long topic.
 
     ![Feedback button at the bottom right of the page](buttons-bottom-right.png)
 
@@ -37,15 +35,20 @@ All feedback is welcome, but the more specific you are, the faster we can act on
 
 > **Note**: Feedback isn't the right channel for product support requests. If you need help with an issue on your platform, contact our support team.
 
-## Contribute to the documentation
+</details>
+
+## Suggest a change
 
 Our documentation lives on GitHub, and anyone can propose a change. If you know exactly what should be fixed, editing the page yourself is often the quickest way to get it done.
+
+<details>
+    <summary>How to do it</summary>
 
 ### Before you start
 
 You need a [GitHub account](https://github.com/signup). It's free, and you only need to set it up once.
 
-### Suggest a change
+### Edit the page
 
 1. On the page you want to change, click the **Edit this page** button. The page's source file opens on GitHub.
 2. If this is your first contribution, GitHub asks you to **fork** the repository. This creates your own copy of the documentation, where you can make changes safely. Accept to continue.
@@ -60,6 +63,8 @@ That's it! Our documentation team reviews your pull request. We may ask you a qu
 - **Keep it focused**: one pull request per topic or fix is easier to review than many unrelated changes at once.
 - **Explain the why**: a sentence or two of context helps us review your change quickly.
 - **Don't worry about being perfect**: we're happy to help polish wording or formatting. A good idea is more important than a flawless pull request.
+
+</details>
 
 ## Thank you!
 

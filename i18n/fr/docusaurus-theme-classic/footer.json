@@ -55,8 +55,8 @@
     "message": "Support",
     "description": "The label of footer link with label=Support linking to https://support.centreon.com/"
   },
-  "link.item.label.Give feedback and contribute": {
-    "message": "Envoyer du feedback et contribuer",
-    "description": "The label of footer link with label=Give feedback and contribute linking to /give-feedback-and-contribute"
+  "link.item.label.Feedback and suggestions": {
+    "message": "Feedback et suggestions",
+    "description": "The label of footer link with label=Feedback and suggestions linking to /feedback-and-suggestions"
   }
 }
