@@ -187,9 +187,7 @@ chown centreon-engine:centreon-engine /usr/share/centreon-broker/lua/bbdo2file.l
 ```
 
 Then configure the new output in the Centreon Web interface in **Configuration > Pollers > Broker configuration > Central Broker**.
-In the **Output** tab, select **Generic – Stream connector** and click **Add**:
-
-![image](../assets/developer/lua/add_stream_connector.png)
+In the **Output** tab, select **Generic – Stream connector** and click **Add**.
 
 Define the name of this output and the path to the Lua connector:
 
@@ -765,9 +763,7 @@ The complete script can be downloaded [here](https://github.com/centreon/centreo
 ### Configure Centreon Broker
 
 Configure the new output into Centreon Web interface in **Configuration > Pollers > Broker configuration > Central
-Broker**. In the **Output** tab, select **Generic – Stream connector** and click **Add**:
-
-![image](../assets/developer/lua/add_stream_connector.png)
+Broker**. In the **Output** tab, select **Generic – Stream connector** and click **Add**.
 
 Define the name of this output and the path to the Lua connector:
 
