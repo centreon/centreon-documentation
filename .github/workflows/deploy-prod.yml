@@ -126,7 +126,7 @@ jobs:
           merge-multiple: true
 
       # Environment prod only: the role trust refuses any other subject.
-      - uses: aws-actions/configure-aws-credentials@e1253824e5c10ff9df46874f81ed3ec929e19cfd # v6.3.0
+      - uses: aws-actions/configure-aws-credentials@45666896f5d8e0f10ae255413f3a4cdd03bdc8f5 # v6.3.1
         with:
           role-to-assume: arn:aws:iam::557735569192:role/gha-websites-docs-deploy
           aws-region: ${{ env.AWS_REGION }}
