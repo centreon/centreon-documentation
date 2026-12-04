@@ -122,7 +122,7 @@ Here is the list of services for this connector, detailing all metrics and statu
 
 ## Prerequisites
 
-> _**The minimum version of HAProxy must be >= 2.0, cf [Changelog | HAProxy Enterprise 2.0r1](https://www.haproxy.com/documentation/haproxy-configuration-manual/new/2-0r1/changelog/#undefined)**_
+> HAProxy 2.1 or later is required: the connector uses the JSON export of the statistics page (`;json`), available since HAProxy 2.1 (see the [HAProxy 2.1 changelog](https://www.haproxy.org/download/2.1/src/CHANGELOG)).
 
 To monitor HAProxy statistics via the API, you need to enable the statistics interface in HAProxy.
 In your `haproxy.cfg` configuration file, add or modify the following section:

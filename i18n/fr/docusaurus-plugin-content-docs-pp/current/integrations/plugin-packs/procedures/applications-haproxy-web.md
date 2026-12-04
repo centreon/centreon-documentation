@@ -123,7 +123,7 @@ Voici le tableau des services pour ce connecteur, détaillant les métriques et 
 
 ## Prérequis
 
-> _**Il faut que la version de Haproxy soit >= 2.0, cf [Changelog | HAProxy Enterprise 2.0r1](https://www.haproxy.com/documentation/haproxy-configuration-manual/new/2-0r1/changelog/#undefined)**_
+> HAProxy 2.1 minimum est requis : le connecteur utilise l'export JSON de la page de statistiques (`;json`), disponible depuis HAProxy 2.1 (voir le [changelog de HAProxy 2.1](https://www.haproxy.org/download/2.1/src/CHANGELOG)).
 
 Pour superviser les statistiques HAProxy via API vous devez activer l’interface des statistiques dans HAProxy.
 Dans votre fichier de configuration `haproxy.cfg`, ajoutez ou modifiez cette section :
