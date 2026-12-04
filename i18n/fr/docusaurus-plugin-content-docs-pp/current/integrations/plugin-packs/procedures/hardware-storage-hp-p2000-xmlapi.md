@@ -10,7 +10,7 @@ import TabItem from '@theme/TabItem';
 
 Ce connecteur a été conçu pour superviser les baies de stockage **HP P2000** via leur API XML.
 
-Un utilisateur a également constaté qu'il fonctionne avec les baies **HPE MSA 2070C**, avec les limitations suivantes :
+Il a également été constaté qu'il fonctionne avec les baies **HPE MSA 2070C**, avec les limitations suivantes :
 * l'option **--digest-sha256** doit être ajoutée aux commandes (par exemple dans la macro d'hôte **EXTRAOPTIONS**),
 * le mode **Vdisks** ne fonctionne pas.
 
