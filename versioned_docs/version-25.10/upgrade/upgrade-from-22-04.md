@@ -198,6 +198,8 @@ Ensure the `memory_limit` parameter in `/etc/php.d/50-centreon.ini` is set to at
 </TabItem>
 </Tabs>
 
+Note that this may delete some connectors or extensions which must then be reinstalled afterwards.
+
 Then, finish updating the Centreon solution.
 
 1. Clean the cache:
