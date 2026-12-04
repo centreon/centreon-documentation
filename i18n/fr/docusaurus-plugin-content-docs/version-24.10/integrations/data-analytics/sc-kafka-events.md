@@ -1,7 +1,7 @@
 ---
 id: sc-kafka-events
 title: Kafka Events
-description: "Publier les évènements hôtes, services et BA vers un topic Kafka"
+description: "Installez et configurez le stream connector Kafka Events pour publier dans un topic Kafka les évènements des hôtes, services et activités métier Centreon."
 ---
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
@@ -97,7 +97,13 @@ Dans cette façon, le paramètre **sasl.mechanism** devient **_sc_kafka_sasl.mec
 
 8. [Déployez la configuration](../../monitoring/monitoring-servers/deploying-a-configuration.md).
 
-9. Redémarrez **centengine** sur tous les collecteurs :
+9. Redémarrez **cbd** sur le serveur central :
+
+   ```shell
+   systemctl restart cbd
+   ```
+
+10. Redémarrez **centengine** sur tous les collecteurs :
 
    ```shell
    systemctl restart centengine
@@ -212,3 +218,10 @@ Il est fortement conseillé d'avoir accès à Kafka pour vérifier si un message
 ```shell
 %3|1622459610.760|FAIL|rdkafka#producer-1| [thrd:sasl_plaintext://cps-kafkan:9093/bootstrap]: sasl_plaintext://cps-kafkan:9093/bootstrap: Failed to resolve 'cps-kafkan:9093': Name or service not known
 ```
+
+## Historique des modifications
+
+- [21.09](../stream-connectors-rn.md#2021-09) - Enhancement: Changed the default log level from debug to error.
+- [21.09](../stream-connectors-rn.md#2021-09) - Bug fix: Fixed the dependencies of the Kafka modules.
+- [21.06](../stream-connectors-rn.md#2021-06) - New stream connector: Initial release of Kafka Events.
+- [21.06](../stream-connectors-rn.md#2021-06) - Bug fix: Fixed the installation on EL8.

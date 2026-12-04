@@ -1,7 +1,7 @@
 ---
 id: sc-canopsis-events
 title: Canopsis Events
-description: "Send host, service, acknowledgement, and downtime events to Canopsis"
+description: "Install and configure the Canopsis Events stream connector to send host, service, acknowledgement and downtime events from Centreon to Canopsis."
 ---
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
@@ -38,14 +38,6 @@ remote server, poller).
 2. Run the following command:
 
 <Tabs groupId="sync">
-<TabItem value="Alma / RHEL / Oracle Linux 8" label="Alma / RHEL / Oracle Linux 8">
-
-```shell
-dnf install centreon-stream-connector-canopsis
-```
-
-</TabItem>
-
 <TabItem value="Alma / RHEL / Oracle Linux 9" label="Alma / RHEL / Oracle Linux 9">
 
 ```shell
@@ -54,7 +46,15 @@ dnf install centreon-stream-connector-canopsis
 
 </TabItem>
 
-<TabItem value="Debian 12" label="Debian 12">
+<TabItem value="Alma / RHEL / Oracle Linux 10" label="Alma / RHEL / Oracle Linux 10">
+
+```shell
+dnf install centreon-stream-connector-canopsis
+```
+
+</TabItem>
+
+<TabItem value="Debian 13" label="Debian 13">
 
 ```shell
 apt install centreon-stream-connector-canopsis
@@ -119,7 +119,13 @@ another one.
 7. Use the stream connector's optional parameters to [filter or adapt the data you want 
 Centreon to send to Canopsis](#filtering-or-adapting-the-data-you-want-to-send-to-canopsis).
 8. [Deploy the configuration](../../monitoring/monitoring-servers/deploying-a-configuration.md).
-9. Restart **centengine** on all pollers:
+9. Restart **cbd** on the central server:
+
+   ```shell
+   systemctl restart cbd
+   ```
+
+10. Restart **centengine** on all pollers:
 
    ```shell
    systemctl restart centengine
@@ -430,3 +436,12 @@ curl -X POST -H 'content-length: 400' -H 'content-type: application/json' -H 'x-
 3. Check that the event has been received by Canopsis. The status should appear in the **Alarms > In progress** page of Canopsis.
 
 ![image](../../assets/integrations/data-analytics/status.png)
+
+## Changelog
+
+- [26.08](../stream-connectors-rn.md#2026-08) - Bug fix: Fixed crashes on host acknowledgement events.
+- [26.07](../stream-connectors-rn.md#2026-07) - Enhancement: Added bulk events. For more technical information, see [PR 274](https://github.com/centreon/centreon-stream-connector-scripts/pull/274).
+- [26.07](../stream-connectors-rn.md#2026-07) - Bug fix: Fixed downtime names/IDs that weren't unique. Fixed a library that wasn't properly detecting the status of a host/service in a downtime event.
+- [25.02](../stream-connectors-rn.md#2025-02) - Bug fix: Fixed downtimes.
+- [24.05](../stream-connectors-rn.md#2024-05) - Enhancement: Enhanced a lot of functionalities to catch up with the new version of Canopsis (24.04).
+- [23.01](../stream-connectors-rn.md#2023-01) - New stream connector: Initial release of Canopsis Events.

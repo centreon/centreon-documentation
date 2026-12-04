@@ -1,7 +1,7 @@
 ---
 id: upgrade-from-20-10
 title: Upgrade from Centreon 20.10
-description: "Upgrade a Centreon platform from version 20.10 to 25.10"
+description: "Upgrade Centreon from version 20.10 to 25.10: back up your data, upgrade the central server and its database, then remote servers and pollers."
 ---
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
@@ -15,7 +15,7 @@ You cannot simply upgrade Centreon from a version earlier than 20.10 to version 
 
 > When you upgrade your central server, make sure you also upgrade all your remote servers and your pollers. All servers in your architecture must have the same version of Centreon. In addition, all servers must use the same [version of the BBDO protocol](../developer/developer-broker-bbdo-switch-versions.md).
 
-> Business edition users: MAP Legacy is no longer available in Centreon 25.10. If you are still using MAP Legacy, you will need to migrate to MAP. See [MAP Legacy end of life](https://docs.centreon.com/docs/graph-views/map-legacy-eol/).
+> Business edition users: MAP Legacy is no longer available in Centreon 25.10. If you are still using MAP Legacy, you will need to migrate to MAP. See [MAP Legacy end of life](https://docs.centreon.com/docs/24.10/graph-views/map-legacy-eol/).
 
 > If you want to migrate your Centreon server to Oracle Linux / RHEL 8 or 9
 > you need to follow the [migration procedure](../migrate/migrate-from-el-to-el.md). If your Centreon platform has HA, please contact your Centreon sales representative to discuss any migration scenario.
@@ -99,7 +99,7 @@ Before upgrading your Centreon platform, make sure the following package reposit
 
 ### Install the new repositories
 
-1. On your 20.10 platform, replace `https://packages.centreon.com/rpm-standard` or `https://yum.centreon.com/standard` by `https://archives.centreon.com/standard/` in your current YUM configuration (by default, `/etc/yum.repos.d/centreon.repo`).
+1. Packages for Centreon 20.10 are no longer available in the Centreon repositories. To retrieve the latest minor version of Centreon 20.10, [contact the Centreon support team](https://support.centreon.com).
 
 2. Update your Centreon 20.10 to the latest minor version.
 

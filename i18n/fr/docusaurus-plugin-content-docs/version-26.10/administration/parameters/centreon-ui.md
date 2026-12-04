@@ -1,7 +1,7 @@
 ---
 id: centreon-ui
 title: Centreon UI
-description: "Configurer les options générales de l'interface web et du proxy"
+description: "Configurez les options générales de l'interface web Centreon, comme l'affichage et l'héritage des notifications, ainsi qu'un proxy."
 ---
 
 ### Options générales
@@ -57,8 +57,6 @@ Improvement**
 ### Configuration du proxy
 
 La configuraiton du proxy est nécessaire pour bénéficier de l'offre Centreon IT Edition.
-
-![image](../../assets/administration/proxy_configuration.png)
 
 Renseigner les différents champs:
 

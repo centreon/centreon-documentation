@@ -1,7 +1,7 @@
 ---
 id: model-it-services
 title: Modéliser un service IT
-description: "Comment modéliser des services IT avec Centreon BAM"
+description: "Modélisez vos services IT avec Centreon BAM : agrégez des indicateurs en activités métier, suivez leur statut en temps réel et mesurez vos SLA."
 ---
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
@@ -72,18 +72,25 @@ Pour plus d'information sur les méthodes de calcul, consulter [ce chapitre](../
 ## Méthode d'implémentation
 
 La première chose à faire avant de démarrer la création d'une activité métier dans Centreon est d'avoir parfaitement
-en tête / sur papier, la composition de l'application ou du service métier cible que vous allez modéliser et de s'assurer 
-que les indicateurs sont tous disponibles, c'est à dire supervisés, dans Centreon. 
+en tête / sur papier, la composition de l'application ou du service métier cible que vous allez modéliser et de s'assurer
+que les indicateurs sont tous disponibles, c'est à dire supervisés, dans Centreon.
 
-**La visualisation** d'une activité métier se fait de haut en bas: vous souhaitez représenter une application "A", dont le 
-fonctionnement repose sur des concepts Réseau, Backend & Frontaux, qui eux même reposent sur des serveurs et équipements réseaux dont le fonctionnement est déterminé par leurs *services* (au sens Centreon)
+Vous construisez une activité métier de la même manière que vous la visualisez : **de haut en bas**. Prenons une
+application "A", dont le fonctionnement repose sur des composants Réseau, Backend & Frontaux, qui eux-mêmes reposent
+sur des serveurs et équipements réseau dont le fonctionnement est déterminé par leurs *services* (au sens Centreon).
 
-**La création** d'une activité métier se fait de bas en haut: vous partez des *services* pour donner une représentation
-du statut des équipements réseau et servers pour ensuite les agréger en indicateur "Réseau", Frontaux, Backend pour enfin
-créer un indicateur de plus haut niveau représentant l'application "A"
+Dans l'[éditeur de configuration des activités métier](../service-mapping/introduction.md#configuration-dune-activité-métier),
+l'arbre complet est affiché sur un seul écran :
+
+1. Créez l'activité métier de plus haut niveau, qui représente l'application "A".
+2. Ajoutez ses composants (Réseau, Backend, Frontaux) directement dans l'arbre : cliquez sur le bouton **+** à côté d'un nœud,
+   puis sur **Create new BA** pour créer une activité métier enfant, ou sur **Add indicator(s)** pour rattacher des indicateurs existants.
+3. Sélectionnez chaque nœud de l'arbre pour définir sa méthode de calcul et ses seuils, puis descendez jusqu'aux
+   indicateurs les plus fins : les *services* supervisés par Centreon.
+4. Enregistrez toutes vos modifications en une seule fois.
 
 Maintenant que vous avez déterminé les indicateurs qui entrent dans
-la composition de la BA, vous pouvez les catégoriser en deux catégories: 
+la composition de la BA, vous pouvez les catégoriser en deux catégories :
 
 -   Les indicateurs clés dont on sait qu'ils ont un impact bloquant
 -   Les indicateurs clés dont on ne sait pas mesurer l'impact
@@ -93,39 +100,16 @@ la composition de la BA, vous pouvez les catégoriser en deux catégories: 
 
 ## Exemple
 
-Prenons un exemple assez simple: la modélisation d'un cluster de serveurs frontaux. Nous voulons nous assurer que 
+Prenons un exemple assez simple : la modélisation d'un cluster de serveurs frontaux. Nous voulons nous assurer que
 20% au moins des serveurs sont fonctionnels.
 
-Cela se fera en deux étapes (de bas en haut)
+Cela se fera de haut en bas, dans le même arbre :
 
-- Premièrement, définir ce qu'est un frontend server qui fonctionne en créant un premier niveau de BA
-- Ensuite, définir la règle de clustering au dessus des BA en créant une BA parent
+- Premièrement, définir la règle de clustering en créant la BA parent "Frontend Cluster".
+- Ensuite, définir ce qu'est un serveur frontal qui fonctionne en ajoutant sous le cluster une BA par serveur frontal.
 
-Définissons simplement ce qu'est un serveur frontend-x qui est ok:
-
-- un serveur qui n'est pas surchargé (load qui n'est pas critique)
-- un espace disque qui n'est pas proche de la saturation (statut critique dans Centreon)
-- de la mémoire physique qui n'est pas proche de la saturation (statut critique dans Centreon)
-
-Partant de ces règles, l'état d'un serveur frontal le plus approprié va être déterminé par la
-règle de calcul "Worst status". Voici un exemple avec le serveur (1)
-
-<Tabs groupId="sync">
-<TabItem value="Concept" label="Concept">
-
-![image](../assets/service-mapping/frontend-1-concept.png)
-
-</TabItem>
-<TabItem value="Configuration" label="Configuration">
-
-![image](../assets/service-mapping/frontend-1-conf.png)
-
-</TabItem>
-</Tabs>
-
-Maintenant que nous avons défini nos 10 serveurs frontaux en suivant cette règle, il est temps de créer notre BA 
-principale: le cluster des serveurs frontaux. Nous allons pour cela utiliser la règle "Ratio" et défnir que ce Cluster
-passera en Critique lorsque plus de 80% des serveurs frontaux seront non-ok.
+Commençons par créer notre BA principale : le cluster des serveurs frontaux. Nous allons pour cela utiliser la règle
+"Ratio" et définir que ce cluster passera en Critique lorsque plus de 80% des serveurs frontaux seront non-ok.
 
 <Tabs groupId="sync">
 <TabItem value="Concept" label="Concept">
@@ -140,11 +124,36 @@ passera en Critique lorsque plus de 80% des serveurs frontaux seront non-ok.
 </TabItem>
 </Tabs>
 
-Pour rajouter de la pro-activité dans notre gestion et éviter que le cluster comptent 80% de frontaux non fonctionnels,
-nous pouvons également ajouter la règle suivant: à partir de 50% de serveurs frontaux non disponibles, nous voulons être
-avertis
+Pour rajouter de la pro-activité dans notre gestion et éviter que le cluster compte 80% de frontaux non fonctionnels,
+nous pouvons également ajouter la règle suivante : à partir de 50% de serveurs frontaux non disponibles, nous voulons être
+avertis. Il suffit de définir un seuil Warning à 50.
 
-![image](../assets/service-mapping/conf-ratio-with-warn.png)
+Ajoutons ensuite dans l'arbre une BA "frontend-x" pour chaque serveur frontal : cliquez sur le bouton **+** à côté du cluster,
+puis sur **Create new BA**. Définissons simplement
+ce qu'est un serveur frontend-x qui est ok :
+
+- un serveur qui n'est pas surchargé (load qui n'est pas critique)
+- de la mémoire physique qui n'est pas proche de la saturation (statut critique dans Centreon)
+- un espace disque qui n'est pas proche de la saturation (statut critique dans Centreon)
+
+Partant de ces règles, l'état d'un serveur frontal le plus approprié va être déterminé par la
+règle de calcul "Worst status". Créez frontend-1 avec la méthode de calcul **Worst status**, puis cliquez sur le bouton **+**
+à côté de son nœud et sur **Add indicator(s)** pour rattacher les trois services :
+
+<Tabs groupId="sync">
+<TabItem value="Concept" label="Concept">
+
+![image](../assets/service-mapping/frontend-1-concept.png)
+
+</TabItem>
+<TabItem value="Configuration" label="Configuration">
+
+![image](../assets/service-mapping/frontend-1-conf.png)
+
+</TabItem>
+</Tabs>
+
+Répétez l'opération pour les 10 serveurs frontaux, puis enregistrez vos modifications.
 
 Au final nous obtenons cette activité métier "Frontend Cluster" nous permettant de suivre l'état de fonctionnement
 général des serveurs frontaux. Il est également possible de ré-utiliser cette BA dans une autre, notamment une BA représentant le fonctionnement d'une application reposant sur ces serveurs.

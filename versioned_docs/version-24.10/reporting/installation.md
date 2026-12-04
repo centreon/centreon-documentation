@@ -1,7 +1,7 @@
 ---
 id: installation
 title: Installing MBI
-description: "Install and configure the Centreon MBI reporting server and interface"
+description: "Install Centreon MBI: review the architecture and requirements, install the extension on the central server, then set up the dedicated reporting server."
 ---
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
@@ -82,7 +82,7 @@ considerations.
 <Tabs groupId="os" queryString>
 <TabItem value="Alma / RHEL / Oracle Linux 8" label="Alma / RHEL / Oracle Linux 8">
 
-- Centreon Web 25.10
+- Centreon Web 24.10
 - Check that `date.timezone` is correctly configured in the `/etc/php.d/50-centreon.ini` or `/etc/php.d/20-timezone.ini`
   file (same as the one returned by the `timedatectl status` command).
 - Avoid using the following variables in the configuration file `/etc/my.cnf`. They interrupt the
@@ -100,7 +100,7 @@ considerations.
 </TabItem>
 <TabItem value="Alma / RHEL / Oracle Linux 9" label="Alma / RHEL / Oracle Linux 9">
 
-- Centreon Web 25.10
+- Centreon Web 24.10
 - Check that `date.timezone` is correctly configured in the `/etc/php.d/50-centreon.ini` or `/etc/php.d/20-timezone.ini`
   file (same as the one returned by the `timedatectl status` command).
 - Avoid using the following variables in the configuration file `/etc/my.cnf`. They interrupt the
@@ -118,7 +118,7 @@ considerations.
 </TabItem>
 <TabItem value="Debian 12" label="Debian 12">
 
-- Centreon Web 25.10
+- Centreon Web 24.10
 - Check that `date.timezone` is correctly configured in the `/etc/php/8.2/mods-available/centreon.ini` or `/etc/php/8.2/mods-available/timezone.ini` file
   (same as the one returned by the `timedatectl status` command).
 - Avoid using the following variables in the configuration file `/etc/mysql/mariadb.cnf`. They interrupt the
@@ -297,7 +297,7 @@ vgdisplay vg_data | grep -i free*
 >```
 
 Be sure to optimize MariaDB/MySQL on your reporting server.
-You will need at least 12 GB of RAM in order to use the [following file](../assets/reporting/installation/centreon.cnf).
+You will need at least 12 GB of RAM in order to use the <a href={require('../assets/reporting/installation/centreon.cnf').default} download>following file</a>.
 
 > If you want to use a different directory than `/var/lib/mysql/`, edit the **datadir** and **tmpdir** variables in the centreon.cnf file.
 
@@ -533,7 +533,7 @@ file of the slave server or mariadb.cnf on Debian 12.
 replicate-wild-ignore-table=centreon.mod_bi_%v01,centreon.mod_bi_%V01
 ```
 Then, create the views manually on the slave server:
-1. Download [the following file](../assets/reporting/installation/view_creation.sql) to a temporary folder (in our example, **/tmp**), for instance using **wget**.
+1. Download <a href={require('../assets/reporting/installation/view_creation.sql').default} download>the following file</a> to a temporary folder (in our example, **/tmp**), for instance using **wget**.
 2. Run the following command (change the name of your temporary folder if necessary):
 ```bash
 mysql centreon < /tmp/view_creation.sql
@@ -562,7 +562,7 @@ replicate-wild-ignore-table=centreon.mod_bi_%v01,centreon.mod_bi_%V01
 
 Then, create the views manually on the slave server:
 
-1. Download [the following file](../assets/reporting/installation/view_creation.sql) to a temporary folder (in our example, **/tmp**), for instance using **wget**.
+1. Download <a href={require('../assets/reporting/installation/view_creation.sql').default} download>the following file</a> to a temporary folder (in our example, **/tmp**), for instance using **wget**.
 
 2. Run the following command (change the name of your temporary folder if necessary):
 
@@ -644,7 +644,7 @@ During database installation, note the password for the database's **root** acco
 
 ```shell
 dnf install -y dnf-plugins-core
-dnf config-manager --add-repo https://packages.centreon.com/rpm-standard/25.10/el8/centreon-25.10.repo
+dnf config-manager --add-repo https://packages.centreon.com/rpm-standard/24.10/el8/centreon-24.10.repo
 dnf clean all --enablerepo=*
 dnf update
 ```
@@ -654,7 +654,7 @@ dnf update
 
 ```shell
 dnf install -y dnf-plugins-core
-dnf config-manager --add-repo https://packages.centreon.com/rpm-standard/25.10/el9/centreon-25.10.repo
+dnf config-manager --add-repo https://packages.centreon.com/rpm-standard/24.10/el9/centreon-24.10.repo
 dnf clean all --enablerepo=*
 dnf update
 ```
@@ -931,7 +931,7 @@ systemctl start gorgoned && systemctl enable gorgoned
 <Tabs groupId="os" queryString>
 <TabItem value="Alma / RHEL / Oracle Linux 8" label="Alma / RHEL / Oracle Linux 8">
 
-Make sure that the optimized configuration [file](../assets/reporting/installation/centreon.cnf) provided
+Make sure that the optimized configuration <a href={require('../assets/reporting/installation/centreon.cnf').default} download>file</a> provided
 in the prerequisites is present in `/etc/my.cnf.d/`, then restart the MariaDB service:
 
 ```shell
@@ -966,7 +966,7 @@ socket=$PATH_TO_SOCKET$
 </TabItem>
 <TabItem value="Alma / RHEL / Oracle Linux 9" label="Alma / RHEL / Oracle Linux 9">
 
-Make sure that the optimized configuration [file](../assets/reporting/installation/centreon.cnf) provided
+Make sure that the optimized configuration <a href={require('../assets/reporting/installation/centreon.cnf').default} download>file</a> provided
 in the prerequisites is present in `/etc/my.cnf.d/`, then restart the MariaDB service:
 
 ```shell
@@ -1001,7 +1001,7 @@ socket=$PATH_TO_SOCKET$
 </TabItem>
 <TabItem value="Debian 12" label="Debian 12">
 
-Make sure that the optimized configuration [file](../assets/reporting/installation/centreon.cnf)
+Make sure that the optimized configuration <a href={require('../assets/reporting/installation/centreon.cnf').default} download>file</a>
 provided in the requirements is present in `/etc/mysql/mariadb.conf.d/`.
 
 Rename the file to `80-centreon.cnf`:
@@ -1054,7 +1054,7 @@ socket=$PATH_TO_SOCKET$
 <Tabs groupId="os" queryString>
 <TabItem value="Alma / RHEL / Oracle Linux 8" label="Alma / RHEL / Oracle Linux 8">
 
-Ensure that the [optimized configuration file](../assets/reporting/installation/centreon.cnf) provided in the prerequisites is present in `/etc/my.cnf.d/`, then restart the MySQL service:
+Ensure that the <a href={require('../assets/reporting/installation/centreon.cnf').default} download>optimized configuration file</a> provided in the prerequisites is present in `/etc/my.cnf.d/`, then restart the MySQL service:
 
 ```shell
 systemctl restart mysql
@@ -1085,7 +1085,7 @@ socket=$PATH_TO_SOCKET$
 </TabItem>
 <TabItem value="Alma / RHEL / Oracle Linux 9" label="Alma / RHEL / Oracle Linux 9">
 
-Ensure that the [optimized configuration file](../assets/reporting/installation/centreon.cnf) provided in the prerequisites is present in `/etc/my.cnf.d/`, then restart the MySQL service:
+Ensure that the <a href={require('../assets/reporting/installation/centreon.cnf').default} download>optimized configuration file</a> provided in the prerequisites is present in `/etc/my.cnf.d/`, then restart the MySQL service:
 
 
 ```shell
@@ -1117,7 +1117,7 @@ socket=$PATH_TO_SOCKET$
 </TabItem>
 <TabItem value="Debian 12" label="Debian 12">
 
-Ensure that the [optimized configuration file](../assets/reporting/installation/centreon.cnf) provided in the prerequisites is present in `/etc/mysql/mysql.conf.d/`.
+Ensure that the <a href={require('../assets/reporting/installation/centreon.cnf').default} download>optimized configuration file</a> provided in the prerequisites is present in `/etc/mysql/mysql.conf.d/`.
 
 Rename the file as `80-centreon.cnf`:
 

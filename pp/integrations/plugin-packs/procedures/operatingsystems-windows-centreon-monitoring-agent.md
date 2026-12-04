@@ -1,7 +1,7 @@
 ---
 id: operatingsystems-windows-centreon-monitoring-agent
 title: Windows CMA
-description: "Monitor Windows servers via the Centreon Monitoring Agent (CMA): CPU, memory, disks, services, uptime, and more."
+description: "Monitor Windows servers via the Centreon Monitoring Agent (CMA): CPU, memory, swap, storage, services, processes, event logs, updates, uptime, and more."
 ---
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
@@ -627,14 +627,14 @@ CRITICAL= 0
 </TabItem>
 <TabItem value="Ntp" label="Ntp">
 
-| Macro          | Description                                                                                                                    | Default value | Mandatory |
-|:---------------|:-------------------------------------------------------------------------------------------------------------------------------|:--------------|:---------:|
-| NTPHOSTNAME    | Set the NTP server to use (if not set, we try to find it with w32tm command).                                                  |               |           |
-| NTPPORT        | Set the NTP port (default: 123).                                                                                               |               |           |
-| WARNINGOFFSET  | Time warning threshold range (in seconds), in the format `-n:n` (e.g., `-5:5`). Returns WARNING when the offset is less than -n seconds or greater than n seconds. | -1:1          |           |
+| Macro          | Description                                                                                                                                                          | Default value | Mandatory |
+|:---------------|:---------------------------------------------------------------------------------------------------------------------------------------------------------------------|:--------------|:---------:|
+| NTPHOSTNAME    | Set the NTP server to use (if not set, we try to find it with w32tm command).                                                                                        |               |           |
+| NTPPORT        | Set the NTP port.                                                                                                                                                    | 123           |           |
+| WARNINGOFFSET  | Time warning threshold range (in seconds), in the format `-n:n` (e.g., `-5:5`). Returns WARNING when the offset is less than -n seconds or greater than n seconds.   | -1:1          |           |
 | CRITICALOFFSET | Time critical threshold range (in seconds), in the format `-n:n` (e.g., `-5:5`). Returns CRITICAL when the offset is less than -n seconds or greater than n seconds. | -2:2          |           |
-| TIMEOUT        | Set timeout time for 'w32tm' command execution (default: 30 sec).                                                              | 10            |           |
-| EXTRAOPTIONS   | Any extra option you may want to add to the command (E.g. a --verbose flag). All options are listed [here](#available-options) |               |           |
+| TIMEOUT        | Set timeout time for 'w32tm' command execution                                                                                                                       | 30            |           |
+| EXTRAOPTIONS   | Any extra option you may want to add to the command (E.g. a --verbose flag). All options are listed [here](#available-options)                                       |               |           |
 
 </TabItem>
 <TabItem value="Pending-Reboot" label="Pending-Reboot">
@@ -1128,3 +1128,19 @@ All available options for a given mode can be displayed by adding the
 ```bash
 "C:\Program Files\Centreon\Plugins\centreon_plugins.exe" --plugin=os::windows::local::plugin --mode=certificates --help
 ```
+
+## Changelog
+
+- [26.11](../releases/release-notes.md#2026-11) - Bug fix: Fixed the **NTP** service, which did not work with an empty port: the port now defaults to 123 and the timeout matches the plugin default.
+- [26.09](../releases/release-notes.md#2026-09) - Enhancement: `centreon_plugins.exe` now supports the curl HTTP backend.
+- [26.09](../releases/release-notes.md#2026-09) - Bug fix: Fixed qwinsta parsing failures with specific languages in **sessions** mode.
+- [26.07](../releases/release-notes.md#2026-07) - Enhancement: Added timeout macro to all native CMA checks.
+- [26.07](../releases/release-notes.md#2026-07) - Bug fix: Fixed `CRITICALSTATUS` macro default value.
+- [26.03](../releases/release-notes.md#2026-03) - Breaking change: Handle extended thresholds on CMA native checks.
+- [26.02](../releases/release-notes.md#2026-02) - Enhancement: Added new parameters for the **Services** service template and added a **Custom-Script** service template to run custom commands.
+- [25.12](../releases/release-notes.md#2025-12) - Enhancement: All templates inherit **Generic-Passive-CMA-Service** from **base-generic** to avoid multiple notifications.
+- [25.08](../releases/release-notes.md#2025-08) - Enhancement: Added native checks for **Process**, **Counter**, **Tasksched** and **Files**. Added default timeout service macro, set to 120s.
+- [25.08](../releases/release-notes.md#2025-08) - Breaking change: Converted into stable with the new CMA version leading to breaking changes for earlier versions.
+- [25.04](../releases/release-notes.md#2025-04) - Enhancement: Added new native checks: **cma-health**, **eventlog** and **services**.
+- [24.12](../releases/release-notes.md#2024-12) - Enhancement: Added native checks for CPU, Cpu-detailed, Memory, Storage, Swap and Uptime (requires Collect 24.10.3 or later).
+- [24.10](../releases/release-notes.md#2024-10) - New connector: Initial release of Windows CMA.

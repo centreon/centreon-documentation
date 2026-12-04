@@ -1,7 +1,7 @@
 ---
 id: migrate
 title: Migrate the extension
-description: "Migrate your Centreon MBI reporting server to a new host"
+description: "Migrate the Centreon MBI reporting server to a new host: install the new server, synchronize files and data, move generated reports, and recreate views."
 ---
 
 This chapter explains:
@@ -39,7 +39,7 @@ mysql_upgrade
 -   If you see errors, especially on the following tables mysql
     innodb_index_stats, innodb_table_stats, gtid_slave_pos, it
     might be caused by an incompatibility between MySQL/MariaDB 5.5 and
-    MariaDB 10.11. In that case, follow the procedure below:
+    MariaDB 11.8. In that case, follow the procedure below:
 
     ```shell
     service mysql stop
@@ -55,7 +55,7 @@ mysql_upgrade
     mysql mysql < repair_mysql_upgrade.sql
     ```
 
-    Download the following file: [repair_mysql_upgrade.sql](../assets/reporting/administrate/repair_mysql_upgrade.sql)
+    Download the following file: <a href={require('../assets/reporting/administrate/repair_mysql_upgrade.sql').default} download>repair_mysql_upgrade.sql</a>
 
 > Be sure to copy the the custom report & resources you designed to your
 > new reporting server in the same folders.

@@ -1,7 +1,7 @@
 ---
 id: sc-elastic-metrics
 title: Elastic Metrics
-description: "Time series metrics delivery from Centreon to Elasticsearch with custom dimensions"
+description: "Install and configure the Elastic Metrics stream connector to send Centreon metrics to Elasticsearch, with custom dimensions and index templates."
 ---
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
@@ -165,7 +165,13 @@ service groups, 0 = no service groups added) | 0 |
 
 8. [Deploy the configuration](https://docs.centreon.com/docs/monitoring/monitoring-servers/deploying-a-configuration/).
 
-9. Restart **centengine** on all pollers:
+9. Restart **cbd** on the central server:
+
+   ```shell
+   systemctl restart cbd
+   ```
+
+10. Restart **centengine** on all pollers:
 
    ```shell
    systemctl restart centengine
@@ -331,3 +337,9 @@ metrics"},"template":{"mappings":{"properties":{"service.groups":
 {"index.mode":"time_series","index.routing_path":
 ["host.name","service.description","metric.name","metric.instance","poller"]}}}'
 ```
+
+## Changelog
+
+- [24.01](../stream-connectors-rn.md#2024-01) - Enhancement: Made elastic username and password optional.
+- [24.01](../stream-connectors-rn.md#2024-01) - Enhancement: Added min/max property with thresholds (warning/critical) in the template.
+- [23.07](../stream-connectors-rn.md#2023-07) - New stream connector: Initial release of Elastic Metrics.

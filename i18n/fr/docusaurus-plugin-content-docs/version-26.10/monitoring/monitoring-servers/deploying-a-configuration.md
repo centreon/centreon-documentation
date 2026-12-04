@@ -1,7 +1,7 @@
 ---
 id: deploying-a-configuration
 title: Déployer une configuration
-description: "Exporter et déployer les changements de configuration vers les collecteurs et serveurs distants"
+description: "Exportez et déployez vos modifications de configuration Centreon vers le serveur central, les serveurs distants et les collecteurs, ou en export rapide."
 ---
 
 Lorsque vous créez, supprimez ou modifiez des objets via le menu
@@ -15,8 +15,6 @@ Tout changement de configuration doit se faire et s'exporter via l'interface uti
 1.  Allez à la page **Configuration > Collecteurs > Collecteurs**. La page affiche l'état de votre serveur central et de tous les collecteurs et serveurs distants qui y sont reliés : les changements sont signalés dans la colonne **Changement de configuration**. 
 
 2.  Sélectionnez le serveur central, le serveur distant ou le collecteur dont la configuration a changé.
-
-    ![image](../../assets/monitoring/monitoring-servers/export_conf.png)
 
 3.  Cliquez sur **Exporter la configuration**.
 

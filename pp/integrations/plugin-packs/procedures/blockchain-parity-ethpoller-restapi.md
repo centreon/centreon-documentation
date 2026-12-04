@@ -1,7 +1,7 @@
 ---
 id: blockchain-parity-ethpoller-restapi
 title: Parity Ethpoller API
-description: "Monitor Parity Ethereum nodes via the Ethpoller REST API: track disk usage, blockchain statistics, and balance changes."
+description: "Monitor Parity Ethereum nodes via the Ethpoller REST API: disk usage, block, transaction, and fork frequency, events, and balance change tracking."
 ---
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
@@ -372,3 +372,7 @@ All available options for a given mode can be displayed by adding the
 	--mode=tracking \
 	--help
 ```
+
+## Changelog
+
+- [26.11](../releases/release-notes.md#2026-11) - Bug fix: Removed a line break left in the command line of the **Blockchain-Parity-Ethpoller-Tracking** command.

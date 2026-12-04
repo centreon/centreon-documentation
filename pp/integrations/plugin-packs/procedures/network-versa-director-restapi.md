@@ -1,7 +1,7 @@
 ---
 id: network-versa-director-restapi
 title: Versa Director Rest API
-description: "Monitor Versa Director devices via REST API: device system stats, memory, disk, alarms, and network path status."
+description: "Monitor Versa Director devices via REST API: system stats, memory, disk, alarms, policy violations, and network path status, with path discovery."
 ---
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
@@ -550,3 +550,7 @@ All available options for a given mode can be displayed by adding the
 	--mode=paths \
 	--help
 ```
+
+## Changelog
+
+- [26.11](../releases/release-notes.md#2026-11) - Bug fix: Removed a line break left in the command line of the **Net-Versa-Director-Restapi-HostDiscovery-devices** command.

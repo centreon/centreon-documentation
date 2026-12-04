@@ -1,10 +1,11 @@
 ---
 id: inside-centreon
 title: À l'intérieur de Centreon
-description: "Introduction aux composants internes qui font fonctionner Centreon"
+description: "Comprenez les composants internes de Centreon (Engine, cbmod, Broker, Gorgone, bases de données, fichiers RRD, serveur web) et leurs interactions."
 ---
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
+import ArchitectureDiagram from '@site/src/components/ArchitectureDiagram';
 
 Voici une présentation des briques qui font marcher Centreon. Pour savoir sur quel port communique chaque brique, voir les [Tableaux des flux réseau](https://docs.centreon.com/fr/docs/installation/technical/#tableaux-des-flux-réseau).
 
@@ -15,7 +16,50 @@ Voici une présentation des briques qui font marcher Centreon. Pour savoir sur q
 
 Dans cet exemple, nous avons un serveur central (sans modules Business installés), et un collecteur qui lui est directement rattaché.
 
-![image](../assets/installation/inside_central_poller.png)
+<ArchitectureDiagram
+  title="Schéma d'un serveur central avec un collecteur"
+  description="Les utilisateurs accèdent au serveur web du serveur central. Sur le serveur central, le serveur web écrit dans les bases MariaDB/MySQL et envoie les ordres à Gorgone. Gorgone pilote Engine, et envoie la configuration au Gorgone du collecteur, qui pilote l'Engine du collecteur. Le cbmod de chaque Engine envoie les données au Broker master, qui les écrit dans les bases MariaDB/MySQL et en envoie une copie au Broker RRD. Les deux Engines contrôlent les ressources supervisées."
+  left={{ title: 'Utilisateurs', items: [{ icon: 'users' }, { icon: 'monitor-dot' }] }}
+  zones={[
+    { id: 'central', title: 'Serveur central', tone: 'blue' },
+    { id: 'poller', title: 'Collecteur', tone: 'grey' },
+  ]}
+  nodes={[
+    { id: 'web', zone: 'central', col: 1, row: 1, icon: 'globe', label: 'Serveur web' },
+    { id: 'db', zone: 'central', col: 3, row: 1, icon: 'database', label: 'Bases\nMariaDB/MySQL' },
+    { id: 'gorgone', zone: 'central', col: 1, row: 2, icon: 'settings', label: 'Gorgone' },
+    { id: 'engine', zone: 'central', col: 2, row: 2, icon: 'activity', label: 'Engine + cbmod' },
+    { id: 'master', zone: 'central', col: 3, row: 2, icon: 'arrow-left-right', label: 'Broker master' },
+    { id: 'rrd', zone: 'central', col: 4, row: 2, icon: 'chart-column', label: 'Broker RRD' },
+    { id: 'pollerGorgone', zone: 'poller', col: 1, row: 1, icon: 'settings', label: 'Gorgone du\ncollecteur' },
+    { id: 'pollerEngine', zone: 'poller', col: 3, row: 1, icon: 'activity', label: 'Engine + cbmod\ndu collecteur' },
+  ]}
+  right={{
+    title: 'Ressources\nsupervisées',
+    items: [
+      { icon: 'sun', label: 'Applications' },
+      { icon: 'monitor', label: 'Postes de travail' },
+      { icon: 'server', label: 'Serveurs' },
+      { icon: 'cloud', label: 'Cloud' },
+      { icon: 'network', label: 'Équipements réseau' },
+      { icon: 'database', label: 'Bases de données' },
+    ],
+  }}
+  flows={[
+    { from: 'left', to: 'web', label: 'TCP 80/443' },
+    { from: 'web', to: 'db' },
+    { from: 'web', to: 'gorgone' },
+    { from: 'gorgone', to: 'engine' },
+    { from: 'engine', to: 'master', label: 'TCP 5669\nBBDO' },
+    { from: 'master', to: 'rrd', label: 'TCP 5670\nBBDO' },
+    { from: 'master', to: 'db', label: 'TCP 3306\nSQL' },
+    { from: 'gorgone', to: 'pollerGorgone', label: 'TCP 5556\nZMQ' },
+    { from: 'pollerGorgone', to: 'pollerEngine' },
+    { from: 'pollerEngine', to: 'master', label: 'TCP 5669\nBBDO' },
+    { from: 'engine', to: 'right', type: 'check', label: 'contrôles' },
+    { from: 'pollerEngine', to: 'right', type: 'check', label: 'contrôles' },
+  ]}
+/>
 
 </TabItem>
 </Tabs>

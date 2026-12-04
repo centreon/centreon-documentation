@@ -1,7 +1,7 @@
 ---
 id: services-discovery
 title: Discovering services automatically
-description: "Configure discovery rules and commands to create services automatically"
+description: "Discover services automatically in Centreon: run manual scans, configure discovery rules and commands, use discovery plugins, and test rules manually."
 ---
 
 ## Launch a manual scan
@@ -12,29 +12,21 @@ Centreon web interface.
 Go to the **Configuration > Services > Scan** menu.
 
 Start to write the name of the host and the web interface automatically completes the
-name:
+name.
 
-![image](../../assets/configuration/autodisco/manual_scan_select_host.png)
-
-Select the discovery command to run from the list that has just appeared:
-
-![image](../../assets/configuration/autodisco/manual_scan_select_command.png)
+Select the discovery command to run from the list that has just appeared.
 
 > If the list is empty, it means that your host doesn't use a host template
 > linked to a discovery rule.
 
-Click the **Scan** button and wait during the discovery:
-
-![image](../../assets/configuration/autodisco/manual_scan_wait.png)
+Click the **Scan** button and wait during the discovery.
 
 The result is displayed. Select items to add to the monitoring and click the
 **Save** button:
 
 ![image](../../assets/configuration/autodisco/manual_scan_result.png)
 
-The items were added and it is no longer possible to select them:
-
-![image](../../assets/configuration/autodisco/manual_scan_added.png)
+The items were added and it is no longer possible to select them.
 
 > It is possible that some items in the list of results cannot be selected. This
 > indicates that they are already part of the configuration.
@@ -197,14 +189,14 @@ For each discovery plugin, you need to define two commands:
 
 ### Command to list available XML attributes
 
-Go to the **Configuration > Commands > Discovery** menu and click the **Add** button to
+Go to the **Configuration > Commands > Commands** menu and click the **Add** button to
 create the first command.
 
 Fill in the fields:
 
-  - **Command Name**: Name of your command
-  - **Command type**: check **Discovery** option
-  - **Command Line**: Define the command to get the list of XML attributes
+  - **Name**: Name of your command
+  - **Command type**: select the **Discovery** option
+  - **Command line**: Define the command to get the list of XML attributes
 
 > All commands using a Centreon Plugin project need to set the **hostname** option,
 > so add **--hostname=127.0.0.1** in your command line
@@ -233,14 +225,14 @@ Save the command.
 
 ### Command to get the list of items on a host
 
-Go to the **Configuration > Commands > Discovery** menu and click the **Add** button to
+Go to the **Configuration > Commands > Commands** menu and click the **Add** button to
 create the first command.
 
 Fill in the fields:
 
-  - **Command Name**: Name of your command
-  - **Command type**: check **Discovery** option
-  - **Command Line**: Define the command to get the list of items.
+  - **Name**: Name of your command
+  - **Command type**: select the **Discovery** option
+  - **Command line**: Define the command to get the list of items.
 
 ![image](../../assets/configuration/autodisco/command_disco.png)
 

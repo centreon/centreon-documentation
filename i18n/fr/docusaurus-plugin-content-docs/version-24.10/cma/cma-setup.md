@@ -1,7 +1,7 @@
 ---
 id: cma-setup
 title: Configurer l’environnement de l’agent
-description: "Configurer et déployer l'agent de supervision Centreon sur pollers et hôtes"
+description: "Installez et configurez Centreon Monitoring Agent (CMA) : créez un jeton et l'hôte, préparez le collecteur, installez l'agent sur l'hôte et testez-le."
 ---
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
@@ -151,7 +151,14 @@ Voir [section dédiée](cma-certificates.md) pour déterminer quels fichiers son
 
 ### Ajoutez les commandes CMA à vos listes blanches personnalisées
 
-Si vous utilisez des listes blanches sur votre collecteur, celles-ci doivent autoriser les commandes CMA. 
+Si vous utilisez des listes blanches sur votre collecteur, celles-ci doivent autoriser les commandes CMA. Le comportement est le suivant :
+
+* Si le bloc **whitelist** est renseigné et le bloc **cma-whitelist** est absent, le moteur de collecte appliquera sa liste blanche (il n'autorisera que les commandes spécifiées) et CMA n'appliquera pas de liste blanche (toutes les commandes seront autorisées).
+* Si les blocs **whitelist** et **cma-whitelist** sont renseignés, le moteur de collecte appliquera le bloc **whitelist** et CMA appliquera le bloc **cma-whitelist** (ils n'autoriseront que les commandes spécifiées).
+* Si le bloc **whitelist** est absent et le bloc **cma-whitelist** est renseigné, le moteur de collecte n'appliquera pas de liste blanche (toutes les commandes seront autorisées) et CMA appliquera le bloc **cma-whitelist** (il n'autorisera que les commandes spécifiées).  
+* Si aucun bloc n'est renseigné, aucune liste blanche ne sera appliquée : toutes les commandes seront autorisées.
+* Si vous utilisez une liste blanche spécifique à un hôte, celle-ci remplacera la liste blanche par défaut. Vous devez manuellement reajouter les filtres de la liste blanche par défaut à votre liste personnalisée.
+
 Sur le collecteur, dans votre fichier personnalisé de liste blanche (par exemple, **/etc/centreon-engine-whitelist/my-whitelist.yml**), incluez les lignes suivantes dans le bloc **cma-whitelist** :
 
 ```text
@@ -209,13 +216,6 @@ chown root:centreon-engine /etc/centreon-engine-whitelist
 chmod 750 /etc/centreon-engine-whitelist
 ```
 
-Le comportement est le suivant :
-
-* Si le bloc **whitelist** est renseigné et le bloc **cma-whitelist** est absent, le moteur de collecte appliquera sa liste blanche (il n'autorisera que les commandes spécifiées) et CMA n'appliquera pas de liste blanche (toutes les commandes seront autorisées).
-* Si les blocs **whitelist** et **cma-whitelist** sont renseignés, le moteur de collecte appliquera le bloc **whitelist** et CMA appliquera le bloc **cma-whitelist** (ils n'autoriseront que les commandes spécifiées).
-* Si le bloc **whitelist** est absent et le bloc **cma-whitelist** est renseigné, le moteur de collecte n'appliquera pas de liste blanche (toutes les commandes seront autorisées) et CMA appliquera le bloc **cma-whitelist** (il n'autorisera que les commandes spécifiées).  
-* Si aucun bloc n'est renseigné, aucune liste blanche ne sera appliquée : toutes les commandes seront autorisées.
-
 ## Étape 3 : Préparez l'hôte
 
 Cette étape s'effectue sur l'hôte supervisé.
@@ -257,7 +257,7 @@ dnf install -y centreon-monitoring-agent
 ```
 
 </TabItem>
-<TabItem value="Debian 11, 12 & 13" label="Debian 11 ,12 & 13">
+<TabItem value="Debian 12 & 13" label="Debian 12 & 13">
 
 1. Exécutez les commandes suivantes :
 
@@ -712,7 +712,7 @@ dnf install -y centreon-plugin-Operatingsystems-Linux-Local.noarch
 > ```
 
 </TabItem>
-<TabItem value="Debian 11 & 12" label="Debian 11 & 12">
+<TabItem value="Debian 12" label="Debian 12">
 
 ```bash
 apt update && apt install lsb-release ca-certificates apt-transport-https software-properties-common wget gnupg2 curl
@@ -822,7 +822,7 @@ dnf update centreon-monitoring-agent
 ```
 
 </TabItem>
-<TabItem value="Debian 11, 12 & 13" label="Debian 11 ,12 & 13">
+<TabItem value="Debian 12 & 13" label="Debian 12 & 13">
 
 ```shell
 apt-get update && apt-get upgrade centreon-monitoring-agent

@@ -1,7 +1,7 @@
 ---
 id: operatingsystems-windows-nsclient-05-restapi
 title: Windows NSClient API
-description: "Monitor Windows servers via the NSClient++ REST API: CPU, memory, disks, services, events, and pending updates."
+description: "Monitor Windows servers via the NSClient++ REST API: CPU, memory, swap, disks, services, sessions, certificates, event logs, pending updates, and more."
 ---
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
@@ -446,6 +446,8 @@ yum install centreon-plugin-Operatingsystems-Windows-Restapi
 | Macro        | Description                                                                                                                            | Default value | Mandatory |
 |:-------------|:---------------------------------------------------------------------------------------------------------------------------------------|:--------------|:---------:|
 | NTPADDR      | Set the ntp hostname (if not set, we try to find it with w32tm command)                                                                |               |           |
+| NTPPORT      | Set the NTP port                                                                                                                       | 123           |             |
+| TIMEOUT      | Set timeout time for 'w32tm' command execution                                                                                         | 30            |           |
 | WARNING      | Warning threshold                                                                                                                      | -1:1          |           |
 | CRITICAL     | Critical threshold                                                                                                                     | -2:2          |           |
 | EXTRAOPTIONS | Any extra option you may want to add to the command (E.g. a --verbose flag). Toutes les options sont listées [ici](#available-options) |               |           |
@@ -1181,3 +1183,14 @@ All available options for a given mode can be displayed by adding the
 	--mode=query \
 	--help
 ```
+
+## Changelog
+
+- [26.11](../releases/release-notes.md#2026-11) - Bug fix: Fixed the **NTP** service, which did not work with an empty port: the port now defaults to 123 and the timeout matches the plugin default.
+- [26.09](../releases/release-notes.md#2026-09) - Enhancement: `centreon_plugins.exe` now supports the curl HTTP backend.
+- [26.09](../releases/release-notes.md#2026-09) - Bug fix: Fixed qwinsta parsing failures with specific languages in **sessions** mode.
+- [26.02](../releases/release-notes.md#2026-02) - Breaking change: This connector is now compatible with NSClient++ 0.11.8, which is currently available as a pre-release [here](https://github.com/centreon/centreon-nsclient-build/releases). A breaking change occurs if you update NSClient++ without updating the connector. Updating the connector alone is safe. Fixing issue [#95](https://github.com/centreon/centreon-nsclient-build/issues/95).
+- [25.12](../releases/release-notes.md#2025-12) - Bug fix: Fixed an issue in the **ntp** mode, causing zombie processes of `centreon_plugins.exe`.
+- [25.10](../releases/release-notes.md#2025-10) - Enhancement: Added **Disk-Name** service discovery rule.
+- [23.11](../releases/release-notes.md#2023-11) - Bug fix: Fixed the certificate check command.
+- [22.10](../releases/release-notes.md#2022-10) - Enhancement: Added service updates for windows pack.

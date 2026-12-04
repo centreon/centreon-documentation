@@ -4,6 +4,7 @@
       "collapsed": true,
       "type": "category",
       "label": "Getting started with Centreon Infra Monitoring OnPrem",
+      "className": "sidebar-icon sidebar-icon--start",
       "link": {
         "type": "doc",
         "id": "getting-started/welcome"
@@ -85,6 +86,7 @@
     {
       "type": "category",
       "label": "Installation",
+      "className": "sidebar-icon sidebar-icon--install",
       "link": {
         "type": "generated-index"
       },
@@ -126,11 +128,11 @@
           "items": [
             {
               "type": "doc",
-              "id": "installation/installation-of-a-central-server/using-packages"
+              "id": "installation/installation-of-a-central-server/unattended-install-central"
             },
             {
               "type": "doc",
-              "id": "installation/installation-of-a-central-server/unattended-install-central"
+              "id": "installation/installation-of-a-central-server/using-packages"
             },
             {
               "type": "doc",
@@ -151,11 +153,50 @@
           "items": [
             {
               "type": "doc",
-              "id": "installation/installation-of-a-poller/using-packages"
+              "id": "installation/installation-of-a-poller/unattended-install-poller"
             },
             {
               "type": "doc",
-              "id": "installation/installation-of-a-poller/unattended-install-poller"
+              "id": "installation/installation-of-a-poller/vm-or-physical"
+            },
+            {
+              "type": "category",
+              "label": "Pollers in containers",
+              "link": {
+                "type": "generated-index"
+              },
+              "items": [
+                {
+                  "type": "doc",
+                  "id": "installation/installation-of-a-poller/using-containers"
+                },
+                {
+                  "type": "doc",
+                  "id": "installation/installation-of-a-poller/using-containers-advanced-configuration"
+                }
+              ]
+            },
+            {
+              "type": "category",
+              "label": "Prerequisites for pollers in pullwss mode",
+              "link": {
+                "type": "generated-index"
+              },
+              "items": [
+            
+            {
+              "type": "doc",
+              "id": "installation/installation-of-a-poller/pollers-containers-prerequisites"
+            },
+            {
+              "type": "doc",
+              "id": "installation/installation-of-a-poller/adapt-legacy-pullwss"
+            }
+          ]
+        },
+            {
+              "type": "doc",
+              "id": "installation/installation-of-a-poller/using-packages"
             }
           ]
         },
@@ -168,11 +209,11 @@
           "items": [
             {
               "type": "doc",
-              "id": "installation/installation-of-a-remote-server/using-packages"
+              "id": "installation/installation-of-a-remote-server/unattended-install-remote"
             },
             {
               "type": "doc",
-              "id": "installation/installation-of-a-remote-server/unattended-install-remote"
+              "id": "installation/installation-of-a-remote-server/using-packages"
             }
           ]
         },
@@ -202,6 +243,10 @@
             {
               "type": "doc",
               "id": "monitoring/monitoring-servers/advanced-configuration"
+            },
+            {
+              "type": "doc",
+              "id": "monitoring/monitoring-servers/broker-tls-db"
             }
           ]
         },
@@ -214,6 +259,7 @@
     {
       "type": "category",
       "label": "Secure your platform",
+      "className": "sidebar-icon sidebar-icon--security",
       "link": {
         "type": "generated-index"
       },
@@ -229,12 +275,17 @@
         {
           "type": "doc",
           "id": "reporting/secure-your-mbi-platform"
+        },
+        {
+          "type": "doc",
+          "id": "administration/self-signed-certificate"
         }
       ]
     },
     {
       "type": "category",
       "label": "Monitoring resources",
+      "className": "sidebar-icon sidebar-icon--monitor",
       "link": {
         "type": "generated-index"
       },
@@ -322,7 +373,7 @@
             },
             {
               "type": "doc",
-              "id": "monitoring/basic-objects/meta-services"
+              "id": "monitoring/basic-objects/metaservices"
             }
           ]
         },
@@ -456,6 +507,7 @@
     {
       "type": "category",
       "label": "Managing events and alerts",
+      "className": "sidebar-icon sidebar-icon--alert",
       "link": {
         "type": "generated-index"
       },
@@ -629,6 +681,7 @@
     {
       "type": "category",
       "label": "Managing Centreon users",
+      "className": "sidebar-icon sidebar-icon--users",
       "link": {
         "type": "generated-index"
       },
@@ -662,6 +715,7 @@
     {
       "type": "category",
       "label": "Service Mapping",
+      "className": "sidebar-icon sidebar-icon--dashboard",
       "link": {
         "type": "generated-index"
       },
@@ -680,6 +734,10 @@
             {
               "type": "doc",
               "id": "service-mapping/ba-management"
+            },
+              {
+              "type": "doc",
+              "id": "service-mapping/ba-simulation"
             },
             {
               "type": "doc",
@@ -729,6 +787,7 @@
     {
       "type": "category",
       "label": "Data Visualization",
+      "className": "sidebar-icon sidebar-icon--dashboard",
       "link": {
         "type": "generated-index"
       },
@@ -829,6 +888,10 @@
               "items": [
                 {
                   "type": "doc",
+                  "id": "graph-views/map-best-practices"
+                },
+                {
+                  "type": "doc",
                   "id": "graph-views/map-web-manage"
                 },
                 {
@@ -914,6 +977,7 @@
     {
       "type": "category",
       "label": "Reporting (MBI)",
+      "className": "sidebar-icon sidebar-icon--dashboard",
       "link": {
         "type": "generated-index"
       },
@@ -1064,6 +1128,7 @@
     {
       "type": "category",
       "label": "Administration",
+      "className": "sidebar-icon sidebar-icon--administer",
       "link": {
         "type": "generated-index"
       },
@@ -1104,6 +1169,10 @@
               "id": "administration/parameters/medias"
             }
           ]
+        },
+        {
+          "type": "doc",
+          "id": "api/authentication-tokens"
         },
         {
           "type": "doc",
@@ -1197,6 +1266,7 @@
     {
       "type": "category",
       "label": "Update, Upgrade & Migrate",
+      "className": "sidebar-icon sidebar-icon--install",
       "link": {
         "type": "generated-index"
       },
@@ -1227,6 +1297,14 @@
             },
             {
               "type": "doc",
+              "id": "upgrade/upgrade-matrix"
+            },
+            {
+              "type": "doc",
+              "id": "upgrade/upgrade-from-25-10"
+            },
+            {
+              "type": "doc",
               "id": "upgrade/upgrade-from-24-10"
             },
             {
@@ -1240,26 +1318,6 @@
             {
               "type": "doc",
               "id": "upgrade/upgrade-from-23-04"
-            },
-            {
-              "type": "doc",
-              "id": "upgrade/upgrade-from-22-10"
-            },
-            {
-              "type": "doc",
-              "id": "upgrade/upgrade-from-22-04"
-            },
-            {
-              "type": "doc",
-              "id": "upgrade/upgrade-from-21-10"
-            },
-            {
-              "type": "doc",
-              "id": "upgrade/upgrade-from-21-04"
-            },
-            {
-              "type": "doc",
-              "id": "upgrade/upgrade-from-20-10"
             },
             {
               "type": "doc",
@@ -1293,35 +1351,25 @@
             {
               "type": "doc",
               "id": "migrate/migrate-from-debian-to-debian"
-            },
-            {
-              "type": "doc",
-              "id": "migrate/migrate-from-3-4"
-            },
-            {
-              "type": "doc",
-              "id": "migrate/nagios-to-centreon"
-            },
-            {
-              "type": "doc",
-              "id": "migrate/poller-display-to-remote-server"
-            },
-            {
-              "type": "doc",
-              "id": "developer/developer-gorgone-migrate-from-centcore"
             }
           ]
+        },
+        {
+          "type": "doc",
+          "id": "upgrade/archived-repos"
         }
       ]
     },
     {
       "type": "link",
       "href": "/pp/integrations/plugin-packs/getting-started/introduction",
-      "label": "Monitoring Connectors"
+      "label": "Monitoring Connectors",
+      "className": "sidebar-icon sidebar-icon--connector"
     },
     {
       "type": "category",
       "label": "Centreon Monitoring Agent",
+      "className": "sidebar-icon sidebar-icon--send",
       "link": {
                 "type": "generated-index"
               },
@@ -1368,6 +1416,7 @@
     {
       "type": "category",
       "label": "Integrations",
+      "className": "sidebar-icon sidebar-icon--extend",
       "link": {
         "type": "doc",
         "id": "integrations/introduction-integrations"
@@ -1412,6 +1461,10 @@
             {
               "type": "doc",
               "id": "integrations/data-analytics/sc-elastic-metrics"
+            },
+            {
+              "type": "doc",
+              "id": "integrations/data-analytics/sc-graphite-metrics"
             },
             {
               "type": "doc",
@@ -1513,6 +1566,10 @@
             },
             {
               "type": "doc",
+              "id": "integrations/itsm/ot-matrix42"
+            },
+            {
+              "type": "doc",
               "id": "integrations/itsm/ot-otrs-restapi"
             },
             {
@@ -1551,6 +1608,7 @@
     {
       "type": "category",
       "label": "Centreon mobile",
+      "className": "sidebar-icon sidebar-icon--mobile",
       "link": {
         "type": "generated-index"
       },
@@ -1564,6 +1622,7 @@
     {
       "type": "category",
       "label": "API",
+      "className": "sidebar-icon sidebar-icon--extend",
       "link": {
         "type": "generated-index"
       },
@@ -1594,14 +1653,26 @@
           "id": "api/map-api"
         },
         {
-          "type": "doc",
-          "id": "api/api-tokens"
+          "type": "link",
+          "href": "https://docs-api.centreon.com/api/centreon-map/26.10/",
+          "label": "MAP API"
+        },
+        {
+          "type": "link",
+          "href": "https://docs-api.centreon.com/api/centreon-bam",
+          "label": "BAM API"
+        },
+        {
+          "type": "link",
+          "href": "https://docs-api.centreon.com/api/centreon-autodiscovery",
+          "label": "Autodiscovery API"
         }
       ]
     },
     {
       "type": "category",
       "label": "Developer resources",
+      "className": "sidebar-icon sidebar-icon--extend",
       "link": {
         "type": "generated-index"
       },
@@ -1675,6 +1746,7 @@
     {
       "type": "category",
       "label": "Centreon HA",
+      "className": "sidebar-icon sidebar-icon--install",
       "link": {
         "type": "doc",
         "id": "installation/installation-of-centreon-ha/centreon-ha"
@@ -1757,6 +1829,10 @@
           "items": [
             {
               "type": "doc",
+              "id": "upgrade/centreon-ha/upgrade-centreon-ha-from-25-10"
+            },
+            {
+              "type": "doc",
               "id": "upgrade/centreon-ha/upgrade-centreon-ha-from-24-10"
             },
             {
@@ -1770,22 +1846,6 @@
             {
               "type": "doc",
               "id": "upgrade/centreon-ha/upgrade-centreon-ha-from-23-04"
-            },
-            {
-              "type": "doc",
-              "id": "upgrade/centreon-ha/upgrade-centreon-ha-from-22-10"
-            },
-            {
-              "type": "doc",
-              "id": "upgrade/centreon-ha/upgrade-centreon-ha-from-22-04"
-            },
-            {
-              "type": "doc",
-              "id": "upgrade/centreon-ha/upgrade-centreon-ha-from-21-10"
-            },
-            {
-              "type": "doc",
-              "id": "upgrade/centreon-ha/upgrade-centreon-ha-from-21-04"
             }
           ]
         }
@@ -1794,6 +1854,7 @@
     {
       "type": "category",
       "label": "Releases",
+      "className": "sidebar-icon sidebar-icon--reference",
       "link": {
         "type": "generated-index"
       },
@@ -1801,10 +1862,10 @@
         {
           "type": "category",
           "label": "Release notes for Centreon 26.10",
-          "link": { 
+          "link": {
             "type": "doc",
             "id": "releases/introduction"
-          }, 
+          },
           "items": [
             {
               "type": "doc",
@@ -1825,6 +1886,7 @@
     {
       "type": "category",
       "label": "Security",
+      "className": "sidebar-icon sidebar-icon--security",
       "link": {
         "type": "generated-index"
       },
@@ -1859,6 +1921,7 @@
     {
       "type": "category",
       "label": "Resources",
+      "className": "sidebar-icon sidebar-icon--reference",
       "link": {
         "type": "generated-index"
       },

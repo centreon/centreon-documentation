@@ -1,7 +1,7 @@
 ---
 id: create-snmp-traps-definitions
 title: Définition des Traps SNMP
-description: "Importer ou créer manuellement des définitions de traps SNMP et de constructeurs"
+description: "Créez des définitions de traps SNMP dans Centreon : ajoutez des constructeurs, importez des traps depuis un fichier MIB ou configurez-les manuellement."
 ---
 
 ## Ajouter un constructeur
@@ -10,16 +10,12 @@ Au sein de Centreon, les OIDs racines des traps SNMP sont classés par construct
 
 Rendez-vous dans le menu **Configuration > SNMP traps > Manufacturer** et cliquez sur **Add**
 
-![image](../../assets/configuration/06constructors.png)
-
-* Les champ **Name** et **Alias** définissent le nom et l’alias du constructeur
+* Les champs **Vendor Name** et **Alias** définissent le nom et l’alias du constructeur
 * Le champ **Description** fournit une indication sur le constructeur
 
 ## Importation des traps SNMP depuis le fichier MIB
 
 Rendez-vous dans le menu**Configuration > SNMP traps > MIBs**
-
-![image](../../assets/configuration/06importmibssuccess.png)
 
 * La liste **Manufacturer** permet de choisir le constructeur auquel appartient la MIB que vous importez
 * Le champ **File (.mib)** permet de charger la MIB

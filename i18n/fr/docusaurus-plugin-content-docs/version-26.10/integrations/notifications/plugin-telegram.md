@@ -1,7 +1,7 @@
 ---
 id: plugin-telegram
 title: Notifications Telegram
-description: "Envoyer des alertes d'hôtes et de services vers Telegram via un bot"
+description: "Envoyez les notifications d'hôtes et de services Centreon vers Telegram via un bot, avec le plugin communautaire Telegram et des commandes dédiées."
 ---
 
 ## Introduction
@@ -72,7 +72,7 @@ Par exemple, si votre URL est la suivante : **https://web.telegram.org/#/im?p=g1
 
 #### Commande pour notification sur service
 
-Allez sur **Configuration > Commandes > Notifications** et cliquez sur **Ajouter**.
+Allez sur **Configuration > Commandes > Commandes** et cliquez sur **Ajouter**.
 
 Selectionnez **Notification** pour le type de commande et copiez la commande suivante dans l'espace **Ligne de commande** en remplaçant les macros avec vos informations :
 
@@ -89,11 +89,9 @@ Selectionnez **Notification** pour le type de commande et copiez la commande sui
 --service-output='$SERVICEOUTPUT$'
 ``` 
 
-![commande pour service](../../assets/integrations/notifications/telegram/service-command-telegram.png)
-
 #### Commande pour notification sur hôte
 
-Allez sur **Configuration > Commandes > Notifications** et cliquez sur **Ajouter**.
+Allez sur **Configuration > Commandes > Commandes** et cliquez sur **Ajouter**.
 
 Selectionnez **Notification** pour le type de commande et copiez la commande suivante dans l'espace **Ligne de commande** en remplaçant les macros avec vos informations :
 
@@ -108,8 +106,6 @@ Selectionnez **Notification** pour le type de commande et copiez la commande sui
 --host-state=$HOSTSTATE$
 --host-output='$HOSTOUTPUT$'
 ```
-
-![commande pour hôte](../../assets/integrations/notifications/telegram/host-command-telegram.png)
 
 ## Exemple
 

@@ -1,7 +1,7 @@
 ---
 id: operatingsystems-windows-nsclient-05-nrpe
 title: Windows NSClient 0.5 NRPE
-description: "Monitor Windows servers via NSClient++ and NRPE: CPU, memory, disks, services, sessions, certificates, and more."
+description: "Monitor Windows servers via NSClient++ and NRPE: CPU, memory, swap, disks, services, sessions, certificates, event logs, updates, tasks, and more."
 ---
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
@@ -443,6 +443,8 @@ dnf install nagios-plugins-nrpe
 | Macro        | Description                                                                                                                    | Default value | Mandatory |
 |:-------------|:-------------------------------------------------------------------------------------------------------------------------------|:--------------|:---------:|
 | NTPADDR      | Set the ntp hostname (if not set, we try to find it with w32tm command)                                                        |               |           |
+| NTPPORT      | Set the NTP port                                                                                                               | 123           |           |
+| TIMEOUT      | Set timeout time for 'w32tm' command execution                                                                                 | 30            |           |
 | WARNING      | Warning threshold                                                                                                              | -1:1          |           |
 | CRITICAL     | Critical threshold                                                                                                             | -2:2          |           |
 | EXTRAOPTIONS | Any extra option you may want to add to the command (E.g. a --verbose flag). All options are listed [here](#available-options) |               |           |
@@ -1127,3 +1129,14 @@ All available options for a given mode can be displayed by adding the
 ```bash
 /usr/lib64/nagios/plugins//check_nrpe -H 10.0.0.1 -p 5666 -t 5  -c check_centreon_plugins -a 'os::windows::local::plugin' 'query' --help
 ```
+
+## Changelog
+
+- [26.11](../releases/release-notes.md#2026-11) - Bug fix: Fixed the **NTP** service, which did not work with an empty port: the port now defaults to 123 and the timeout matches the plugin default.
+- [26.06](../releases/release-notes.md#2026-06) - Breaking change: Replaced `check_centreon_nrpe3` with `check_nrpe`.
+- [25.12](../releases/release-notes.md#2025-12) - Bug fix: Fixed an issue in the **ntp** mode, causing zombie processes of `centreon_plugins.exe`.
+- [25.02](../releases/release-notes.md#2025-02) - Enhancement: Changed pack display name to make it clear that it uses the NRPE protocol.
+- [23.11](../releases/release-notes.md#2023-11) - Bug fix: Fixed the certificate check command.
+- [23.06](../releases/release-notes.md#2023-06) - Breaking change: Updated default NRPE client and options.
+- [22.11](../releases/release-notes.md#2022-11) - Bug fix: Fixed erroneous mode name in Updates command.
+- [22.10](../releases/release-notes.md#2022-10) - Enhancement: Added service updates for windows pack.

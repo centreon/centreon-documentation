@@ -1,7 +1,7 @@
 ---
 id: applications-monitoring-node-exporter-linux
 title: Node Exporter Linux Metrics
-description: "Supervisez des serveurs Linux via Prometheus Node Exporter : CPU, charge, mémoire, stockage et trafic réseau."
+description: "Supervisez des serveurs Linux via Prometheus Node Exporter : CPU, charge, mémoire, stockage et trafic réseau, avec découverte des interfaces et disques."
 ---
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
@@ -507,3 +507,8 @@ affichée en ajoutant le paramètre `--help` à la commande :
 	--mode=traffic \
 	--help
 ```
+
+## Historique des modifications
+
+- [26.11](../releases/release-notes.md#2026-11) - Bug fix: Removed a line break left in the command line of the **App-Monitoring-Node-Exporter-Linux-Load** command.
+- [22.07](../releases/release-notes.md#2022-07) - New connector: Added Linux Node Exporter Monitoring Pack.

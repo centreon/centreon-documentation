@@ -1,7 +1,7 @@
 ---
 id: database-partitioning
 title: Database partitioning
-description: "Configure and monitor MariaDB table partitioning for Centreon databases"
+description: "Configure partitioning of the Centreon storage database tables in MariaDB, migrate unpartitioned tables, and monitor the partitioning operation."
 ---
 
 ## Overview
@@ -133,7 +133,9 @@ To perform table migration, use the **-m** option and specify the
 name of the table to migrate:
 
 ```shell
+systemctl stop cbd
 /bin/php /usr/share/centreon/bin/centreon-partitioning.php -m data_bin
+systemctl start cbd
 ```
 
 If the table migration is ok, the old table can be deleted with the following

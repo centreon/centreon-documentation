@@ -1,7 +1,7 @@
 ---
 id: accedian-pvx-skylight
 title: Accedian PVX Skylight
-description: "Connect Centreon to Accedian PVX Skylight via its XML API"
+description: "Connect Centreon to Accedian PVX Skylight through its XML API, check the compatible versions, generate an API access key and set up monitoring."
 ---
 
 ## How it works
@@ -61,10 +61,8 @@ On each poller connecting to a PVX host, install the plugin:
 `[root@cps-demo-central ~]# yum install -y
 centreon-plugin-Applications-Pvx-Restapi.noarch`
 
-On your central server, install the plugin-pack through "Configuration \>
-Plugin-Packs \> Manager" menu:
-
-![install\_epp](../../assets/integrations/external/skylight-pvx-epp-install.png)
+On your central server, install the monitoring connector from the
+**Configuration > Connectors > Monitoring Connectors** page.
 
 > :warning: **If you are using an offline license**: Make sure to install
 > the RPM package first with the command below:

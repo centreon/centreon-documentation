@@ -1,7 +1,7 @@
 ---
 id: sc-datadog-metrics
 title: Datadog Metrics
-description: "Forward host and service performance metrics from perf_data to Datadog"
+description: "Install and configure the Datadog Metrics stream connector to forward Centreon host and service performance metrics to Datadog, with filtering options."
 ---
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
@@ -27,14 +27,6 @@ Perform the installation on the server that will send data to Datadog (central s
 2. Run the following command:
 
 <Tabs groupId="sync">
-<TabItem value="Alma / RHEL / Oracle Linux 8" label="Alma / RHEL / Oracle Linux 8">
-
-```shell
-dnf install centreon-stream-connector-datadog
-```
-
-</TabItem>
-
 <TabItem value="Alma / RHEL / Oracle Linux 9" label="Alma / RHEL / Oracle Linux 9">
 
 ```shell
@@ -43,7 +35,15 @@ dnf install centreon-stream-connector-datadog
 
 </TabItem>
 
-<TabItem value="Debian 12" label="Debian 12">
+<TabItem value="Alma / RHEL / Oracle Linux 10" label="Alma / RHEL / Oracle Linux 10">
+
+```shell
+dnf install centreon-stream-connector-datadog
+```
+
+</TabItem>
+
+<TabItem value="Debian 13" label="Debian 13">
 
 ```shell
 apt install centreon-stream-connector-datadog
@@ -88,7 +88,13 @@ Click on the **+Add a new entry** link located below the **Filter category** tab
 
 8. [Deploy the configuration](../../monitoring/monitoring-servers/deploying-a-configuration.md).
 
-9. Restart **centengine** on all pollers:
+9. Restart **cbd** on the central server:
+
+   ```shell
+   systemctl restart cbd
+   ```
+
+10. Restart **centengine** on all pollers:
 
    ```shell
    systemctl restart centengine
@@ -191,3 +197,7 @@ curl -X POST -H "content-type: application/json" -H "DD-API-KEY: <api_key>" <htt
 You must replace all the *`<xxxx>`* inside the above command with the correct value. `http_server_url` may become *https://api.datadoghq.com*.
 
 3. Check that the event has been received by Datadog.
+
+## Changelog
+
+- [22.05](../stream-connectors-rn.md#2022-05) - New stream connector: Initial release of Datadog Metrics.

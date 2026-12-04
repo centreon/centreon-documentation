@@ -172,8 +172,25 @@ module.exports = {
           id: 'installation/prerequisites',
         },
         {
-          type: 'doc',
-          id: 'installation/deploy-poller',
+          type: 'category',
+          label: 'Deploying a poller',
+          link: {
+            type: 'generated-index',
+          },
+          items: [
+            {
+              type: 'doc',
+              id: 'installation/deploy-poller',
+            },
+            {
+              type: 'doc',
+              id: 'installation/using-containers',
+            },
+            {
+              type: 'doc',
+              id: 'installation/using-containers-advanced-configuration',
+            },
+          ],
         },
         {
           type: 'doc',
@@ -575,13 +592,17 @@ module.exports = {
         },
         {
           "type": "category",
-          "label": "Guide",
+          "label": "Using MAP",
           "key": "graph-views-guide",
           "link": {
             "type": "generated-index",
             "slug": "graph-views-guide"
           },
           "items": [
+            {
+              "type": "doc",
+              "id": "graph-views/map-best-practices"
+            },
             {
               "type": "doc",
               "id": "graph-views/map-web-access"
@@ -597,13 +618,24 @@ module.exports = {
             {
               "type": "doc",
               "id": "graph-views/map-web-create-geoview"
-            },
+            }
+          ]
+        },
+        {
+          "type": "category",
+          "label": "Fixing MAP issues",
+          "key": "graph-views-fixing-issues",
+          "link": {
+            "type": "generated-index",
+            "slug": "graph-views-fixing-issues"
+          },
+          "items": [
             {
               "type": "doc",
               "id": "graph-views/map-web-known-issues"
             }
           ]
-          }
+        }
         ]
       },
     {
@@ -742,6 +774,10 @@ module.exports = {
             {
               "type": "doc",
               "id": "integrations/itsm/ot-mail"
+            },
+            {
+              "type": "doc",
+              "id": "integrations/itsm/ot-matrix42"
             },
             {
               "type": "doc",

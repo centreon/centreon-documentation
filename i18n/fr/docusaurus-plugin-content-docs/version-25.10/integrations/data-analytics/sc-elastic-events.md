@@ -1,7 +1,7 @@
 ---
 id: sc-elastic-events
 title: Elastic Events
-description: "Envoyer les évènements hôtes et services vers Elasticsearch avec indexation automatique"
+description: "Configurez le stream connector Elastic Events pour envoyer les évènements des hôtes et services Centreon vers Elasticsearch, avec indexation automatique."
 ---
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
@@ -92,7 +92,13 @@ Sur votre serveur Elasticsearch, vous aurez besoin de :
 
 8. [Déployez la configuration](https://docs.centreon.com/fr/docs/monitoring/monitoring-servers/deploying-a-configuration/).
 
-9. Redémarrez **centengine** sur tous les collecteurs :
+9. Redémarrez **cbd** sur le serveur central :
+
+   ```shell
+   systemctl restart cbd
+   ```
+
+10. Redémarrez **centengine** sur tous les collecteurs :
 
    ```shell
    systemctl restart centengine
@@ -195,3 +201,7 @@ curl -u elastic:centreon-es-passwd --header 'content-type: application/json'  -X
 > Remplacez tous les *`<xxxx>`* dans la commande ci-dessus par la valeur correcte.
 
 3. Vérifiez que les données ont été reçues par Elasticsearch.
+
+## Historique des modifications
+
+- [21.12](../stream-connectors-rn.md#2021-12) - Enhancement: New version of the stream connector based on the Centreon stream connectors library.

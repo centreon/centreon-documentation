@@ -1,7 +1,7 @@
 ---
 id: virtualization-proxmox-ve-restapi
 title: Proxmox VE Rest API
-description: "Monitor Proxmox VE via REST API: node, storage, and VM usage metrics with Centreon's monitoring connector."
+description: "Monitor Proxmox VE via REST API: CPU, memory, swap, and storage usage of nodes, storages, and VMs, plus VM traffic and IOPS, with automatic discovery."
 ---
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
@@ -502,3 +502,13 @@ All available options for a given mode can be displayed by adding the
 	--mode=vm-usage \
 	--help
 ```
+
+## Changelog
+
+- [26.11](../releases/release-notes.md#2026-11) - Breaking change: Host discovery: VM tags are now handled as a single string, as returned by the Proxmox API, instead of a list. Filtering on a tag now requires only one mapper condition, whatever the position of the tag. Existing discovery mappers based on tag positions must be updated.
+- [26.07](../releases/release-notes.md#2026-07) - Enhancement: Added tags to host discovery, from a [community idea](https://thewatch.centreon.com/ideas/proxmox-ve-tags-support-5602).
+- [26.07](../releases/release-notes.md#2026-07) - Bug fix: Fixed authentication failures and caching issues.
+- [25.09](../releases/release-notes.md#2025-09) - Enhancement: Added option `include-node-name` in **vm-usage** mode, from community contribution [Issue 5642](https://github.com/centreon/centreon-plugins/issues/5642).
+- [25.08](../releases/release-notes.md#2025-08) - Enhancement: Added OS and IP info retrieval to **host discovery**.
+- [23.01](../releases/release-notes.md#2023-01) - Bug fix: Unlocked host discovery parameters.
+- [22.06](../releases/release-notes.md#2022-06) - Enhancement: Added a host discovery rule for virtual machines.

@@ -1,7 +1,7 @@
 ---
 id: chart-template
 title: Graph template
-description: "Configure graph templates to shape the layout of your graphs"
+description: "Use graph templates in Centreon to shape graph layouts (y-axis, width and height, colors, and more), then apply them to services or service templates."
 ---
 
 ## Definition
@@ -38,7 +38,5 @@ Go to the **Monitoring \> Performances \> Templates** menu
 
 ## Using a graph template
 
-You can add this layout model when editing a service (or a service template) by going into the **Service Extended Info**
-tab in configuration form:
-
-![image](../assets/metrology/02linkgraph_template.png)
+You can add this layout model when editing a service (or a service template): in the **Extended Info** tab of the
+configuration form, select it in the **Graph Template** field.

@@ -1,7 +1,7 @@
 ---
 id: sc-elastic-events
 title: Elastic Events
-description: "Send host and service status events to Elasticsearch with auto-indexing"
+description: "Install and configure the Elastic Events stream connector to send Centreon host and service events to Elasticsearch, with an automatic index template."
 ---
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
@@ -17,14 +17,6 @@ An appropriate index template is created automatically by the stream connector s
 Perform the installation as `root` on the server that will send data to Elasticsearch (central server, remote server, poller).
 
 <Tabs groupId="sync">
-<TabItem value="Alma / RHEL / Oracle Linux 8" label="Alma / RHEL / Oracle Linux 8">
-
-```shell
-dnf install centreon-stream-connector-elasticsearch
-```
-
-</TabItem>
-
 <TabItem value="Alma / RHEL / Oracle Linux 9" label="Alma / RHEL / Oracle Linux 9">
 
 ```shell
@@ -33,7 +25,15 @@ dnf install centreon-stream-connector-elasticsearch
 
 </TabItem>
 
-<TabItem value="Debian 12" label="Debian 12">
+<TabItem value="Alma / RHEL / Oracle Linux 10" label="Alma / RHEL / Oracle Linux 10">
+
+```shell
+dnf install centreon-stream-connector-elasticsearch
+```
+
+</TabItem>
+
+<TabItem value="Debian 13" label="Debian 13">
 
 ```shell
 apt install centreon-stream-connector-elasticsearch
@@ -92,7 +92,13 @@ On your Elasticsearch server, you will need:
 
 8. [Deploy the configuration](https://docs.centreon.com/docs/monitoring/monitoring-servers/deploying-a-configuration/).
 
-9. Restart **centengine** on all pollers:
+9. Restart **cbd** on the central server:
+
+   ```shell
+   systemctl restart cbd
+   ```
+
+10. Restart **centengine** on all pollers:
 
    ```shell
    systemctl restart centengine
@@ -195,3 +201,7 @@ curl -u elastic:centreon-es-passwd --header 'content-type: application/json'  -X
 > Replace all the *`<xxxx>`* inside the above command with the appropriate value.
 
 3. Check that the data has been received by Elasticsearch.
+
+## Changelog
+
+- [21.12](../stream-connectors-rn.md#2021-12) - Enhancement: New version of the stream connector based on the Centreon stream connectors library.

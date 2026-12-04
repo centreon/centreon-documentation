@@ -1,7 +1,7 @@
 ﻿---
 id: manage-users-and-rights
 title: Gérer les utilisateurs et leurs droits
-description: Gérer les membres, rôles et niveaux de droits de l'organisation
+description: "Invitez des utilisateurs dans votre organisation Experience Monitoring, attribuez-leur un rôle et définissez l'expiration automatique des mots de passe."
 ---
 
 Les licences Experience Monitoring n'ont pas de limite de nombre d'utilisateurs. Nous recommandons d'inviter toutes les personnes impliquées dans le projet, quel que soit leur rôle. Accédez à la page **Organisation** pour inviter des utilisateurs.
@@ -33,6 +33,8 @@ Pour ajouter ou supprimer un utilisateur ou gérer ses permissions, vous devez a
 Depuis la page **Configuration de l'organisation**, cliquez sur l'onglet **Comptes utilisateurs**.
 
 Les utilisateurs existants sont listés selon leur rôle.
+
+> Si votre organisation est liée à Centreon Hub, ses utilisateurs sont gérés dans Centreon Hub : l'onglet **Comptes utilisateurs** affiche à la place un lien vers Centreon Hub, et seuls les propriétaires de l'organisation peuvent y accéder.
 
 - Pour ajouter un utilisateur, cliquez sur l'icône d'ajout dans la colonne du rôle que vous souhaitez attribuer et saisissez l'adresse e-mail du nouvel utilisateur. S'il ne possède pas encore de compte Experience Monitoring, il sera automatiquement invité à en créer un.
 - Pour modifier les permissions d'un utilisateur existant, faites-le glisser dans la colonne correspondant au rôle que vous souhaitez lui attribuer.

@@ -1,7 +1,7 @@
 ---
 id: sc-logstash-events
 title: Logstash Events
-description: "Transmettre les évènements d'état hôtes et services vers le plugin HTTP Logstash"
+description: "Installez et configurez le stream connector Logstash Events pour transmettre les évènements des hôtes et services Centreon à l'entrée HTTP de Logstash."
 ---
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
@@ -90,7 +90,13 @@ Cliquez sur le lien **+Add a new entry** en-dessous du tableau **Filter category
 
 8. [Déployez la configuration](../../monitoring/monitoring-servers/deploying-a-configuration.md).
 
-9. Redémarrez **centengine** sur tous les collecteurs :
+9. Redémarrez **cbd** sur le serveur central :
+
+   ```shell
+   systemctl restart cbd
+   ```
+
+10. Redémarrez **centengine** sur tous les collecteurs :
 
    ```shell
    systemctl restart centengine
@@ -189,3 +195,7 @@ curl -X PUT -H "accept: application/json" curl -X PUT 'http://<logstash_address>
   > Remplacez tous les *`<xxxx>`* dans la commande ci-dessus par la valeur correcte. Par exemple, \<logstash_port\>* pourra être remplacé par *8080*.
 
 3. Vérifiez que l'évènement a bien été reçu par Logstash.
+
+## Historique des modifications
+
+- [22.06](../stream-connectors-rn.md#2022-06) - New stream connector: Initial release of Logstash Events.

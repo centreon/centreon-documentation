@@ -1,10 +1,11 @@
 ---
 id: technical
 title: Informations techniques
-description: "Flux réseau, utilisateurs, groupes et dépendances logicielles de Centreon"
+description: "Tableaux des flux réseau des serveurs centraux, distants et collecteurs Centreon, avec les utilisateurs, groupes et dépendances logicielles associés."
 ---
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
+import ArchitectureDiagram from '@site/src/components/ArchitectureDiagram';
 
 ## Tableaux des flux réseau
 
@@ -91,20 +92,6 @@ import TabItem from '@theme/TabItem';
 Description des logiciels et utilisateurs liés :
 
 <Tabs groupId="sync">
-<TabItem value="Alma / RHEL / Oracle Linux 8" label="Alma / RHEL / Oracle Linux 8">
-
-| Logiciel          | Service          | Utilisateur      | Commentaire     |
-| ----------------- | ---------------- | ---------------- | --------------- |
-| Apache            | httpd            | apache           | automatic start |
-| PHP-FPM           | php-fpm          | apache           | automatic start |
-| MariaDB/MySQL     | mariadb/mysqld   | mysql            | automatic start |
-| Centreon          | centreontrapd    | centreon         | automatic start |
-| Centreon Broker   | cbwd             | centreon-broker  | automatic start |
-| Centreon Broker   | cbd              | centreon-broker  | automatic start |
-| Centreon Engine   | centengine       | centreon-engine  | automatic start |
-| Centreon Gorgone  | gorgoned         | centreon-gorgone | automatic start |
-
-</TabItem>
 <TabItem value="Alma / RHEL / Oracle Linux 9" label="Alma / RHEL / Oracle Linux 9">
 
 | Logiciel          | Service          | Utilisateur      | Commentaire     |
@@ -119,7 +106,21 @@ Description des logiciels et utilisateurs liés :
 | Centreon Gorgone  | gorgoned         | centreon-gorgone | automatic start |
 
 </TabItem>
-<TabItem value="Debian 12" label="Debian 12">
+<TabItem value="Alma / RHEL / Oracle Linux 10" label="Alma / RHEL / Oracle Linux 10">
+
+| Logiciel          | Service          | Utilisateur      | Commentaire     |
+| ----------------- | ---------------- | ---------------- | --------------- |
+| Apache            | httpd            | apache           | automatic start |
+| PHP-FPM           | php-fpm          | apache           | automatic start |
+| MariaDB/MySQL     | mariadb/mysqld   | mysql            | automatic start |
+| Centreon          | centreontrapd    | centreon         | automatic start |
+| Centreon Broker   | cbwd             | centreon-broker  | automatic start |
+| Centreon Broker   | cbd              | centreon-broker  | automatic start |
+| Centreon Engine   | centengine       | centreon-engine  | automatic start |
+| Centreon Gorgone  | gorgoned         | centreon-gorgone | automatic start |
+
+</TabItem>
+<TabItem value="Debian 13" label="Debian 13">
 
 | Software          | Service          | User             | Comment         |
 | ----------------- | ---------------- | ---------------- | --------------- |
@@ -232,7 +233,48 @@ Plusieurs entités servent à mettre en place cette architecture :
 
 Le schéma ci-dessous résume le fonctionnement de l'architecture :
 
-![image](../assets/architectures/Architecture_standalone.png)
+<ArchitectureDiagram
+  title="Architecture d'un serveur central seul"
+  description="Sur le serveur central, le serveur web lit les fichiers RRD et les bases MariaDB/MySQL, et envoie les ordres à Gorgone, qui les écrit dans externalcmd. Engine lit ses commandes dans externalcmd, exécute les Centreon Plugins sur les ressources supervisées et envoie les données collectées au Broker SQL via cbmod. Le Broker SQL les écrit dans les bases et les transmet au Broker RRD, qui écrit les fichiers RRD."
+  zones={[
+    { id: 'central', title: 'Serveur central', tone: 'blue' },
+  ]}
+  nodes={[
+    { id: 'rrdFiles', zone: 'central', col: 1, row: 1, icon: 'layers', label: 'Fichiers RRD' },
+    { id: 'web', zone: 'central', col: 2, row: 1, icon: 'globe', label: 'Serveur web' },
+    { id: 'gorgone', zone: 'central', col: 3, row: 1, icon: 'settings', label: 'Gorgone' },
+    { id: 'centralRrd', zone: 'central', col: 1, row: 2, icon: 'chart-column', label: 'Broker RRD' },
+    { id: 'databases', zone: 'central', col: 2, row: 2, icon: 'database', label: 'Bases\nMariaDB/MySQL' },
+    { id: 'centralSql', zone: 'central', col: 2, row: 3, icon: 'arrow-left-right', label: 'Broker SQL' },
+    { id: 'externalcmd', zone: 'central', col: 3, row: 3, icon: 'file-text', label: 'externalcmd' },
+    { id: 'cbmod', zone: 'central', col: 1, row: 4, icon: 'plug', label: 'cbmod' },
+    { id: 'engine', zone: 'central', col: 2, row: 4, icon: 'activity', label: 'Engine' },
+    { id: 'plugins', zone: 'central', col: 4, row: 4, icon: 'boxes', label: 'Centreon\nPlugins' },
+  ]}
+  right={{
+    title: 'Ressources\nsupervisées',
+    items: [
+      { icon: 'sun', label: 'Applications' },
+      { icon: 'server', label: 'Serveurs' },
+      { icon: 'network', label: 'Équipements réseau' },
+      { icon: 'cloud', label: 'Cloud' },
+    ],
+  }}
+  flows={[
+    { from: 'web', to: 'rrdFiles' },
+    { from: 'web', to: 'gorgone' },
+    { from: 'web', to: 'databases' },
+    { from: 'centralRrd', to: 'rrdFiles' },
+    { from: 'centralSql', to: 'databases', label: 'TCP 3306\nSQL' },
+    { from: 'centralSql', to: 'centralRrd', label: 'TCP 5670\nBBDO' },
+    { from: 'engine', to: 'cbmod' },
+    { from: 'cbmod', to: 'centralSql', label: 'TCP 5669\nBBDO' },
+    { from: 'gorgone', to: 'externalcmd' },
+    { from: 'engine', to: 'externalcmd' },
+    { from: 'engine', to: 'plugins' },
+    { from: 'plugins', to: 'right', type: 'check', label: 'contrôles' },
+  ]}
+/>
 
 ### Architecture distribuée
 
@@ -284,7 +326,61 @@ Le collecteure fonctionne de la manière suivante :
 
 Le schéma ci-dessous résume le fonctionnement de l'architecture :
 
-![image](../assets/architectures/Architecture_distributed.png)
+<ArchitectureDiagram
+  title="Architecture distribuée"
+  description="Le serveur central héberge le serveur web, les fichiers RRD, les bases MariaDB/MySQL, Gorgone, le Broker RRD, le Broker SQL et Engine avec cbmod, externalcmd et les Centreon Plugins. Le collecteur héberge Gorgone et Engine avec cbmod, externalcmd et les Centreon Plugins. Le Gorgone du serveur central envoie la configuration et les ordres au Gorgone du collecteur, qui les écrit dans l'externalcmd du collecteur. L'Engine du collecteur exécute les Centreon Plugins sur les ressources supervisées et envoie les données collectées au Broker SQL du serveur central via cbmod."
+  zones={[
+    { id: 'central', title: 'Serveur central', tone: 'blue' },
+    { id: 'poller', title: 'Collecteur', tone: 'grey' },
+  ]}
+  nodes={[
+    { id: 'rrdFiles', zone: 'central', col: 1, row: 1, icon: 'layers', label: 'Fichiers RRD' },
+    { id: 'web', zone: 'central', col: 2, row: 1, icon: 'globe', label: 'Serveur web' },
+    { id: 'gorgone', zone: 'central', col: 3, row: 1, icon: 'settings', label: 'Gorgone' },
+    { id: 'centralRrd', zone: 'central', col: 1, row: 2, icon: 'chart-column', label: 'Broker RRD' },
+    { id: 'databases', zone: 'central', col: 2, row: 2, icon: 'database', label: 'Bases\nMariaDB/MySQL' },
+    { id: 'centralSql', zone: 'central', col: 2, row: 3, icon: 'arrow-left-right', label: 'Broker SQL' },
+    { id: 'externalcmd', zone: 'central', col: 3, row: 3, icon: 'file-text', label: 'externalcmd' },
+    { id: 'cbmod', zone: 'central', col: 1, row: 4, icon: 'plug', label: 'cbmod' },
+    { id: 'engine', zone: 'central', col: 2, row: 4, icon: 'activity', label: 'Engine' },
+    { id: 'plugins', zone: 'central', col: 4, row: 4, icon: 'boxes', label: 'Centreon\nPlugins' },
+    { id: 'pollerGorgone', zone: 'poller', col: 3, row: 1, icon: 'settings', label: 'Gorgone' },
+    { id: 'pollerExternalcmd', zone: 'poller', col: 3, row: 2, icon: 'file-text', label: 'externalcmd' },
+    { id: 'pollerCbmod', zone: 'poller', col: 1, row: 3, icon: 'plug', label: 'cbmod' },
+    { id: 'pollerEngine', zone: 'poller', col: 2, row: 3, icon: 'activity', label: 'Engine' },
+    { id: 'pollerPlugins', zone: 'poller', col: 4, row: 3, icon: 'boxes', label: 'Centreon\nPlugins' },
+  ]}
+  right={{
+    title: 'Ressources\nsupervisées',
+    items: [
+      { icon: 'sun', label: 'Applications' },
+      { icon: 'server', label: 'Serveurs' },
+      { icon: 'network', label: 'Équipements réseau' },
+      { icon: 'cloud', label: 'Cloud' },
+    ],
+  }}
+  flows={[
+    { from: 'web', to: 'rrdFiles' },
+    { from: 'web', to: 'gorgone' },
+    { from: 'web', to: 'databases' },
+    { from: 'centralRrd', to: 'rrdFiles' },
+    { from: 'centralSql', to: 'databases', label: 'TCP 3306\nSQL' },
+    { from: 'centralSql', to: 'centralRrd', label: 'TCP 5670\nBBDO' },
+    { from: 'engine', to: 'cbmod' },
+    { from: 'cbmod', to: 'centralSql', label: 'TCP 5669\nBBDO' },
+    { from: 'gorgone', to: 'externalcmd' },
+    { from: 'engine', to: 'externalcmd' },
+    { from: 'engine', to: 'plugins' },
+    { from: 'gorgone', to: 'pollerGorgone', label: 'TCP 5556\nZMQ' },
+    { from: 'pollerGorgone', to: 'pollerExternalcmd' },
+    { from: 'pollerEngine', to: 'pollerExternalcmd' },
+    { from: 'pollerEngine', to: 'pollerCbmod' },
+    { from: 'pollerEngine', to: 'pollerPlugins' },
+    { from: 'pollerCbmod', to: 'centralSql', label: 'TCP 5669\nBBDO' },
+    { from: 'plugins', to: 'right', type: 'check', label: 'contrôles' },
+    { from: 'pollerPlugins', to: 'right', type: 'check', label: 'contrôles' },
+  ]}
+/>
 
 ### SGBD déporté
 
@@ -348,7 +444,62 @@ Le collecteur fonctionne de la manière suivante :
 
 Le schéma ci-dessous résume le fonctionnement de l'architecture :
 
-![image](../assets/architectures/Architecture_distributed_dbms.png)
+<ArchitectureDiagram
+  title="Architecture distribuée avec un SGBD déporté"
+  description="Les bases MariaDB/MySQL sont sur un serveur de base de données. Sur le serveur central, le serveur web les lit, et le Broker SQL y écrit les données collectées. Le serveur central héberge aussi les fichiers RRD, Gorgone, le Broker RRD et Engine avec cbmod, externalcmd et les Centreon Plugins. Le Gorgone du serveur central envoie les ordres au Gorgone du collecteur, dont l'Engine envoie les données collectées au Broker SQL du serveur central via cbmod."
+  zones={[
+    { id: 'dbms', title: 'Serveur de base de données', tone: 'green' },
+    { id: 'central', title: 'Serveur central', tone: 'blue' },
+    { id: 'poller', title: 'Collecteur', tone: 'grey' },
+  ]}
+  nodes={[
+    { id: 'databases', zone: 'dbms', col: 2, row: 1, icon: 'database', label: 'Bases\nMariaDB/MySQL' },
+    { id: 'rrdFiles', zone: 'central', col: 1, row: 1, icon: 'layers', label: 'Fichiers RRD' },
+    { id: 'web', zone: 'central', col: 2, row: 1, icon: 'globe', label: 'Serveur web' },
+    { id: 'gorgone', zone: 'central', col: 3, row: 1, icon: 'settings', label: 'Gorgone' },
+    { id: 'centralRrd', zone: 'central', col: 1, row: 2, icon: 'chart-column', label: 'Broker RRD' },
+    { id: 'centralSql', zone: 'central', col: 2, row: 3, icon: 'arrow-left-right', label: 'Broker SQL' },
+    { id: 'externalcmd', zone: 'central', col: 3, row: 3, icon: 'file-text', label: 'externalcmd' },
+    { id: 'cbmod', zone: 'central', col: 1, row: 4, icon: 'plug', label: 'cbmod' },
+    { id: 'engine', zone: 'central', col: 2, row: 4, icon: 'activity', label: 'Engine' },
+    { id: 'plugins', zone: 'central', col: 4, row: 4, icon: 'boxes', label: 'Centreon\nPlugins' },
+    { id: 'pollerGorgone', zone: 'poller', col: 3, row: 1, icon: 'settings', label: 'Gorgone' },
+    { id: 'pollerExternalcmd', zone: 'poller', col: 3, row: 2, icon: 'file-text', label: 'externalcmd' },
+    { id: 'pollerCbmod', zone: 'poller', col: 1, row: 3, icon: 'plug', label: 'cbmod' },
+    { id: 'pollerEngine', zone: 'poller', col: 2, row: 3, icon: 'activity', label: 'Engine' },
+    { id: 'pollerPlugins', zone: 'poller', col: 4, row: 3, icon: 'boxes', label: 'Centreon\nPlugins' },
+  ]}
+  right={{
+    title: 'Ressources\nsupervisées',
+    items: [
+      { icon: 'sun', label: 'Applications' },
+      { icon: 'server', label: 'Serveurs' },
+      { icon: 'network', label: 'Équipements réseau' },
+      { icon: 'cloud', label: 'Cloud' },
+    ],
+  }}
+  flows={[
+    { from: 'web', to: 'databases', label: 'TCP 3306\nSQL' },
+    { from: 'centralSql', to: 'databases', label: 'TCP 3306\nSQL' },
+    { from: 'web', to: 'rrdFiles' },
+    { from: 'web', to: 'gorgone' },
+    { from: 'centralRrd', to: 'rrdFiles' },
+    { from: 'centralSql', to: 'centralRrd', label: 'TCP 5670\nBBDO' },
+    { from: 'engine', to: 'cbmod' },
+    { from: 'cbmod', to: 'centralSql', label: 'TCP 5669\nBBDO' },
+    { from: 'gorgone', to: 'externalcmd' },
+    { from: 'engine', to: 'externalcmd' },
+    { from: 'engine', to: 'plugins' },
+    { from: 'gorgone', to: 'pollerGorgone', label: 'TCP 5556\nZMQ' },
+    { from: 'pollerGorgone', to: 'pollerExternalcmd' },
+    { from: 'pollerEngine', to: 'pollerExternalcmd' },
+    { from: 'pollerEngine', to: 'pollerCbmod' },
+    { from: 'pollerEngine', to: 'pollerPlugins' },
+    { from: 'pollerCbmod', to: 'centralSql', label: 'TCP 5669\nBBDO' },
+    { from: 'plugins', to: 'right', type: 'check', label: 'contrôles' },
+    { from: 'pollerPlugins', to: 'right', type: 'check', label: 'contrôles' },
+  ]}
+/>
 
 ### Serveur distant
 
@@ -427,4 +578,83 @@ Le collecteur fonctionne de la manière suivante :
 
 Le schéma ci-dessous résume le fonctionnement de l'architecture :
 
-![image](../assets/architectures/Architecture_distributed_remote.png)
+<ArchitectureDiagram
+  title="Architecture distribuée avec un serveur distant"
+  description="Le serveur central et le serveur distant hébergent les mêmes composants : serveur web, fichiers RRD, bases MariaDB/MySQL, Gorgone, Broker RRD, Broker SQL et Engine avec cbmod, externalcmd et les Centreon Plugins. Le Gorgone du serveur central transmet les ordres au Gorgone du serveur distant, qui les transmet au Gorgone du collecteur. Le collecteur envoie ses données collectées au Broker SQL du serveur distant, qui les stocke et transmet toutes les données au Broker SQL du serveur central."
+  zones={[
+    { id: 'central', title: 'Serveur central', tone: 'blue' },
+    { id: 'remote', title: 'Serveur distant', tone: 'purple' },
+    { id: 'poller', title: 'Collecteur', tone: 'grey' },
+  ]}
+  nodes={[
+    { id: 'rrdFiles', zone: 'central', col: 1, row: 1, icon: 'layers', label: 'Fichiers RRD' },
+    { id: 'web', zone: 'central', col: 2, row: 1, icon: 'globe', label: 'Serveur web' },
+    { id: 'gorgone', zone: 'central', col: 3, row: 1, icon: 'settings', label: 'Gorgone' },
+    { id: 'centralRrd', zone: 'central', col: 1, row: 2, icon: 'chart-column', label: 'Broker RRD' },
+    { id: 'databases', zone: 'central', col: 2, row: 2, icon: 'database', label: 'Bases\nMariaDB/MySQL' },
+    { id: 'centralSql', zone: 'central', col: 2, row: 3, icon: 'arrow-left-right', label: 'Broker SQL' },
+    { id: 'externalcmd', zone: 'central', col: 3, row: 3, icon: 'file-text', label: 'externalcmd' },
+    { id: 'cbmod', zone: 'central', col: 1, row: 4, icon: 'plug', label: 'cbmod' },
+    { id: 'engine', zone: 'central', col: 2, row: 4, icon: 'activity', label: 'Engine' },
+    { id: 'plugins', zone: 'central', col: 4, row: 4, icon: 'boxes', label: 'Centreon\nPlugins' },
+    { id: 'remoteRrdFiles', zone: 'remote', col: 1, row: 1, icon: 'layers', label: 'Fichiers RRD' },
+    { id: 'remoteWeb', zone: 'remote', col: 2, row: 1, icon: 'globe', label: 'Serveur web' },
+    { id: 'remoteGorgone', zone: 'remote', col: 3, row: 1, icon: 'settings', label: 'Gorgone' },
+    { id: 'remoteCentralRrd', zone: 'remote', col: 1, row: 2, icon: 'chart-column', label: 'Broker RRD' },
+    { id: 'remoteDatabases', zone: 'remote', col: 2, row: 2, icon: 'database', label: 'Bases\nMariaDB/MySQL' },
+    { id: 'remoteCentralSql', zone: 'remote', col: 2, row: 3, icon: 'arrow-left-right', label: 'Broker SQL' },
+    { id: 'remoteExternalcmd', zone: 'remote', col: 3, row: 3, icon: 'file-text', label: 'externalcmd' },
+    { id: 'remoteCbmod', zone: 'remote', col: 1, row: 4, icon: 'plug', label: 'cbmod' },
+    { id: 'remoteEngine', zone: 'remote', col: 2, row: 4, icon: 'activity', label: 'Engine' },
+    { id: 'remotePlugins', zone: 'remote', col: 4, row: 4, icon: 'boxes', label: 'Centreon\nPlugins' },
+    { id: 'pollerGorgone', zone: 'poller', col: 3, row: 1, icon: 'settings', label: 'Gorgone' },
+    { id: 'pollerExternalcmd', zone: 'poller', col: 3, row: 2, icon: 'file-text', label: 'externalcmd' },
+    { id: 'pollerCbmod', zone: 'poller', col: 1, row: 3, icon: 'plug', label: 'cbmod' },
+    { id: 'pollerEngine', zone: 'poller', col: 2, row: 3, icon: 'activity', label: 'Engine' },
+    { id: 'pollerPlugins', zone: 'poller', col: 4, row: 3, icon: 'boxes', label: 'Centreon\nPlugins' },
+  ]}
+  right={{
+    title: 'Ressources\nsupervisées',
+    items: [
+      { icon: 'sun', label: 'Applications' },
+      { icon: 'server', label: 'Serveurs' },
+      { icon: 'network', label: 'Équipements réseau' },
+      { icon: 'cloud', label: 'Cloud' },
+    ],
+  }}
+  flows={[
+    { from: 'web', to: 'rrdFiles' },
+    { from: 'web', to: 'gorgone' },
+    { from: 'web', to: 'databases' },
+    { from: 'centralRrd', to: 'rrdFiles' },
+    { from: 'centralSql', to: 'databases', label: 'TCP 3306\nSQL' },
+    { from: 'centralSql', to: 'centralRrd', label: 'TCP 5670\nBBDO' },
+    { from: 'engine', to: 'cbmod' },
+    { from: 'cbmod', to: 'centralSql', label: 'TCP 5669\nBBDO' },
+    { from: 'gorgone', to: 'externalcmd' },
+    { from: 'engine', to: 'externalcmd' },
+    { from: 'engine', to: 'plugins' },
+    { from: 'gorgone', to: 'remoteGorgone', label: 'TCP 5556\nZMQ' },
+    { from: 'remoteCentralSql', to: 'centralSql', label: 'TCP 5669\nBBDO' },
+    { from: 'remoteWeb', to: 'remoteRrdFiles' },
+    { from: 'remoteWeb', to: 'remoteGorgone' },
+    { from: 'remoteWeb', to: 'remoteDatabases' },
+    { from: 'remoteCentralRrd', to: 'remoteRrdFiles' },
+    { from: 'remoteCentralSql', to: 'remoteDatabases', label: 'TCP 3306\nSQL' },
+    { from: 'remoteCentralSql', to: 'remoteCentralRrd', label: 'TCP 5670\nBBDO' },
+    { from: 'remoteEngine', to: 'remoteCbmod' },
+    { from: 'remoteCbmod', to: 'remoteCentralSql', label: 'TCP 5669\nBBDO' },
+    { from: 'remoteGorgone', to: 'remoteExternalcmd' },
+    { from: 'remoteEngine', to: 'remoteExternalcmd' },
+    { from: 'remoteEngine', to: 'remotePlugins' },
+    { from: 'remoteGorgone', to: 'pollerGorgone', label: 'TCP 5556\nZMQ' },
+    { from: 'pollerGorgone', to: 'pollerExternalcmd' },
+    { from: 'pollerEngine', to: 'pollerExternalcmd' },
+    { from: 'pollerEngine', to: 'pollerCbmod' },
+    { from: 'pollerEngine', to: 'pollerPlugins' },
+    { from: 'pollerCbmod', to: 'remoteCentralSql', label: 'TCP 5669\nBBDO' },
+    { from: 'plugins', to: 'right', type: 'check', label: 'contrôles' },
+    { from: 'remotePlugins', to: 'right', type: 'check', label: 'contrôles' },
+    { from: 'pollerPlugins', to: 'right', type: 'check', label: 'contrôles' },
+  ]}
+/>

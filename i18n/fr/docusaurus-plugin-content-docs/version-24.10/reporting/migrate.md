@@ -1,7 +1,7 @@
 ---
 id: migrate
 title: Migrer l'extension
-description: "Migrer votre serveur de reporting Centreon MBI vers un nouveau serveur"
+description: "Migrez le serveur de reporting Centreon MBI : installez le nouveau serveur, synchronisez fichiers et données, déplacez les rapports et recréez les vues."
 ---
 
 Cette section explique que faire :
@@ -55,7 +55,7 @@ mysql_upgrade
     mysql mysql < repair_mysql_upgrade.sql
     ```
 
-    Téléchargez le fichier ici : [repair_mysql_upgrade.sql](../assets/reporting/administrate/repair_mysql_upgrade.sql).
+    Téléchargez le fichier ici : <a href={require('../assets/reporting/administrate/repair_mysql_upgrade.sql').default} download>repair_mysql_upgrade.sql</a>.
 
 > Si vous aviez développé des rapports & bibliothèques personnalisées,
 > pensez à les copier dans les mêmes dossiers sur votre nouveau serveur de reporting.

@@ -1,7 +1,7 @@
 ---
 id: blockchain-parity-restapi
 title: Parity API
-description: "Monitor Parity Ethereum nodes via REST API: Eth block metrics, gas usage, sync status, node info, and peer count."
+description: "Monitor Parity Ethereum nodes via REST API: gas price and usage, block size and transactions, sync status, node information, and peer count."
 ---
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
@@ -388,3 +388,7 @@ All available options for a given mode can be displayed by adding the
 	--mode=net \
 	--help
 ```
+
+## Changelog
+
+- [26.11](../releases/release-notes.md#2026-11) - Bug fix: Removed a line break left in the command line of the **Blockchain-Parity-Restapi-Parity** command.

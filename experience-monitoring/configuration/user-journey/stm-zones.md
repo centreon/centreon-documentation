@@ -1,7 +1,7 @@
 ---
 id: stm-zones
 title: Monitoring non-public user journeys
-description: Set up a private zone to monitor internal, non-public journeys
+description: "Monitor user journeys on internal sites by creating a private STM zone, deploying a probe in your infrastructure and linking the zone to a journey."
 ---
 
 import Tabs from '@theme/Tabs';
@@ -13,7 +13,7 @@ The probes are able to cache their results to cover for an eventual temporary ne
 
 ## Prerequisites
 
-- A machine inside your infrastructure to host the probe. The machine must be able to access the application you will monitor.
+- A machine that can access the application you wish to monitor for hosting the probe. This machine should have at least 2 dedicated logical cores with 3 GHz and 4 GB of RAM (ideally 8 GB). These values are the standard for a single user journey but can be fine-tuned to fit your needs.
 - A user journey configured on the internal application to monitor.
 
 ## Step 1: Create a new STM zone
@@ -75,3 +75,21 @@ Note that it takes up to 24 hours for the probe to gather enough data to start s
 After a short while, the probe will run its first check and your internal journey monitoring will be operational. You can analyze it just like a regular [user journey](../../how-to-articles/user-journey-screen.md).
 
 If you are running into any issues, try our [user journey troubleshooting guide](../../performance-analysis/errors-and-unavailability-front-end.md).
+
+## Update a probe
+
+Internal probes are not updated automatically, and only the latest version is supported. Check the [internal probe release notes](../../stm-zones-release-notes.md) for the changes in each version, especially behaviour changes that may make an existing journey fail.
+
+To check which version your probes run, see [Internal probe versions](stm-zones-versions.md).
+
+To update a probe:
+
+1. On your organization page, in the **Synthetic Monitoring Zones** tab, click **Associate a probe** to the right of your zone, and execute the Docker command to log in to the registry.
+2. On the machine that hosts the probe, download the latest version of the image. Use the image name that appears in the probe command:
+
+   ```shell
+   docker pull <probe image>
+   ```
+
+3. Stop and remove the container of the current probe.
+4. Execute the probe command again with your probe token, as in [step 4](#step-4-create-and-launch-the-probe). The probe starts with the latest version of the image.

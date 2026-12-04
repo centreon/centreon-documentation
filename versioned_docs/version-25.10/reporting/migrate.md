@@ -1,7 +1,7 @@
 ---
 id: migrate
 title: Migrate the extension
-description: "Migrate your Centreon MBI reporting server to a new host"
+description: "Migrate the Centreon MBI reporting server to a new host: install the new server, synchronize files and data, move generated reports, and recreate views."
 ---
 
 This chapter explains:
@@ -55,7 +55,7 @@ mysql_upgrade
     mysql mysql < repair_mysql_upgrade.sql
     ```
 
-    Download the following file: [repair_mysql_upgrade.sql](../assets/reporting/administrate/repair_mysql_upgrade.sql)
+    Download the following file: <a href={require('../assets/reporting/administrate/repair_mysql_upgrade.sql').default} download>repair_mysql_upgrade.sql</a>
 
 > Be sure to copy the the custom report & resources you designed to your
 > new reporting server in the same folders.

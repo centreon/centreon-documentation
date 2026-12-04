@@ -1,7 +1,7 @@
 ---
 id: applications-monitoring-mip-restapi
 title: Maltem Insight Rest API
-description: "Monitor Maltem Insight Performance (MIP) scenarios via REST API: track scenario status and usage metrics."
+description: "Monitor Maltem Insight Performance (MIP) scenarios via REST API: scenario status and formatted usage metrics, with automatic scenario discovery."
 ---
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
@@ -364,3 +364,7 @@ All available options for a given mode can be displayed by adding the
 	--mode=scenarios \
 	--help
 ```
+
+## Changelog
+
+- [26.11](../releases/release-notes.md#2026-11) - Bug fix: Removed a line break left in the command line of the **App-Monitoring-Mip-Restapi-Scenarios** command.

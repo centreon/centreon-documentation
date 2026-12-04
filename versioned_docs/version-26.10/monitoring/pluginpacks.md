@@ -1,7 +1,7 @@
 ---
 id: pluginpacks
 title: Monitoring Connectors
-description: "Install, update, and uninstall Monitoring Connectors to monitor your infrastructure"
+description: "Install, use, update, and uninstall Centreon Monitoring Connectors and their plugins to monitor your infrastructure with ready-to-use templates."
 ---
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
@@ -38,13 +38,6 @@ Packs. It is installed by default. We recommend that you keep this module regula
 To update this module, run the following command:
 
 <Tabs groupId="sync">
-<TabItem value="Alma / RHEL / Oracle Linux 8" label="Alma / RHEL / Oracle Linux 8">
-
-```shell
-dnf update centreon-pp-manager
-```
-
-</TabItem>
 <TabItem value="Alma / RHEL / Oracle Linux 9" label="Alma / RHEL / Oracle Linux 9">
 
 ```shell
@@ -52,7 +45,14 @@ dnf update centreon-pp-manager
 ```
 
 </TabItem>
-<TabItem value="Debian 12" label="Debian 12">
+<TabItem value="Alma / RHEL / Oracle Linux 10" label="Alma / RHEL / Oracle Linux 10">
+
+```shell
+dnf update centreon-pp-manager
+```
+
+</TabItem>
+<TabItem value="Debian 13" label="Debian 13">
 
 ```shell
 apt install --only-upgrade centreon-pp-manager
@@ -96,13 +96,6 @@ Installing a Monitoring Connector is a 4-step process:
     - install or update the Monitoring Connectors catalog from your Centreon Central server:
 
 <Tabs groupId="sync">
-<TabItem value="Alma / RHEL / Oracle Linux 8" label="Alma / RHEL / Oracle Linux 8">
-
-```shell
-dnf install centreon-pack-*
-```
-
-</TabItem>
 <TabItem value="Alma / RHEL / Oracle Linux 9" label="Alma / RHEL / Oracle Linux 9">
 
 ```shell
@@ -110,7 +103,14 @@ dnf install centreon-pack-*
 ```
 
 </TabItem>
-<TabItem value="Debian 12" label="Debian 12">
+<TabItem value="Alma / RHEL / Oracle Linux 10" label="Alma / RHEL / Oracle Linux 10">
+
+```shell
+dnf install centreon-pack-*
+```
+
+</TabItem>
+<TabItem value="Debian 13" label="Debian 13">
 
 ```shell
 apt install centreon-pack-*
@@ -136,10 +136,6 @@ You can also click the Monitoring Connector to display more details and click th
 ![image](../assets/configuration/pluginpacks/install_pp_2.png)
 
 Once the pack is installed, it has a green outline and a green check mark.
-
-| **Before installation**                                          | **After installation**                                          |
-| ---------------------------------------------------------------- | --------------------------------------------------------------- |
-| ![image](../assets/configuration/pluginpacks/before_install.png) | ![image](../assets/configuration/pluginpacks/after_install.png) |
 
 ### Managing dependencies
 
@@ -175,13 +171,6 @@ The monitoring procedure contains an **Installation** section that explains how 
 The installation command looks like this:
 
 <Tabs groupId="sync">
-<TabItem value="Alma / RHEL / Oracle Linux 8" label="Alma / RHEL / Oracle Linux 8">
-
-```shell
-dnf install centreon-plugin-$PLUGIN-PACK$
-```
-
-</TabItem>
 <TabItem value="Alma / RHEL / Oracle Linux 9" label="Alma / RHEL / Oracle Linux 9">
 
 ```shell
@@ -189,7 +178,14 @@ dnf install centreon-plugin-$PLUGIN-PACK$
 ```
 
 </TabItem>
-<TabItem value="Debian 12" label="Debian 12">
+<TabItem value="Alma / RHEL / Oracle Linux 10" label="Alma / RHEL / Oracle Linux 10">
+
+```shell
+dnf install centreon-plugin-$PLUGIN-PACK$
+```
+
+</TabItem>
+<TabItem value="Debian 13" label="Debian 13">
 
 ```shell
 apt install centreon-plugin-$PLUGIN-PACK$
@@ -202,13 +198,6 @@ Where ``$PLUGIN-PACK$`` is the name of the pack. Example:
 
 
 <Tabs groupId="sync">
-<TabItem value="Alma / RHEL / Oracle Linux 8" label="Alma / RHEL / Oracle Linux 8">
-
-```shell
-dnf install centreon-plugin-Cloud-Aws-Ec2-Api
-```
-
-</TabItem>
 <TabItem value="Alma / RHEL / Oracle Linux 9" label="Alma / RHEL / Oracle Linux 9">
 
 ```shell
@@ -216,7 +205,14 @@ dnf install centreon-plugin-Cloud-Aws-Ec2-Api
 ```
 
 </TabItem>
-<TabItem value="Debian 12" label="Debian 12">
+<TabItem value="Alma / RHEL / Oracle Linux 10" label="Alma / RHEL / Oracle Linux 10">
+
+```shell
+dnf install centreon-plugin-Cloud-Aws-Ec2-Api
+```
+
+</TabItem>
+<TabItem value="Debian 13" label="Debian 13">
 
 ```shell
 apt install centreon-plugin-cloud-aws-ec2-api
@@ -255,18 +251,12 @@ or click the Monitoring Connector to display more details, and then click the ar
 
 Confirm the update.
 
-![image](../assets/configuration/pluginpacks/update_confirm.png)
-
 Your pack is up to date. You can now [update the plugin](#updating-the-plugins).
-
-![image](../assets/configuration/pluginpacks/update_finish.png)
 
 **To update all packs:**
 
 You can also update all the packs at the same time: when pack updates are available, an **Update all** button appears.
 Note that you will still have to [update the plugins](#updating-the-plugins). 
-
-![image](../assets/configuration/pluginpacks/update_all.png)
 
 ### Updating the plugins
 
@@ -277,13 +267,6 @@ If **Automatic installation of plugins** is set to **OFF**, use the following co
 1. Execute the following command on all pollers:
 
 <Tabs groupId="sync">
-<TabItem value="Alma / RHEL / Oracle Linux 8" label="Alma / RHEL / Oracle Linux 8">
-
-```shell
-dnf update centreon-plugin\*
-```
-
-</TabItem>
 <TabItem value="Alma / RHEL / Oracle Linux 9" label="Alma / RHEL / Oracle Linux 9">
 
 ```shell
@@ -291,7 +274,14 @@ dnf update centreon-plugin\*
 ```
 
 </TabItem>
-<TabItem value="Debian 12" label="Debian 12">
+<TabItem value="Alma / RHEL / Oracle Linux 10" label="Alma / RHEL / Oracle Linux 10">
+
+```shell
+dnf update centreon-plugin\*
+```
+
+</TabItem>
+<TabItem value="Debian 13" label="Debian 13">
 
 ```shell
 apt-get --only-upgrade install centreon-plugin\*
@@ -312,21 +302,11 @@ option must be set to **Restart**.
 ## Uninstalling Monitoring Connectors
 
 As with installation, you can remove a pack either by hovering over the desired pack in the UI and clicking on the red
-cross:
-
-![image](../assets/configuration/pluginpacks/uninstall.png)
-
-or by clicking first the pack and then the red cross:
-
-![image](../assets/configuration/pluginpacks/uninstall_2.png)
+cross, or by clicking first the pack and then the red cross.
 
 Confirm the uninstallation.
 
-![image](../assets/configuration/pluginpacks/uninstall_confirm.png)
-
 Your Monitoring Connector is now uninstalled.
-
-![image](../assets/configuration/pluginpacks/uninstall_3.png)
 
 #### Managing dependencies
 

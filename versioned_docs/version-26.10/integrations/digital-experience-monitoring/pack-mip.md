@@ -1,7 +1,7 @@
 ---
 id: monitoring-dem-mip
 title: Maltem Insight Performances Rest API 
-description: "Connect to the MIP REST API to monitor user experience scenarios"
+description: "Monitor Maltem Insight Performances (MIP) user experience scenarios in Centreon by connecting to the MIP REST API, then configure the hosts and services."
 ---
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
@@ -38,7 +38,7 @@ To be able to get data from MIP API, you must have a valid API key. Contact MIP 
 yum install -y centreon-plugin-Applications-Monitoring-Mip-Restapi`
 ```
 
-2. Install the Plugin-Pack RPM on your Central Server:
+2. Install the monitoring connector from the **Configuration > Connectors > Monitoring Connectors** page.
 
 </TabItem>
 <TabItem value="Offline License" label="Offline License">
@@ -55,9 +55,7 @@ yum install -y centreon-plugin-Applications-Monitoring-Mip-Restapi`
 yum install -y centreon-pack-applications-monitoring-mip-restapi`
 ```
 
-3. Install the Plugin-Pack through "Configuration \> Plugin-Packs \> Manager" menu:
-
-![install\_epp](../../assets/integrations/external/mip-epp-install.png)
+3. Install the monitoring connector from the **Configuration > Connectors > Monitoring Connectors** page.
 
 </TabItem>
 </Tabs>

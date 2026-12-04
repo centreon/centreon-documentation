@@ -1,7 +1,7 @@
 ---
 id: plugin-telegram
 title: Telegram notifications
-description: "Send host and service alerts to Telegram using a bot"
+description: "Send Centreon host and service notifications to Telegram through a bot with the community Telegram plugin: install it, get your chat ID, create commands."
 ---
 
 ## Introduction
@@ -72,7 +72,7 @@ for example, if the url is as follows: **https://web.telegram.org/#/im?p=g123456
 
 #### Service notification command
 
-![service command](../../assets/integrations/notifications/telegram/service-command-telegram.png)
+Go to **Configuration > Commands > Commands** and click **Add**. Select **Notification** as the command type and paste the following command in the **Command Line** field, replacing the values with your own:
 
 ```bash
 /usr/lib/centreon/git-plugins/centreon-plugins/src/centreon_plugins.pl
@@ -85,7 +85,7 @@ for example, if the url is as follows: **https://web.telegram.org/#/im?p=g123456
 
 #### Host notification command
 
-![host command](../../assets/integrations/notifications/telegram/host-command-telegram.png)
+Go to **Configuration > Commands > Commands** and click **Add**. Select **Notification** as the command type and paste the following command in the **Command Line** field, replacing the values with your own:
 
 ```bash
 /usr/lib/centreon/git-plugins/centreon-plugins/src/centreon_plugins.pl
