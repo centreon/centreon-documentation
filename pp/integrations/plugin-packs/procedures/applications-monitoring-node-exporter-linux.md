@@ -1,6 +1,6 @@
 ---
 id: applications-monitoring-node-exporter-linux
-title: Node Exporter Linux Metrics w/ Prometheus API
+title: Node Exporter Linux w/ Prometheus API
 description: "Monitor Linux servers via Prometheus Node Exporter: CPU, load, memory, storage, and network traffic metrics, with interface and storage discovery."
 ---
 import Tabs from '@theme/Tabs';
