@@ -1,6 +1,6 @@
 ---
 id: applications-openldap-ldap
-title: OpenLDAP
+title: OpenLDAP LDAP
 description: "Supervisez les serveurs OpenLDAP en LDAP : connexions, utilisation des threads, trafic et opérations de recherche, bind, ajout et suppression."
 ---
 import Tabs from '@theme/Tabs';

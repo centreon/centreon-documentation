@@ -1,6 +1,6 @@
 ---
 id: applications-smartermail-api
-title: Smartermail Server
+title: Smartermail Server API
 description: "Supervisez SmarterMail Server via son API REST : protection de mise à jour des licences et son expiration, statut des services, messages en file d'attente."
 ---
 import Tabs from '@theme/Tabs';

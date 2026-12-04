@@ -1,6 +1,6 @@
 ---
 id: applications-sendmail-snmp
-title: Sendmail
+title: Sendmail SNMP
 description: "Monitor the Sendmail MTA via SNMP: received, stored, transmitted, and rejected message counts and volumes, with SNMP agent host discovery."
 ---
 import Tabs from '@theme/Tabs';

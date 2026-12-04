@@ -1,6 +1,6 @@
 ---
 id: applications-webservers-iis-restapi
-title: Microsoft IIS Server Restapi
+title: Microsoft IIS Server Rest API
 description: "Monitor Microsoft IIS servers via the REST API: application pool status, website traffic, connections, and request rates."
 ---
 import Tabs from '@theme/Tabs';
