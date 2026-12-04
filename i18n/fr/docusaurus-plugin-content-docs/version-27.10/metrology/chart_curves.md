@@ -18,7 +18,7 @@ Se rendre dans le menu **Monitoring \> Performances \> Curves**
 ![image](../assets/metrology/02addcurve.png)
 
 * Le champ **Template Name** définit le nom du modèle
-* Le champ **Hosts/Service Data Source** définit le service pour lequel sera utilisée cette courbe. Si ces informations
+* Le champ **Linked Host Services** définit le service pour lequel sera utilisée cette courbe. Si ces informations
   ne sont pas renseignées, cette définition de courbe s'appliquera à l'ensemble des services dans lesquels cette métrique
   apparait
 * Le champ **Data Source Name** permet de sélectionner la métrique qui utilisera cette définition. La liste
