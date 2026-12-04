@@ -4,90 +4,90 @@ title: Ivanti
 description: "Configurez le fournisseur Ivanti de Centreon Open Tickets pour ouvrir et fermer des incidents via l'API REST d'Ivanti et gérer les champs personnalisés."
 ---
 
-The Ivanti Open Tickets provider uses the Ivanti server to open incidents about your monitoring alerts.
+Le fournisseur Open Tickets Ivanti utilise le serveur Ivanti pour ouvrir des incidents à partir de vos alertes de supervision.
 
-## Features information
+## Fonctionnalités
 
-| Open ticket | Close ticket (from Centreon to Ivanti) | Handle custom fields |
+| Ouvrir un ticket | Fermer un ticket (de Centreon vers Ivanti) | Gérer les champs personnalisés |
 | -- | -- | -- |
 | ✓ | ✓ | ✓ |
 
-## Prerequisites
+## Prérequis
 
-### Network flow
+### Flux réseau
 
-| Source | Destination | Protocol/Port |
+| Source | Destination | Protocole/Port |
 | -- | -- | -- |
-| Centreon central server | Ivanti | TCP/443 (https) or TCP/80 (http) |
+| Serveur central Centreon | Ivanti | TCP/443 (https) ou TCP/80 (http) |
 
-### Account
+### Compte
 
-You need the following information:
+Vous avez besoin des informations suivantes :
 
-- REST API key
+- Clé d'API REST
 
-The aforementioned account must at least be able to open a ticket using the **/HEAT/api/odata/businessobject API** through the **/incidents endpoint**.
+Ce compte doit au minimum pouvoir ouvrir un ticket avec l'**API /HEAT/api/odata/businessobject** via l'**endpoint /incidents**.
 
-The connector will also try to access the following API endpoints depending on the configuration of your open ticket rule:
+Selon la configuration de votre règle Open Tickets, le connecteur tentera également d'accéder aux endpoints d'API suivants :
 
 - /Categorys
 - /Employees
 - /standarduserteams
 
-Some test commands that you can run from your Centreon central server are available in the [Test commands](#test-commands) section.
+Des commandes de test à exécuter depuis votre serveur central Centreon sont disponibles dans la section [Commandes de test](#commandes-de-test).
 
-## Retrieved data
+## Données récupérées
 
-This open ticket connector can retrieve the following information from your Ivanti server:
+Ce connecteur Open Tickets peut récupérer les informations suivantes depuis votre serveur Ivanti :
 
-- Categories
-- Users
-- Teams
+- Catégories
+- Utilisateurs
+- Équipes
 
-> If you need more information regarding retrieved data from an open ticket connector, please read the [retrieved data chapter](../../alerts-notifications/ticketing.md) from the Open Ticket global documentation.
+> Pour plus d'informations sur les données récupérées par un connecteur Open Tickets, consultez le [chapitre sur les données récupérées](../../alerts-notifications/ticketing.md) de la documentation générale d'Open Tickets.
 
-## Additional data
+## Données supplémentaires
 
-This open ticket connector can also send the following information when opening a ticket:
+Ce connecteur Open Tickets peut également envoyer les informations suivantes lors de l'ouverture d'un ticket :
 
-- Urgency
+- Urgence
 - Impact
 - Service
 - Source
-- Profile Link
-- Alternate Contact Link
+- Lien vers le profil (Profile Link)
+- Lien vers un autre contact (Alternate Contact Link)
 
-Those information are not retrieved from Ivanti. They are configured in your open ticket rule as [custom lists](../../alerts-notifications/ticketing.md#définition-de-liste).
+Ces informations ne sont pas récupérées depuis Ivanti. Elles sont configurées dans votre règle Open Tickets sous forme de [listes personnalisées](../../alerts-notifications/ticketing.md#définition-de-liste).
 
-## Ivanti Custom fields
+## Champs personnalisés Ivanti
 
-With the Ivanti connector, you can send fields that are not handled by the connector by default. Values for fields need to be configured in your Open Ticket rule. This requires specific actions and syntax. This chapter is going to guide you through this configuration.
+Avec le connecteur Ivanti, vous pouvez envoyer des champs que le connecteur ne gère pas par défaut. Les valeurs de ces champs doivent être configurées dans votre règle Open Tickets. Cela demande des actions et une syntaxe spécifiques, décrites dans cette section.
 
-### Add a custom field in the provider configuration
+### Ajouter un champ personnalisé dans la configuration du fournisseur
 
-- Add a new **Mapping ticket arguments** with the **+ Add a new entry** button.
-  - In the **Argument** field, select **Ivanti Custom Field**.
-  - In the **Value** field, enter `{$select._cf_<your_field_name>.value}` where `<your_field_name>` must be replaced with the name of your custom field in Ivanti. For example, a **city** custom field could become **\{$select._cf_city.value\}**.
+- Ajoutez une nouvelle entrée **Mapping ticket arguments** avec le bouton **+ Add a new entry**.
+  - Dans le champ **Argument**, sélectionnez **Ivanti Custom Field**.
+  - Dans le champ **Value**, saisissez `{$select._cf_<your_field_name>.value}` en remplaçant `<your_field_name>` par le nom de votre champ personnalisé dans Ivanti. Par exemple, pour un champ personnalisé **city**, la valeur sera **\{$select._cf_city.value\}**.
 
-- Add a new **List** for your custom field with the **+Add a new entry** button.
-  - In the **Id** field you **must** keep the same syntax than before. So for a **_cf_city** custom field, the Id will be **_cf_city**.
-  - In the **Label** field, enter a meaningful label.
-  - In the **Type** field, select **Custom**.
-  - The **Filters**, **Mandatory** and **Sort** parameters are optionals.
+- Ajoutez une nouvelle entrée **List** pour votre champ personnalisé avec le bouton **+Add a new entry**.
+  - Dans le champ **Id**, vous **devez** conserver la même syntaxe que précédemment. Ainsi, pour un champ personnalisé **_cf_city**, l'Id sera **_cf_city**.
+  - Dans le champ **Label**, saisissez un libellé explicite.
+  - Dans le champ **Type**, sélectionnez **Custom**.
+  - Les paramètres **Filters**, **Mandatory** et **Sort** sont facultatifs.
 
-- Add a new **Custom list definitions** for your custom field with the **+Add a new entry** button. This is where you set up the possible values for your fields.
-  - In the **Id** field you **must** keep the same syntax than before. So for a **_cf_city** custom field, the Id will be **_cf_city**.
-  - In the **Value** field, you usually put the value that will be sent to Ivanti. For a city field it can be its Zip Code for example.
-  - In the **Label** field, put a value that is meaningful for your users (or more human-readable). Therefore, in our example, it is going to be name of the city.
-  - The **Default** parameter is optional.
+- Ajoutez une nouvelle entrée **Custom list definitions** pour votre champ personnalisé avec le bouton **+Add a new entry**. C'est ici que vous définissez les valeurs possibles de vos champs.
+  - Dans le champ **Id**, vous **devez** conserver la même syntaxe que précédemment. Ainsi, pour un champ personnalisé **_cf_city**, l'Id sera **_cf_city**.
+  - Dans le champ **Value**, indiquez généralement la valeur qui sera envoyée à Ivanti. Pour un champ ville, il peut s'agir par exemple du code postal.
+  - Dans le champ **Label**, indiquez une valeur explicite pour vos utilisateurs (plus lisible). Dans notre exemple, il s'agira du nom de la ville.
+  - Le paramètre **Default** est facultatif.
 
-## Test commands
+## Commandes de test
 
-The curl commands listed below must be run from your central server. You need to replace all elements between `<>` for example `<ivanti_address>` may be replaced with `my_ivanti.local`.
+Les commandes curl ci-dessous doivent être exécutées depuis votre serveur central. Remplacez tous les éléments entre `<>` : par exemple, `<ivanti_address>` peut être remplacé par `my_ivanti.local`.
 
-If you are using the user/password authentication, replace the `--header 'Authorization: Bearer <token>'` part by `-u '<user>:<password>'`.
+Si vous utilisez l'authentification par nom d'utilisateur et mot de passe, remplacez la partie `--header 'Authorization: Bearer <token>'` par `-u '<user>:<password>'`.
 
-### Open a ticket
+### Ouvrir un ticket
 
 ```bash
 curl -X POST 'https://<ivanti_address>/HEAT/api/odata/businessobject/incidents' \
@@ -96,7 +96,7 @@ curl -X POST 'https://<ivanti_address>/HEAT/api/odata/businessobject/incidents' 
 --data '{"Symptom":"can not find my homework","Subject":"My dog ate my homework","Status":"Logged"}'
 ```
 
-### Close a ticket
+### Fermer un ticket
 
 ```bash
 curl -X PATCH 'https://<ivanti_address>/HEAT/api/odata/businessobject/incidents(<ticket_id>)' \
@@ -105,7 +105,7 @@ curl -X PATCH 'https://<ivanti_address>/HEAT/api/odata/businessobject/incidents(
 --data '{"Status":"Closed"}'
 ```
 
-### Get Ivanti categories
+### Récupérer les catégories Ivanti
 
 ```bash
 curl -X GET 'https://<ivanti_address>/HEAT/api/odata/businessobject/Categorys' \
@@ -113,7 +113,7 @@ curl -X GET 'https://<ivanti_address>/HEAT/api/odata/businessobject/Categorys' \
 --header 'Authorization: rest_api_key=<REST_API_KEY>'
 ```
 
-### Get Ivanti users
+### Récupérer les utilisateurs Ivanti
 
 ```bash
 curl -X GET 'https://<ivanti_address>/HEAT/api/odata/businessobject/Employees' \
@@ -121,7 +121,7 @@ curl -X GET 'https://<ivanti_address>/HEAT/api/odata/businessobject/Employees' \
 --header 'Authorization: rest_api_key=<REST_API_KEY>'
 ```
 
-### Get Ivanti teams
+### Récupérer les équipes Ivanti
 
 ```bash
 curl -X GET 'https://<ivanti_address>/HEAT/api/odata/businessobject/standarduserteams' \
