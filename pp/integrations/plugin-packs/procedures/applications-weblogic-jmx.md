@@ -1,6 +1,6 @@
 ---
 id: applications-weblogic-jmx
-title: Weblogic Server
+title: Weblogic Server JMX
 description: "Monitor WebLogic Server via JMX/Jolokia, tracking Java heap and non-heap memory, class counts, threads, and work managers."
 ---
 import Tabs from '@theme/Tabs';

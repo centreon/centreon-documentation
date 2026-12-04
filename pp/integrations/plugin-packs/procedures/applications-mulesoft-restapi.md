@@ -1,6 +1,6 @@
 ---
 id: applications-mulesoft-restapi
-title: Mulesoft Anypoint
+title: Mulesoft Anypoint Rest API
 description: "Monitor Mulesoft Anypoint via REST API: application, server, and cluster status, plus Anypoint MQ queue messages, with application and queue discovery."
 ---
 import Tabs from '@theme/Tabs';

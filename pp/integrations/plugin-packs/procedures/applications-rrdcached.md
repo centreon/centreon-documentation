@@ -1,6 +1,6 @@
 ---
 id: applications-rrdcached
-title: RRDCached
+title: RRDCached TCP/Socket
 description: "Monitor RRDcached over TCP or UNIX socket: check service availability via PING and track the queue length and number of waiting updates in the cache."
 ---
 import Tabs from '@theme/Tabs';

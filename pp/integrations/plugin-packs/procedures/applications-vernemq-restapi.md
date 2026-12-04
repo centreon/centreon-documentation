@@ -1,6 +1,6 @@
 ---
 id: applications-vernemq-restapi
-title: VerneMQ Restapi
+title: VerneMQ Rest API
 description: "Monitor VerneMQ MQTT brokers via REST API: status of clusters and listeners, running and stopped counts, number of plugins, and online sessions."
 ---
 import Tabs from '@theme/Tabs';

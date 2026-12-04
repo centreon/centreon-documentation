@@ -1,6 +1,6 @@
 ---
 id: applications-grafana-api
-title: Grafana
+title: Grafana API
 description: "Monitor Grafana via its REST API: check the health status of the Grafana server, including its database, with the App-Grafana-Api-custom host template."
 ---
 import Tabs from '@theme/Tabs';

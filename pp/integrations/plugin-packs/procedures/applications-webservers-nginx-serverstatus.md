@@ -1,6 +1,6 @@
 ---
 id: applications-webservers-nginx-serverstatus
-title: Nginx Server
+title: Nginx Server Web
 description: "Monitor Nginx web servers via HTTP stub_status: active, reading, writing, and waiting connections, accepted, handled, and dropped ones, and requests."
 ---
 import Tabs from '@theme/Tabs';
