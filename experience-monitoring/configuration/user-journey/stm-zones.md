@@ -13,9 +13,7 @@ The probes are able to cache their results to cover for an eventual temporary ne
 
 ## Prerequisites
 
-- A machine that can run containers, to host the probe. To size it, see [Hardware requirements for STM zone probes](stm-hardware.md).
-- This machine must be able to access the application you wish to monitor.
-- This machine must be allowed outgoing HTTPS connections to the Experience Monitoring platform. The probe needs no incoming connection. For the full list of network flows, see the [STM probe FAQ](stm-probe-faq.md).
+- A machine that can run containers, to host the probe. To size it, see [Hardware requirements for STM zone probes](stm-hardware.md). This machine must be able to access the application you wish to monitor and be allowed outgoing HTTPS connections to the Experience Monitoring platform. 
 - A user journey configured on the internal application to monitor.
 
 ## Step 1: Create a new STM zone

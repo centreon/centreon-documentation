@@ -4,7 +4,7 @@ title: STM probe FAQ
 description: "Answers to common questions about the internal probe of private STM zones: network flows, user and permissions, disk writes, stop and restart, logs, and data sent to the platform."
 ---
 
-This page answers the questions that network, operations and security teams usually ask before deploying the internal probe of a [private STM zone](stm-zones.md). To size the probe containers, see [Hardware requirements for STM zone probes](stm-hardware.md).
+This page answers the questions that teams usually ask before deploying the internal probe of a [private STM zone](stm-zones.md). To size the probe containers, see [Hardware requirements for STM zone probes](stm-hardware.md).
 
 ## Which network flows does the probe need?
 
@@ -27,11 +27,11 @@ The machine that hosts the probe must be able to reach:
 
 The probe writes to three locations. Each of them can be configured:
 
-| Location | Default | Setting | Content |
-| --- | --- | --- | --- |
-| Result cache | Under `/app` | `--cache-dir` or `PROBE_CACHE_DIR` | Results that could not be sent to the platform yet. |
-| Temporary folder | `/tmp` | `TMPDIR` | The browser profile of each run: a few hundred MB at most, deleted at the end of the run. |
-| Home directory | `/home/probe` | `HOME` | Home directory of the `probe` user. |
+| Location         | Default       | Setting                            | Content                                                                                   |
+| ---------------- | ------------- | ---------------------------------- | ----------------------------------------------------------------------------------------- |
+| Result cache     | Under `/app`  | `--cache-dir` or `PROBE_CACHE_DIR` | Results that could not be sent to the platform yet.                                       |
+| Temporary folder | `/tmp`        | `TMPDIR`                           | The browser profile of each run: a few hundred MB at most, deleted at the end of the run. |
+| Home directory   | `/home/probe` | `HOME`                             | Home directory of the `probe` user.                                                       |
 
 The rest of the file system can be read-only.
 
