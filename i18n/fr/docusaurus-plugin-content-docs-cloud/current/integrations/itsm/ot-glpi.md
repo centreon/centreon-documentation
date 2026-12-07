@@ -4,28 +4,28 @@ title: GLPI
 description: "Configurez le fournisseur de tickets GLPI utilisant l'ancien plugin webservice, compatible avec GLPI 8.5 à 9.0 et remplacé par la version API REST"
 ---
 
-> GLPI web services are no longer maintained, so we recommend that you use the Rest API version to benefit from the latest enhancements and features.
+> Les services web de GLPI ne sont plus maintenus. Nous vous recommandons donc d'utiliser la version API REST pour bénéficier des dernières améliorations et fonctionnalités.
 
-## How it works
+## Fonctionnement
 
-The Glpi provider uses the webservice plugin of Glpi to retrieve data in order
-to open a ticket.
+Le fournisseur Glpi utilise le plugin webservice de Glpi pour récupérer les données
+nécessaires à l'ouverture d'un ticket.
 
 ![architecture](../../assets/integrations/open-tickets/ot-glpi-rest-api-architecture.png)
 
-## Compatibility
+## Compatibilité
 
-This connector is (at least) compatible with the following Glpi versions:
+Ce connecteur est compatible (au minimum) avec les versions de Glpi suivantes :
 
-  - between 8.5 and 9.0
+  - de 8.5 à 9.0
 
-## Requirements
+## Prérequis
 
-You need to [configure Open Tickets](../../alerts-notifications/ticketing.md) in order for resources (hosts and services) to receive a ticket number.
+Vous devez [configurer Open Tickets](../../alerts-notifications/ticketing.md) pour que les ressources (hôtes et services) puissent recevoir un numéro de ticket.
 
-Our provider requires the following parameters:
+Notre fournisseur nécessite les paramètres suivants :
 
-| Parameter | Example of value                     |
+| Paramètre | Exemple de valeur                    |
 | --------- | ------------------------------------ |
 | Address   | 192.168.0.6                          |
 | Username  | centreon                             |
@@ -33,17 +33,17 @@ Our provider requires the following parameters:
 | Path      | /glpi/plugins/webservices/xmlrpc.php |
 | Timeout   | 60                                   |
 
-## Possibilities
+## Fonctionnalités
 
-As of now, the provider is able to retrieve the following objects from Glpi:
+Actuellement, le fournisseur peut récupérer les objets suivants depuis Glpi :
 
-  - Entities
-  - Itil categories
-  - Groups
+  - Entités
+  - Catégories ITIL
+  - Groupes
 
-It will also fill the following parameters from a predefined list in Centreon.
-You can extend those lists inside the provider configuration since they are
-[custom lists](../../alerts-notifications/ticketing.md).
+Il renseigne également les paramètres suivants à partir d'une liste prédéfinie dans Centreon.
+Vous pouvez enrichir ces listes dans la configuration du fournisseur, car il s'agit de
+[listes personnalisées](../../alerts-notifications/ticketing.md).
 
-  - Urgency
+  - Urgence
   - Impact

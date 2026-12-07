@@ -4,51 +4,51 @@ title: Serena ITSM
 description: "Configurez le fournisseur Serena ITSM de Centreon Open Tickets pour ouvrir des incidents à partir des alertes de supervision via l'API SOAP de Serena ITSM."
 ---
 
-The Serena ITSM Open Tickets provider uses the Serena ITSM server to open incidents about your monitoring alerts.
+Le fournisseur Open Tickets Serena ITSM utilise le serveur Serena ITSM pour ouvrir des incidents à partir de vos alertes de supervision.
 
-## Feature information
+## Fonctionnalités
 
-| Open ticket | Close ticket (from Centreon to Serena ITSM) | Handle custom fields |
+| Ouvrir un ticket | Fermer un ticket (de Centreon vers Serena ITSM) | Gérer les champs personnalisés |
 | -- | -- | -- |
 | ✓ | ✘ | ✘ |
 
-## Prerequisites
+## Prérequis
 
-### Network flow
+### Flux réseau
 
-| Source | Destination | Protocol/Port |
+| Source | Destination | Protocole/Port |
 | -- | -- | -- |
-| Centreon central server | Serena ITSM | TCP/443 (https) or TCP/80 (http) |
+| Serveur central Centreon | Serena ITSM | TCP/443 (https) ou TCP/80 (http) |
 
-### Account
+### Compte
 
-You need the following information:
+Vous avez besoin des informations suivantes :
 
-- Username
-- Password
+- Nom d'utilisateur
+- Mot de passe
 
-The aforementioned account must at least be able to open a ticket through the SOAP API endpoint **gsoap/gsoap_ssl.dll?XXXXXX**, where **XXXXXX** is the namespace that will be used.
+Ce compte doit au minimum pouvoir ouvrir un ticket via l'endpoint d'API SOAP **gsoap/gsoap_ssl.dll?XXXXXX**, où **XXXXXX** est l'espace de noms qui sera utilisé.
 
-Some test commands that you can run from your Centreon central server are available in the [Test commands](#test-commands) section.
+La section [Commandes de test](#commandes-de-test) présente des commandes de test que vous pouvez exécuter depuis votre serveur central Centreon.
 
-## Data sent
+## Données envoyées
 
-This open ticket connector can send the following information when opening a ticket:
+Ce connecteur Open Tickets peut envoyer les informations suivantes lors de l'ouverture d'un ticket :
 
-- Project ID
-- Category
-- Sub Category
-- Sub Category Details
+- ID du projet
+- Catégorie
+- Sous-catégorie
+- Détails de la sous-catégorie
 
-## Test commands
+## Commandes de test
 
-The curl commands listed below must be run from your central server. You need to replace all elements between `<>`. For example `<URL>` may be replaced with `http://127.0.0.1//gsoap/gsoap_ssl.dll?XXXXXX`.
+Exécutez les commandes curl ci-dessous depuis votre serveur central. Remplacez tous les éléments entre `<>`. Par exemple, remplacez `<URL>` par `http://127.0.0.1//gsoap/gsoap_ssl.dll?XXXXXX`.
 
-In the **--data part** of the curl command, all `<UPPER CASE>` information must be replaced with their appropriate values (therefore, `<TITLE>` must be replaced by "Test ticket").
+Dans la **partie --data** de la commande curl, remplacez toutes les informations `<EN MAJUSCULES>` par les valeurs appropriées (par exemple, remplacez `<TITLE>` par « Test ticket »).
 
-### Open a ticket
+### Ouvrir un ticket
 
-Keep in mind that the data in the command below is just an example and your footprints server may ask you to add mandatory data.
+Les données de la commande ci-dessous ne sont qu'un exemple. Votre serveur Serena ITSM peut exiger que vous ajoutiez des données obligatoires.
 
 ```bash
 curl --location 'https://<URL>' \
