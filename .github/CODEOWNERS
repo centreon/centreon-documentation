@@ -4,6 +4,10 @@ docusaurus.config.js                @centreon/owners-pipelines
 *.pl                @centreon/owners-perl
 *.pm                @centreon/owners-perl
 
+src/plugins/**                @centreon/owners-pipelines
+tests/plugins/**              @centreon/owners-pipelines
+src/plugins/llms-txt/editorial/** @centreon/owners-doc
+
 # Pipelines Codeowners rules
 .github/**                    @centreon/owners-pipelines
 .yamlfix.toml                 @centreon/owners-pipelines

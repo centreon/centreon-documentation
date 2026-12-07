@@ -315,8 +315,8 @@ Make sure that the reporting server and the central server have the same time zo
 Be sure to optimize MariaDB/MySQL on your reporting server.
 You WILL need at least 12 GB of RAM in order to use the optimized configuration file. Without this, the database doesn't start. Download the file that matches your database:
 
-- MariaDB: [centreon.cnf](../assets/reporting/installation/centreon.cnf)
-- MySQL: [centreon-mysql.cnf](../assets/reporting/installation/centreon-mysql.cnf)
+- MariaDB: <a href={require('../assets/reporting/installation/centreon.cnf').default} download>centreon.cnf</a>
+- MySQL: <a href={require('../assets/reporting/installation/centreon-mysql.cnf').default} download>centreon-mysql.cnf</a>
 
 You will save this file as `85-centreon-bi.cnf` when you [optimize the database](#optimize-the-database). Keep this name: the `85-` prefix makes sure the file is read after the `80-centreon.cnf` file installed by Centreon packages, so that its values are not overridden.
 
@@ -575,7 +575,7 @@ file of the slave server or mariadb.cnf on Debian 13.
 replicate-wild-ignore-table=centreon.mod_bi_%v01,centreon.mod_bi_%V01
 ```
 Then, create the views manually on the slave server:
-1. Download [the following file](../assets/reporting/installation/view_creation.sql) to a temporary folder (in our example, **/tmp**), for instance using **wget**.
+1. Download <a href={require('../assets/reporting/installation/view_creation.sql').default} download>the following file</a> to a temporary folder (in our example, **/tmp**), for instance using **wget**.
 2. Run the following command (change the name of your temporary folder if necessary):
 ```bash
 mysql centreon < /tmp/view_creation.sql
@@ -604,7 +604,7 @@ replicate-wild-ignore-table=centreon.mod_bi_%v01,centreon.mod_bi_%V01
 
 Then, create the views manually on the slave server:
 
-1. Download [the following file](../assets/reporting/installation/view_creation.sql) to a temporary folder (in our example, **/tmp**), for instance using **wget**.
+1. Download <a href={require('../assets/reporting/installation/view_creation.sql').default} download>the following file</a> to a temporary folder (in our example, **/tmp**), for instance using **wget**.
 
 2. Run the following command (change the name of your temporary folder if necessary):
 
@@ -961,7 +961,7 @@ systemctl start gorgoned && systemctl enable gorgoned
 <Tabs groupId="os" queryString>
 <TabItem value="Alma / RHEL / Oracle Linux 9" label="Alma / RHEL / Oracle Linux 9">
 
-Copy the [optimized configuration file](../assets/reporting/installation/centreon.cnf) provided
+Copy the <a href={require('../assets/reporting/installation/centreon.cnf').default} download>optimized configuration file</a> provided
 in the prerequisites to `/etc/my.cnf.d/85-centreon-bi.cnf`, then restart the MariaDB service:
 
 ```shell
@@ -996,7 +996,7 @@ socket=$PATH_TO_SOCKET$
 </TabItem>
 <TabItem value="Alma / RHEL / Oracle Linux 10" label="Alma / RHEL / Oracle Linux 10">
 
-Copy the [optimized configuration file](../assets/reporting/installation/centreon.cnf) provided
+Copy the <a href={require('../assets/reporting/installation/centreon.cnf').default} download>optimized configuration file</a> provided
 in the prerequisites to `/etc/my.cnf.d/85-centreon-bi.cnf`, then restart the MariaDB service:
 
 ```shell
@@ -1031,7 +1031,7 @@ socket=$PATH_TO_SOCKET$
 </TabItem>
 <TabItem value="Debian 13" label="Debian 13">
 
-Copy the [optimized configuration file](../assets/reporting/installation/centreon.cnf)
+Copy the <a href={require('../assets/reporting/installation/centreon.cnf').default} download>optimized configuration file</a>
 provided in the prerequisites to `/etc/mysql/mariadb.conf.d/85-centreon-bi.cnf`.
 
 MariaDB should listen to all interfaces instead of localhost/127.0.0.1, which is the default.
@@ -1078,7 +1078,7 @@ socket=$PATH_TO_SOCKET$
 <Tabs groupId="os" queryString>
 <TabItem value="Alma / RHEL / Oracle Linux 9" label="Alma / RHEL / Oracle Linux 9">
 
-Copy the [optimized configuration file](../assets/reporting/installation/centreon-mysql.cnf) provided in the prerequisites to `/etc/my.cnf.d/85-centreon-bi.cnf`, then restart the MySQL service:
+Copy the <a href={require('../assets/reporting/installation/centreon-mysql.cnf').default} download>optimized configuration file</a> provided in the prerequisites to `/etc/my.cnf.d/85-centreon-bi.cnf`, then restart the MySQL service:
 
 ```shell
 systemctl restart mysql
@@ -1109,7 +1109,7 @@ socket=$PATH_TO_SOCKET$
 </TabItem>
 <TabItem value="Alma / RHEL / Oracle Linux 10" label="Alma / RHEL / Oracle Linux 10">
 
-Copy the [optimized configuration file](../assets/reporting/installation/centreon-mysql.cnf) provided in the prerequisites to `/etc/my.cnf.d/85-centreon-bi.cnf`, then restart the MySQL service:
+Copy the <a href={require('../assets/reporting/installation/centreon-mysql.cnf').default} download>optimized configuration file</a> provided in the prerequisites to `/etc/my.cnf.d/85-centreon-bi.cnf`, then restart the MySQL service:
 
 ```shell
 systemctl restart mysql
@@ -1131,7 +1131,7 @@ socket=$PATH_TO_SOCKET$
 </TabItem>
 <TabItem value="Debian 13" label="Debian 13">
 
-Copy the [optimized configuration file](../assets/reporting/installation/centreon-mysql.cnf) provided in the prerequisites to `/etc/mysql/conf.d/85-centreon-bi.cnf`. Do not name it `80-centreon.cnf`: this would overwrite the file installed by the **centreon-mysql** package.
+Copy the <a href={require('../assets/reporting/installation/centreon-mysql.cnf').default} download>optimized configuration file</a> provided in the prerequisites to `/etc/mysql/conf.d/85-centreon-bi.cnf`. Do not name it `80-centreon.cnf`: this would overwrite the file installed by the **centreon-mysql** package.
 
 MySQL must listen to all interfaces instead of localhost/127.0.0.1, which is the default value. Add the following lines to a file inside `/etc/mysql/conf.d/` (for example `/etc/mysql/conf.d/centreon.cnf`):
 

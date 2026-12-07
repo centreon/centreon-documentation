@@ -4,35 +4,35 @@ title: BMC Footprints 11
 description: "Comment configurer le fournisseur de tickets BMC Footprints 11, qui ouvre des incidents via l'API SOAP à partir de vos alertes, avec ses prérequis"
 ---
 
-## How it works
+## Fonctionnement
 
-BMC Footprints 11 open-tickets provider uses the BMC Footprints SOAP API to open
-incidents about your monitoring alerts.
+Le fournisseur Open Tickets BMC Footprints 11 utilise l'API SOAP de BMC Footprints pour ouvrir
+des incidents à partir de vos alertes de supervision.
 
 ![architecture](../../assets/integrations/open-tickets/ot-bmc-footprint-architecture.png)
 
-## Compatibility
+## Compatibilité
 
-This integration is (at least) compatible with the following BMC Footprints
-versions:
+Cette intégration est compatible (au minimum) avec les versions suivantes de
+BMC Footprints :
 
   - 11.x
 
-## Feature information
+## Fonctionnalités
 
-| Open ticket | Close ticket (from Centreon to BMC Footprints) | Handle custom fields |
+| Ouvrir un ticket | Fermer un ticket (de Centreon vers BMC Footprints) | Gérer les champs personnalisés |
 | -- | -- | -- |
 | ✓ | ✘ | ✘ |
 
-## Requirements
+## Prérequis
 
-Before going any further, make sure that you correctly setup
+Avant d'aller plus loin, assurez-vous d'avoir correctement configuré
 [centreon-open-ticket](../../alerts-notifications/ticketing.md)
-into your Centreon instance.
+sur votre instance Centreon.
 
-This provider requires the following parameters:
+Ce fournisseur nécessite les paramètres suivants :
 
-| Parameter       | Example of value        |
+| Paramètre       | Exemple de valeur       |
 | --------------- | ----------------------- |
 | Address         | 10.11.12.13             |
 | Webservice Path | /MRcgi/MRWebServices.pl |
@@ -41,40 +41,40 @@ This provider requires the following parameters:
 | Password        | MyPassword              |
 | Timeout         | 60                      |
 
-### Network flow
+### Flux réseau
 
-| Source | Destination | Protocol/Port |
+| Source | Destination | Protocole/Port |
 | -- | -- | -- |
-| Centreon central server | BMC Footprints | TCP/443 (https) or TCP/80 (http) |
+| Serveur central Centreon | BMC Footprints | TCP/443 (https) ou TCP/80 (http) |
 
-### Account
+### Compte
 
-You need the following information:
+Vous avez besoin des informations suivantes :
 
-- Username
-- Password
+- Nom d'utilisateur
+- Mot de passe
 
-The aforementioned account must be able to open a ticket through the SOAP API action **MRWebServices**.
-Some test commands that you can run from your Centreon central server are available in the [Test commands](#test-commands) section.
+Ce compte doit pouvoir ouvrir un ticket via l'action **MRWebServices** de l'API SOAP.
+La section [Commandes de test](#commandes-de-test) fournit des commandes que vous pouvez exécuter depuis votre serveur central Centreon.
 
-## Data sent
+## Données envoyées
 
-This open ticket provider can send the following information when opening a ticket:
+Lors de l'ouverture d'un ticket, ce fournisseur Open Tickets peut envoyer les informations suivantes :
 
 - Project ID
 - Priority
 - Assignee
 - Status
 
-## Test commands
+## Commandes de test
 
-The curl commands listed below must be run from your central server. You need to replace all elements between `<>`. For example `<footprints_address>` may be replaced with `my_footprints.local`.
+Exécutez les commandes curl ci-dessous depuis votre serveur central. Remplacez tous les éléments entre `<>`. Par exemple, vous pouvez remplacer `<footprints_address>` par `my_footprints.local`.
 
-In the **--data** part of the curl command, all `<UPPER CASE>` information must be replaced with their appropriate values (therefore, `<TITLE>` may be replaced with "Test ticket").
+Dans la partie **--data** de la commande curl, remplacez toutes les informations `<EN MAJUSCULES>` par les valeurs appropriées (par exemple, vous pouvez remplacer `<TITLE>` par "Ticket de test").
 
-### Open a ticket
+### Ouvrir un ticket
 
-Keep in mind that the data in the command below is just an example and your footprints server may ask you to add mandatory data.
+Les données de la commande ci-dessous ne sont qu'un exemple : votre serveur Footprints peut exiger des données obligatoires supplémentaires.
 
 ```bash
 curl --location 'https://<footprints_address>/<footprints_action>' \
@@ -111,6 +111,6 @@ curl --location 'https://<footprints_address>/<footprints_action>' \
 '
 ```
 
-## Possibilities
+## Possibilités
 
-As of now, the provider is able to open a ticket.
+Actuellement, le fournisseur peut ouvrir un ticket.

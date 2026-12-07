@@ -60,63 +60,47 @@ four calculation methods that can be used:
 
 For more information, look at the [calculation method explanations](../service-mapping/ba-management.md#calculation-methods)
 
-## Implementation method 
+## Implementation method
 
-The first step when you want to create a business activity is to have a clear view of the IT service, application, component
-you want to model. Don't hesitate to first model the Tree on a paper so that you'll just have to replicate the configuration 
-in Centreon. 
+The first step when you want to create a business activity is to have a clear view of the IT service, application or component
+you want to model, and to make sure that all the indicators it relies on are already monitored by Centreon. Don't hesitate to
+first draw the tree on paper, so that you'll just have to replicate it in Centreon.
 
-**The way you think** about an application or service IT may be **Top-Down**: you want to view the state of the Application > "A"
-.that relies on Network, Backend, Frontend clusters. These in turn rely on servers and network devices whose status relies
-on services monitored by Centreon
+You build a business activity the same way you think about it: **top-down**. Take an application "A" that relies on
+network, back-end and front-end components. These components in turn rely on servers and network devices, whose status
+depends on services monitored by Centreon.
 
-**The way you create** a business activity in Centreon is **Bottom-up**: you start by creating the down-level indicators that > represent server or network equipment status, then you aggregate them into Network, Frontend, Backend components and you
-finish by creating a Top level component to show the global Application "A" status.
+In the [Business Activity configuration editor](../service-mapping/introduction.md#business-activity-configuration),
+the whole tree is displayed on a single screen:
 
-Now that you know what application you want to model and what indicators this application relies on, 
+1. Create the top-level business activity that represents application "A".
+2. Add its components (network, back end, front ends) directly in the tree: click the **+** button next to a node, then
+   **Create new BA** to create a child business activity, or **Add indicator(s)** to attach existing indicators.
+3. Select each node in the tree to set its calculation method and thresholds, then go down to the most granular
+   indicators: the services monitored by Centreon.
+4. Save all your changes at once.
+
+Now that you know what application you want to model and what indicators this application relies on,
 you can sort them into two categories:
 
   - Indicators known to have a blocking impact
   - Indicators whose impact cannot be measured.
 
-> It's simpler to start by using only the blocking indicators. You'll be able to add more indicators later if you 
+> It's simpler to start by using only the blocking indicators. You'll be able to add more indicators later if you
 > need to have BA status impacted more precisely.
 
 ## Example
 
 If we take a simple example: You have multiple frontend servers (10) and you want at least 20% of your servers to be available.
 
-This will be done in two steps (bottom-up):
+This will be done top-down, in the same tree:
 
-- First, define what's a frontend server that is OK: create business activities that correspond to frontend servers
-- Then, define our cluster: create the business activity that will aggregate my frontend-x servers 
+- First, define the cluster: create the "Frontend Cluster" business activity that aggregates the frontend servers.
+- Then, define what a frontend server that is OK is: under the cluster, add one business activity per frontend server.
 
-First, we create "Frontend-X" (business activity) corresponding to the frontend servers.
-Let's say that a frontend server that performs properly may be defined by:
-
- - a Load below a critical state
- - and a Disk usage below a critical state
- - and a Swap usage below a critical state
-
-So the state of a frontend-X is the Worst status of these 3 indicators. The first step is over; let's create a 
-Frontend-1 business activity:
-
-<Tabs groupId="sync" queryString>
-<TabItem value="Concept" label="Concept">
-
-![image](../assets/service-mapping/frontend-1-concept.png)
-
-</TabItem>
-<TabItem value="Configuration" label="Configuration">
-
-![image](../assets/service-mapping/frontend-1-conf.png)
-
-</TabItem>
-</Tabs>
-
-
-Now that we've defined our 10 frontend servers, we'll attach them to a parent business activity called "Frontends Cluster"
-so that it tells us whether or not we have 20% of Frontend servers available
+First, we create the "Frontend Cluster" business activity with the **Ratio** calculation method, so that it tells us
+whether or not at least 20% of the frontend servers are available: the cluster becomes critical when 80% of the
+frontend servers are not OK.
 
 <Tabs groupId="sync" queryString>
 <TabItem value="Concept" label="Concept">
@@ -131,9 +115,34 @@ so that it tells us whether or not we have 20% of Frontend servers available
 </TabItem>
 </Tabs>
 
+If we want to be proactive and NEVER go down to 20%, we may add a Warning threshold to the cluster business activity
+to be warned when 50% of the frontend servers are not available: just enter "50" in the **Warning threshold** field.
 
-If we want to be proactive and NEVER go to 20%, we may add a Warning threshold to our Cluster business activity 
-to be warned when 50% of the frontend servers are not available: just add "50%" to the Warning threshold.
+Then, in the tree, we click the **+** button next to the cluster and select **Create new BA** to add a "frontend-X"
+business activity for each frontend server.
+Let's say that a frontend server that performs properly may be defined by:
+
+ - a Load below a critical state
+ - and a Memory usage below a critical state
+ - and a Disk usage below a critical state
+
+So the state of a frontend-X is the **Worst status** of these 3 indicators. Create frontend-1 with the **Worst status**
+calculation method, then click the **+** button next to its node and select **Add indicator(s)** to attach the three services:
+
+<Tabs groupId="sync" queryString>
+<TabItem value="Concept" label="Concept">
+
+![image](../assets/service-mapping/frontend-1-concept.png)
+
+</TabItem>
+<TabItem value="Configuration" label="Configuration">
+
+![image](../assets/service-mapping/frontend-1-conf.png)
+
+</TabItem>
+</Tabs>
+
+Repeat this for the 10 frontend servers, then save your changes.
 
 So, finally, we have combined multiple calculation methods, multiple types of resource, and our business activity
  will look like this:

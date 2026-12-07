@@ -505,8 +505,8 @@ parameter is given. This allows for flexible network topology.
     Port used for the connection. Mandatory.
 
   - Host to connect to  
-    This key parameter decides whether the input will listen or attempt to
-    initiate a connection. If left empty, the input will listen on its given
+    This key parameter decides whether the output will listen or attempt to
+    initiate a connection. If left empty, the output will listen on its given
     port. If specified, it will attempt to initiate a connection to the given
     host/port.
 

@@ -4,91 +4,91 @@ title: ServiceNow
 description: "Configurez le fournisseur de tickets ServiceNow utilisant l'API REST de ServiceNow, compatible avec les versions Madrid, London et New York."
 ---
 
-## How it works
+## Fonctionnement
 
-ServiceNow open-tickets provider uses the ServiceNow REST API to get
-configuration data and open incidents about your monitoring alerts. Since it
-gathers a lot of configurations objects from ServiceNow, it puts them in cache. Loging
-out or waiting 10 hours will flush the cache.
+Le fournisseur Open Tickets ServiceNow utilise l'API REST de ServiceNow pour obtenir
+des données de configuration et ouvrir des incidents à partir de vos alertes de supervision.
+Comme il récupère de nombreux objets de configuration depuis ServiceNow, il les met en cache.
+Le cache est vidé lorsque vous vous déconnectez ou au bout de 10 heures.
 
 ![architecture](../../assets/integrations/open-tickets/ot-service-now-architecture.png)
 
-## Compatibility
+## Compatibilité
 
-This integration is (at least) compatible with the following ServiceNow
-versions and latest version of ServiceNow:
+Cette intégration est compatible (au minimum) avec les versions de ServiceNow
+suivantes, ainsi qu'avec la dernière version de ServiceNow :
 
   - Madrid
   - London
   - New York
 
-## Feature information
+## Fonctionnalités
 
-| Open ticket | Close ticket (from Centreon to ServiceNow) | Handle custom fields |
+| Ouvrir un ticket | Fermer un ticket (de Centreon vers ServiceNow) | Gérer les champs personnalisés |
 | -- | -- | -- |
 | ✓ | ✘ | ✘ |
 
-## Requirements
+## Prérequis
 
-You need to [configure Open Tickets](../../alerts-notifications/ticketing.md) in order for resources (hosts and services) to receive a ticket number.
+Vous devez [configurer Open Tickets](../../alerts-notifications/ticketing.md) pour que les ressources (hôtes et services) reçoivent un numéro de ticket.
 
-Our provider requires the following parameters:
+Notre fournisseur nécessite les paramètres suivants :
 
-| Parameter           | Example of value |
-| ------------------- | ---------------- |
-| Instance Name       | MyCompany        |
-| OAuth Client ID     | xxxxxxxxx        |
-| OAuth Client Secret | yyyyyyyy         |
-| Username            | centreon         |
-| Password            | MyPassword       |
-| Protocol            | https            |
-| Timeout             | 60               |
+| Paramètre           | Exemple de valeur |
+| ------------------- | ----------------- |
+| Instance Name       | MyCompany         |
+| OAuth Client ID     | xxxxxxxxx         |
+| OAuth Client Secret | yyyyyyyy          |
+| Username            | centreon          |
+| Password            | MyPassword        |
+| Protocol            | https             |
+| Timeout             | 60                |
 
-### Network flow
+### Flux réseau
 
-| Source | Destination | Protocol/Port |
+| Source | Destination | Protocole/Port |
 | -- | -- | -- |
-| Centreon central server | ServiceNow instance | TCP/443 (https) or TCP/80 (http) |
+| Serveur central Centreon | Instance ServiceNow | TCP/443 (https) ou TCP/80 (http) |
 
-### Account
+### Compte
 
-You need the following information:
+Vous avez besoin des informations suivantes :
 
-- Client ID
-- Client secret
-- Username
-- Password
-- Instance name
+- ID client
+- Secret client
+- Nom d'utilisateur
+- Mot de passe
+- Nom de l'instance
 
-The aforementioned account must at least be able to open a ticket through the **ServiceNow Table REST API**. This is a POST action into the **incident table**.
+Ce compte doit au minimum pouvoir ouvrir un ticket via la **ServiceNow Table REST API**. Il s'agit d'une action POST dans la **table incident**.
 
-The connector will also try to access the following tables from the API depending on the configuration of your open ticket rule:
+Selon la configuration de votre règle Open Tickets, le connecteur tentera également d'accéder aux tables suivantes via l'API :
 
-- sys_user table
-- sys_user_group table
+- table sys_user
+- table sys_user_group
 - sys_choice
 
-Some test commands that you can run from your Centreon central server are available in the [Test commands](#test-commands) section.
+La section [Commandes de test](#commandes-de-test) présente des commandes de test que vous pouvez exécuter depuis votre serveur central Centreon.
 
-## Retrieved data
+## Données récupérées
 
-This open ticket connector can retrieve the following information from your ServiceNow instance:
+Ce connecteur Open Tickets peut récupérer les informations suivantes depuis votre instance ServiceNow :
 
-- Categories
-- Subcategories
+- Catégories
+- Sous-catégories
 - Impact
-- Urgency
-- Severity
-- Assignment Group
-- Assignment
+- Urgence
+- Sévérité
+- Groupe d'affectation
+- Affectation
 
-> If you need more information regarding retrieved data from an open ticket connector, please read the [retrieved data chapter](../../alerts-notifications/ticketing.md) from the Open Ticket global documentation.
+> Pour plus d'informations sur les données récupérées par un connecteur Open Tickets, consultez le [chapitre sur les données récupérées](../../alerts-notifications/ticketing.md) de la documentation générale d'Open Tickets.
 
-## Test commands
+## Commandes de test
 
-The curl commands listed below must be run from your central server. You need to replace everything between `<>`. For example `<server_address>` may be replaced with `service-now.com`.
+Exécutez les commandes curl ci-dessous depuis votre serveur central. Remplacez tous les éléments entre `<>`. Par exemple, remplacez `<server_address>` par `service-now.com`.
 
-### Get oauth tokens
+### Obtenir des jetons OAuth
 
 ```bash
 curl --location 'https://<instance_name>.<server_address>/oauth_token.do' \
@@ -100,7 +100,7 @@ curl --location 'https://<instance_name>.<server_address>/oauth_token.do' \
 --data-urlencode 'password=<password>'
 ```
 
-### Get ServiceNow severities
+### Récupérer les sévérités ServiceNow
 
 ```bash
 curl --location 'https://<instance_name>.<server_address>/api/now/table/sys_choice?sysparm_fields=value%2Clabel%2Cinactive&sysparm_query=nameSTARTSWITHincident%5EelementSTARTSWITHseverity' \
@@ -108,7 +108,7 @@ curl --location 'https://<instance_name>.<server_address>/api/now/table/sys_choi
 --header 'Content-Type: application/json'
 ```
 
-### Get ServiceNow urgencies
+### Récupérer les urgences ServiceNow
 
 ```bash
 curl --location 'https://<instance_name>.<server_address>/api/now/table/sys_choice?sysparm_fields=value,label,inactive&sysparm_query=nameSTARTSWITHincident%5EelementSTARTSWITHurgency' \
@@ -116,7 +116,7 @@ curl --location 'https://<instance_name>.<server_address>/api/now/table/sys_choi
 --header 'Content-Type: application/json'
 ```
 
-### Get ServiceNow impact
+### Récupérer les impacts ServiceNow
 
 ```bash
 curl --location 'https://<instance_name>.<server_address>/api/now/table/sys_choice?sysparm_fields=value,label,inactive&sysparm_query=nameSTARTSWITHtask%5EelementSTARTSWITHimpact' \
@@ -124,7 +124,7 @@ curl --location 'https://<instance_name>.<server_address>/api/now/table/sys_choi
 --header 'Content-Type: application/json'
 ```
 
-### Get ServiceNow categories
+### Récupérer les catégories ServiceNow
 
 ```bash
 curl --location 'https://<instance_name>.<server_address>/api/now/table/sys_choice?sysparm_fields=value,label,inactive&sysparm_query=nameSTARTSWITHincident%5EelementSTARTSWITHcategory' \
@@ -132,7 +132,7 @@ curl --location 'https://<instance_name>.<server_address>/api/now/table/sys_choi
 --header 'Content-Type: application/json'
 ```
 
-### Get Service Now subcategories
+### Récupérer les sous-catégories ServiceNow
 
 ```bash
 curl --location 'https://<instance_name>.<server_address>/api/now/table/sys_choice?sysparm_fields=value,label,inactive&sysparm_query=nameSTARTSWITHincident%5EelementSTARTSWITHsubcategory' \
@@ -140,7 +140,7 @@ curl --location 'https://<instance_name>.<server_address>/api/now/table/sys_choi
 --header 'Content-Type: application/json'
 ```
 
-### Get ServiceNow users
+### Récupérer les utilisateurs ServiceNow
 
 ```bash
 curl --location 'https://<instance_name>.<server_address>/api/now/table/sys_user?sysparm_fields=sys_id,active,name' \
@@ -148,7 +148,7 @@ curl --location 'https://<instance_name>.<server_address>/api/now/table/sys_user
 --header 'Content-Type: application/json'
 ```
 
-### Get ServiceNow user groups
+### Récupérer les groupes d'utilisateurs ServiceNow
 
 ```bash
 curl --location 'https://<instance_name>.<server_address>/api/now/table/sys_user_group?sysparm_fields=sys_id,active,name' \
@@ -156,9 +156,9 @@ curl --location 'https://<instance_name>.<server_address>/api/now/table/sys_user
 --header 'Content-Type: application/json'
 ```
 
-### Open a ticket
+### Ouvrir un ticket
 
-Keep in mind that the data in the command down below is just an example and your ServiceNow instance may ask you to add mandatory data
+Les données de la commande ci-dessous ne sont qu'un exemple. Votre instance ServiceNow peut exiger que vous ajoutiez des données obligatoires.
 
 ```bash
 curl --location 'https://<instance_name>.<server_address>/api/now/table/incident' \

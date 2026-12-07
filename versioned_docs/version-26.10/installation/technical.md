@@ -5,6 +5,7 @@ description: "Reference tables of network flows for Centreon central servers, re
 ---
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
+import ArchitectureDiagram from '@site/src/components/ArchitectureDiagram';
 
 ## Tables of network flows
 
@@ -230,7 +231,48 @@ The following components are used in a central server:
 
 The diagram below summarizes how a central server works:
 
-![image](../assets/architectures/Architecture_standalone.png)
+<ArchitectureDiagram
+  title="Architecture of a standalone central server"
+  description="On the central server, the web server reads the RRD files and the MariaDB/MySQL databases, and sends orders to Gorgone, which writes them to externalcmd. Engine reads its commands from externalcmd, runs the Centreon Plugins on the monitored resources and sends the collected data to Broker SQL through cbmod. Broker SQL writes them to the databases and forwards them to Broker RRD, which writes the RRD files."
+  zones={[
+    { id: 'central', title: 'Central server', tone: 'blue' },
+  ]}
+  nodes={[
+    { id: 'rrdFiles', zone: 'central', col: 1, row: 1, icon: 'layers', label: 'RRD files' },
+    { id: 'web', zone: 'central', col: 2, row: 1, icon: 'globe', label: 'Web server' },
+    { id: 'gorgone', zone: 'central', col: 3, row: 1, icon: 'settings', label: 'Gorgone' },
+    { id: 'centralRrd', zone: 'central', col: 1, row: 2, icon: 'chart-column', label: 'Broker RRD' },
+    { id: 'databases', zone: 'central', col: 2, row: 2, icon: 'database', label: 'MariaDB/MySQL\ndatabases' },
+    { id: 'centralSql', zone: 'central', col: 2, row: 3, icon: 'arrow-left-right', label: 'Broker SQL' },
+    { id: 'externalcmd', zone: 'central', col: 3, row: 3, icon: 'file-text', label: 'externalcmd' },
+    { id: 'cbmod', zone: 'central', col: 1, row: 4, icon: 'plug', label: 'cbmod' },
+    { id: 'engine', zone: 'central', col: 2, row: 4, icon: 'activity', label: 'Engine' },
+    { id: 'plugins', zone: 'central', col: 4, row: 4, icon: 'boxes', label: 'Centreon\nPlugins' },
+  ]}
+  right={{
+    title: 'Monitored\nresources',
+    items: [
+      { icon: 'sun', label: 'Applications' },
+      { icon: 'server', label: 'Servers' },
+      { icon: 'network', label: 'Network devices' },
+      { icon: 'cloud', label: 'Cloud' },
+    ],
+  }}
+  flows={[
+    { from: 'web', to: 'rrdFiles' },
+    { from: 'web', to: 'gorgone' },
+    { from: 'web', to: 'databases' },
+    { from: 'centralRrd', to: 'rrdFiles' },
+    { from: 'centralSql', to: 'databases', label: 'TCP 3306\nSQL' },
+    { from: 'centralSql', to: 'centralRrd', label: 'TCP 5670\nBBDO' },
+    { from: 'engine', to: 'cbmod' },
+    { from: 'cbmod', to: 'centralSql', label: 'TCP 5669\nBBDO' },
+    { from: 'gorgone', to: 'externalcmd' },
+    { from: 'engine', to: 'externalcmd' },
+    { from: 'engine', to: 'plugins' },
+    { from: 'plugins', to: 'right', type: 'check', label: 'checks' },
+  ]}
+/>
 
 ### Distributed architecture
 
@@ -283,7 +325,61 @@ Many components are used to build a poller:
 
 The diagram below summarizes the architecture:
 
-![image](../assets/architectures/Architecture_distributed.png)
+<ArchitectureDiagram
+  title="Distributed architecture"
+  description="The central server runs the web server, the RRD files, the MariaDB/MySQL databases, Gorgone, Broker RRD, Broker SQL and Engine with cbmod, externalcmd and the Centreon Plugins. The poller runs Gorgone and Engine with cbmod, externalcmd and the Centreon Plugins. The Gorgone of the central server sends the configuration and the orders to the Gorgone of the poller, which writes them to the externalcmd of the poller. The Engine of the poller runs the Centreon Plugins on the monitored resources and sends the collected data to Broker SQL on the central server through cbmod."
+  zones={[
+    { id: 'central', title: 'Central server', tone: 'blue' },
+    { id: 'poller', title: 'Poller', tone: 'grey' },
+  ]}
+  nodes={[
+    { id: 'rrdFiles', zone: 'central', col: 1, row: 1, icon: 'layers', label: 'RRD files' },
+    { id: 'web', zone: 'central', col: 2, row: 1, icon: 'globe', label: 'Web server' },
+    { id: 'gorgone', zone: 'central', col: 3, row: 1, icon: 'settings', label: 'Gorgone' },
+    { id: 'centralRrd', zone: 'central', col: 1, row: 2, icon: 'chart-column', label: 'Broker RRD' },
+    { id: 'databases', zone: 'central', col: 2, row: 2, icon: 'database', label: 'MariaDB/MySQL\ndatabases' },
+    { id: 'centralSql', zone: 'central', col: 2, row: 3, icon: 'arrow-left-right', label: 'Broker SQL' },
+    { id: 'externalcmd', zone: 'central', col: 3, row: 3, icon: 'file-text', label: 'externalcmd' },
+    { id: 'cbmod', zone: 'central', col: 1, row: 4, icon: 'plug', label: 'cbmod' },
+    { id: 'engine', zone: 'central', col: 2, row: 4, icon: 'activity', label: 'Engine' },
+    { id: 'plugins', zone: 'central', col: 4, row: 4, icon: 'boxes', label: 'Centreon\nPlugins' },
+    { id: 'pollerGorgone', zone: 'poller', col: 3, row: 1, icon: 'settings', label: 'Gorgone' },
+    { id: 'pollerExternalcmd', zone: 'poller', col: 3, row: 2, icon: 'file-text', label: 'externalcmd' },
+    { id: 'pollerCbmod', zone: 'poller', col: 1, row: 3, icon: 'plug', label: 'cbmod' },
+    { id: 'pollerEngine', zone: 'poller', col: 2, row: 3, icon: 'activity', label: 'Engine' },
+    { id: 'pollerPlugins', zone: 'poller', col: 4, row: 3, icon: 'boxes', label: 'Centreon\nPlugins' },
+  ]}
+  right={{
+    title: 'Monitored\nresources',
+    items: [
+      { icon: 'sun', label: 'Applications' },
+      { icon: 'server', label: 'Servers' },
+      { icon: 'network', label: 'Network devices' },
+      { icon: 'cloud', label: 'Cloud' },
+    ],
+  }}
+  flows={[
+    { from: 'web', to: 'rrdFiles' },
+    { from: 'web', to: 'gorgone' },
+    { from: 'web', to: 'databases' },
+    { from: 'centralRrd', to: 'rrdFiles' },
+    { from: 'centralSql', to: 'databases', label: 'TCP 3306\nSQL' },
+    { from: 'centralSql', to: 'centralRrd', label: 'TCP 5670\nBBDO' },
+    { from: 'engine', to: 'cbmod' },
+    { from: 'cbmod', to: 'centralSql', label: 'TCP 5669\nBBDO' },
+    { from: 'gorgone', to: 'externalcmd' },
+    { from: 'engine', to: 'externalcmd' },
+    { from: 'engine', to: 'plugins' },
+    { from: 'gorgone', to: 'pollerGorgone', label: 'TCP 5556\nZMQ' },
+    { from: 'pollerGorgone', to: 'pollerExternalcmd' },
+    { from: 'pollerEngine', to: 'pollerExternalcmd' },
+    { from: 'pollerEngine', to: 'pollerCbmod' },
+    { from: 'pollerEngine', to: 'pollerPlugins' },
+    { from: 'pollerCbmod', to: 'centralSql', label: 'TCP 5669\nBBDO' },
+    { from: 'plugins', to: 'right', type: 'check', label: 'checks' },
+    { from: 'pollerPlugins', to: 'right', type: 'check', label: 'checks' },
+  ]}
+/>
 
 ### Remote DBMS
 
@@ -342,7 +438,62 @@ Many components are used to build a poller:
 
 The diagram below summarizes the architecture:
 
-![image](../assets/architectures/Architecture_distributed_dbms.png)
+<ArchitectureDiagram
+  title="Distributed architecture with a remote DBMS"
+  description="The MariaDB/MySQL databases are on a DBMS server. On the central server, the web server reads them, and Broker SQL writes the collected data to them. The central server also runs the RRD files, Gorgone, Broker RRD and Engine with cbmod, externalcmd and the Centreon Plugins. The Gorgone of the central server sends the orders to the Gorgone of the poller, whose Engine sends the collected data to Broker SQL on the central server through cbmod."
+  zones={[
+    { id: 'dbms', title: 'DBMS server', tone: 'green' },
+    { id: 'central', title: 'Central server', tone: 'blue' },
+    { id: 'poller', title: 'Poller', tone: 'grey' },
+  ]}
+  nodes={[
+    { id: 'databases', zone: 'dbms', col: 2, row: 1, icon: 'database', label: 'MariaDB/MySQL\ndatabases' },
+    { id: 'rrdFiles', zone: 'central', col: 1, row: 1, icon: 'layers', label: 'RRD files' },
+    { id: 'web', zone: 'central', col: 2, row: 1, icon: 'globe', label: 'Web server' },
+    { id: 'gorgone', zone: 'central', col: 3, row: 1, icon: 'settings', label: 'Gorgone' },
+    { id: 'centralRrd', zone: 'central', col: 1, row: 2, icon: 'chart-column', label: 'Broker RRD' },
+    { id: 'centralSql', zone: 'central', col: 2, row: 3, icon: 'arrow-left-right', label: 'Broker SQL' },
+    { id: 'externalcmd', zone: 'central', col: 3, row: 3, icon: 'file-text', label: 'externalcmd' },
+    { id: 'cbmod', zone: 'central', col: 1, row: 4, icon: 'plug', label: 'cbmod' },
+    { id: 'engine', zone: 'central', col: 2, row: 4, icon: 'activity', label: 'Engine' },
+    { id: 'plugins', zone: 'central', col: 4, row: 4, icon: 'boxes', label: 'Centreon\nPlugins' },
+    { id: 'pollerGorgone', zone: 'poller', col: 3, row: 1, icon: 'settings', label: 'Gorgone' },
+    { id: 'pollerExternalcmd', zone: 'poller', col: 3, row: 2, icon: 'file-text', label: 'externalcmd' },
+    { id: 'pollerCbmod', zone: 'poller', col: 1, row: 3, icon: 'plug', label: 'cbmod' },
+    { id: 'pollerEngine', zone: 'poller', col: 2, row: 3, icon: 'activity', label: 'Engine' },
+    { id: 'pollerPlugins', zone: 'poller', col: 4, row: 3, icon: 'boxes', label: 'Centreon\nPlugins' },
+  ]}
+  right={{
+    title: 'Monitored\nresources',
+    items: [
+      { icon: 'sun', label: 'Applications' },
+      { icon: 'server', label: 'Servers' },
+      { icon: 'network', label: 'Network devices' },
+      { icon: 'cloud', label: 'Cloud' },
+    ],
+  }}
+  flows={[
+    { from: 'web', to: 'databases', label: 'TCP 3306\nSQL' },
+    { from: 'centralSql', to: 'databases', label: 'TCP 3306\nSQL' },
+    { from: 'web', to: 'rrdFiles' },
+    { from: 'web', to: 'gorgone' },
+    { from: 'centralRrd', to: 'rrdFiles' },
+    { from: 'centralSql', to: 'centralRrd', label: 'TCP 5670\nBBDO' },
+    { from: 'engine', to: 'cbmod' },
+    { from: 'cbmod', to: 'centralSql', label: 'TCP 5669\nBBDO' },
+    { from: 'gorgone', to: 'externalcmd' },
+    { from: 'engine', to: 'externalcmd' },
+    { from: 'engine', to: 'plugins' },
+    { from: 'gorgone', to: 'pollerGorgone', label: 'TCP 5556\nZMQ' },
+    { from: 'pollerGorgone', to: 'pollerExternalcmd' },
+    { from: 'pollerEngine', to: 'pollerExternalcmd' },
+    { from: 'pollerEngine', to: 'pollerCbmod' },
+    { from: 'pollerEngine', to: 'pollerPlugins' },
+    { from: 'pollerCbmod', to: 'centralSql', label: 'TCP 5669\nBBDO' },
+    { from: 'plugins', to: 'right', type: 'check', label: 'checks' },
+    { from: 'pollerPlugins', to: 'right', type: 'check', label: 'checks' },
+  ]}
+/>
 
 ### Remote Server
 
@@ -409,4 +560,83 @@ Many components are used to build a poller:
 
 The diagram below summarizes the architecture:
 
-![image](../assets/architectures/Architecture_distributed_remote.png)
+<ArchitectureDiagram
+  title="Distributed architecture with a Remote Server"
+  description="The central server and the Remote Server run the same components: web server, RRD files, MariaDB/MySQL databases, Gorgone, Broker RRD, Broker SQL and Engine with cbmod, externalcmd and the Centreon Plugins. The Gorgone of the central server forwards the orders to the Gorgone of the Remote Server, which forwards them to the Gorgone of the poller. The poller sends its collected data to Broker SQL on the Remote Server, which stores them and forwards all the data to Broker SQL on the central server."
+  zones={[
+    { id: 'central', title: 'Central server', tone: 'blue' },
+    { id: 'remote', title: 'Remote server', tone: 'purple' },
+    { id: 'poller', title: 'Poller', tone: 'grey' },
+  ]}
+  nodes={[
+    { id: 'rrdFiles', zone: 'central', col: 1, row: 1, icon: 'layers', label: 'RRD files' },
+    { id: 'web', zone: 'central', col: 2, row: 1, icon: 'globe', label: 'Web server' },
+    { id: 'gorgone', zone: 'central', col: 3, row: 1, icon: 'settings', label: 'Gorgone' },
+    { id: 'centralRrd', zone: 'central', col: 1, row: 2, icon: 'chart-column', label: 'Broker RRD' },
+    { id: 'databases', zone: 'central', col: 2, row: 2, icon: 'database', label: 'MariaDB/MySQL\ndatabases' },
+    { id: 'centralSql', zone: 'central', col: 2, row: 3, icon: 'arrow-left-right', label: 'Broker SQL' },
+    { id: 'externalcmd', zone: 'central', col: 3, row: 3, icon: 'file-text', label: 'externalcmd' },
+    { id: 'cbmod', zone: 'central', col: 1, row: 4, icon: 'plug', label: 'cbmod' },
+    { id: 'engine', zone: 'central', col: 2, row: 4, icon: 'activity', label: 'Engine' },
+    { id: 'plugins', zone: 'central', col: 4, row: 4, icon: 'boxes', label: 'Centreon\nPlugins' },
+    { id: 'remoteRrdFiles', zone: 'remote', col: 1, row: 1, icon: 'layers', label: 'RRD files' },
+    { id: 'remoteWeb', zone: 'remote', col: 2, row: 1, icon: 'globe', label: 'Web server' },
+    { id: 'remoteGorgone', zone: 'remote', col: 3, row: 1, icon: 'settings', label: 'Gorgone' },
+    { id: 'remoteCentralRrd', zone: 'remote', col: 1, row: 2, icon: 'chart-column', label: 'Broker RRD' },
+    { id: 'remoteDatabases', zone: 'remote', col: 2, row: 2, icon: 'database', label: 'MariaDB/MySQL\ndatabases' },
+    { id: 'remoteCentralSql', zone: 'remote', col: 2, row: 3, icon: 'arrow-left-right', label: 'Broker SQL' },
+    { id: 'remoteExternalcmd', zone: 'remote', col: 3, row: 3, icon: 'file-text', label: 'externalcmd' },
+    { id: 'remoteCbmod', zone: 'remote', col: 1, row: 4, icon: 'plug', label: 'cbmod' },
+    { id: 'remoteEngine', zone: 'remote', col: 2, row: 4, icon: 'activity', label: 'Engine' },
+    { id: 'remotePlugins', zone: 'remote', col: 4, row: 4, icon: 'boxes', label: 'Centreon\nPlugins' },
+    { id: 'pollerGorgone', zone: 'poller', col: 3, row: 1, icon: 'settings', label: 'Gorgone' },
+    { id: 'pollerExternalcmd', zone: 'poller', col: 3, row: 2, icon: 'file-text', label: 'externalcmd' },
+    { id: 'pollerCbmod', zone: 'poller', col: 1, row: 3, icon: 'plug', label: 'cbmod' },
+    { id: 'pollerEngine', zone: 'poller', col: 2, row: 3, icon: 'activity', label: 'Engine' },
+    { id: 'pollerPlugins', zone: 'poller', col: 4, row: 3, icon: 'boxes', label: 'Centreon\nPlugins' },
+  ]}
+  right={{
+    title: 'Monitored\nresources',
+    items: [
+      { icon: 'sun', label: 'Applications' },
+      { icon: 'server', label: 'Servers' },
+      { icon: 'network', label: 'Network devices' },
+      { icon: 'cloud', label: 'Cloud' },
+    ],
+  }}
+  flows={[
+    { from: 'web', to: 'rrdFiles' },
+    { from: 'web', to: 'gorgone' },
+    { from: 'web', to: 'databases' },
+    { from: 'centralRrd', to: 'rrdFiles' },
+    { from: 'centralSql', to: 'databases', label: 'TCP 3306\nSQL' },
+    { from: 'centralSql', to: 'centralRrd', label: 'TCP 5670\nBBDO' },
+    { from: 'engine', to: 'cbmod' },
+    { from: 'cbmod', to: 'centralSql', label: 'TCP 5669\nBBDO' },
+    { from: 'gorgone', to: 'externalcmd' },
+    { from: 'engine', to: 'externalcmd' },
+    { from: 'engine', to: 'plugins' },
+    { from: 'gorgone', to: 'remoteGorgone', label: 'TCP 5556\nZMQ' },
+    { from: 'remoteCentralSql', to: 'centralSql', label: 'TCP 5669\nBBDO' },
+    { from: 'remoteWeb', to: 'remoteRrdFiles' },
+    { from: 'remoteWeb', to: 'remoteGorgone' },
+    { from: 'remoteWeb', to: 'remoteDatabases' },
+    { from: 'remoteCentralRrd', to: 'remoteRrdFiles' },
+    { from: 'remoteCentralSql', to: 'remoteDatabases', label: 'TCP 3306\nSQL' },
+    { from: 'remoteCentralSql', to: 'remoteCentralRrd', label: 'TCP 5670\nBBDO' },
+    { from: 'remoteEngine', to: 'remoteCbmod' },
+    { from: 'remoteCbmod', to: 'remoteCentralSql', label: 'TCP 5669\nBBDO' },
+    { from: 'remoteGorgone', to: 'remoteExternalcmd' },
+    { from: 'remoteEngine', to: 'remoteExternalcmd' },
+    { from: 'remoteEngine', to: 'remotePlugins' },
+    { from: 'remoteGorgone', to: 'pollerGorgone', label: 'TCP 5556\nZMQ' },
+    { from: 'pollerGorgone', to: 'pollerExternalcmd' },
+    { from: 'pollerEngine', to: 'pollerExternalcmd' },
+    { from: 'pollerEngine', to: 'pollerCbmod' },
+    { from: 'pollerEngine', to: 'pollerPlugins' },
+    { from: 'pollerCbmod', to: 'remoteCentralSql', label: 'TCP 5669\nBBDO' },
+    { from: 'plugins', to: 'right', type: 'check', label: 'checks' },
+    { from: 'remotePlugins', to: 'right', type: 'check', label: 'checks' },
+    { from: 'pollerPlugins', to: 'right', type: 'check', label: 'checks' },
+  ]}
+/>

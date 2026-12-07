@@ -4,35 +4,35 @@ title: iTop
 description: "Configurez le fournisseur iTop de Centreon Open Tickets pour ouvrir des tickets depuis vos alertes de supervision via l'API REST d'iTop, puis testez-le."
 ---
 
-## How it works
+## Fonctionnement
 
-The Itop provider connects to your Itop server and retrieve data through the
-itop REST API. The data is refreshed dynamically depending on your choices.
-Since it gathers a lot of configurations objects from Itop, it puts them in
-cache. Loging out or waiting 10 hours will flush the cache.
+Le fournisseur iTop se connecte à votre serveur iTop et récupère des données via
+l'API REST d'iTop. Les données sont actualisées dynamiquement en fonction de vos choix.
+Comme il récupère de nombreux objets de configuration depuis iTop, il les met en
+cache. Le cache est vidé lorsque vous vous déconnectez ou au bout de 10 heures.
 
 ![architecture](../../assets/integrations/open-tickets/ot-itop-architecture.png)
 
-## Compatibility
+## Compatibilité
 
-This integration is (at least) compatible with the following Itop versions:
+Cette intégration est compatible (au minimum) avec les versions d'iTop suivantes :
 
 - 1.4
 - 1.3
 
-## Feature information
+## Fonctionnalités
 
-| Open ticket | Close ticket (from Centreon to iTop) | Handle custom fields |
+| Ouvrir un ticket | Fermer un ticket (de Centreon vers iTop) | Gérer les champs personnalisés |
 | -- | -- | -- |
 | ✓ | ✓ | ✘ |
 
-## Requirements
+## Prérequis
 
-You need to [configure Open Tickets](../../alerts-notifications/ticketing.md) in order for resources (hosts and services) to receive a ticket number.
+Vous devez [configurer Open Tickets](../../alerts-notifications/ticketing.md) pour que les ressources (hôtes et services) puissent recevoir un numéro de ticket.
 
-Our provider requires the following parameters:
+Notre fournisseur nécessite les paramètres suivants :
 
-| Parameter   | Example of value    |
+| Paramètre   | Exemple de valeur   |
 | ----------- | ------------------- |
 | Address     | 10.30.2.22/itop/web |
 | API version | 1.4                 |
@@ -41,96 +41,96 @@ Our provider requires the following parameters:
 | Protocol    | https               |
 | Timeout     | 60                  |
 
-### Network flow
+### Flux réseau
 
-| Source | Destination | Protocol/Port |
+| Source | Destination | Protocole/Port |
 | -- | -- | -- |
-| Centreon central server | iTop | TCP/443 (https) or TCP/80 (http) |
+| Serveur central Centreon | iTop | TCP/443 (https) ou TCP/80 (http) |
 
-### Account
+### Compte
 
-You need the following information:
+Vous avez besoin des informations suivantes :
 
-- iTop Address (also known as app token)
-- Username
-- Password
+- Adresse d'iTop (également appelée app token)
+- Nom d'utilisateur
+- Mot de passe
 
-The aforementioned account must at least be able to open a ticket using the **UserRequest class** through the **API operation core/create**.
+Ce compte doit au minimum pouvoir ouvrir un ticket avec la **classe UserRequest** via l'**opération d'API core/create**.
 
-The connector will also try to access the following classes using the **core/get opration** depending on the configuration of your open ticket rule:
+Selon la configuration de votre règle Open Tickets, le connecteur tentera également d'accéder aux classes suivantes avec l'**opération core/get** :
 
 - Person
 - Organization
 - Service
 - ServiceSubcategory
 
-It will also use the **core/update operation** when closing a ticket from Centreon.
+Il utilisera également l'**opération core/update** lors de la fermeture d'un ticket depuis Centreon.
 
-Some test commands that you can run from your Centreon central server are available in the [Test commands](#test-commands) section.
+Des commandes de test à exécuter depuis votre serveur central Centreon sont disponibles dans la section [Commandes de test](#commandes-de-test).
 
-## Retrieved data
+## Données récupérées
 
-This open ticket connector can retrieve the following information from your iTop server:
+Ce connecteur Open Tickets peut récupérer les informations suivantes depuis votre serveur iTop :
 
-- Caller (Person)
-- Organization
+- Demandeur (Person)
+- Organisation (Organization)
 - Service
-- ServiceSubcategory
+- Sous-catégorie de service (ServiceSubcategory)
 
-If you need more information regarding retrieved data from an open ticket connector, please read the [retrieved data chapter](../../alerts-notifications/ticketing.md) from the Open Ticket global documentation.
+Pour plus d'informations sur les données récupérées par un connecteur Open Tickets, consultez le [chapitre sur les données récupérées](../../alerts-notifications/ticketing.md) de la documentation générale d'Open Tickets.
 
-## Additional data
+## Données supplémentaires
 
-This open ticket connector can also send the following information when opening a ticket:
+Ce connecteur Open Tickets peut également envoyer les informations suivantes lors de l'ouverture d'un ticket :
 
-- Urgency
+- Urgence
 - Impact
-- Origin
+- Origine
 
-Those information are not retrieved from iTop. They are configured in your open ticket rule as [custom lists](../../alerts-notifications/ticketing.md#définition-de-liste).
+Ces informations ne sont pas récupérées depuis iTop. Elles sont configurées dans votre règle Open Tickets sous forme de [listes personnalisées](../../alerts-notifications/ticketing.md#définition-de-liste).
 
-## Test commands
+## Commandes de test
 
-The curl commands listed below must be run from your central server. You need to replace all elements between `<>` for example `<itop_address>` may be replaced with `my_itop.local`.
+Les commandes curl ci-dessous doivent être exécutées depuis votre serveur central. Remplacez tous les éléments entre `<>` : par exemple, `<itop_address>` peut être remplacé par `my_itop.local`.
 
-### Get iTop organizations
+### Récupérer les organisations iTop
 
 ```bash
 curl --location 'https://<itop_address>/webservice/rest.php?version=<api_version>' \
 --data 'auth_user=<username>&auth_pwd=<password>&json_data={"operation":"core/get","class":"Organization","key":"SELECT Organization WHERE status=\'active\'","output_fields":"name"}'
 ```
 
-### Get iTop callers (persons)
+### Récupérer les demandeurs iTop (personnes)
 
 ```bash
 curl --location 'https://<itop_address>/webservice/rest.php?version=<api_version>' \
 --data 'auth_user=<username>&auth_pwd=<password>&json_data={"operation":"core/get","class":"Person","key":"SELECT Person WHERE status=\'active\' AND org_id = <org_id>","output_fields":"friendlyname"}'
 ```
 
-### Get iTop services
+### Récupérer les services iTop
 
 ```bash
 curl --location 'https://<itop_address>/webservice/rest.php?version=<api_version>' \
 --data 'auth_user=<username>&auth_pwd=<password>&json_data={"operation":"core/get","class":"Service","key":"SELECT Service WHERE org_id = <org_id>","output_fields":"friendlyname"}'
 ```
 
-### Get iTop service subcategories
+### Récupérer les sous-catégories de service iTop
 
 ```bash
 curl --location 'https://<itop_address>/webservice/rest.php?version=<api_version>' \
 --data 'auth_user=<username>&auth_pwd=<password>&json_data={"operation":"core/get","class":"Service","key":"SELECT ServiceSubcategory WHERE service_id = <service_id>","output_fields":"friendlyname"}'
 ```
 
-### Open a ticket
+### Ouvrir un ticket
 
-Keep in mind that the data in the command below is just an example and your iTop server may ask you to add mandatory data.
+Les données de la commande ci-dessous ne sont qu'un exemple : votre serveur iTop peut exiger des données obligatoires supplémentaires.
 
 ```bash
 curl --location 'https://<itop_address>/webservice/rest.php?version=<api_version>' \
 --data 'auth_user=<username>&auth_pwd=<password>&json_data={"operation":"core/create","class":"UserRequest","output_fields":"id","comment":"Opened from Centreon","fields":{"description":"This is a test","title":"this is a test ticket"}}'
 ```
 
-### Close a ticket
+### Fermer un ticket
 
 ```bash
 curl --location 'https://<itop_address>/webservice/rest.php?version=<api_version>' \
