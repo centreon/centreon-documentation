@@ -33,12 +33,11 @@ Se rendre dans le menu **Monitoring \> Performances \> Virtual Metrics**
 ![image](../assets/metrology/02addvmetric.png)
 
 * Le champ **Metric name** définit le nom de la métrique.
-* La liste **Host/Service Data Source** permet de définir le service depuis lequel exploiter les métriques.
+* La liste **Linked Host Services** permet de définir le service depuis lequel exploiter les métriques.
 * Le champ **DEF Type** définit le type de jeu de données utilisé pour calculer la courbe virtuelle.
 * Le champ **RPN (Reverse Polish Notation) Function**  définit la formule permettant de calculer la métrique virtuelle. 
 
-> Il n'est pas possible d'ajouter ensemble les métriques de différents services. Cependant, il est possible d'ajouter
-> des métriques virtuelles pour le calcul d'une nouvelle métrique.
+> Il n'est pas possible d'ajouter ensemble les métriques de différents services.
 
 * Le champ **Metric Unit** définit l'unité de la métrique.
 * Le champ **Warning threshold** définit le seuil d'alerte à afficher dans le graphique.
