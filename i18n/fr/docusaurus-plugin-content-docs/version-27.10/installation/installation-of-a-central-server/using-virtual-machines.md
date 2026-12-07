@@ -126,7 +126,7 @@ cliquez sur **Download**.
 configuration.
  
 <Tabs groupId="os" queryString>
-<TabItem value="Alma 9 et 10" label="Alma 9 et 10">
+<TabItem value="Alma 9 & 10" label="Alma 9 & 10">
   
 Définissez les paramètres suivants :
 

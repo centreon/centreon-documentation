@@ -118,7 +118,7 @@ Si vous utilisez IPv6, vous devez forcer le serveur MAP à utiliser IPv4.
   ``` 
   
   </TabItem>
-  <TabItem value="Debian" label="Debian">
+  <TabItem value="Debian 13" label="Debian 13">
 
   ```shell
   apt info centreon-map-web-client
@@ -145,7 +145,7 @@ Si vous utilisez IPv6, vous devez forcer le serveur MAP à utiliser IPv4.
   ```
   
   </TabItem>
-  <TabItem value="Debian" label="Debian">
+  <TabItem value="Debian 13" label="Debian 13">
   
   ```shell
   sudo apt install centreon-map-web-client

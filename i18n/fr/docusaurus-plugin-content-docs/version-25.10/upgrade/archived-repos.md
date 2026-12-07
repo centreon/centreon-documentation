@@ -45,7 +45,7 @@ dnf clean all --enablerepo=*
 Sur CentOS 7 et RHEL/Oracle Linux 7, utilisez `yum-config-manager` au lieu de `dnf config-manager`, et `yum` au lieu de `dnf`.
 
 </TabItem>
-<TabItem value="Debian" label="Debian">
+<TabItem value="Debian 12" label="Debian 12">
 
 > Debian n'était pas supporté dans les versions de Centreon antérieures à 22.04.
 

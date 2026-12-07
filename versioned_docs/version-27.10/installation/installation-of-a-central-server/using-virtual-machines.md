@@ -113,7 +113,7 @@ The host machine must have the following characteristics:
 4. The first time you connect to the server, instructions are displayed to help you complete the configuration.
    
 <Tabs groupId="os" queryString>
-<TabItem value="Alma 9 and 10" label="Alma 9 and 10">
+<TabItem value="Alma 9 & 10" label="Alma 9 & 10">
    
 Change the following settings:
 
