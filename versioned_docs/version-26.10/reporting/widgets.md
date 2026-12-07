@@ -84,7 +84,6 @@ help in decision-making.
 
 **Example**
 
-![image](../assets/reporting/guide/mbi-hgs-hc-by-service-mtbf-mtrs_param.png)
 
 
 ### MTBF and MTRS by Host
@@ -129,7 +128,6 @@ help in decision-making.
 
 **Example**
 
-![image](../assets/reporting/guide/mbi-hgs-hc-by-host-mtbf-mtrs_param.png)
 
 ## Capacity & Performance
 
@@ -158,7 +156,6 @@ metric.
 
 **Example**
 
-![image](../assets/reporting/guide/mbi-typical-performance-day_param.png)
 
 
 ### Storage list near saturation
@@ -193,7 +190,6 @@ storage space that increases is shown in this widget.
 
 **Example**
 
-![image](../assets/reporting/guide/mbi-storage-list-near-saturation_param.png)
 
 
 ### Metric capacity planning
@@ -222,7 +218,6 @@ history using linear regression.
 
 **Example**
 
-![image](../assets/reporting/guide/mbi-metric-capacity-planning_param.png)
 
 
 
@@ -266,7 +261,6 @@ categories.
 
 **Example**
 
-![image](../assets/reporting/guide/mbi-hgs-performances-Top-X_param.png)
 
 
 
@@ -307,7 +301,6 @@ day over a defined period for groups and categories.
 
 **Example**
 
-![image](../assets/reporting/guide/mbi-hgs-hcs-scs-metric-performance-day_param.png)
 
 
 ## Business activity monitoring
@@ -339,7 +332,6 @@ last 12 months.
 
 **Example**
 
-![image](../assets/reporting/guide/mbi-bv-availability-graph-month_param.png)
 
 
 
@@ -382,7 +374,6 @@ statistic.
 
 **Example**
 
-![image](../assets/reporting/guide/mbi-ba-availability-gauge_param.png)
 
 ### Business Application Availability (Gauge)
 
@@ -408,7 +399,6 @@ displayed on the graph.
 
 **Example**
 
-![image](../assets/reporting/guide/mbi-ba-availability-gauge_param.png)
 
 ### Business Application Availability, Performance and Alerts by day
 
@@ -435,7 +425,6 @@ alerts of one BA per day.
 
 **Example**
 
-![image](../assets/reporting/guide/mbi-ba-availability-graph-day_param.png)
 
 
 ### Business Application Availability,Performance and Alerts by month
@@ -463,4 +452,3 @@ alerts of one BA per month over the last 12 months.
 
 **Example**
 
-![image](../assets/reporting/guide/mbi-ba-availability-graph-month_param.png)
