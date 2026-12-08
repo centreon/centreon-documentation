@@ -169,7 +169,7 @@ Il existe deux types de temps d'arrêts :
     défini dans le formulaire.
 
 Pour ajouter un temps d'arrêt récurrent, rendez-vous dans le menu
-`Monitoring > Downtimes > Recurrent Downtimes` et cliquez sur **Add**.
+**Supervision > Planifier des plages de maintenance > Plages de maintenance récurrentes** et cliquez sur **Ajouter**.
 
 ![image](../assets/alerts/05recurrentdowntimes.png)
 
