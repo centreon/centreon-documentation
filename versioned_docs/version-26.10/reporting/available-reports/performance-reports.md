@@ -29,10 +29,8 @@ Parameters required for the report:
 
 #### Prerequisites
 
-Go to **Reporting > Business Intelligence > General Options > Scheduler Options**
-and configure the following field:
-
-![image](../../assets/reporting/guide/available-reports/graph_url.png)
+Go to **Reporting > Monitoring Business Intelligence > General options**, **Scheduler options** tab,
+and fill in the **Centreon web access url for reporting server** field.
 
 In order to export RRD graphs using the Centreon API, the reporting
 server needs to access it using HTTP or HTTPS protocol. A curl command
@@ -106,10 +104,8 @@ Parameters required for the report:
 
 #### Prerequisites
 
-Go to **Reporting > Business Intelligence > General Options > Scheduler Options** 
-and configure the following field:
-
-![image](../../assets/reporting/guide/available-reports/graph_url.png)
+Go to **Reporting > Monitoring Business Intelligence > General options**, **Scheduler options** tab,
+and fill in the **Centreon web access url for reporting server** field.
 
 In order to export RRD graphs using the Centreon API, the reporting
 server needs to access it using HTTP or HTTPS protocol. A curl command

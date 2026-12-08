@@ -27,10 +27,8 @@ Les paramètres attendus par le rapport sont :
 
 #### Pre-requis
 
-Configurez le champ ci-dessous à la page `Reporting > Business Intelligence >
-General Options > Scheduler Options` :
-
-![image](../../assets/reporting/guide/available-reports/graph_url.png)
+Dans **Reporting > Monitoring Business Intelligence > General options**, onglet **Scheduler options**,
+renseignez le champ **Centreon web access url for reporting server**.
 
 Ce rapport depend de l'API de génération de graphique RRD de Centreon
 qui est appelé en utilisant le champ ci-dessus. De ce fait, il doit être
@@ -105,10 +103,8 @@ Les paramètres attendus par le rapport sont :
 
 #### Pre-requis
 
-Configurez le champ ci-dessous à la page *Reporting > Business
-Intelligence > General Options > Scheduler Options* :
-
-![image](../../assets/reporting/guide/available-reports/graph_url.png)
+Dans **Reporting > Monitoring Business Intelligence > General options**, onglet **Scheduler options**,
+renseignez le champ **Centreon web access url for reporting server**.
 
 Ce rapport depend de l'API de génération de graphique RRD de Centreon
 qui est appelé en utilisant le champ ci-dessus. De ce fait, il doit être

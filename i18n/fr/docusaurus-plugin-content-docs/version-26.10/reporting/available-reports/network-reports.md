@@ -26,8 +26,6 @@ l'utilisation de la bande passante par intervalle.
 - Utilisation élevée
 - Utilisation très élevée
 
-![image](../../assets/reporting/guide/available-reports/HG-Traffic-By-Interface-And-Bandwith-Ranges_1.png)
-
 #### Pages suivantes
 
 Les pages suivantes sont automatiquement générées pour toutes les
