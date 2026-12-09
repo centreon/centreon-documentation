@@ -1,6 +1,6 @@
 ---
 id: applications-biztalk
-title: MS Biztalk
+title: MS Biztalk Database
 description: "Supervisez Microsoft BizTalk Server via des requêtes SQL sur la base BizTalkMgmtDb pour détecter les receive locations désactivées."
 ---
 import Tabs from '@theme/Tabs';

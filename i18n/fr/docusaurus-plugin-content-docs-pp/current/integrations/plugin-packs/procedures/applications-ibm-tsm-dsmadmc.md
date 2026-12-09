@@ -1,6 +1,6 @@
 ---
 id: applications-ibm-tsm-dsmadmc
-title: IBM Tivoli Storage M
+title: IBM Tivoli Storage Manager CLI
 description: "Supervisez IBM Tivoli Storage Manager (TSM) via la CLI dsmadmc : journaux d'activité, lecteurs, nœuds, sessions et volumes."
 ---
 import Tabs from '@theme/Tabs';

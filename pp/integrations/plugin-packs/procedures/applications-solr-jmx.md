@@ -1,6 +1,6 @@
 ---
 id: applications-solr-jmx
-title: Solr
+title: Solr JMX
 description: "Monitor Apache Solr via JMX with the Jolokia agent: cache evictions, lookups, inserts, and hits, plus request handler request rates and response times."
 ---
 import Tabs from '@theme/Tabs';

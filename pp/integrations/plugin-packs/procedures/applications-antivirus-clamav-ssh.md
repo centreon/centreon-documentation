@@ -1,6 +1,6 @@
 ---
 id: applications-antivirus-clamav-ssh
-title: Antivirus ClamAV
+title: Antivirus ClamAV SSH
 description: "Monitor ClamAV antivirus via SSH: check that the engine, the main virus database (main.cvd), and the daily database (daily.cvd) are up to date."
 ---
 import Tabs from '@theme/Tabs';

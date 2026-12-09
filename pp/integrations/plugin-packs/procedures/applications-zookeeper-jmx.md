@@ -1,6 +1,6 @@
 ---
 id: applications-zookeeper-jmx
-title: Zookeeper
+title: Zookeeper JMX
 description: "Monitor Apache Zookeeper via JMX and Jolokia: average and maximum request latency, outstanding requests, connections, and packets sent and received."
 ---
 import Tabs from '@theme/Tabs';

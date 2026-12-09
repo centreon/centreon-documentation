@@ -1,6 +1,6 @@
 ---
 id: applications-monitoring-latencetech-restapi
-title: LatenceTech RestAPI
+title: LatenceTech Rest API
 description: "Supervisez les sondes réseau LatenceTech via l'API REST : connectivité, latence, prévisions, débit, radio et métriques TWAMP, avec découverte des agents."
 ---
 import Tabs from '@theme/Tabs';

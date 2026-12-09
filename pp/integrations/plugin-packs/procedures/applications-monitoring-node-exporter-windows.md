@@ -1,6 +1,6 @@
 ---
 id: applications-monitoring-node-exporter-windows
-title: Node Exporter Windows Metrics
+title: Node Exporter Windows w/ Prometheus API
 description: "Monitor Windows servers via Prometheus Node Exporter: CPU, memory, storage, services, and network traffic, with interface, service, and storage discovery."
 ---
 import Tabs from '@theme/Tabs';

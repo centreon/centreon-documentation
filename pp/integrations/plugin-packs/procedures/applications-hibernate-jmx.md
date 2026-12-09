@@ -1,6 +1,6 @@
 ---
 id: applications-hibernate-jmx
-title: Hibernate
+title: Hibernate JMX
 description: "Monitor Hibernate ORM statistics via JMX and the Jolokia agent, tracking connection, query, insert, update, and close counts."
 ---
 import Tabs from '@theme/Tabs';

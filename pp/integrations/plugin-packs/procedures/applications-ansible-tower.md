@@ -1,6 +1,6 @@
 ---
 id: applications-ansible-tower
-title: Ansible Tower
+title: Ansible Tower API/CLI
 description: "Monitor Ansible Tower via its REST API or the tower-cli tool: track hosts, inventories, job templates, jobs, and schedules."
 ---
 import Tabs from '@theme/Tabs';
