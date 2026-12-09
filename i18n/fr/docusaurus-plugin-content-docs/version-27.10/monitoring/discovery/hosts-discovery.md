@@ -210,6 +210,8 @@ Certaines tâches de découverte peuvent être éditées :
 1. À la page **Configuration > Hôtes > Découverte**, cliquez dans la ligne
 de la tâche désirée. Un panneau apparaît à droite.
 
+    ![image](../../assets/monitoring/discovery/host-discovery-edit-job.png)
+
 2. Depuis ce panneau, modifiez les paramètres de la tâche.
 
    Si la tâche est réglée sur **Analyse automatique**, vous pouvez mettre à jour certaines propriétés des hôtes en utilisant les modificateurs. Vous pouvez :

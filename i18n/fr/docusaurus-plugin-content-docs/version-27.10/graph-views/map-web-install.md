@@ -1054,7 +1054,6 @@ Installez le dépôt de Centreon Business : vous pouvez le trouver sur le [porta
 Par défaut, le module MAP n'est pas activé. Suivez cette procédure pour l'activer.
 
 1. Connectez-vous à l'interface Centreon et allez à la page **Administration > Extensions > Map > Options**.
-  ![image](../assets/graph-views/ng/switch-map-engine.png)
 
 2. Dans la section **Informations de connexion**, saisissez l'adresse IP de votre serveur MAP dans le champ **Adresse du serveur Map Engine**. C'est l'adresse qu'utilise votre navigateur web pour joindre MAP.
 
