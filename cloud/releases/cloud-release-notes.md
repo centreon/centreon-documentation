@@ -6,6 +6,65 @@ description: "Release notes for Centreon Cloud, listing the new features, improv
 
 ## December 14th, 2026
 
+### Centreon IT Edition
+
+**Configuration**
+
+- The default freshness threshold of the Centreon Monitoring Agent (CMA) rises from 120 to 500 seconds to avoid needless re-checks. Custom values are kept on upgrade.
+
+<details>
+<summary>Bug fixes</summary>
+
+- [Agent configuration] Errors during automatic host creation are now logged with their real cause instead of a log file permission error.
+- [Anomaly Detection] Anomaly detection services added to a service group now show up when you edit the group, and they are no longer removed when you save it again.
+- [API] Creating or updating a host, host template, service or service template through the API no longer fails with an error when its check command has macros saved without a description.
+- [Configuration] Non-admin users can now remove any host from a host group; previously some removals were silently ignored despite a success message.
+- [Configuration] The API now refuses to add a host template under license (IT-100) to a host or host template once the license host limit is reached.
+- [Event Logs] System Logs and their CSV export are no longer empty for non-admin users, and show the engine logs of the pollers they can access.
+- [Monitoring] Host and service status detail pages no longer fail to open when a contact or contact group is inherited more than once.
+- [Resources Status] The listing's auto-refresh no longer continues in the background after you leave the page.
+- [Web] Event Logs and the classic status views no longer rely on XSLT, which Google Chrome no longer supports, so they work in all supported browsers.
+
+</details>
+
+**Collect**
+
+The improvements below have been released on the collect components since the previous Centreon Cloud update. They do not come with this platform update: update your pollers and your Centreon Monitoring Agents to the latest available version to benefit from them.
+
+*Centreon Engine*
+
+- Centreon Engine no longer crashes during a configuration deployment when hosts that have active downtimes are deleted.
+- Centreon Engine now restarts automatically after a package update, so you no longer need to restart the service manually.
+
+<details>
+<summary>Bug fixes</summary>
+
+- [Poller] Fixed an issue where each configuration export was restarting the centreon_vmware process.
+
+</details>
+
+### Centreon Pro Edition
+
+**MAP**
+
+- A new **Use Resource Name** option is available on all MAP resources (hosts, host groups, service groups, etc.). Labels now synchronize automatically when resources are renamed in the configuration.
+- When labels are disabled, resource icons are automatically centered and enlarged to improve visibility.
+
+<details>
+<summary>Bug fixes</summary>
+
+- [BAM] Exporting the configuration no longer fails when a business activity dependency references a disabled business activity.
+- [BAM] Fixed an issue where the Business Activity listing did not immediately display the updated name after saving changes from the tree view.
+- [BAM] The BA monitoring page and the KPI and boolean rule configuration pages work again in recent Google Chrome versions without XSLT support.
+- [BAM] The critical threshold of Ratio Business Activities is no longer lost or reset to 0 when you edit them from the tree, and both thresholds are now kept and validated. Ratio Business Activities that already lost their critical threshold keep it at its current value until they are saved again.
+- [Auto Discovery] Host discovery jobs that use a mapper on an array value with a selected index can be edited again.
+- [MAP] Fixed an issue in Centreon Map where disabling the Display legend or Display thresholds options in the Line Chart widget properties had no effect on the graph display.
+- [MAP] Fixed an issue in Centreon Map where aggregated statuses for host groups, service groups, and meta-services were not updated live until the map engine was restarted.
+- [MAP] Fixed an issue where MAP views failed to reflect host or service changes and deletions after configuration export without restarting the MAP service.
+- [MAP] Fixed downtime icons in Centreon MAP. When the improved status calculation was enabled, downtime icons on groups, hosts and services were sometimes wrong. They now appear when a downtime starts. They disappear when it ends or is cancelled.
+
+</details>
+
 ## November 12th, 2026
 
 ### Centreon IT Edition
