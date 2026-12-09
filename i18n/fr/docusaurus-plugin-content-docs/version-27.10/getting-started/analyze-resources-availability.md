@@ -44,43 +44,38 @@ sont nos routeurs.
 ## Configuration du rapport via l'ajout d'une "tâche planifiée"
 
 Dans Centreon MBI, la configuration d'un rapport correspond à la
-création d'une tâche planifiée. Allez dans le menu **Reporting > Monitoring Business Intelligence > Tâches planifiées**
-et cliquez sur **Ajouter**. Le formulaire de création d'une nouvelle tâche planifiée s'ouvre.
+création d'une tâche planifiée. Allez à la page **Rapports > Monitoring Business Intelligence > Tâches**
+et cliquez sur **Ajouter**. Le formulaire de création d'une tâche planifiée s'ouvre sur l'onglet **Paramètres de la tâche**.
 
-Dans ce premier onglet, partie *Configuration de la tâche planifiée*,
-donnez un nom à votre tâche. Ce nom correspond au nom du rapport qui
-sera généré.
+Dans la section **Informations générales**, renseignez d'abord le champ **Nom de la tâche**.
+Ce nom correspond au nom du rapport qui sera généré.
 
 N.B. : Vous pourrez avoir rapidement plusieurs dizaines de tâches
 planifiées configurées, il est donc très important de définir des règles
 de nommage.
 
-Choisissez ensuite :
-
--   le modèle de rapport sur lequel vous vous basez, dans notre exemple
-    **Hostgroup-Host-Availability-List**
--   la langue : Français
--   le format de sortie souhaité : PDF
-
-Puis rattachez le rapport à un groupe. C'est une obligation liée aux
+Rattachez aussi la tâche à un groupe de tâches, dans le champ **Groupe de tâches lié**. C'est une obligation liée aux
 droits et profils utilisateurs.
 
-Dans la partie Paramètres d'ordonnancement, choisissez le mode de
-planification. Vous pouvez choisir une exécution immédiate ou une
-exécution planifiée. Dans notre exemple, il est préférable d'utiliser
-l'exécution immédiate afin de visualiser directement le résultat de la
-génération de la tâche planifiée.
+Puis, dans la section **Options du rapport**, renseignez :
 
-Dans la configuration ci-dessous, le rapport sera généré immédiatement,
-en français, sur les données du mois dernier :
+-   Modèle de rapport : **Hostgroup-Host-Availability-List**
+-   Langue : **fr_FR**
+-   Formats de sortie : **PDF**
+
+Dans la section **Planification**, choisissez le mode d'exécution. Vous avez le choix entre
+**Immédiat**, **Planifiée** et **Récurrent**. Sélectionnez **Immédiat**, puis
+sélectionnez **Le dernier mois** dans la liste **Période**. Dans cette configuration,
+le rapport sera généré immédiatement, en français, au format PDF, sur les
+données du mois dernier :
 
 ![image](../assets/getting-started/3_FR_createJob_FirstTab_Filled.png)
 
-Une fois l'onglet de configuration renseigné, nous pouvons passer à
-l'onglet "Paramètres du rapports". Cet onglet permet de choisir le
-contexte sur lequel le rapport sera généré. Sur cet exemple, nous
-choisissons de lister la disponibilité des hôtes du groupe "Routers" qui
-se situent en "Europe".
+Une fois l'onglet **Paramètres de la tâche** renseigné, passez à
+l'onglet **Contenu du rapport**. Cet onglet permet de choisir le
+contexte sur lequel le rapport sera généré. Dans cet exemple, nous
+listons la disponibilité des hôtes du groupe "Routers" qui
+se situent en "Europe" (catégorie d'hôtes).
 
 ![image](../assets/getting-started/4_FR_createJob_Parameter.png)
 
@@ -89,25 +84,22 @@ choisir la plage horaire dans laquelle vous souhaitez générer le
 rapport.
 
 Nous choisissons d'analyser la disponibilité sur la plage 24×7. Pour
-être visible dans le listing, elle doit obligatoirement et préalablement
+être visible dans la liste, elle doit obligatoirement et préalablement
 être définie dans Centreon et configurée dans les options générales de
-Centreon MBI, dans l'onglet "Options de l'ETL".
+Centreon MBI, dans l'onglet "Options de l'ETL". Enfin, sélectionnez votre logo
+pour personnaliser votre rapport (vous pouvez en ajouter via le menu "Logos").
 
-Enfin, sélectionnez votre logo pour personnaliser votre rapport. Il est
-possible d'en rajouter via le menu "Logo" de Centreon MBI. Ces derniers
-seront alors visibles lors du paramétrage d'une tâche planifiée.
-
-En cliquant sur "Enregistrer", le rapport est planifié selon le mode
-choisi, dans notre cas, immédiatement. Sa génération va démarrer.
+Cliquez sur **Sauvegarder** : le rapport est planifié selon le mode
+choisi, dans notre cas immédiatement.
 
 ![image](../assets/getting-started/5_FR_generateJob.png)
 
-Si vous ne voyez pas la tâche planifiée dans la liste, sélectionnez **Tous** dans le filtre
-d'état des tâches, puis appliquez le filtre.
+Si vous ne voyez pas la tâche planifiée dans la liste, sélectionnez **Toutes** (ou **Terminée**) dans le filtre
+**État de la tâche**, puis cliquez sur **Appliquer**.
 
 ## Récupération du rapport généré
 
-Une fois la tâche terminée, rendez-vous dans le menu *Report view*.
+Une fois la tâche terminée, allez à la page **Rapports > Monitoring Business Intelligence > Visualisation des rapports**.
 Cette page contient la liste de tous les rapports générés.
 
 Pour visualiser votre rapport, il vous suffit de le télécharger en
