@@ -28,22 +28,22 @@ de point.
 
 ## Configuration
 
-Se rendre dans le menu **Monitoring \> Performances \> Virtual Metrics**
+Se rendre dans le menu **Supervision \> Informations de performance \> Métriques virtuelles**
 
 ![image](../assets/metrology/02addvmetric.png)
 
-* Le champ **Metric name** définit le nom de la métrique.
-* La liste **Linked Host Services** permet de définir le service depuis lequel exploiter les métriques.
-* Le champ **DEF Type** définit le type de jeu de données utilisé pour calculer la courbe virtuelle.
-* Le champ **RPN (Reverse Polish Notation) Function**  définit la formule permettant de calculer la métrique virtuelle. 
+* Le champ **Nom de la métrique** définit le nom de la métrique.
+* La liste **Services d'hôte liés** permet de définir le service depuis lequel exploiter les métriques.
+* Le champ **Type DEF** définit le type de jeu de données utilisé pour calculer la courbe virtuelle.
+* Le champ **Fonction RPN (Notation Polonaise Inversée)**  définit la formule permettant de calculer la métrique virtuelle. 
 
 > Il n'est pas possible d'ajouter ensemble les métriques de différents services.
 
-* Le champ **Metric Unit** définit l'unité de la métrique.
-* Le champ **Warning threshold** définit le seuil d'alerte à afficher dans le graphique.
-* Le champ **Critical threshold** définit le seuil critique à afficher dans le graphique.
-* Si la case *Hidden Graph and Legend** est cochée, alors la courbe et la légende sont cachées.
-* Le champ **Comment** permet de commenter la métrique.
+* Le champ **Unité de la métrique / courbe** définit l'unité de la métrique.
+* Le champ **Seuil d'alerte** définit le seuil d'alerte à afficher dans le graphique.
+* Le champ **Seuil critique** définit le seuil critique à afficher dans le graphique.
+* Si la case **Masquer le graphique et la légende** est cochée, alors la courbe et la légende sont cachées.
+* Le champ **Commentaires** permet de commenter la métrique.
 
 ## Exemple
 

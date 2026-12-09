@@ -16,7 +16,7 @@ Voir aussi [notre tutoriel sur la détection d'instances AWS EC2](../../getting-
     > le [catalogue des Plugin
     > Packs](/pp/integrations/plugin-packs/getting-started/introduction).
     >
-    > Si, à la page **Configuration > Connecteurs > Connecteurs de supervision**, vous avez réglé **Installation automatique des plugins** sur **ON**, le plugin de découverte sera installé automatiquement lorsque la tâche de découverte sera exécutée.
+    > Si, à la page **Configuration > Connecteurs > Connecteurs de supervision**, vous avez réglé **Installation automatique des plugins** sur **ACTIVÉ**, le plugin de découverte sera installé automatiquement lorsque la tâche de découverte sera exécutée.
 
 3. Créez une tâche de découverte pour chaque type de ressources que vous souhaitez découvrir : à la page **Configuration > Hôtes > Découverte**, cliquez sur **+AJOUTER**. 
 Un assistant s'ouvre.
@@ -139,17 +139,17 @@ Les états d'une tâche peuvent être :
 
 | Icône                                                                    | état                          |
 |--------------------------------------------------------------------------|-------------------------------|
-| ![image](../../assets/monitoring/discovery/host-discovery-scheduled.png) | **Programmé**                 |
+| ![image](../../assets/monitoring/discovery/host-discovery-scheduled.png) | **Planifiée**                 |
 | ![image](../../assets/monitoring/discovery/host-discovery-running.png)   | **En cours**                  |
 | ![image](../../assets/monitoring/discovery/host-discovery-saving.png)    | **En cours d'enregistrement** |
-| ![image](../../assets/monitoring/discovery/host-discovery-finished.png)  | **Terminé**                   |
-| ![image](../../assets/monitoring/discovery/host-discovery-failed.png)    | **Échoué**                    |
+| ![image](../../assets/monitoring/discovery/host-discovery-finished.png)  | **Terminée**                  |
+| ![image](../../assets/monitoring/discovery/host-discovery-failed.png)    | **En échec**                  |
 
-- Si une tâche est dans l'état **Terminé**, cliquez sur la flèche près de son statut pour analyser le
+- Si une tâche est dans l'état **Terminée**, cliquez sur la flèche près de son statut pour analyser le
 résultat. Allez au chapitre [Analyser le résultat d'une
 tâche de découverte](#analyser-le-résultat-dune-tâche-de-découverte) pour en savoir plus.
 
-- Si une tâche est dans un état **Échoué**, survolez l'icône pour en connaître la
+- Si une tâche est dans l'état **En échec**, survolez l'icône pour en connaître la
 raison.
 
 Plusieurs actions peuvent être réalisées sur les tâches :
@@ -272,7 +272,7 @@ MODIFICATEUR**.
 2. Sélectionnez le type de modificateur depuis le menu déroulant, et remplissez
 tous les champs requis.
 
-3. Cliquez sur **ENREGISTRER** pour ajouter le modificateur.
+3. Cliquez sur **Sauvegarder** pour ajouter le modificateur.
 
 ### Éditer un modificateur
 
@@ -282,7 +282,7 @@ le panneau d'édition dans la section **Modificateurs**, cliquez sur l'icône
 
 2. Modifiez n'importe quel champ ou le type de modificateur lui-même. Voir [Éditer une tâche de découverte](#éditer-une-tâche-de-découverte).
 
-3. Cliquez sur **ENREGISTRER** pour enregistrer le modificateur.
+3. Cliquez sur **Sauvegarder** pour enregistrer le modificateur.
 
 ### Supprimer un modificateur
 

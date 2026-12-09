@@ -78,10 +78,10 @@ Suivre [cette procédure pour créer une commande](./basic-objects/commands.md#c
 
 ### Activer les gestionnaires d'événements sur votre plate-forme
 
-Rendez-vous dans le menu **Configuration > Pollers > Engine configuration** et éditer toutes les configuration Centreon
+Rendez-vous dans le menu **Configuration > Collecteurs > Configuration du moteur de collecte** et éditer toutes les configuration Centreon
 Engine sur lesquelles vous souhaitez activer le gestionnaire d'évènements.
 
-Dans l'onglet **Check Options**, activer l'option **Event Handler Option** :
+Dans l'onglet **Options de contrôle**, section **Autres options**, activer l'option **Gestionnaire d'évènements** :
 
 ![image](../assets/configuration/enableeventhnadleronpoller.png)
 
@@ -90,36 +90,36 @@ Dans l'onglet **Check Options**, activer l'option **Event Handler Option** :
 #### Globalement
 
 Pour configurer globalement la correction automatique pour toutes les ressources d'un poller, se rendre dans le menu
-**Configuration > Pollers > Engine configuration** et éditer la configuration Centreon Engine sur lesquelles vous
+**Configuration > Collecteurs > Configuration du moteur de collecte** et éditer la configuration Centreon Engine sur lesquelles vous
 souhaitez activer la correction automatique globale.
 
-Dans l'onglet **Check Options**, sélectionnez la commande pour les options **hosts and/or services event handler** :
+Dans l'onglet **Options de contrôle**, sélectionnez la commande pour les options **Gestionnaire global d'évènements d'hôte** et/ou **Gestionnaire global d'évènements de service** :
 
 ![image](../assets/configuration/enableglobaleventhnadleronpoller.png)
 
-Cliquer sur **Save**.
+Cliquer sur **Sauvegarder**.
 
 #### Sur des ressources sélectionnées
 
 **Pour les hôtes**
 
-Se rendre dans le menu **Configuration > Hosts > Hosts** et éditer la configuration de votre hôte. Dans l'onglet
-**Data Processing** sélectionner la commande :
+Se rendre dans le menu **Configuration > Hôtes > Hôtes** et éditer la configuration de votre hôte. Dans l'onglet
+**Traitement des données** sélectionner la commande :
 
 ![image](../assets/configuration/enableeventhnadleronresources.png)
 
-Cliquer sur **Save**.
+Cliquer sur **Sauvegarder**.
 
 > Vous pouvez configurer cette commande sur les modèles.
 
 **Pour les services**
 
-Se rendre dans le menu **Configuration > Services > Services by host** et éditer la configuration de votre hôte. Dans l'onglet
-**Data Processing** sélectionner la commande :
+Se rendre dans le menu **Configuration > Services > Services par hôte** et éditer la configuration de votre hôte. Dans l'onglet
+**Traitement des données** sélectionner la commande :
 
 ![image](../assets/configuration/enableeventhnadleronresources.png)
 
-Cliquer sur **Save**.
+Cliquer sur **Sauvegarder**.
 
 > Vous pouvez configurer cette commande sur les modèles.
 
