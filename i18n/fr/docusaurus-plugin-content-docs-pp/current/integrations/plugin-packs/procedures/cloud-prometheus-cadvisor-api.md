@@ -28,7 +28,7 @@ Les trois derniers modèles d'hôte contrôlent que leur pod ou leur conteneur e
 Le connecteur apporte les modèles de service suivants
 (classés selon le modèle d'hôte auquel ils sont rattachés) :
 
-<Tabs groupId="sync">
+<Tabs groupId="sync" queryString>
 <TabItem value="Cloud-Prometheus-cAdvisor-Api-custom" label="Cloud-Prometheus-cAdvisor-Api-custom">
 
 | Alias                | Modèle de service                               | Description                                       |
@@ -115,7 +115,7 @@ Rendez-vous sur la [documentation dédiée](/docs/monitoring/discovery/hosts-dis
 
 Voici le tableau des services pour ce connecteur, détaillant les métriques et statuts rattachés à chaque service.
 
-<Tabs groupId="sync">
+<Tabs groupId="sync" queryString>
 <TabItem value="Container-Cpu" label="Container-Cpu">
 
 | Nom                                                    | Unité |
@@ -291,7 +291,7 @@ Au contraire, si la plateforme utilise une licence *offline*, installez le paque
 sur le **serveur central** via la commande correspondant au gestionnaire de paquets
 associé à sa distribution :
 
-<Tabs groupId="sync">
+<Tabs groupId="sync" queryString>
 <TabItem value="Alma / RHEL / Oracle Linux 8" label="Alma / RHEL / Oracle Linux 8">
 
 ```bash
@@ -336,7 +336,7 @@ que vous ne souhaitez pas découvrir des éléments pour la première fois, alor
 
 Utilisez les commandes ci-dessous en fonction du gestionnaire de paquets de votre système d'exploitation :
 
-<Tabs groupId="sync">
+<Tabs groupId="sync" queryString>
 <TabItem value="Alma / RHEL / Oracle Linux 8" label="Alma / RHEL / Oracle Linux 8">
 
 ```bash
@@ -371,7 +371,7 @@ yum install centreon-plugin-Cloud-Prometheus-cAdvisor-Api
 
 ### Utiliser un modèle d'hôte issu du connecteur
 
-<Tabs groupId="sync">
+<Tabs groupId="sync" queryString>
 <TabItem value="Cloud-Prometheus-cAdvisor-Api-custom" label="Cloud-Prometheus-cAdvisor-Api-custom">
 
 1. Ajoutez un hôte à Centreon depuis la page **Configuration > Hôtes**.
@@ -482,7 +482,7 @@ Pour créer un hôte manuellement :
 
 > Les modèles de service des modèles d'hôte **Cloud-Prometheus-cAdvisor-Api-Container-custom**, **Cloud-Prometheus-cAdvisor-Api-Kubernetes-Container-custom** et **Cloud-Prometheus-cAdvisor-Api-Pod-custom** sélectionnent leur pod ou leur conteneur avec les macros **CONTAINER_FILTER**, **POD_FILTER** et **NAMESPACE_FILTER** de leur hôte.
 
-<Tabs groupId="sync">
+<Tabs groupId="sync" queryString>
 <TabItem value="Container-Cpu" label="Container-Cpu">
 
 **Cloud-Prometheus-cAdvisor-Cpu-Api-custom**
@@ -840,7 +840,7 @@ Les options génériques sont listées ci-dessous :
 
 Les options disponibles pour chaque modèle de services sont listées ci-dessous :
 
-<Tabs groupId="sync">
+<Tabs groupId="sync" queryString>
 <TabItem value="Container-Cpu" label="Container-Cpu">
 
 | Option               | Description                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |

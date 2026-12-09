@@ -101,7 +101,7 @@ If you are using IPv6, you need to force the MAP server to use IPv4.
 
 1. Run the following command:
 
-  <Tabs groupId="sync">
+  <Tabs groupId="os" queryString>
   <TabItem value="Alma / RHEL / Oracle Linux 8" label="Alma / RHEL / Oracle Linux 8">
   
   ```shell
@@ -118,7 +118,7 @@ If you are using IPv6, you need to force the MAP server to use IPv4.
   ``` 
   
   </TabItem>
-  <TabItem value="Debian" label="Debian">
+  <TabItem value="Debian 13" label="Debian 13">
 
   ```shell
   apt info centreon-map-web-client
@@ -130,7 +130,7 @@ If you are using IPv6, you need to force the MAP server to use IPv4.
 
 2. In the output, **Repository** should read **centreon-stable-noarch**. If this is not the case, you do not have the correct packages installed. Do the following:
 
-  <Tabs groupId="sync">
+  <Tabs groupId="os" queryString>
   <TabItem value="Alma / RHEL / Oracle Linux 8" label="Alma / RHEL / Oracle Linux 8">
   
   ```shell
@@ -145,7 +145,7 @@ If you are using IPv6, you need to force the MAP server to use IPv4.
   ```
   
   </TabItem>
-  <TabItem value="Debian" label="Debian">
+  <TabItem value="Debian 13" label="Debian 13">
   
   ```shell
   sudo apt install centreon-map-web-client

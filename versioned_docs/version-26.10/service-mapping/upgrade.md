@@ -25,7 +25,7 @@ For security reasons, the keys used to sign Centreon RPMs are rotated regularly.
 
 To update the Centreon BAM module, run the following command:
 
-<Tabs groupId="sync">
+<Tabs groupId="os" queryString>
 <TabItem value="Alma / RHEL / Oracle Linux 9" label="Alma / RHEL / Oracle Linux 9">
 
 ```shell

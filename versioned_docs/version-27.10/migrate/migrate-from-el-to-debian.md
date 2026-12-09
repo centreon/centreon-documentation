@@ -99,7 +99,7 @@ complete the installation process by connecting to the Centreon web interface.
 
 2. On the old server, stop the database:
 
-   <Tabs groupId="db">
+   <Tabs groupId="db" queryString>
    <TabItem value="MariaDB" label="MariaDB">
 
    ```shell
@@ -166,7 +166,7 @@ create them again::
 
 7. Start the MariaDB process on the new server:
 
-   <Tabs groupId="db">
+   <Tabs groupId="db" queryString>
    <TabItem value="MariaDB" label="MariaDB">
 
    ```shell

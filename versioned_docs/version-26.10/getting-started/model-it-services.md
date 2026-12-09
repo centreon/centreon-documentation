@@ -102,7 +102,7 @@ First, we create the "Frontend Cluster" business activity with the **Ratio** cal
 whether or not at least 20% of the frontend servers are available: the cluster becomes critical when 80% of the
 frontend servers are not OK.
 
-<Tabs groupId="sync">
+<Tabs groupId="sync" queryString>
 <TabItem value="Concept" label="Concept">
 
 ![image](../assets/service-mapping/ratio.png)
@@ -129,7 +129,7 @@ Let's say that a frontend server that performs properly may be defined by:
 So the state of a frontend-X is the **Worst status** of these 3 indicators. Create frontend-1 with the **Worst status**
 calculation method, then click the **+** button next to its node and select **Add indicator(s)** to attach the three services:
 
-<Tabs groupId="sync">
+<Tabs groupId="sync" queryString>
 <TabItem value="Concept" label="Concept">
 
 ![image](../assets/service-mapping/frontend-1-concept.png)

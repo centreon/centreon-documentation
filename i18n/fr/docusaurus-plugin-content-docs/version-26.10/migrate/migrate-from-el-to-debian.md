@@ -97,7 +97,7 @@ apt update && apt upgrade
 
 2. Sur l'ancien serveur, arrêtez la base de données :
 
-   <Tabs groupId="db">
+   <Tabs groupId="db" queryString>
    <TabItem value="MariaDB" label="MariaDB">
 
    ```shell
@@ -162,7 +162,7 @@ apt update && apt upgrade
 
 7. Démarrez le processus de base de données sur le nouveau serveur :
 
-   <Tabs groupId="db">
+   <Tabs groupId="db" queryString>
    <TabItem value="MariaDB" label="MariaDB">
 
    ```shell

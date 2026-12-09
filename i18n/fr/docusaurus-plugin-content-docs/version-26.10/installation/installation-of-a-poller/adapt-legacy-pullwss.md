@@ -45,7 +45,7 @@ N'utilisez cette section que si vous avez de nombreux collecteurs dont la config
 2. Mettez à jour vos collecteurs en version 26.10.
 3. Sur le serveur central, exécutez les commandes suivantes pour rediriger le trafic du port 8086 vers Gorgone sur le serveur central.
 
-  <Tabs groupId="os">
+  <Tabs groupId="os" queryString>
   <TabItem value="Alma / RHEL / Oracle Linux 9/10" label="Alma / RHEL / Oracle Linux 9/10">
 
   ```shell
@@ -73,7 +73,7 @@ N'utilisez cette section que si vous avez de nombreux collecteurs dont la config
 2. Mettez à jour vos collecteurs en version 26.10.
 3. Sur le serveur central, exécutez les commandes suivantes pour rediriger le trafic du port 8086 vers Gorgone sur le serveur central.
 
-  <Tabs groupId="os">
+  <Tabs groupId="os" queryString>
   <TabItem value="Alma / RHEL / Oracle Linux 9/10" label="Alma / RHEL / Oracle Linux 9/10">
 
    ```shell

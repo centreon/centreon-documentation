@@ -17,7 +17,7 @@ Les versions suivantes sont disponibles dans les dépôts archivés : 22.04, 22.
 
 > Si vous utilisez des extensions Business, consultez le [portail du support](https://support.centreon.com/hc/en-us/categories/10341239833105-Repositories) pour obtenir l'adresse du dépôt Business correspondant à votre version.
 
-<Tabs groupId="sync">
+<Tabs groupId="os" queryString>
 <TabItem value="EL" label="EL">
 
 Les fichiers de dépôt ont une URL au format suivant :
@@ -45,7 +45,7 @@ dnf clean all --enablerepo=*
 Sur CentOS 7 et RHEL/Oracle Linux 7, utilisez `yum-config-manager` au lieu de `dnf config-manager`, et `yum` au lieu de `dnf`.
 
 </TabItem>
-<TabItem value="Debian" label="Debian">
+<TabItem value="Debian 13" label="Debian 13">
 
 > Debian n'était pas supporté dans les versions de Centreon antérieures à 22.04.
 

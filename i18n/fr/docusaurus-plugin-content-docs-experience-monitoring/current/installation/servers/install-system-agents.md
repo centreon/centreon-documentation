@@ -28,12 +28,12 @@ Pour envoyer des informations système à Experience Monitoring, vous devez inst
 
 ## Procédure d'installation
 
-<Tabs groupId="os">
+<Tabs groupId="os" queryString>
 <TabItem value="Debian" label="Debian">
 
 1. Ajoutez la ligne suivante au fichier **/etc/apt/sources.list.d/quanta.list**.
 
-   <Tabs groupId="debian">
+   <Tabs groupId="debian" queryString>
    <TabItem value="Buster (versions 10.*)" label="Buster (versions 10.*)">
 
     ```bash
@@ -86,7 +86,7 @@ Pour installer l’agent Experience Monitoring :
 
 1. Ajoutez la ligne suivante au fichier **/etc/apt/sources.list.d/quanta.list**.
 
-   <Tabs groupId="ubuntu">
+   <Tabs groupId="ubuntu" queryString>
    <TabItem value="Jammy" label="Jammy">
 
    ```bash
@@ -168,7 +168,7 @@ Pour installer l'agent Experience Monitoring :
    Les données système devraient apparaître dans Experience Monitoring en moins d’une minute. Vous pouvez ensuite installer [des agents d’application](./add-advanced-metrics.md) ou [le profileur PHP](install-php-magento-orocommerce-profiler.md) si vous en avez besoin.
 
 </TabItem>
-<TabItem value="Autres systèmes d’exploitation" label="Autres systèmes d’exploitation">
+<TabItem value="Autres systèmes d'exploitation" label="Autres systèmes d'exploitation">
 
 Nous ne proposons pas de paquets pour d'autres systèmes d'exploitation, mais [le code source est accessible au public sur GitHub et peut être compilé](https://github.com/quanta-computing/quanta-agent).
 

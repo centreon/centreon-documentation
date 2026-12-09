@@ -6,7 +6,7 @@ import TabItem from '@theme/TabItem';
 Après avoir installé votre serveur hôte, mettez à jour votre système d'exploitation à l'aide de la
 commande suivante :
 
-<Tabs groupId="os">
+<Tabs groupId="os" queryString>
 <TabItem value="Alma / RHEL / Oracle Linux 9" label="Alma / RHEL / Oracle Linux 9">
 
 ```shell
@@ -71,7 +71,7 @@ apt update && apt upgrade
 
 ### Désactiver SELinux
 
-<Tabs groupId="os">
+<Tabs groupId="os" queryString>
 <TabItem value="Alma / RHEL / Oracle Linux 9" label="Alma / RHEL / Oracle Linux 9">
 
 Pendant l'installation, SELinux doit être désactivé. Éditez le fichier **/etc/selinux/config** et remplacez

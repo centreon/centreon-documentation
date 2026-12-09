@@ -25,7 +25,7 @@ Pour des raisons de sécurité, les clés utilisées pour signer les RPMs Centre
 
 Pour mettre à jour le module Centreon BAM, exécutez la commande suivante :
 
-<Tabs groupId="sync">
+<Tabs groupId="os" queryString>
 <TabItem value="Alma / RHEL / Oracle Linux 9" label="Alma / RHEL / Oracle Linux 9">
 
 ```shell

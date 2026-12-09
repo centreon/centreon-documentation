@@ -91,7 +91,7 @@ import ArchitectureDiagram from '@site/src/components/ArchitectureDiagram';
 
 Description des logiciels et utilisateurs liés :
 
-<Tabs groupId="sync">
+<Tabs groupId="os" queryString>
 <TabItem value="Alma / RHEL / Oracle Linux 9" label="Alma / RHEL / Oracle Linux 9">
 
 | Logiciel          | Service          | Utilisateur      | Commentaire     |

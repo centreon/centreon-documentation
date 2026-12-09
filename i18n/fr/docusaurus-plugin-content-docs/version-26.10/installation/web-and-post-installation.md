@@ -103,7 +103,7 @@ Vous pouvez maintenant vous connecter en utilisant le compte **admin**, et [init
 
 Appliquez les permissions suivantes :
 
-<Tabs groupId="os">
+<Tabs groupId="os" queryString>
 <TabItem value="Alma / RHEL / Oracle Linux 9" label="Alma / RHEL / Oracle Linux 9">
 
 ```shell

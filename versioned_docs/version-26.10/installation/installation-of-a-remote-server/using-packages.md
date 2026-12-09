@@ -43,7 +43,7 @@ This section describes how to install a Centreon remote server.
 You can install this server with a local database on the server or
 a remote database on a dedicated server.
 
-<Tabs groupId="sync">
+<Tabs groupId="sync" queryString>
   <TabItem value="With a local database" label="With a local database">
     <DatabaseLocalInstall />
 
@@ -90,7 +90,7 @@ hostnamectl set-hostname remote1
 To make services start automatically during system bootup, run these commands
 on the remote server:
 
-<Tabs groupId="sync">
+<Tabs groupId="os" queryString>
 <TabItem value="Alma / RHEL / Oracle Linux 9" label="Alma / RHEL / Oracle Linux 9">
 
 ```shell
@@ -127,7 +127,7 @@ Then execute the following command (on the remote server if you are using a loca
 1. Start the Apache server with the
 following command:
 
-<Tabs groupId="sync">
+<Tabs groupId="os" queryString>
 <TabItem value="Alma / RHEL / Oracle Linux 9" label="Alma / RHEL / Oracle Linux 9">
 
 ```shell

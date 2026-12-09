@@ -33,7 +33,7 @@ You can only upgrade Centreon [from a supported OS](upgrade-matrix.mdx).
 
 To find out which version of MariaDB is installed on your machine, enter the following command:
 
-<Tabs groupId="sync">
+<Tabs groupId="os" queryString>
 <TabItem value="Alma / RHEL / Oracle Linux 9" label="Alma / RHEL / Oracle Linux 9">
 
 ```shell
@@ -65,7 +65,7 @@ In this example, we will switch from version 10.11 to version 11.8. Adapt the pr
 
 2. Execute the following command:
 
-<Tabs groupId="sync">
+<Tabs groupId="os" queryString>
 <TabItem value="Alma / Oracle Linux 9" label="Alma / Oracle Linux 9">
 
 ```shell
@@ -84,7 +84,7 @@ dnf module reset mariadb -y
 
 3. Install version 11.8:
 
-<Tabs groupId="sync">
+<Tabs groupId="os" queryString>
 <TabItem value="Alma / Oracle Linux 9" label="Alma / Oracle Linux 9">
 
 ```shell
@@ -185,7 +185,7 @@ Follow these steps to upgrade between minor versions of MariaDB (for example, to
 
 1. Update MariaDB:
 
-<Tabs groupId="sync">
+<Tabs groupId="os" queryString>
 <TabItem value="Alma / RHEL / Oracle Linux 9" label="Alma / RHEL / Oracle Linux 9">
 
 ```shell

@@ -40,7 +40,7 @@ You will find the new "Business" repository on the "Repositories" page in your [
 
 On the reporting server, you also need to install the 26.10 standard repository:
 
-<Tabs groupId="os">
+<Tabs groupId="os" queryString>
 <TabItem value="Alma / RHEL / Oracle Linux 9" label="Alma / RHEL / Oracle Linux 9">
 
 ```shell

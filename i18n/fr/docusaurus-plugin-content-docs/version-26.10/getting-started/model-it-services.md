@@ -111,7 +111,7 @@ Cela se fera de haut en bas, dans le même arbre :
 Commençons par créer notre BA principale : le cluster des serveurs frontaux. Nous allons pour cela utiliser la règle
 "Ratio" et définir que ce cluster passera en Critique lorsque plus de 80% des serveurs frontaux seront non-ok.
 
-<Tabs groupId="sync">
+<Tabs groupId="sync" queryString>
 <TabItem value="Concept" label="Concept">
 
 ![image](../assets/service-mapping/ratio.png)
@@ -140,7 +140,7 @@ Partant de ces règles, l'état d'un serveur frontal le plus approprié va être
 règle de calcul "Worst status". Créez frontend-1 avec la méthode de calcul **Worst status**, puis cliquez sur le bouton **+**
 à côté de son nœud et sur **Add indicator(s)** pour rattacher les trois services :
 
-<Tabs groupId="sync">
+<Tabs groupId="sync" queryString>
 <TabItem value="Concept" label="Concept">
 
 ![image](../assets/service-mapping/frontend-1-concept.png)

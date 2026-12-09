@@ -408,7 +408,7 @@ Si la base de données du central utilise MySQL, effectuez les actions suivantes
 
 1. Effectuez l'action suivante :
 
-<Tabs groupId="sync">
+<Tabs groupId="os" queryString>
 <TabItem value="Alma / RHEL / Oracle Linux 9" label="Alma / RHEL / Oracle Linux 9">
 
 Dans le fichier `/etc/my.cnf.d/mysql-server.cnf`, ajoutez :
@@ -484,7 +484,7 @@ Le mot de passe peut être mis à jour dans **Rapports > Monitoring Business Int
 
 ### Accès à la base de données centrale
 
-<Tabs groupId="sync">
+<Tabs groupId="sync" queryString>
 <TabItem value="Base de supervision locale au central" label="Base de supervision locale au central">
 
 <Tabs groupId="db" queryString>

@@ -62,8 +62,8 @@ Now, to perform the upgrade:
 
 > For the **passive central node** and **passive database node if needed**, please [follow the official documentation](../../upgrade/upgrade-from-22-04.md) **until the "Update your customized Apache configuration" step included**. Then, skip to the "Upgrade MariaDB" step and follow its instructions. **Do not follow "Finalizing the upgrade" and "Post-upgrade actions"**.
 
-<Tabs groupId="sync">
-<TabItem value="RHEL8 / Alma Linux 8 / Oracle Linux 8" label="RHEL8 / Alma Linux 8 / Oracle Linux 8">
+<Tabs groupId="os" queryString>
+<TabItem value="Alma / RHEL / Oracle Linux 8" label="Alma / RHEL / Oracle Linux 8">
 
 Then on the **two central nodes**, restore the file `/etc/centreon-ha/centreon_central_sync.pm`:
 
@@ -93,8 +93,8 @@ rm -f /etc/cron.d/centreon-ha-mysql
 
 and restart the cron daemon:
 
-<Tabs groupId="sync">
-<TabItem value="RHEL8 / Alma Linux 8 / Oracle Linux 8" label="RHEL8 / Alma Linux 8 / Oracle Linux 8">
+<Tabs groupId="os" queryString>
+<TabItem value="Alma / RHEL / Oracle Linux 8" label="Alma / RHEL / Oracle Linux 8">
 
 ```bash
 systemctl restart crond
@@ -129,8 +129,8 @@ Since Centreon 22.04, The mariaDB Replication is now based on [GTID](https://mar
 
 However, some changes must always be done.
 
-<Tabs groupId="sync">
-<TabItem value="RHEL8 / Alma Linux 8 / Oracle Linux 8" label="RHEL8 / Alma Linux 8 / Oracle Linux 8">
+<Tabs groupId="os" queryString>
+<TabItem value="Alma / RHEL / Oracle Linux 8" label="Alma / RHEL / Oracle Linux 8">
 
 ### Backup the configuration
 
@@ -179,10 +179,10 @@ rm -f /var/lib/centreon-broker/central-broker-master.unprocessed*
 
 #### Recreating the constraint
 
-<Tabs groupId="sync">
+<Tabs groupId="ha-nodes" queryString>
 <TabItem value="HA 2 Nodes" label="HA 2 Nodes">
-<Tabs groupId="sync">
-<TabItem value="RHEL8 / Alma Linux 8 / Oracle Linux 8" label="RHEL8 / Alma Linux 8 / Oracle Linux 8">
+<Tabs groupId="os" queryString>
+<TabItem value="Alma / RHEL / Oracle Linux 8" label="Alma / RHEL / Oracle Linux 8">
 
 First extract all contraint IDs:
 
@@ -232,8 +232,8 @@ pcs constraint colocation add master "centreon" with "ms_mysql-clone"
 </Tabs>
 </TabItem>
 <TabItem value="HA 4 Nodes" label="HA 4 Nodes">
-<Tabs groupId="sync">
-<TabItem value="RHEL8 / Alma Linux 8 / Oracle Linux 8" label="RHEL8 / Alma Linux 8 / Oracle Linux 8">
+<Tabs groupId="os" queryString>
+<TabItem value="Alma / RHEL / Oracle Linux 8" label="Alma / RHEL / Oracle Linux 8">
 
 First extract all contraint IDs:
 
@@ -295,8 +295,8 @@ pcs constraint colocation add master "ms_mysql-clone" with "vip_mysql"
 
 Then recreate the Constraint that prevent Centreon Processes to run on Database nodes and vice-et-versa:
 
-<Tabs groupId="sync">
-<TabItem value="RHEL8 / Alma Linux 8 / Oracle Linux 8" label="RHEL8 / Alma Linux 8 / Oracle Linux 8">
+<Tabs groupId="os" queryString>
+<TabItem value="Alma / RHEL / Oracle Linux 8" label="Alma / RHEL / Oracle Linux 8">
 
 ```bash
 pcs constraint location centreon avoids @DATABASE_MASTER_NAME@=INFINITY @DATABASE_SLAVE_NAME@=INFINITY
@@ -324,7 +324,7 @@ pcs resource cleanup
 You can monitor the cluster's resources in real time using the `crm_mon -fr` command:
 > **INFO:** The `-fr` option allows you to display all resources even if they are disable.
 
-<Tabs groupId="sync">
+<Tabs groupId="ha-nodes" queryString>
 <TabItem value="HA 2 Nodes" label="HA 2 Nodes">
 
 ```text
