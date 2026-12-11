@@ -2,13 +2,15 @@
  * Release tags of the product repositories, and the ref of a documentation in
  * openapi/sources.yaml. Used by `pnpm api:sync --tag <tag>` (sync.mjs).
  *
- * The release workflow of centreon (release-new.yml) pushes the same tag to
- * centreon and centreon-modules:
+ * The release workflow of centreon (release-new.yml) pushes the tag to the
+ * repositories it releases (centreon, centreon-modules):
  *   release-onprem-<YYYYMMNN>-<X.Y>    OnPrem release of version X.Y
  *   release-cloud-<YYYYMMNN>-<YY.MM>   Cloud release
  * YYYYMMNN is the year, the month and the number of the release in the month
  * (00 for the first one): it orders the releases of a version.
  */
+
+import yaml from 'js-yaml';
 
 const RELEASE_TAG = /^release-(onprem|cloud)-(\d{8})-(\d{2}\.\d{2})$/;
 
@@ -43,15 +45,56 @@ export function isNewerRelease(ref, tag) {
 export const refOf = (entry, repo) => entry.refs?.[repo] ?? entry.ref;
 
 /**
+ * What a release tag changes in the documentation of its version. Each
+ * repository of its APIs takes the tag when it has it and is not at a more
+ * recent release already; the others keep their ref. hasTag(repo) says
+ * whether a repository has the tag (it may throw).
+ *
+ * Returns { ref, refs, taking, keeping } for setVersionRef, or null when no
+ * repository takes the tag (a late or repeated dispatch). Throws when no
+ * repository has the tag, or when a repository without it would stay on a
+ * branch while the documentation is released.
+ */
+export function planRelease(sources, release, hasTag) {
+  const entry = sources.versions[release.version];
+  const repos = [];
+  for (const api of entry.apis) {
+    if (!sources.apis[api]) throw new Error(`${release.version}: unknown API ${api}`);
+    const { repo } = sources.apis[api];
+    if (repo && !repos.includes(repo)) repos.push(repo);
+  }
+  if (repos.length === 0) throw new Error(`${release.version} takes no spec from a repository`);
+
+  const tagged = repos.filter((repo) => hasTag(repo));
+  if (tagged.length === 0) throw new Error(`no tag ${release.tag} in ${repos.join(', ')}`);
+  const taking = tagged.filter((repo) => !isNewerRelease(refOf(entry, repo), release.tag));
+  if (taking.length === 0) return null;
+
+  const ref = isNewerRelease(entry.ref, release.tag) ? entry.ref : release.tag;
+  const refs = {};
+  for (const repo of repos) {
+    const repoRef = taking.includes(repo) ? release.tag : refOf(entry, repo);
+    if (repoRef === ref) continue;
+    if (!parseReleaseTag(repoRef)) {
+      throw new Error(`${repo} has no tag ${release.tag} and would stay on ${repoRef}: tag it, or sync by hand`);
+    }
+    refs[repo] = repoRef;
+  }
+  return { ref, refs, taking, keeping: repos.filter((repo) => !taking.includes(repo)) };
+}
+
+/**
  * The text of sources.yaml with the ref of a documentation set to ref, and
- * its `refs` (repository: ref, for the repositories that ref does not tag)
- * set to refs. Only the `ref:` line and the `refs:` block of that
- * documentation change: the comments and the layout of the file are kept.
+ * its `refs` (repository: ref, for the repositories not at ref) set to refs.
+ * Only the value of its `ref:` line and its `refs:` block change: the
+ * comments and the layout of the file are kept. Throws when the result does
+ * not read back as asked (a layout it does not handle).
  */
 export function setVersionRef(text, version, ref, refs = {}) {
   const lines = text.split('\n');
   const keys = [`  "${version}":`, `  '${version}':`, `  ${version}:`];
-  const start = lines.findIndex((line) => keys.includes(line.trimEnd()));
+  const versionsAt = lines.findIndex((line) => /^versions:\s*(#.*)?$/.test(line));
+  const start = versionsAt === -1 ? -1 : lines.findIndex((line, index) => index > versionsAt && keys.includes(line.trimEnd()));
   if (start === -1) {
     throw new Error(`no documentation "${version}" in versions of sources.yaml`);
   }
@@ -76,8 +119,24 @@ export function setVersionRef(text, version, ref, refs = {}) {
   entry.splice(
     refAt,
     1,
-    `    ref: ${ref}`,
+    entry[refAt].replace(/^( {4}ref:\s*)[^\s#]*/, `$1${ref}`),
     ...(repos.length > 0 ? ['    refs:', ...repos.map((repo) => `      ${repo}: ${refs[repo]} # not tagged by ${ref}`)] : []),
   );
-  return [...lines.slice(0, start + 1), ...entry, ...lines.slice(end)].join('\n');
+  const result = [...lines.slice(0, start + 1), ...entry, ...lines.slice(end)].join('\n');
+
+  let written;
+  try {
+    written = yaml.load(result).versions[version];
+  } catch (error) {
+    throw new Error(`cannot rewrite the ref of "${version}" in sources.yaml: ${error.message}`);
+  }
+  const writtenRefs = written.refs ?? {};
+  if (
+    written.ref !== ref ||
+    Object.keys(writtenRefs).length !== repos.length ||
+    repos.some((repo) => writtenRefs[repo] !== refs[repo])
+  ) {
+    throw new Error(`cannot rewrite the ref of "${version}" in sources.yaml: unexpected layout`);
+  }
+  return result;
 }

@@ -2,37 +2,34 @@
 #  Sync of the OpenAPI specs of the API reference (openapi/) on a release, see
 #  tools/api-reference/README.md.
 #
-#  - On a release (repository_dispatch, type api-specs-release): the release
-#    workflow of centreon (release-new.yml) sends the release tag it pushed to
-#    centreon and centreon-modules, as client_payload.tag:
-#      gh api repos/centreon/centreon-documentation/dispatches \
-#        -f event_type=api-specs-release -f "client_payload[tag]=<tag>"
+#  - On a release: the release workflow of centreon (release-new.yml) starts
+#    this workflow with the release tag it pushed:
+#      gh workflow run api-sync.yml --repo centreon/centreon-documentation \
+#        --ref staging -f tag=<tag>
 #    The documentation of the tag (an OnPrem version, or Cloud) takes its specs
 #    at the tag, and the tag becomes its ref in openapi/sources.yaml.
-#  - By hand (workflow_dispatch): a release tag, or documentations to sync from
-#    their ref in openapi/sources.yaml (the next version on develop, Log
-#    Management), or all of them.
+#  - By hand: a release tag, or documentations to sync from their ref in
+#    openapi/sources.yaml (the next version on develop, Log Management), or
+#    all of them.
 #  There is no schedule: the specs only change when a tag is published, or
 #  when someone asks for it.
 #
 #  When a spec changes, a pull request is opened against staging from the
 #  branch api-sync/<tag> (api-sync/manual-<run id> without a tag), with the
 #  report of the sync: endpoints added and removed, and what the product specs
-#  need fixed. A dispatch repeated for the same tag updates that branch, never
-#  with a force push. The pull request is reviewed and merged by hand.
-#
-#  repository_dispatch only starts the workflow of the default branch (staging).
+#  need fixed. The pull request is reviewed and merged by hand. An existing
+#  branch is never reused: a tag whose pull request is open is skipped, and a
+#  branch left without one has to be deleted to sync the tag again.
 #
 #  Secret API_SYNC_TOKEN: a token that can read centreon/centreon-modules
 #  (private), and push and open pull requests in this repository. Pull
 #  requests opened with the default GITHUB_TOKEN do not start the other
-#  workflows (no preview), hence this token.
+#  workflows (no preview), hence this token. The release workflow of centreon
+#  only needs a token with actions: write on this repository.
 # =============================================================================
 name: api-sync
 
 on:
-  repository_dispatch:
-    types: [api-specs-release]
   workflow_dispatch:
     inputs:
       tag:
@@ -50,28 +47,33 @@ permissions:
   contents: read
 
 concurrency:
-  group: api-sync-${{ github.event.client_payload.tag || inputs.tag || github.run_id }}
+  group: api-sync-${{ inputs.tag || github.run_id }}
   cancel-in-progress: false
 
 jobs:
   sync:
     runs-on: ubuntu-24.04
+    timeout-minutes: 30
     # Pushes and pull requests use API_SYNC_TOKEN, not the job token.
     permissions:
       contents: read
     steps:
+      # The values are not printed: a crafted one could hold a workflow command.
       - name: Read the request
         id: request
         shell: bash
         env:
-          EVENT: ${{ github.event_name }}
-          TAG: ${{ github.event.client_payload.tag || inputs.tag }}
+          TAG: ${{ inputs.tag }}
           VERSIONS: ${{ inputs.versions }}
           RUN_ID: ${{ github.run_id }}
         run: |
           if [[ -n $TAG ]]; then
             if ! [[ $TAG =~ ^release-(onprem|cloud)-[0-9]{8}-[0-9]{2}\.[0-9]{2}$ ]]; then
-              echo "::error::not a release tag: $TAG"
+              echo "::error::tag: not a release tag (release-onprem-<YYYYMMNN>-<X.Y> or release-cloud-<YYYYMMNN>-<YY.MM>)"
+              exit 1
+            fi
+            if [[ -n $VERSIONS ]]; then
+              echo "::error::give a tag or versions, not both"
               exit 1
             fi
             {
@@ -80,12 +82,8 @@ jobs:
               echo "title=API reference: specs of $TAG"
             } >> "$GITHUB_OUTPUT"
           else
-            if [[ $EVENT == "repository_dispatch" ]]; then
-              echo "::error::a repository_dispatch must give the release tag (client_payload.tag)"
-              exit 1
-            fi
             if ! [[ $VERSIONS =~ ^[0-9a-z.\ ]*$ ]]; then
-              echo "::error::invalid versions: $VERSIONS"
+              echo "::error::versions: only documentations of openapi/sources.yaml, separated by spaces"
               exit 1
             fi
             {
@@ -95,37 +93,55 @@ jobs:
             } >> "$GITHUB_OUTPUT"
           fi
 
-      # Credentials kept (no persist-credentials: false): the last step pushes
-      # the branch of the sync with them.
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          token: ${{ secrets.API_SYNC_TOKEN }}
+          persist-credentials: false
 
-      # A dispatch repeated for the same tag continues its branch.
-      - name: Switch to the branch of the sync
+      # Never reused: the code of an existing branch is not run with the token,
+      # and its commits do not end up in a pull request opened by the token.
+      - name: Check the branch of the sync
+        id: branch
         shell: bash
         env:
+          GH_TOKEN: ${{ secrets.API_SYNC_TOKEN }}
           BRANCH: ${{ steps.request.outputs.branch }}
         run: |
-          if git ls-remote --exit-code --heads origin "$BRANCH" > /dev/null; then
-            git fetch --depth 1 origin "$BRANCH"
-            git switch -c "$BRANCH" FETCH_HEAD
-          else
-            git switch -c "$BRANCH"
-          fi
+          status=0
+          git ls-remote --exit-code --heads origin "refs/heads/$BRANCH" > /dev/null || status=$?
+          case $status in
+            2)
+              echo "skip=false" >> "$GITHUB_OUTPUT"
+              ;;
+            0)
+              prs=$(gh pr list --head "$BRANCH" --state open --json url --jq '.[].url')
+              if [[ -z $prs ]]; then
+                echo "::error::the branch $BRANCH exists without an open pull request: delete it to sync again"
+                exit 1
+              fi
+              echo "::notice::already synced, pull request open: $prs"
+              echo "skip=true" >> "$GITHUB_OUTPUT"
+              ;;
+            *)
+              echo "::error::cannot read the branches of origin (git ls-remote exit $status)"
+              exit 1
+              ;;
+          esac
 
       - uses: pnpm/action-setup@ea17c68df8912ef543352723c149a84f56e3d413 # v6.1.0
+        if: steps.branch.outputs.skip == 'false'
         with:
           version: 10
           run_install: false
 
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        if: steps.branch.outputs.skip == 'false'
         with:
           node-version: 22
           cache: pnpm
           cache-dependency-path: pnpm-lock.yaml
 
       - name: Install dependencies
+        if: steps.branch.outputs.skip == 'false'
         shell: bash
         run: |
           pnpm install \
@@ -136,6 +152,7 @@ jobs:
 
       - name: Sync the specs
         id: sync
+        if: steps.branch.outputs.skip == 'false'
         shell: bash
         env:
           GH_TOKEN: ${{ secrets.API_SYNC_TOKEN }}
@@ -148,13 +165,15 @@ jobs:
             read -ra versions <<< "$VERSIONS"
             pnpm --silent api:sync "${versions[@]}" 2>&1 | tee sync-report.txt
           fi
-          if [[ -z $(git status --porcelain -- openapi/) ]]; then
+          changes=$(git status --porcelain -- openapi/)
+          if [[ -z $changes ]]; then
+            echo "::notice::no spec changed"
             echo "changed=false" >> "$GITHUB_OUTPUT"
           else
             echo "changed=true" >> "$GITHUB_OUTPUT"
           fi
 
-      - name: Open or update the pull request
+      - name: Open the pull request
         if: steps.sync.outputs.changed == 'true'
         shell: bash
         env:
@@ -163,15 +182,18 @@ jobs:
           TITLE: ${{ steps.request.outputs.title }}
           TAG: ${{ steps.request.outputs.tag }}
         run: |
+          git switch -c "$BRANCH"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add openapi/
           git commit -m "$TITLE"
+          # API_SYNC_TOKEN (GH_TOKEN) for this push only, through the GitHub CLI.
+          gh auth setup-git
           git push origin "$BRANCH"
 
           {
             if [[ -n $TAG ]]; then
-              echo "Specs of the release tag \`$TAG\` (centreon, centreon-modules), synced by \`pnpm api:sync --tag $TAG\` (workflow api-sync)."
+              echo "Specs of the release tag \`$TAG\`, synced by \`pnpm api:sync --tag $TAG\` (workflow api-sync): see the report for the repositories that take it."
             else
               echo "Specs synced by \`pnpm api:sync\` from the refs of \`openapi/sources.yaml\` (workflow api-sync)."
             fi
@@ -184,8 +206,4 @@ jobs:
             echo '```'
           } > pr-body.md
 
-          if [ -n "$(gh pr list --head "$BRANCH" --state open --json number --jq '.[].number')" ]; then
-            gh pr edit "$BRANCH" --body-file pr-body.md
-          else
-            gh pr create --base staging --head "$BRANCH" --title "$TITLE" --body-file pr-body.md
-          fi
+          gh pr create --base staging --head "$BRANCH" --title "$TITLE" --body-file pr-body.md

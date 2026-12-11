@@ -108,30 +108,35 @@ or the one of the GitHub CLI (`gh auth login`).
 - **Release**: the specs only change when a release tag is published.
   `centreon`'s release workflow (`release-new.yml`) pushes the tag
   (`release-onprem-<YYYYMMNN>-<version>` or `release-cloud-<YYYYMMNN>-<yy.mm>`)
-  to `centreon` and `centreon-modules`, then sends it to this repository:
+  to the repositories it releases, then starts the `api-sync` workflow of
+  this repository with it (a token with `actions: write` on it is enough):
 
   ```bash
-  gh api repos/centreon/centreon-documentation/dispatches \
-    -f event_type=api-specs-release -f "client_payload[tag]=<tag>"
+  gh workflow run api-sync.yml --repo centreon/centreon-documentation \
+    --ref staging -f tag=<tag>
   ```
 
   The `api-sync` workflow (`.github/workflows/api-sync.yml`) runs
   `pnpm api:sync --tag <tag>`, which:
   - syncs the documentation of the tag only (the OnPrem version, or `cloud`),
     and fails when it is not in `openapi/sources.yaml`;
-  - takes the specs at the tag, and writes the tag as the `ref` of the
-    documentation in `openapi/sources.yaml`;
+  - takes the specs at the tag in each repository that has it, and writes the
+    tag as the `ref` of the documentation in `openapi/sources.yaml`;
   - keeps the former ref of a repository that the tag is not in (a Cloud
     hotfix of `centreon` alone does not tag `centreon-modules`), in the
-    `refs` of the documentation;
-  - does nothing for a tag older than the current ref (a late or repeated
-    dispatch).
+    `refs` of the documentation. It fails when that ref is a branch: a
+    released version never takes a spec from a branch;
+  - never takes a tag older than the ref of a repository (a late or repeated
+    run), and does nothing when no repository takes it.
 
   The workflow then opens a pull request against `staging` from
   `api-sync/<tag>`, with the endpoints added and removed and the product
-  specs to fix. Review the preview of the reference, and merge. The workflow
-  can also be run by hand, with a tag or with documentations to sync from
-  their current ref.
+  specs to fix. Review the preview of the reference, and merge. Merge the pull
+  requests of one documentation in the order of their tags: each one starts
+  from `staging`, so two of them conflict on its `ref`. A tag whose pull
+  request is open is skipped; delete the branch of a closed one to sync the
+  tag again. The workflow can also be run by hand, with a tag or with
+  documentations to sync from their current ref.
 - **Next version** (`develop`) and **Log Management** (a published spec, no
   tag): no automatic sync. Run the workflow by hand with `versions` (for
   example `27.10 saas`) when needed. The first release tag of the next

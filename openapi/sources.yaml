@@ -7,8 +7,8 @@
 # Which documentation publishes which spec: TARGETS in tools/api-reference/apis.mjs.
 #
 # A release updates its documentation: `pnpm api:sync --tag <release tag>`
-# (run by the api-sync workflow when centreon's release workflow dispatches
-# the tag) takes its specs at the tag and writes the tag as its ref below.
+# (run by the api-sync workflow, which centreon's release workflow starts
+# with the tag) takes its specs at the tag and writes the tag as its ref below.
 # Never use a branch for a released version: only a tag gives the API of what
 # was shipped.
 

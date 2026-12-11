@@ -35,7 +35,7 @@ import path from 'node:path';
 import { BaseResolver, bundle, createConfig, parseYaml } from '@redocly/openapi-core';
 import yaml4 from 'js-yaml';
 import { fixSpec } from './fixes.mjs';
-import { isNewerRelease, parseReleaseTag, refOf, setVersionRef } from './release-tag.mjs';
+import { parseReleaseTag, planRelease, refOf, setVersionRef } from './release-tag.mjs';
 
 const SOURCES_FILE = path.join('openapi', 'sources.yaml');
 const GIT = process.env.GIT || 'git';
@@ -59,6 +59,8 @@ for (let index = 0; index < args.length; index += 1) {
     tagArg = arg.slice('--tag='.length);
   } else if (!arg.startsWith('--')) {
     only.push(arg);
+  } else if (arg !== '--check') {
+    fail(`unknown option: ${arg}`);
   }
 }
 
@@ -86,11 +88,6 @@ if (tagArg !== null) {
         'add it there, and in TARGETS (tools/api-reference/apis.mjs), first',
     );
   }
-  if (isNewerRelease(entry.ref, release.tag)) {
-    // A late or repeated dispatch: not an error, but never go back in time.
-    console.log(`[api-sync] ${release.version} is already at ${entry.ref}, more recent than ${release.tag}: nothing to do`);
-    process.exit(0);
-  }
   only.push(release.version);
 }
 
@@ -108,28 +105,28 @@ function githubToken() {
   }
 }
 
+// Given in the environment, not as an argument: an argument shows in the
+// process list and in the message of a failed command.
 const token = githubToken();
+const gitEnv = token
+  ? {
+      ...process.env,
+      GIT_CONFIG_COUNT: '1',
+      GIT_CONFIG_KEY_0: 'http.https://github.com/.extraheader',
+      GIT_CONFIG_VALUE_0: `Authorization: Basic ${Buffer.from(`x-access-token:${token}`).toString('base64')}`,
+    }
+  : process.env;
 const git = (cwd, ...gitArgs) =>
-  execFileSync(
-    GIT,
-    [
-      ...(token
-        ? ['-c', `http.https://github.com/.extraheader=Authorization: Basic ${Buffer.from(`x-access-token:${token}`).toString('base64')}`]
-        : []),
-      ...gitArgs,
-    ],
-    { cwd, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] },
-  ).trim();
+  execFileSync(GIT, gitArgs, { cwd, env: gitEnv, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }).trim();
 
 // --tag: a release only tags the repositories it changes (a Cloud hotfix of
 // centreon alone does not tag centreon-modules). The repositories with the
-// tag take it; the others keep their ref, written in `refs`. A tag that is in
-// none of them is an error.
-const newRefs = {};
+// tag take it, unless they are at a more recent release; the others keep
+// their ref, written in `refs` (planRelease). The new sources.yaml is
+// computed here, so that a layout it cannot rewrite fails before any spec.
+let newSourcesText = null;
 if (release) {
-  const entry = sources.versions[release.version];
-  const repos = [...new Set(entry.apis.map((api) => sources.apis[api].repo).filter(Boolean))];
-  const tagged = repos.filter((repo) => {
+  const hasTag = (repo) => {
     try {
       git(os.tmpdir(), 'ls-remote', '--exit-code', '--tags', `https://github.com/${repo}.git`, `refs/tags/${release.tag}`);
       return true;
@@ -137,17 +134,26 @@ if (release) {
       if (error.status === 2) return false; // no such tag
       return fail(`cannot read the tags of ${repo}: ${error.stderr?.trim() || error.message}`);
     }
-  });
-  if (tagged.length === 0) {
-    fail(`no tag ${release.tag} in ${repos.join(', ')}`);
+  };
+  const entry = sources.versions[release.version];
+  let plan;
+  try {
+    plan = planRelease(sources, release, hasTag);
+    if (plan) newSourcesText = setVersionRef(sourcesText, release.version, plan.ref, plan.refs);
+  } catch (error) {
+    fail(error.message);
   }
-  for (const repo of repos.filter((repo) => !tagged.includes(repo))) {
-    newRefs[repo] = refOf(entry, repo);
-    console.log(`[api-sync] ${repo} has no tag ${release.tag}: keeps ${newRefs[repo]}`);
+  if (!plan) {
+    // A late or repeated dispatch: not an error, but never go back in time.
+    console.log(`[api-sync] ${release.version}: every repository with ${release.tag} is at a more recent release, nothing to do`);
+    process.exit(0);
   }
-  console.log(`[api-sync] ${release.version}: ${entry.ref ?? '(no ref)'} -> ${release.tag} (${tagged.join(', ')})`);
-  entry.ref = release.tag;
-  entry.refs = newRefs;
+  for (const repo of plan.keeping) {
+    console.log(`[api-sync] ${repo} does not take ${release.tag}: keeps ${refOf(entry, repo)}`);
+  }
+  console.log(`[api-sync] ${release.version}: ${plan.taking.join(', ')} at ${release.tag}`);
+  entry.ref = plan.ref;
+  entry.refs = plan.refs;
 }
 
 // One sparse, shallow clone per repository and reference, with the
@@ -412,8 +418,13 @@ try {
 // --tag: the documentation now comes from the tag. Only when every spec was
 // written: a failed sync leaves sources.yaml as it was.
 if (release && !check && !failed) {
-  fs.writeFileSync(SOURCES_FILE, setVersionRef(sourcesText, release.version, release.tag, newRefs));
+  fs.writeFileSync(SOURCES_FILE, newSourcesText);
   console.log(`[api-sync] ${SOURCES_FILE}: ${release.version} at ${release.tag}`);
+} else if (release && !check) {
+  console.error(
+    `[api-sync] ${SOURCES_FILE} not updated, but the specs written above come from ${release.tag}: ` +
+      'restore openapi/ (git checkout -- openapi/) before another sync',
+  );
 }
 
 if (failed || (check && outdated > 0)) {
