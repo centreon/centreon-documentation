@@ -52,7 +52,7 @@ concurrency:
 
 jobs:
   sync:
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     timeout-minutes: 30
     # Pushes and pull requests use API_SYNC_TOKEN, not the job token.
     permissions:
