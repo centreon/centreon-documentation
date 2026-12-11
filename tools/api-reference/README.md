@@ -99,20 +99,47 @@ endpoints added and removed.
 pnpm api:sync                  # every documentation
 pnpm api:sync 27.10 saas       # these documentations only
 pnpm api:sync --check          # fails if a spec is not up to date
+pnpm api:sync --tag release-onprem-20261101-25.10   # the documentation of a release tag
 ```
 
 Reading `centreon-modules` needs a GitHub token: `GH_TOKEN`, `GITHUB_TOKEN`
 or the one of the GitHub CLI (`gh auth login`).
 
-- **Release** of a version: change its `ref` in `openapi/sources.yaml` to the
-  release tag (`release-onprem-<date>-<version>`, `release-cloud-<date>-<yy.mm>`,
-  shared by `centreon` and `centreon-modules`), run `pnpm api:sync <version>`
-  and commit the specs. A released version is never synced from a branch.
+- **Release**: the specs only change when a release tag is published.
+  `centreon`'s release workflow (`release-new.yml`) pushes the tag
+  (`release-onprem-<YYYYMMNN>-<version>` or `release-cloud-<YYYYMMNN>-<yy.mm>`)
+  to `centreon` and `centreon-modules`, then sends it to this repository:
+
+  ```bash
+  gh api repos/centreon/centreon-documentation/dispatches \
+    -f event_type=api-specs-release -f "client_payload[tag]=<tag>"
+  ```
+
+  The `api-sync` workflow (`.github/workflows/api-sync.yml`) runs
+  `pnpm api:sync --tag <tag>`, which:
+  - syncs the documentation of the tag only (the OnPrem version, or `cloud`),
+    and fails when it is not in `openapi/sources.yaml`;
+  - takes the specs at the tag, and writes the tag as the `ref` of the
+    documentation in `openapi/sources.yaml`;
+  - keeps the former ref of a repository that the tag is not in (a Cloud
+    hotfix of `centreon` alone does not tag `centreon-modules`), in the
+    `refs` of the documentation;
+  - does nothing for a tag older than the current ref (a late or repeated
+    dispatch).
+
+  The workflow then opens a pull request against `staging` from
+  `api-sync/<tag>`, with the endpoints added and removed and the product
+  specs to fix. Review the preview of the reference, and merge. The workflow
+  can also be run by hand, with a tag or with documentations to sync from
+  their current ref.
+- **Next version** (`develop`) and **Log Management** (a published spec, no
+  tag): no automatic sync. Run the workflow by hand with `versions` (for
+  example `27.10 saas`) when needed. The first release tag of the next
+  version moves it to that tag.
 - **New version**: add it in `openapi/sources.yaml` (`develop` until its
-  release) and in `TARGETS`; the former next version gets its release tag.
-- **Weekly**: the `api-sync` workflow syncs the next version (`develop`) and
-  Log Management, and opens a pull request when a spec changes
-  (`.github/workflows/api-sync.yml`).
+  release) and in `TARGETS`. `pnpm test` fails when a version whose sidebar
+  has an API reference is missing from either, or when `sources.yaml` and
+  `TARGETS` disagree on the specs.
 
 ### Fixes
 

@@ -17,6 +17,11 @@
  *   pnpm api:sync                 every documentation
  *   pnpm api:sync 26.10 cloud     these documentations only
  *   pnpm api:sync --check         fails if a spec is not up to date (writes nothing)
+ *   pnpm api:sync --tag release-onprem-20261101-25.10
+ *                                 the documentation of a release tag (25.10, or
+ *                                 cloud for release-cloud-…): takes its specs at
+ *                                 the tag, and sets the tag as its ref in
+ *                                 sources.yaml (release-tag.mjs)
  *
  * Private repositories (centreon-modules) need a GitHub token that can read
  * them: GH_TOKEN or GITHUB_TOKEN, or the token of the GitHub CLI (gh). Set
@@ -30,19 +35,63 @@ import path from 'node:path';
 import { BaseResolver, bundle, createConfig, parseYaml } from '@redocly/openapi-core';
 import yaml4 from 'js-yaml';
 import { fixSpec } from './fixes.mjs';
+import { isNewerRelease, parseReleaseTag, refOf, setVersionRef } from './release-tag.mjs';
 
 const SOURCES_FILE = path.join('openapi', 'sources.yaml');
 const GIT = process.env.GIT || 'git';
 
+const fail = (message) => {
+  console.error(`[api-sync] ${message}`);
+  process.exit(1);
+};
+
+// Arguments: --check, --tag <tag> (or --tag=<tag>), and versions.
 const args = process.argv.slice(2);
 const check = args.includes('--check');
-const only = args.filter((arg) => !arg.startsWith('--'));
+let tagArg = null;
+const only = [];
+for (let index = 0; index < args.length; index += 1) {
+  const arg = args[index];
+  if (arg === '--tag') {
+    tagArg = args[index + 1] ?? '';
+    index += 1;
+  } else if (arg.startsWith('--tag=')) {
+    tagArg = arg.slice('--tag='.length);
+  } else if (!arg.startsWith('--')) {
+    only.push(arg);
+  }
+}
 
-const sources = parseYaml(fs.readFileSync(SOURCES_FILE, 'utf8'));
+const sourcesText = fs.readFileSync(SOURCES_FILE, 'utf8');
+const sources = parseYaml(sourcesText);
 const unknown = only.filter((version) => !sources.versions[version]);
 if (unknown.length > 0) {
-  console.error(`[api-sync] unknown version: ${unknown.join(', ')} (see ${SOURCES_FILE})`);
-  process.exit(1);
+  fail(`unknown version: ${unknown.join(', ')} (see ${SOURCES_FILE})`);
+}
+
+// --tag: the documentation of the release, at the tag. Its ref in
+// sources.yaml is set to the tag once its specs are written.
+const release = tagArg === null ? null : parseReleaseTag(tagArg);
+if (tagArg !== null) {
+  if (!release) {
+    fail(`not a release tag: "${tagArg}" (release-onprem-<YYYYMMNN>-<X.Y> or release-cloud-<YYYYMMNN>-<YY.MM>)`);
+  }
+  if (only.length > 0) {
+    fail('--tag syncs the documentation of the tag: give no version with it');
+  }
+  const entry = sources.versions[release.version];
+  if (!entry) {
+    fail(
+      `${release.tag} is a release of ${release.version}, which is not in ${SOURCES_FILE}: ` +
+        'add it there, and in TARGETS (tools/api-reference/apis.mjs), first',
+    );
+  }
+  if (isNewerRelease(entry.ref, release.tag)) {
+    // A late or repeated dispatch: not an error, but never go back in time.
+    console.log(`[api-sync] ${release.version} is already at ${entry.ref}, more recent than ${release.tag}: nothing to do`);
+    process.exit(0);
+  }
+  only.push(release.version);
 }
 
 const specFileOf = (api, version) => `centreon-${api}-${version}.json`;
@@ -72,6 +121,35 @@ const git = (cwd, ...gitArgs) =>
     { cwd, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] },
   ).trim();
 
+// --tag: a release only tags the repositories it changes (a Cloud hotfix of
+// centreon alone does not tag centreon-modules). The repositories with the
+// tag take it; the others keep their ref, written in `refs`. A tag that is in
+// none of them is an error.
+const newRefs = {};
+if (release) {
+  const entry = sources.versions[release.version];
+  const repos = [...new Set(entry.apis.map((api) => sources.apis[api].repo).filter(Boolean))];
+  const tagged = repos.filter((repo) => {
+    try {
+      git(os.tmpdir(), 'ls-remote', '--exit-code', '--tags', `https://github.com/${repo}.git`, `refs/tags/${release.tag}`);
+      return true;
+    } catch (error) {
+      if (error.status === 2) return false; // no such tag
+      return fail(`cannot read the tags of ${repo}: ${error.stderr?.trim() || error.message}`);
+    }
+  });
+  if (tagged.length === 0) {
+    fail(`no tag ${release.tag} in ${repos.join(', ')}`);
+  }
+  for (const repo of repos.filter((repo) => !tagged.includes(repo))) {
+    newRefs[repo] = refOf(entry, repo);
+    console.log(`[api-sync] ${repo} has no tag ${release.tag}: keeps ${newRefs[repo]}`);
+  }
+  console.log(`[api-sync] ${release.version}: ${entry.ref ?? '(no ref)'} -> ${release.tag} (${tagged.join(', ')})`);
+  entry.ref = release.tag;
+  entry.refs = newRefs;
+}
+
 // One sparse, shallow clone per repository and reference, with the
 // directories of the specs it holds (their $ref files are next to them).
 const workDir = fs.mkdtempSync(path.join(os.tmpdir(), 'api-sync-'));
@@ -95,9 +173,9 @@ function checkout(repo, ref, dirs) {
 // Directories to check out per repository and reference.
 function sparseDirs(repo, ref) {
   const dirs = new Set();
-  for (const { ref: versionRef, apis } of Object.values(sources.versions)) {
-    if (versionRef !== ref) continue;
-    for (const api of apis) {
+  for (const entry of Object.values(sources.versions)) {
+    if (refOf(entry, repo) !== ref) continue;
+    for (const api of entry.apis) {
       const source = sources.apis[api];
       if (source.repo !== repo) continue;
       for (const file of [source.path, source.cloudPath].filter(Boolean)) {
@@ -245,8 +323,9 @@ function dropDanglingRefs(spec, issues) {
 }
 
 // The spec of an API for a documentation, and where it comes from.
-async function fetchSpec(api, version, ref) {
+async function fetchSpec(api, version, entry) {
   const source = sources.apis[api];
+  const ref = refOf(entry, source.repo);
   if (source.url) {
     const response = await fetch(source.url);
     if (!response.ok) {
@@ -285,12 +364,12 @@ const operationsOf = (spec) =>
 let failed = false;
 let outdated = 0;
 try {
-  for (const [version, { ref, apis }] of Object.entries(sources.versions)) {
+  for (const [version, entry] of Object.entries(sources.versions)) {
     if (only.length > 0 && !only.includes(version)) continue;
-    for (const api of apis) {
+    for (const api of entry.apis) {
       const output = path.join('openapi', specFileOf(api, version));
       try {
-        const { spec, origin, issues } = await fetchSpec(api, version, ref);
+        const { spec, origin, issues } = await fetchSpec(api, version, entry);
         for (const issue of issues) {
           console.warn(`[api-sync] ${output}: product spec to fix: ${issue}`);
         }
@@ -328,6 +407,13 @@ try {
   }
 } finally {
   fs.rmSync(workDir, { recursive: true, force: true });
+}
+
+// --tag: the documentation now comes from the tag. Only when every spec was
+// written: a failed sync leaves sources.yaml as it was.
+if (release && !check && !failed) {
+  fs.writeFileSync(SOURCES_FILE, setVersionRef(sourcesText, release.version, release.tag, newRefs));
+  console.log(`[api-sync] ${SOURCES_FILE}: ${release.version} at ${release.tag}`);
 }
 
 if (failed || (check && outdated > 0)) {
