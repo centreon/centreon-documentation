@@ -6,7 +6,7 @@ description: "Comparez les fonctionnalités de Centreon Monitoring Agent (CMA) s
 
 Cette page liste les principales fonctionnalités de l'agent de supervision Centreon (CMA) disponibles dans chaque version, afin de vérifier si une sonde ou un mode de sécurité est disponible dans votre version.
 
-> Cette comparaison est construite à partir des notes de version de chaque version. Une fonctionnalité qui n'est pas listée pour une version peut avoir été livrée plus tôt ou héritée de la version précédente. Consultez les [notes de version](/docs/26.10/releases/centreon-os) pour le détail complet.
+> Cette comparaison est construite à partir des notes de version de chaque version. Une fonctionnalité qui n'est pas listée pour une version peut avoir été livrée plus tôt ou héritée de la version précédente. Consultez les [notes de version](../releases/introduction.md) pour le détail complet.
 
 ## Comparaison par domaine
 
