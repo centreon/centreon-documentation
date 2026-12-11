@@ -27,7 +27,7 @@ Example of performance graph:
 
 There are several ways to view performance graphs:
 
-* Viewing the graph in the list of services, from **Monitoring \> Status Details \> Services** menu, by mouseover on the
+* Viewing the graph in the list of resources, from the **Monitoring \> Resources Status** menu, by mouseover on the
   icon ![image](../assets/common/column-chart.png)
 * Viewing the graphs from the host' detail page by clicking **View graphs for host**
 * Viewing the graph from the service details page
