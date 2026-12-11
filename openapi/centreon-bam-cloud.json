@@ -11,8 +11,8 @@
     "x-source": {
       "repo": "centreon/centreon-modules",
       "path": "centreon-bam/doc/API/centreon-bam-api.yaml",
-      "ref": "release-cloud-20261100-26.11",
-      "commit": "db5300caaea916ddf48ec5fe7fbcac60f9336321"
+      "ref": "release-cloud-20261200-26.12",
+      "commit": "77dc623fe383cf042c7abf1a424fe29ad4c51d5f"
     }
   },
   "externalDocs": {
@@ -775,11 +775,114 @@
         ]
       }
     },
-    "/api/configuration/business-activities/{id}/tree": {
+    "/api/bam/monitoring/business-activities/{baId}/timeline": {
       "get": {
-        "operationId": "api_configurationbusiness-activities_idtree_get",
+        "operationId": "api_bammonitoringbusiness-activities_baIdtimeline_get_collection",
         "tags": [
-          "BusinessActivityTree"
+          "Timeline"
+        ],
+        "responses": {
+          "200": {
+            "description": "Timeline collection",
+            "content": {
+              "application/ld+json": {
+                "schema": {
+                  "type": "object",
+                  "description": "Timeline.jsonld collection.",
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/HydraCollectionBaseSchemaNoPagination"
+                    },
+                    {
+                      "type": "object",
+                      "required": [
+                        "member"
+                      ],
+                      "properties": {
+                        "member": {
+                          "type": "array",
+                          "items": {
+                            "$ref": "#/components/schemas/Timeline.jsonld"
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Timeline"
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Invalid BAM license"
+          },
+          "403": {
+            "description": "You are not allowed to access this Business Activity timeline"
+          },
+          "404": {
+            "description": "Business Activity not found (for a user who can access all Business Activities; a restricted user gets a 403 on an inaccessible or unknown Business Activity)"
+          },
+          "422": {
+            "description": "Invalid parameters (window larger than 30 days, start >= end, end provided without start, end in the future, or a non-integer start/end)"
+          },
+          "500": {
+            "description": "The reporting history contains an event that cannot be processed (server-side data corruption)"
+          }
+        },
+        "summary": "Get the status timeline of a Business Activity",
+        "description": "Returns the contiguous status bands of a Business Activity over a time window, read from the reporting history (mod_bam_reporting_ba_events, populated by the Broker BAM reporting output; without it the collection is empty) and clipped to the window. A band reopens on every change of status, downtime or level, so several bands may share the same status. The ongoing band has `end: null` and `is_ongoing: true`, but its `duration` is still returned, measured from the band start to the window end. Timestamps are Unix seconds. By default the window covers the last 24 hours; `start`/`end` are optional and the window is capped at 30 days. An `end` in the future is rejected with a 422. The response is not paginated.",
+        "parameters": [
+          {
+            "name": "baId",
+            "in": "path",
+            "description": "Business Activity identifier",
+            "required": true,
+            "deprecated": false,
+            "schema": {
+              "type": "integer"
+            },
+            "style": "simple",
+            "explode": false
+          },
+          {
+            "name": "start",
+            "in": "query",
+            "description": "Window start, Unix seconds. Optional. When omitted with no `end`, the last 24 hours are returned. When provided alone, `end` defaults to now.",
+            "required": false,
+            "deprecated": false,
+            "schema": {
+              "type": "integer"
+            },
+            "style": "form",
+            "explode": true
+          },
+          {
+            "name": "end",
+            "in": "query",
+            "description": "Window end, Unix seconds. Optional, but requires `start`; providing `end` alone is rejected. Must satisfy start < end, end - start <= 30 days, and end <= now (a future end is rejected).",
+            "required": false,
+            "deprecated": false,
+            "schema": {
+              "type": "integer"
+            },
+            "style": "form",
+            "explode": true
+          }
+        ]
+      }
+    },
+    "/api/bam/configuration/business-activities/{id}/tree": {
+      "get": {
+        "operationId": "api_bamconfigurationbusiness-activities_idtree_get",
+        "tags": [
+          "Tree"
         ],
         "responses": {
           "200": {
@@ -787,12 +890,12 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/BusinessActivityTree"
+                  "$ref": "#/components/schemas/Tree"
                 },
                 "example": {
-                  "@context": "/centreon/api/latest/contexts/BusinessActivityTree",
-                  "@id": "/centreon/api/latest/configuration/business-activities/1/tree",
-                  "@type": "BusinessActivityTree",
+                  "@context": "/centreon/api/contexts/Tree",
+                  "@id": "/centreon/api/bam/configuration/business-activities/1/tree",
+                  "@type": "Tree",
                   "id": 1,
                   "name": "Netflix - Frontend",
                   "description": "Frontend journey business activity",
@@ -871,15 +974,18 @@
                 }
               }
             }
+          },
+          "500": {
+            "description": "The Business Activity tree carries an unsupported legacy value that cannot be processed (server-side data corruption)"
           }
         },
         "summary": "Get the full tree of a Business Activity",
-        "description": "Returns the complete recursive tree structure of a BA with all its indicators. BA children outside the user's ACL scope are visible (name + impact) but not expandable; they carry `acl_restricted: true` on the indicator node so the front can render them greyed and forbid editing. In-scope BA nodes carry `acl_restricted: false`. The field is absent for non-Business-Activity indicators.",
+        "description": "Returns the complete recursive tree structure of a BA with all its indicators. BA children outside the user's ACL scope are visible (name + impact) but not expandable; they carry `acl_restricted: true` on the indicator node so the front can render them greyed and forbid editing. In-scope BA nodes carry `acl_restricted: false`. The field is absent for non-Business-Activity indicators.\n\n**Supersedes a legacy path.** This endpoint replaces `/api/latest/configuration/business-activities/{id}/tree`, which stays reachable for cloud clients released before the `bam/` migration but is **deprecated and scheduled for removal**. That legacy path is intentionally omitted from this documentation; new integrations must use the `/bam/...` path described here.",
         "parameters": [
           {
             "name": "id",
             "in": "path",
-            "description": "BusinessActivityTree identifier",
+            "description": "Tree identifier",
             "required": true,
             "deprecated": false,
             "schema": {
@@ -891,9 +997,9 @@
         ]
       },
       "patch": {
-        "operationId": "api_configurationbusiness-activities_idtree_patch",
+        "operationId": "api_bamconfigurationbusiness-activities_idtree_patch",
         "tags": [
-          "BusinessActivityTree"
+          "Tree"
         ],
         "responses": {
           "204": {
@@ -901,12 +1007,12 @@
             "links": {}
           },
           "400": {
-            "description": "Payload validation error — the request body failed the schema / type / format / annotated constraints on the input DTOs (e.g. wrong indicator type, missing required field, `calculation_method.value` shape, unknown impact id). Legacy status: once the global `ValidationException → 400` mapping in `config/packages/api_platform.yaml` is dropped, these will unify with the 422 class of errors documented below.",
+            "description": "Malformed request rejected before domain validation — a `BadRequestHttpException`. On the canonical `/api/bam` path this covers the non-`ValidationException` cases only: calculation-method threshold coherence (e.g. warning above critical, percentage above 100) and camelCase keys instead of snake_case. Payload schema / constraint violations return `422` here (see below); they are downgraded to `400` only on the deprecated `/api/latest` alias.",
             "content": {
               "application/json": {
                 "example": {
                   "code": 0,
-                  "message": "[indicators_added[0].parent_resource_id] parent_resource_id is required for service and anomaly-detection indicators.\n"
+                  "message": "Property \"calculationMethod\" must be in snake_case."
                 }
               }
             },
@@ -946,7 +1052,7 @@
             }
           },
           "422": {
-            "description": "Business-rule violation that required a database lookup to detect (BA does not exist, is not part of the current tree, name already used by another BA, referenced resource/host does not resolve, etc.). Raised by the domain-aware `UpdateBusinessActivityTreeInputValidator` via `UnprocessableEntityHttpException`.",
+            "description": "Validation rejection. Two sources, both `422` on `/api/bam`: payload schema / constraint violations on the input DTOs (`ValidationException` — wrong indicator type, missing required field such as `parent_resource_id`, `calculation_method.value` shape, unknown impact id), and business-rule violations needing database context (`UnprocessableEntityHttpException` from `UpdateTreeInputValidator` — BA does not exist, is not part of the current tree, name already used by another BA, referenced resource/host does not resolve). On the deprecated `/api/latest` alias the `ValidationException` subset is downgraded to `400`.",
             "content": {
               "application/json": {
                 "example": {
@@ -956,15 +1062,18 @@
               }
             },
             "links": {}
+          },
+          "500": {
+            "description": "The Business Activity tree carries an unsupported legacy value that cannot be processed (server-side data corruption)"
           }
         },
         "summary": "Update a Business Activity tree",
-        "description": "Partially updates a Business Activity tree. All sections (`business_activities`, `indicators_added`, `indicators_updated`, `indicators_removed`) are optional. Mutations targeting Business Activities outside the user's ACL scope are silently ignored (no info leak on the existence of unauthorised resources). The companion GET `acl_restricted: true` flag tells the front which BA nodes to filter out of the payload client-side; the back-side silent-drop remains as defense-in-depth.\n\n**Indicator references — kpi_id or uuid:** entries in `indicators_removed` and the `id` field of `indicators_updated` accept either the kpi_id (positive integer) or the uuid string from `GET /tree` (`<shortType><resourceId>`, optionally prefixed with `h<host>-` for host-scoped types). The uuid form is stable across the legacy `centreon_business_activity` PUT that drops and re-inserts kpi rows on every save — clients that may interleave that PUT with this PATCH should reference indicators by uuid to avoid stale kpi_id lookups. A single uuid resolves to every kpi_id matching it (duplicate-link case), so the action applies to every matching row.\n\n**Silent-drop on unknown indicator references:** by design, an `id` in `indicators_updated` or `indicators_removed` that does not resolve to anything in the loaded tree — truly unknown, stale kpi_id, unknown uuid, or belonging to a tree the user cannot access — is dropped without error. The endpoint still returns 204. This extends the ACL anti-probing policy to indicator identity: response codes must not reveal whether an unknown id corresponds to a real resource. Clients relying on feedback about their own mistakes (typoed field names, stale ids) must validate client-side.\n\n**Validation errors — 400 vs 422:** the two codes cohabit by design. `400` covers payload-level validation (Symfony constraints on the input DTOs, raised as `ValidationException` and mapped to 400 by the legacy global configuration). `422` covers business-rule violations that require database context (BA existence, tree membership, name uniqueness, resource references). The split is transitional: both classes will converge on 422 once the legacy 400 mapping is dropped platform-wide.",
+        "description": "Partially updates a Business Activity tree. All sections (`business_activities`, `indicators_added`, `indicators_updated`, `indicators_removed`) are optional. Mutations targeting Business Activities outside the user's ACL scope are silently ignored (no info leak on the existence of unauthorised resources). The companion GET `acl_restricted: true` flag tells the front which BA nodes to filter out of the payload client-side; the back-side silent-drop remains as defense-in-depth.\n\n**Indicator references — kpi_id or uuid:** entries in `indicators_removed` and the `id` field of `indicators_updated` accept either the kpi_id (positive integer) or the uuid string from `GET /tree` (`<shortType><resourceId>`, optionally prefixed with `h<host>-` for host-scoped types). The uuid form is stable across the legacy `centreon_business_activity` PUT that drops and re-inserts kpi rows on every save — clients that may interleave that PUT with this PATCH should reference indicators by uuid to avoid stale kpi_id lookups. A single uuid resolves to every kpi_id matching it (duplicate-link case), so the action applies to every matching row.\n\n**Silent-drop on unknown indicator references:** by design, an `id` in `indicators_updated` or `indicators_removed` that does not resolve to anything in the loaded tree — truly unknown, stale kpi_id, unknown uuid, or belonging to a tree the user cannot access — is dropped without error. The endpoint still returns 204. This extends the ACL anti-probing policy to indicator identity: response codes must not reveal whether an unknown id corresponds to a real resource. Clients relying on feedback about their own mistakes (typoed field names, stale ids) must validate client-side.\n\n**Validation errors — 400 vs 422:** on the canonical `/api/bam` path, both payload validation (`ValidationException` on the input DTOs) and business-rule violations (`UnprocessableEntityHttpException`) return `422`; only requests rejected earlier (`BadRequestHttpException` — threshold coherence, camelCase keys) return `400`. The deprecated `/api/latest` alias keeps the previously released contract: the `ValidationException` subset is downgraded to `400` by the core `LegacyValidationStatusListener` for backward compatibility.\n\n**Supersedes a legacy path.** This endpoint replaces `/api/latest/configuration/business-activities/{id}/tree`, which stays reachable for cloud clients released before the `bam/` migration but is **deprecated and scheduled for removal**. That legacy path is intentionally omitted from this documentation; new integrations must use the `/bam/...` path described here.",
         "parameters": [
           {
             "name": "id",
             "in": "path",
-            "description": "BusinessActivityTree identifier",
+            "description": "Tree identifier",
             "required": true,
             "deprecated": false,
             "schema": {
@@ -975,16 +1084,135 @@
           }
         ],
         "requestBody": {
-          "description": "The updated BusinessActivityTree resource",
+          "description": "The updated Tree resource",
           "content": {
             "application/merge-patch+json": {
               "schema": {
-                "$ref": "#/components/schemas/BusinessActivityTree.UpdateBusinessActivityTreeInput.jsonMergePatch"
+                "$ref": "#/components/schemas/Tree.UpdateTreeInput.jsonMergePatch"
               }
             }
           },
           "required": true
         }
+      }
+    },
+    "/api/bam/monitoring/business-activities/{baId}/kpis": {
+      "get": {
+        "operationId": "api_bammonitoringbusiness-activities_baIdkpis_get_collection",
+        "tags": [
+          "Kpi"
+        ],
+        "responses": {
+          "200": {
+            "description": "Kpi collection",
+            "content": {
+              "application/ld+json": {
+                "schema": {
+                  "type": "object",
+                  "description": "Kpi.jsonld collection.",
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/HydraCollectionBaseSchema"
+                    },
+                    {
+                      "type": "object",
+                      "required": [
+                        "member"
+                      ],
+                      "properties": {
+                        "member": {
+                          "type": "array",
+                          "items": {
+                            "$ref": "#/components/schemas/Kpi.jsonld"
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Kpi"
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Invalid BAM license"
+          },
+          "403": {
+            "description": "You are not allowed to access the KPIs of this Business Activity"
+          },
+          "404": {
+            "description": "Business Activity not found (for a user who can access all Business Activities; a restricted user gets a 403 on an inaccessible or unknown Business Activity)"
+          },
+          "422": {
+            "description": "Invalid `at` parameter (not an integer, not positive, in the future, or older than 31 days)"
+          },
+          "500": {
+            "description": "The reporting history contains a KPI event that cannot be processed (server-side data corruption)"
+          }
+        },
+        "summary": "List the KPI states of a Business Activity",
+        "description": "Returns the first-level KPIs of a Business Activity with their state, either now or at a past instant (`at`), one member per KPI, sorted by `since` (the start of the active state: a change of status, downtime or impact), most recent first. The state is read from the reporting history: at an instant, each KPI is in the state of its event active at that instant, however old. The instant may not be older than 31 days. Without `at`, only the KPIs currently configured and enabled are listed. With `at`, a KPI deleted or disabled since (absent from the BAM reporting dimension) is still listed when the reporting links one of its events to a Business Activity event that started at or before `at` and ended within the last 31 days or is still running; its `name` is then unknown (null), and its `type` too once it is deleted from the configuration. A configured KPI with no reporting event yet is not listed. The check output and the current attempt come from the latest service alert at the instant, kept only when its status is the KPI status; with `at`, else the first alert of that status logged after `at` and at most 5 minutes after the state start. The output therefore always matches the status; when no such alert is found (e.g. purged logs), `output.available` is false. The labels and the configured impacts are those of the configuration applied at the last reload (a saved but not yet applied change is not reflected); for a KPI absent from the BAM reporting dimension, the type and impacts come from the saved configuration. The maximum check attempts are those of the monitored resource as last known; `attempt` is null for a business-activity or boolean-rule KPI, or when the type is unknown. Timestamps are Unix seconds.",
+        "parameters": [
+          {
+            "name": "baId",
+            "in": "path",
+            "description": "Business Activity identifier",
+            "required": true,
+            "deprecated": false,
+            "schema": {
+              "type": "integer"
+            },
+            "style": "simple",
+            "explode": false
+          },
+          {
+            "name": "at",
+            "in": "query",
+            "description": "Instant of the KPI states, Unix seconds. Optional: the current states are returned when omitted. Must satisfy now - 31 days <= at <= now.",
+            "required": false,
+            "deprecated": false,
+            "schema": {
+              "type": "integer"
+            },
+            "style": "form",
+            "explode": true
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "description": "The collection page number",
+            "required": false,
+            "deprecated": false,
+            "schema": {
+              "type": "integer",
+              "default": 1
+            },
+            "style": "form",
+            "explode": true
+          },
+          {
+            "name": "itemsPerPage",
+            "in": "query",
+            "description": "The number of items per page",
+            "required": false,
+            "deprecated": false,
+            "schema": {
+              "type": "integer",
+              "default": 30,
+              "minimum": 0,
+              "maximum": 30
+            },
+            "style": "form",
+            "explode": true
+          }
+        ]
       }
     }
   },
@@ -998,48 +1226,6 @@
       }
     },
     "schemas": {
-      "BusinessActivityTree": {
-        "type": "object",
-        "properties": {
-          "id": {
-            "type": "integer"
-          },
-          "name": {
-            "description": "Business Activity name",
-            "type": "string"
-          },
-          "description": {
-            "description": "Business Activity description",
-            "type": [
-              "string",
-              "null"
-            ]
-          },
-          "calculation_method": {
-            "$ref": "#/components/schemas/Tree.CalculationMethodOutput"
-          },
-          "downtime_inheritance_mode": {
-            "description": "Downtime inheritance mode of the BA: 0 = Ignore the downtime, 1 = Inherit the downtime on the Business Activity, 2 = Ignore the indicator in the calculation",
-            "type": "integer"
-          },
-          "icon": {
-            "anyOf": [
-              {
-                "$ref": "#/components/schemas/Tree.IconOutput"
-              },
-              {
-                "type": "null"
-              }
-            ]
-          },
-          "indicators": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/KpiOutput"
-            }
-          }
-        }
-      },
       "CalculationMethodOutput": {
         "type": "object",
         "properties": {
@@ -1575,45 +1761,6 @@
           }
         }
       },
-      "BusinessActivityTree.UpdateBusinessActivityTreeInput.jsonMergePatch": {
-        "type": "object",
-        "properties": {
-          "business_activities": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/BusinessActivityInput"
-            }
-          },
-          "indicators_added": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/KpiToAddInput"
-            }
-          },
-          "indicators_updated": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/KpiToUpdateInput"
-            }
-          },
-          "indicators_removed": {
-            "type": [
-              "array",
-              "null"
-            ],
-            "items": {
-              "anyOf": [
-                {
-                  "type": "integer"
-                },
-                {
-                  "type": "string"
-                }
-              ]
-            }
-          }
-        }
-      },
       "HydraCollectionBaseSchemaNoPagination": {
         "type": "object",
         "properties": {
@@ -1737,43 +1884,6 @@
           }
         }
       },
-      "BusinessActivityTree.CalculationMethodOutput": {
-        "type": "object",
-        "properties": {
-          "id": {
-            "type": "integer"
-          },
-          "name": {
-            "type": "string"
-          },
-          "is_percentage": {
-            "type": "boolean"
-          },
-          "warning_threshold": {
-            "type": [
-              "number",
-              "null"
-            ]
-          },
-          "critical_threshold": {
-            "type": [
-              "number",
-              "null"
-            ]
-          }
-        }
-      },
-      "BusinessActivityTree.IconOutput": {
-        "type": "object",
-        "properties": {
-          "name": {
-            "type": "string"
-          },
-          "url": {
-            "type": "string"
-          }
-        }
-      },
       "Tree.CalculationMethodOutput": {
         "type": "object",
         "properties": {
@@ -1808,6 +1918,585 @@
           },
           "url": {
             "type": "string"
+          }
+        }
+      },
+      "Timeline.jsonld": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/HydraItemBaseSchema"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "ba_event_id": {
+                "description": "Reporting event identifier of the band",
+                "type": "integer"
+              },
+              "start": {
+                "description": "Band start, Unix seconds, clipped to the window",
+                "type": "integer"
+              },
+              "end": {
+                "description": "Band end, Unix seconds, clipped to the window; null when the band is ongoing",
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
+              "duration": {
+                "description": "Band duration in seconds within the window; always set, including for an ongoing band (measured up to the window end)",
+                "type": "integer"
+              },
+              "status": {
+                "$ref": "#/components/schemas/StatusOutput.jsonld"
+              },
+              "in_downtime": {
+                "description": "Whether the Business Activity was in downtime during the band",
+                "type": "boolean"
+              },
+              "first_level": {
+                "description": "Business Activity level at the band start; null when not applicable",
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "is_ongoing": {
+                "description": "Whether the band is still open: no end recorded in the reporting (the BA is still in this state), independent of the window. A closed band whose end is after the window is instead clipped to the window end with is_ongoing false",
+                "type": "boolean"
+              }
+            }
+          }
+        ],
+        "description": "One status band of a Business Activity timeline. The GetCollection is\nserved on the bare /api prefix only and reads from the reporting history\n(mod_bam_reporting_ba_events, subject to the configured reporting retention)\ninstead of the RRD graph status. It\ncohabits with the legacy /api/latest/.../timeline endpoint, kept until the\nfront is migrated off it. The window defaults to the last 24 h and is capped\nat 30 days; the series is not paginated."
+      },
+      "Timeline": {
+        "type": "object",
+        "description": "One status band of a Business Activity timeline. The GetCollection is\nserved on the bare /api prefix only and reads from the reporting history\n(mod_bam_reporting_ba_events, subject to the configured reporting retention)\ninstead of the RRD graph status. It\ncohabits with the legacy /api/latest/.../timeline endpoint, kept until the\nfront is migrated off it. The window defaults to the last 24 h and is capped\nat 30 days; the series is not paginated.",
+        "properties": {
+          "ba_event_id": {
+            "description": "Reporting event identifier of the band",
+            "type": "integer"
+          },
+          "start": {
+            "description": "Band start, Unix seconds, clipped to the window",
+            "type": "integer"
+          },
+          "end": {
+            "description": "Band end, Unix seconds, clipped to the window; null when the band is ongoing",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "duration": {
+            "description": "Band duration in seconds within the window; always set, including for an ongoing band (measured up to the window end)",
+            "type": "integer"
+          },
+          "status": {
+            "$ref": "#/components/schemas/StatusOutput"
+          },
+          "in_downtime": {
+            "description": "Whether the Business Activity was in downtime during the band",
+            "type": "boolean"
+          },
+          "first_level": {
+            "description": "Business Activity level at the band start; null when not applicable",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "is_ongoing": {
+            "description": "Whether the band is still open: no end recorded in the reporting (the BA is still in this state), independent of the window. A closed band whose end is after the window is instead clipped to the window end with is_ongoing false",
+            "type": "boolean"
+          }
+        }
+      },
+      "StatusOutput.jsonld": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "integer"
+          },
+          "name": {
+            "type": "string"
+          },
+          "severity_code": {
+            "type": "integer"
+          }
+        }
+      },
+      "StatusOutput": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "integer"
+          },
+          "name": {
+            "type": "string"
+          },
+          "severity_code": {
+            "type": "integer"
+          }
+        }
+      },
+      "Tree": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer"
+          },
+          "name": {
+            "description": "Business Activity name",
+            "type": "string"
+          },
+          "description": {
+            "description": "Business Activity description",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "calculation_method": {
+            "$ref": "#/components/schemas/Tree.CalculationMethodOutput"
+          },
+          "downtime_inheritance_mode": {
+            "description": "Downtime inheritance mode of the BA: 0 = Ignore the downtime, 1 = Inherit the downtime on the Business Activity, 2 = Ignore the indicator in the calculation",
+            "type": "integer"
+          },
+          "icon": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Tree.IconOutput"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "indicators": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/KpiOutput"
+            }
+          }
+        }
+      },
+      "Tree.UpdateTreeInput.jsonMergePatch": {
+        "type": "object",
+        "properties": {
+          "business_activities": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/BusinessActivityInput"
+            }
+          },
+          "indicators_added": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/KpiToAddInput"
+            }
+          },
+          "indicators_updated": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/KpiToUpdateInput"
+            }
+          },
+          "indicators_removed": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "Kpi.jsonld": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/HydraItemBaseSchema"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "kpi_id": {
+                "description": "KPI identifier",
+                "type": "integer"
+              },
+              "name": {
+                "description": "Label of the KPI, as written by the BAM reporting (e.g. \"<host> <service>\" for a service KPI); null for a KPI absent from the BAM reporting dimension (deleted or disabled since)",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "type": {
+                "description": "KPI type; null when it cannot be determined any more (KPI deleted from the configuration and absent from the BAM reporting dimension)",
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "enum": [
+                  "service",
+                  "meta-service",
+                  "business-activity",
+                  "boolean-rule",
+                  "anomaly-detection",
+                  null
+                ]
+              },
+              "ba_target_id": {
+                "description": "Targeted Business Activity of a business-activity KPI; null for any other type",
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
+              "status": {
+                "$ref": "#/components/schemas/KpiStatusOutput.jsonld"
+              },
+              "in_downtime": {
+                "description": "Whether the KPI is in downtime (or was, at `at`), from the active reporting event",
+                "type": "boolean"
+              },
+              "impact": {
+                "$ref": "#/components/schemas/KpiImpactOutput.jsonld"
+              },
+              "is_impacting": {
+                "description": "Whether the KPI impacts its Business Activity (applied impact > 0)",
+                "type": "boolean"
+              },
+              "attempt": {
+                "anyOf": [
+                  {
+                    "$ref": "#/components/schemas/CheckAttemptOutput.jsonld"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "output": {
+                "$ref": "#/components/schemas/CheckResultOutput.jsonld"
+              },
+              "since": {
+                "description": "Start of the active reporting event, Unix seconds",
+                "type": "integer"
+              }
+            }
+          }
+        ],
+        "description": "State of one first-level KPI of a Business Activity, now or at a past instant.\nComplements the Business Activity timeline, which gives the status of the BA:\nthis resource gives the status of its KPIs. Read from the BAM reporting\nhistory and the check logs."
+      },
+      "Kpi": {
+        "type": "object",
+        "description": "State of one first-level KPI of a Business Activity, now or at a past instant.\nComplements the Business Activity timeline, which gives the status of the BA:\nthis resource gives the status of its KPIs. Read from the BAM reporting\nhistory and the check logs.",
+        "properties": {
+          "kpi_id": {
+            "description": "KPI identifier",
+            "type": "integer"
+          },
+          "name": {
+            "description": "Label of the KPI, as written by the BAM reporting (e.g. \"<host> <service>\" for a service KPI); null for a KPI absent from the BAM reporting dimension (deleted or disabled since)",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "type": {
+            "description": "KPI type; null when it cannot be determined any more (KPI deleted from the configuration and absent from the BAM reporting dimension)",
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "service",
+              "meta-service",
+              "business-activity",
+              "boolean-rule",
+              "anomaly-detection",
+              null
+            ]
+          },
+          "ba_target_id": {
+            "description": "Targeted Business Activity of a business-activity KPI; null for any other type",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "status": {
+            "$ref": "#/components/schemas/KpiStatusOutput"
+          },
+          "in_downtime": {
+            "description": "Whether the KPI is in downtime (or was, at `at`), from the active reporting event",
+            "type": "boolean"
+          },
+          "impact": {
+            "$ref": "#/components/schemas/KpiImpactOutput"
+          },
+          "is_impacting": {
+            "description": "Whether the KPI impacts its Business Activity (applied impact > 0)",
+            "type": "boolean"
+          },
+          "attempt": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/CheckAttemptOutput"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "output": {
+            "$ref": "#/components/schemas/CheckResultOutput"
+          },
+          "since": {
+            "description": "Start of the active reporting event, Unix seconds",
+            "type": "integer"
+          }
+        }
+      },
+      "KpiStatusOutput.jsonld": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "integer"
+          },
+          "name": {
+            "type": "string"
+          },
+          "severity_code": {
+            "type": "integer"
+          }
+        }
+      },
+      "KpiImpactOutput.jsonld": {
+        "type": "object",
+        "properties": {
+          "applied": {
+            "description": "Impact level historised on the active reporting event; null when not recorded",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "configured": {
+            "$ref": "#/components/schemas/ConfiguredImpactOutput.jsonld"
+          }
+        }
+      },
+      "CheckAttemptOutput.jsonld": {
+        "type": "object",
+        "properties": {
+          "current": {
+            "description": "Check attempt, from the service alert of the KPI status (see output); null when no such alert is found",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "max": {
+            "description": "Maximum check attempts of the monitored resource, as last known (not historised); null when the resource cannot be resolved (KPI absent from the BAM reporting dimension, or service unknown to the realtime database)",
+            "type": [
+              "integer",
+              "null"
+            ]
+          }
+        }
+      },
+      "CheckResultOutput.jsonld": {
+        "type": "object",
+        "properties": {
+          "available": {
+            "description": "Whether the check output is available",
+            "type": "boolean"
+          },
+          "text": {
+            "description": "Check output; null when not available",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "state_type": {
+            "description": "State type of the check result; null when not available or not recorded",
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "SOFT",
+              "HARD",
+              null
+            ]
+          },
+          "reason": {
+            "description": "Why the check output is not available: \"not_applicable\" for a business-activity or boolean-rule KPI, \"resource_not_found\" when the monitored resource of the KPI cannot be resolved (unknown type, KPI absent from the BAM reporting dimension, or service unknown to the realtime database), \"not_retained\" when no service alert of the KPI status is found (purged logs, or latest alert of another status); null when available",
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "not_applicable",
+              "resource_not_found",
+              "not_retained",
+              null
+            ]
+          }
+        }
+      },
+      "KpiStatusOutput": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "integer"
+          },
+          "name": {
+            "type": "string"
+          },
+          "severity_code": {
+            "type": "integer"
+          }
+        }
+      },
+      "KpiImpactOutput": {
+        "type": "object",
+        "properties": {
+          "applied": {
+            "description": "Impact level historised on the active reporting event; null when not recorded",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "configured": {
+            "$ref": "#/components/schemas/ConfiguredImpactOutput"
+          }
+        }
+      },
+      "CheckAttemptOutput": {
+        "type": "object",
+        "properties": {
+          "current": {
+            "description": "Check attempt, from the service alert of the KPI status (see output); null when no such alert is found",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "max": {
+            "description": "Maximum check attempts of the monitored resource, as last known (not historised); null when the resource cannot be resolved (KPI absent from the BAM reporting dimension, or service unknown to the realtime database)",
+            "type": [
+              "integer",
+              "null"
+            ]
+          }
+        }
+      },
+      "CheckResultOutput": {
+        "type": "object",
+        "properties": {
+          "available": {
+            "description": "Whether the check output is available",
+            "type": "boolean"
+          },
+          "text": {
+            "description": "Check output; null when not available",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "state_type": {
+            "description": "State type of the check result; null when not available or not recorded",
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "SOFT",
+              "HARD",
+              null
+            ]
+          },
+          "reason": {
+            "description": "Why the check output is not available: \"not_applicable\" for a business-activity or boolean-rule KPI, \"resource_not_found\" when the monitored resource of the KPI cannot be resolved (unknown type, KPI absent from the BAM reporting dimension, or service unknown to the realtime database), \"not_retained\" when no service alert of the KPI status is found (purged logs, or latest alert of another status); null when available",
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "not_applicable",
+              "resource_not_found",
+              "not_retained",
+              null
+            ]
+          }
+        }
+      },
+      "ConfiguredImpactOutput.jsonld": {
+        "type": "object",
+        "properties": {
+          "warning": {
+            "description": "Impact applied when the KPI is WARNING, in the configuration applied at the last reload; null for a boolean rule",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "critical": {
+            "description": "Impact applied when the KPI is CRITICAL, in the configuration applied at the last reload; for a boolean rule, its single impact (Boolean Business Impact), applied when its expression returns the configured state",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "unknown": {
+            "description": "Impact applied when the KPI is UNKNOWN, in the configuration applied at the last reload; null for a boolean rule",
+            "type": [
+              "number",
+              "null"
+            ]
+          }
+        }
+      },
+      "ConfiguredImpactOutput": {
+        "type": "object",
+        "properties": {
+          "warning": {
+            "description": "Impact applied when the KPI is WARNING, in the configuration applied at the last reload; null for a boolean rule",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "critical": {
+            "description": "Impact applied when the KPI is CRITICAL, in the configuration applied at the last reload; for a boolean rule, its single impact (Boolean Business Impact), applied when its expression returns the configured state",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "unknown": {
+            "description": "Impact applied when the KPI is UNKNOWN, in the configuration applied at the last reload; null for a boolean rule",
+            "type": [
+              "number",
+              "null"
+            ]
           }
         }
       },
@@ -3390,12 +4079,20 @@
   },
   "tags": [
     {
-      "name": "BusinessActivityTree",
-      "description": "Resource 'BusinessActivityTree' operations."
-    },
-    {
       "name": "BusinessActivity",
       "description": "Paginated Business Activities configuration listing. It lives at the same\npath as the removed legacy listing endpoint\n(/bam/configuration/business-activities), so it replaces it seamlessly.\nSearch and sort accept the legacy fields: id, name, description, is_enabled.\nPagination uses API Platform native page / itemsPerPage; the response is the\nstandard Hydra collection (member / totalItems)."
+    },
+    {
+      "name": "Timeline",
+      "description": "One status band of a Business Activity timeline. The GetCollection is\nserved on the bare /api prefix only and reads from the reporting history\n(mod_bam_reporting_ba_events, subject to the configured reporting retention)\ninstead of the RRD graph status. It\ncohabits with the legacy /api/latest/.../timeline endpoint, kept until the\nfront is migrated off it. The window defaults to the last 24 h and is capped\nat 30 days; the series is not paginated."
+    },
+    {
+      "name": "Tree",
+      "description": "Resource 'Tree' operations."
+    },
+    {
+      "name": "Kpi",
+      "description": "State of one first-level KPI of a Business Activity, now or at a past instant.\nComplements the Business Activity timeline, which gives the status of the BA:\nthis resource gives the status of its KPIs. Read from the BAM reporting\nhistory and the check logs."
     }
   ]
 }

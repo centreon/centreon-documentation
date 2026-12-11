@@ -41,20 +41,20 @@ apis:
 # documentation does not have (written by `pnpm api:sync --tag`).
 versions:
   "24.10":
-    ref: release-onprem-20261100-24.10
+    ref: release-onprem-20261101-24.10
     apis: [web]
   "25.10":
-    ref: release-onprem-20261100-25.10
+    ref: release-onprem-20261101-25.10
     apis: [web]
   "26.10":
-    ref: release-onprem-20261001-26.10
+    ref: release-onprem-20261002-26.10
     apis: [web, autodiscovery, map, bam]
   # Next version: not released yet.
   "27.10":
     ref: develop
     apis: [web, autodiscovery, map, bam]
   cloud:
-    ref: release-cloud-20261100-26.11
+    ref: release-cloud-20261200-26.12
     apis: [web, autodiscovery, bam]
   # Log Management (SaaS): the published spec, no reference.
   saas:
