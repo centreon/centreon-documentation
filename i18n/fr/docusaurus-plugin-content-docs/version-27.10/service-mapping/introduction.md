@@ -53,14 +53,17 @@ activité métier entière depuis un seul écran :
   ![image](../assets/service-mapping/bam-config-2.gif)
 
 - **Enregistrez toutes vos modifications en une seule fois** : effectuez
-  plusieurs modifications dans l'arborescence, puis enregistrez-les
-  toutes ensemble plutôt que nœud par nœud.
+  plusieurs modifications dans l'arborescence (par exemple, ajoutez des
+  indicateurs à plusieurs nœuds), puis enregistrez-les toutes ensemble
+  plutôt que nœud par nœud. Notez que les modifications faites dans le
+  panneau latéral d'un nœud (nom, méthode de calcul, seuils, etc.) sont
+  enregistrées dès que vous cliquez sur l'icône d'enregistrement du panneau.
 
   ![image](../assets/service-mapping/bam-config-3.gif)
 
 - **Développez ou réduisez l'arborescence en un clic** : utilisez les boutons
-**Déplier l'arbre** et **Replier l'arbre** pour ouvrir ou fermer en une seule fois tous les nœuds
-de l'arborescence, plutôt que de cliquer sur chaque
-branche individuellement.
+**Déplier l'arbre** et **Replier l'arbre** pour ouvrir en une seule fois tous les nœuds
+de l'arborescence, ou pour la replier de façon à n'afficher que l'activité métier
+et ses enfants directs, plutôt que de cliquer sur chaque branche individuellement.
 
   ![image](../assets/service-mapping/bam-config-4.gif)

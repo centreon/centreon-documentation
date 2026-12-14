@@ -24,10 +24,6 @@ exemple par statut ou encore par sévérité.
 
 ![image](../assets/alerts/resources-status/resources-status-listing-order.gif)
 
-:::note
-Cette animation peut montrer une version antérieure de l'interface. Les étapes décrites restent valables.
-:::
-
 ### Vue par hôte/par service
 
 Utilisez les boutons **Afficher la vue** au-dessus de la liste des ressources pour définir la façon dont la liste sera affichée. 
@@ -211,7 +207,7 @@ Vous pouvez faire une recherche beaucoup plus fine en utilisant le [Centreon Que
 - **service_severity**: rechercher des services selon le nom de la criticité associée
 - **service_severity_level**: rechercher des services selon le niveau de la criticité associée
 - **s.description** : chercher uniquement sur le nom du service (indiqué dans la colonne **Resource**)
-- **type** : afficher uniquement les hôtes, les services ou les métaservices
+- **type** : afficher uniquement les hôtes, les services, les métaservices ou les services de détection d'anomalies
 
 #### Utiliser la barre de recherche
 
@@ -219,23 +215,19 @@ La barre de recherche montre les critères appliqués sous forme textuelle.
 L'autocomplétion vous aide à saisir les termes de recherche facilement : 
 
 1. Tapez par exemple "h", et la barre suggère tous les critères commençant par 
-"h" (**host_group**, **h.name**, **h.alias**, **h.address**). Sélectionnez le 
+"h" (par exemple **host_group**, **host_category**, **host_severity**, **h.name**, **h.alias**, **h.address**). Sélectionnez le 
 critère désiré avec les flèches haut et bas, puis appuyez sur **Tab** ou **Entrée** pour valider la sélection.
 Le critère et ses valeurs possibles sont séparés par deux points (par exemple, **host:Linux**).
 
 2. Suivant le type de critère, l'autocomplétion peut vous suggérer les valeurs possibles
 pour ce critère (par exemple, pour le critère **Type**, les valeurs peuvent 
-être **Hôte**, **Service** ou **Métaservice**). Sélectionnez la valeur désirée 
+être **host**, **service**, **metaservice** ou **anomaly-detection**). Sélectionnez la valeur désirée 
 avec les flèches haut et bas, puis appuyez sur **Tab** ou **Entrée** pour valider la sélection.
 Un même critère peut avoir plusieurs valeurs possibles. Les valeurs doivent être séparées par des virgules.
-La recherche ramènera toutes les valeurs selon un critère OU, par exemple, **type:service,métaservice** ramènera 
+La recherche ramènera toutes les valeurs selon un critère OU, par exemple, **type:service,metaservice** ramènera 
 toutes les ressources de type services et métaservices.
 
   ![image](../assets/alerts/resources-status/search_tab.gif)
-
-  :::note
-  Cette animation peut montrer une version antérieure de l'interface. Les étapes décrites restent valables.
-  :::
 
 3. Séparez les critères de recherche par des espaces. Les critères s'additionnent 
 selon un critère "ET" : les résultats correspondront à tous les critères saisis.
@@ -283,10 +275,6 @@ Le panneau d'hôte contient les éléments suivants :
 
 ![image](../assets/alerts/resources-status/resources-status-panel-host.gif)
 
-:::note
-Cette animation peut montrer une version antérieure de l'interface. Les étapes décrites restent valables.
-:::
-
 Si l'hôte est acquitté ou en maintenance planifiée, des informations supplémentaires
 seront visibles sur le panneau.
 
@@ -303,10 +291,6 @@ Le panneau de service contient les éléments suivants :
 - Sous le nom du service, le nom de son hôte parent. Cliquez sur celui-ci pour ouvrir le panneau de détail d'hôte de l'hôte parent.
 
 ![image](../assets/alerts/resources-status/resources-status-panel-service.gif)
-
-:::note
-Cette animation peut montrer une version antérieure de l'interface. Les étapes décrites restent valables.
-:::
 
 Si le service est acquitté ou en downtime, des informations supplémentaires
 seront visibles sur le panneau.
@@ -334,43 +318,25 @@ Utilisez la légende pour afficher ou masquer des métriques.
 
 ![image](../assets/alerts/resources-status/resources-status-graph-select-only-metric.gif)
 
-:::note
-Cette animation peut montrer une version antérieure de l'interface. Les étapes décrites restent valables.
-:::
-
 Vous pouvez également afficher plusieurs métriques en faisant **Ctrl+clic** (ou bien **Cmd+clic** pour les utilisateurs Mac) sur la légende correspondante.
 
 Les graphiques affichent l'évolution des métriques sur une période donnée. La période affichée peut être définie de différentes façons :
 
-- Des périodes préconfigurées sont disponibles dans l'en-tête du graphique : 1 jour, 7 jours, 31 jours.
+- Des périodes préconfigurées sont disponibles dans l'en-tête du graphique : **1 jour**, **7 jours**, **31 jours**.
 
-- Des sélecteurs de date et d'heure sont disponibles pour les points de début et de fin. Ils sont mis à jour lorsque la période affichée change.
-
-- Utilisez les boutons [\<] et [>] qui apparaissent sur les côtés au survol du bord du graphique pour avancer ou reculer dans le temps de la moitié de la période de temps affichée.
+- Cliquez sur le bouton **Du : ... Au : ...** à côté de ces périodes pour ouvrir les sélecteurs de date et d'heure du début et de la fin de la période. Ce bouton est mis à jour lorsque la période affichée change.
 
 - Sélectionnez une période dans le graphique pour zoomer sur cette période.
 
     ![image](../assets/alerts/resources-status/resources-status-graph-time-selection.gif)
 
-    :::note
-    Cette animation peut montrer une version antérieure de l'interface. Les étapes décrites restent valables.
-    :::
-
 La bascule **Afficher les évènements** permet d'afficher certains évènements de la chronologie de la ressource (plages de maintenance, acquittements, commentaires) directement sur le graphique, aux travers d'annotations :
 
 ![image](../assets/alerts/resources-status/resources-status-graph-display-events.gif)
 
-:::note
-Cette animation peut montrer une version antérieure de l'interface. Les étapes décrites restent valables.
-:::
-
 Il est possible d'ajouter un commentaire directement sur le graphique, en cliquant n’importe où, au niveau du temps souhaité, et ensuite en cliquant sur **Ajouter un commentaire** sur l'infobulle qui apparaît :
 
 ![image](../assets/alerts/resources-status/resources-status-graph-add-comment.gif)
-
-:::note
-Cette animation peut montrer une version antérieure de l'interface. Les étapes décrites restent valables.
-:::
 
 Pour supprimer un commentaire, allez à la page **Supervision > Planifier des plages de maintenance > Commentaires**.
 
