@@ -331,6 +331,7 @@ metrics"},"template":{"mappings":{"properties":{"service.groups":
 
 ## Historique des modifications
 
+- [26.12](../stream-connectors-rn.md#2026-12) - Bug fix: The package now declares its **lua-sec** dependency. For more technical information, see [PR 428](https://github.com/centreon/centreon-stream-connector-scripts/pull/428).
 - [24.01](../stream-connectors-rn.md#2024-01) - Enhancement: Made elastic username and password optional.
 - [24.01](../stream-connectors-rn.md#2024-01) - Enhancement: Added min/max property with thresholds (warning/critical) in the template.
 - [23.07](../stream-connectors-rn.md#2023-07) - New stream connector: Initial release of Elastic Metrics.

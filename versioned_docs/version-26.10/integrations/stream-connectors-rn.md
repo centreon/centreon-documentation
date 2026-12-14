@@ -9,6 +9,23 @@ import TabItem from '@theme/TabItem';
 
 ## 2026
 
+### December {#2026-12}
+
+<Tabs groupId="sync">
+<TabItem value="Enhancement" label="Enhancement">
+
+- [**Centreon library: sc_database**](https://github.com/centreon/centreon-stream-connector-scripts/blob/develop/modules/docs/sc_database.md) - Added a database wrapper with a first MySQL/MariaDB backend (luasql-mysql), so that stream connectors can query a database. This can be used to enrich events with data from a CMDB for example. Set the connection with the new **sc_database.mysql.db_user**, **db_password**, **db_address**, **db_name** and **db_port** parameters. The connection to the database is not encrypted: use it with a local database or through a trusted network. For more technical information, see [PR 429](https://github.com/centreon/centreon-stream-connector-scripts/pull/429).
+- [**Centreon library: sc_event**](https://github.com/centreon/centreon-stream-connector-scripts/blob/develop/modules/centreon-stream-connectors-lib/sc_event.lua) - Meta-service events are now sent with the real name of the meta-service instead of **meta_&lt;id&gt;**. The new **meta_service_default_host_name** parameter sets the host name sent with these events (default: `_Module_Meta`). For more technical information, see [PR 394](https://github.com/centreon/centreon-stream-connector-scripts/pull/394).
+
+</TabItem>
+<TabItem value="Bug fixes" label="Bug fixes">
+
+- [**Centreon library: sc_event**](https://github.com/centreon/centreon-stream-connector-scripts/blob/develop/modules/centreon-stream-connectors-lib/sc_event.lua) - Fixed an error occurring (`attempt to index a nil value`) when a stream connector received business activity status events (**ba_status**), caused by a wrong filter name and a wrong status mapping. For more technical information, see [PR 397](https://github.com/centreon/centreon-stream-connector-scripts/pull/397).
+- [**All stream connectors**](https://github.com/centreon/centreon-stream-connector-scripts/blob/develop/packaging/connectors) - Each stream connector package now has its own description and declares its own dependencies: the **Elasticsearch** packages now depend on **lua-sec** and the **Prometheus** packages on **lua-base64**. For more technical information, see [PR 428](https://github.com/centreon/centreon-stream-connector-scripts/pull/428).
+
+</TabItem>
+</Tabs>
+
 ### October {#2026-10}
 
 <Tabs groupId="sync">

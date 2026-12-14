@@ -439,6 +439,7 @@ curl -X POST -H 'content-length: 400' -H 'content-type: application/json' -H 'x-
 
 ## Changelog
 
+- [26.12](../stream-connectors-rn.md#2026-12) - Enhancement: Meta-service events are now sent with the real name of the meta-service instead of **meta_&lt;id&gt;**. The new **meta_service_default_host_name** parameter sets the host name sent with these events (default: `_Module_Meta`). For more technical information, see [PR 394](https://github.com/centreon/centreon-stream-connector-scripts/pull/394).
 - [26.08](../stream-connectors-rn.md#2026-08) - Bug fix: Fixed crashes on host acknowledgement events.
 - [26.07](../stream-connectors-rn.md#2026-07) - Enhancement: Added bulk events. For more technical information, see [PR 274](https://github.com/centreon/centreon-stream-connector-scripts/pull/274).
 - [26.07](../stream-connectors-rn.md#2026-07) - Bug fix: Fixed downtime names/IDs that weren't unique. Fixed a library that wasn't properly detecting the status of a host/service in a downtime event.
