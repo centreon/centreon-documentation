@@ -150,6 +150,8 @@ Les variables sont particulièrement utiles lorsque vous avez besoin de valeurs 
 
 Rendez une variable [secrète](#protéger-les-identifiants) lorsque sa valeur est un mot de passe, un jeton ou tout autre identifiant.
 
+Si le site demande un code d'authentification multifacteur à la connexion, utilisez une [variable TOTP](#se-connecter-avec-un-code-mfa-totp).
+
 </TabItem>
 <TabItem value="URLs bloquées" label="URLs bloquées">
 
@@ -182,6 +184,51 @@ Les variables, cookies et en-têtes HTTP d'un parcours peuvent être rendus secr
 - Lorsque vous dupliquez un parcours, la copie conserve ses valeurs secrètes.
 
 Les sondes masquent également les valeurs secrètes dans tout ce qu'elles envoient à Experience Monitoring : logs, enregistrements réseau (fichiers HAR) et résultats, y compris l'URL visitée. Les captures d'écran ne sont pas masquées : évitez les étapes où une valeur secrète s'affiche sur la page.
+
+### Se connecter avec un code MFA (TOTP)
+
+Si le site supervisé demande un code d'authentification multifacteur (MFA) à la connexion, une variable TOTP permet à la sonde de générer ce code à chaque exécution.
+
+#### Configurer un parcours avec un code TOTP
+
+1. Dans votre fournisseur d'identité, ajoutez une application d'authentification au compte de service utilisé par le parcours. Choisissez l'option qui affiche la clé (souvent « saisir la clé manuellement » sous le QR code) et copiez-la.
+2. Pour finaliser cette inscription, votre fournisseur demande un premier code. Ajoutez la clé (ou scannez le QR code) dans une application d'authentification ou dans le gestionnaire de mots de passe de votre équipe, puis saisissez le code qu'il affiche.
+3. Dans l'éditeur du parcours, onglet **Variables**, cliquez sur **Add an MFA code (TOTP)**, puis collez la même clé dans le champ **Default value** de la nouvelle ligne.
+4. Enregistrez le parcours (**Save**). La clé ne sera plus affichée. Pour la remplacer, saisissez une nouvelle clé dans le même champ ; laissé vide, il conserve la clé enregistrée.
+5. Dans l'action [Remplir un formulaire](#actions-possibles-dans-un-parcours-utilisateur), insérez la variable (par exemple `{{login_totp}}`) dans le champ où le site demande le code.
+
+À chaque exécution, la sonde calcule un nouveau code à partir de la clé.
+
+#### Paramètres TOTP
+
+Les réglages s'affichent sous la variable : « Generated code 6 digits valid for 30 s · Algorithm SHA1 ». Les valeurs par défaut sont celles de la plupart des fournisseurs et des applications d'authentification courantes. Ne les modifiez que si votre fournisseur l'indique.
+
+| Paramètre | Valeurs possibles | Défaut |
+| --- | --- | --- |
+| Algorithme | SHA1 | SHA1 |
+| Longueur du code (**Generated code**) | 6 ou 8 chiffres | 6 |
+| Durée de validité (**valid for**) | 30 ou 60 s | 30 s |
+
+Format de la clé : lettres A à Z et chiffres 2 à 7 (base32), au moins 16 caractères. Les espaces et les tirets sont ignorés.
+
+#### Dépannage : code refusé par le fournisseur d'identité
+
+| Cause | Explication | Que faire |
+| --- | --- | --- |
+| Code expiré pendant la saisie | Le code a peut-être expiré avant d'être validé par votre fournisseur. | À l'inscription : saisissez le code affiché par votre application dès qu'il apparaît. En exécution : la sonde attend le code suivant s'il reste moins de 10 s ; vérifiez l'horloge de la sonde (sondes internes). |
+| Code déjà utilisé | Votre fournisseur n'accepte peut-être un même code qu'une fois. | Attendez le code suivant (30 ou 60 s) puis réessayez. |
+| Clé mal copiée | La clé saisie ne correspond peut-être pas à celle de votre fournisseur. | Recopiez la clé complète depuis votre fournisseur dans le champ **Default value** de la variable (si la variable est déjà enregistrée, la nouvelle saisie remplace l'ancienne clé). Si votre fournisseur ne l'affiche plus, refaites l'inscription de l'application d'authentification pour obtenir une nouvelle clé. |
+| Paramètres différents | Votre fournisseur utilise peut-être une autre longueur ou période. | Vérifiez les réglages affichés sous la variable : longueur (6 ou 8 chiffres) et durée de validité (30 ou 60 s). |
+
+En exécution, un code refusé fait échouer l'étape qui suit la saisie du code (l'élément attendu après connexion est absent). Les mêmes causes s'appliquent, ainsi que l'horloge de la sonde (voir ci-dessous).
+
+#### Prérequis et limites
+
+- **Horloge des sondes internes** : l'horloge de la machine qui héberge la sonde doit être synchronisée (NTP). Selon la tolérance de votre fournisseur d'identité, un décalage de quelques dizaines de secondes peut suffire à faire refuser les codes.
+- **Un compte de service, plusieurs parcours** : certains fournisseurs d'identité n'acceptent un code qu'une fois. Deux parcours qui utilisent le même compte de service et s'exécutent dans la même fenêtre de 30 ou 60 s pourraient alors échouer. Utilisez de préférence un compte de service par parcours, ou décalez leurs exécutions.
+- **Recommandations** : les [recommandations](#audits-de-recommandations-quotidiens) rejouent aussi le parcours, une fois par jour, et calculent leur propre code. Par défaut, elles utilisent le même compte de service. Pour éviter tout conflit avec les exécutions du parcours, vous pouvez leur dédier un autre compte : renseignez son identifiant, son mot de passe et sa clé TOTP dans la colonne **Recommendation audits value** de l'onglet **Variables**.
+- **Verrouillage du compte de service** : votre fournisseur d'identité peut verrouiller un compte après plusieurs codes refusés. À l'inscription, après deux refus, vérifiez la clé et les paramètres avant de réessayer. Si un parcours échoue à l'étape du code, corrigez-le ou mettez-le en pause rapidement : chaque exécution soumet un code refusé.
+- **Méthodes MFA prises en charge** : codes TOTP uniquement. Configurez le compte de service pour qu'il utilise un code d'application d'authentification, pas une notification push, un SMS ou un email.
 
 ## Configuration d'une étape ou d'une action
 
@@ -269,7 +316,7 @@ Remplissez des champs de texte avec un contenu spécifique. La sonde s'appuie su
 Nécessaire si la page contient plusieurs formulaires, cette option limitera la sonde au formulaire choisi.
 
 **Remplir le champ nommé** : les champs peuvent être sélectionnés par leur nom, leur texte de substitution, leur texte d'étiquette ou par des sélecteurs CSS.
-**avec** : le texte que la sonde saisira dans le champ.
+**avec** : le texte que la sonde saisira dans le champ. Ce texte peut contenir une variable, par exemple une [variable TOTP](#se-connecter-avec-un-code-mfa-totp) pour saisir un code MFA.
 
 Cliquez sur **Ajouter un champ** pour chaque champ que la sonde doit remplir.
 
