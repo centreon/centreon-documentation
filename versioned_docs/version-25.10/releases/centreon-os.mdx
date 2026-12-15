@@ -34,11 +34,11 @@ import ExpandCollapseAll from '@site/src/components/ExpandCollapseAll';
   <summary>Enhancements</summary>
 
 - [Installation] 24.04 is now flagged as deprecated in unattended.sh script.
-- [Unattended] Stale 26.07 references are removed.
 - [Packaging] The packages are now built with shared packaging actions, with no change to their content.
 - [Traps] On Debian, SNMP traps now reach Centreon: snmptrapd (which runs as Debian-snmp) forwards them to centreontrapd through a dedicated sudo rule, also on existing installations after an upgrade.
+- [Unattended] Stale 26.07 references are removed.
 - [Unattended] Provides the --no-logrotate option for skipping logrotate installation alongside the Centreon packages installation on Debian.
-- [Unattended]: Centreon services are now restarted after the install wizard, so they use the new configuration without a reboot.
+- [Unattended] Centreon services are now restarted after the install wizard, so they use the new configuration without a reboot.
 - [Web] The About page moves from the Administration menu to the user menu and is now available to all users.
 
 </details>
@@ -157,8 +157,8 @@ import ExpandCollapseAll from '@site/src/components/ExpandCollapseAll';
 <details>
   <summary>Bug fixes</summary>
 
-- [Traps] Fixed host macro substitution in centreontrapd PREEXEC commands.
 - [Packaging] Added logrotate as a hard dependency.
+- [Traps] Fixed host macro substitution in centreontrapd PREEXEC commands.
 
 </details>
 
