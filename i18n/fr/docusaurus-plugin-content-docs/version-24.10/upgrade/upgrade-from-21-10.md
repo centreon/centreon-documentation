@@ -192,7 +192,7 @@ dnf module install php:8.2
 </TabItem>
 </Tabs>
 
-Notez que ceci peut supprimer des connecteurs et des extensions. Ils devront être reinstallés par la suite.
+Notez que ceci peut supprimer des connecteurs et des extensions. Ils devront être réinstallés par la suite.
 
 Puis, finissez la montée de version de l'application Centreon.
 
