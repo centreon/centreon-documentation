@@ -11,8 +11,8 @@
     "x-source": {
       "repo": "centreon/centreon-modules",
       "path": "centreon-bam/doc/API/centreon-bam-api.yaml",
-      "ref": "release-onprem-20261001-26.10",
-      "commit": "52a96d5e1d71d3c9d1074dc803a00fab86e78a63"
+      "ref": "release-onprem-20261002-26.10",
+      "commit": "3fa671aca05a994e4c8b7b15aebcfb840e4355d2"
     }
   },
   "externalDocs": {

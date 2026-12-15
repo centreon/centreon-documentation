@@ -6,9 +6,11 @@
 # tools/api-reference/fixes.mjs, and writes openapi/centreon-<api>-<version>.json.
 # Which documentation publishes which spec: TARGETS in tools/api-reference/apis.mjs.
 #
-# To publish a release: change the ref of its version, run `pnpm api:sync`
-# and commit the specs. Never use a branch for a released version: only a tag
-# gives the API of what was shipped.
+# A release updates its documentation: `pnpm api:sync --tag <release tag>`
+# (run by the api-sync workflow, which centreon's release workflow starts
+# with the tag) takes its specs at the tag and writes the tag as its ref below.
+# Never use a branch for a released version: only a tag gives the API of what
+# was shipped.
 
 # Spec of each API: in a repository (repo, path; cloudPath for the Cloud
 # documentation when it differs), or a published file (url) when the spec is
@@ -34,23 +36,25 @@ apis:
 
 # Reference of each documentation, and the APIs it publishes. centreon and
 # centreon-modules share their release tags: release-onprem-<date>-<version>,
-# release-cloud-<date>-<yy.mm>.
+# release-cloud-<date>-<yy.mm>. A release only tags the repositories it
+# changes: `refs` keeps the ref of a repository that the last tag of the
+# documentation does not have (written by `pnpm api:sync --tag`).
 versions:
   "24.10":
-    ref: release-onprem-20261100-24.10
+    ref: release-onprem-20261101-24.10
     apis: [web]
   "25.10":
-    ref: release-onprem-20261100-25.10
+    ref: release-onprem-20261101-25.10
     apis: [web]
   "26.10":
-    ref: release-onprem-20261001-26.10
+    ref: release-onprem-20261002-26.10
     apis: [web, autodiscovery, map, bam]
   # Next version: not released yet.
   "27.10":
     ref: develop
     apis: [web, autodiscovery, map, bam]
   cloud:
-    ref: release-cloud-20261100-26.11
+    ref: release-cloud-20261200-26.12
     apis: [web, autodiscovery, bam]
   # Log Management (SaaS): the published spec, no reference.
   saas:

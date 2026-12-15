@@ -15,8 +15,8 @@
     "x-source": {
       "repo": "centreon/centreon",
       "path": "centreon/doc/API/centreon-api.yaml",
-      "ref": "release-onprem-20261001-26.10",
-      "commit": "3a83c771218a67dec1567d70462c214e8cb075ca"
+      "ref": "release-onprem-20261002-26.10",
+      "commit": "8be4220a8eb3e57bfcb4e9ed019112beddb5845a"
     }
   },
   "externalDocs": {

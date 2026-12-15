@@ -15,8 +15,8 @@
     "x-source": {
       "repo": "centreon/centreon-modules",
       "path": "centreon-autodiscovery/doc/API/centreon-autodiscovery-api.yaml",
-      "ref": "release-cloud-20261100-26.11",
-      "commit": "db5300caaea916ddf48ec5fe7fbcac60f9336321"
+      "ref": "release-cloud-20261200-26.12",
+      "commit": "77dc623fe383cf042c7abf1a424fe29ad4c51d5f"
     }
   },
   "externalDocs": {

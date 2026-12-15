@@ -15,8 +15,8 @@
     "x-source": {
       "repo": "centreon/centreon",
       "path": "centreon/doc/API/centreon-cloud-api.yaml",
-      "ref": "release-cloud-20261100-26.11",
-      "commit": "8fc4a947ab88cffe8aff37cfe1827710e9f25eb3"
+      "ref": "release-cloud-20261200-26.12",
+      "commit": "dee4a21e16ae48911e6835b71fde9392bb3a30b5"
     }
   },
   "externalDocs": {
