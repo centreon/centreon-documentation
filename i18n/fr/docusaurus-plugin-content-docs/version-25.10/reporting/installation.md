@@ -296,10 +296,12 @@ vgdisplay vg_data | grep -i free*
 >```
 
 Veillez à optimiser MariaDB/MySQL sur votre serveur de reporting. Vous aurez besoin
-d'au moins 12GB de mémoire vive afin d'utiliser le
-[fichier suivant](../assets/reporting/installation/centreon.cnf).
+d'au moins 12GB de mémoire vive afin d'utiliser le fichier de configuration optimisé. Téléchargez le fichier correspondant à votre base de données :
 
-> Si vous souhaitez utiliser un répertoire autre que `/var/lib/mysql/`, éditez les variables **datadir** et **tmpdir** du fichier centreon.cnf.
+- MariaDB : [centreon.cnf](../assets/reporting/installation/centreon.cnf)
+- MySQL : [centreon-mysql.cnf](../assets/reporting/installation/centreon-mysql.cnf)
+
+> Si vous souhaitez utiliser un répertoire autre que `/var/lib/mysql/`, éditez les variables **datadir** et **tmpdir** de ce fichier.
 
 Assurez-vous que le dossier **tmp** soit créé dans la même partition que **/var/lib/mysql**.
 
@@ -1029,7 +1031,7 @@ socket=$PATH_TO_SOCKET$
 <Tabs groupId="os" queryString>
 <TabItem value="Alma / RHEL / Oracle Linux 8" label="Alma / RHEL / Oracle Linux 8">
 
-Assurez vous que [le fichier](../assets/reporting/installation/centreon.cnf) de configuration optimisé fourni dans les pré-requis est bien présent dans `/etc/my.cnf.d/`, puis redémarrez le service MySQL :
+Assurez vous que [le fichier](../assets/reporting/installation/centreon-mysql.cnf) de configuration optimisé fourni dans les pré-requis est bien présent dans `/etc/my.cnf.d/`, puis redémarrez le service MySQL :
 
 ```shell
 systemctl restart mysql
@@ -1060,7 +1062,7 @@ socket=$PATH_TO_SOCKET$
 </TabItem>
 <TabItem value="Alma / RHEL / Oracle Linux 9" label="Alma / RHEL / Oracle Linux 9">
 
-Assurez vous que [le fichier](../assets/reporting/installation/centreon.cnf) de configuration optimisé fourni dans les pré-requis est bien présent dans `/etc/my.cnf.d/`, puis redémarrez le service MySQL :
+Assurez vous que [le fichier](../assets/reporting/installation/centreon-mysql.cnf) de configuration optimisé fourni dans les pré-requis est bien présent dans `/etc/my.cnf.d/`, puis redémarrez le service MySQL :
 
 ```shell
 systemctl restart mysql
@@ -1091,13 +1093,13 @@ socket=$PATH_TO_SOCKET$
 </TabItem>
 <TabItem value="Debian 12" label="Debian 12">
 
-Assurez vous que [le fichier](../assets/reporting/installation/centreon.cnf)
+Assurez vous que [le fichier](../assets/reporting/installation/centreon-mysql.cnf)
 de configuration optimisé fourni dans les pré-requis est bien présent dans `/etc/mysql/mysql.conf.d/`.
 
 Renommez le fichier en `80-centreon.cnf`:
 
 ```shell
-mv centreon.cnf 80-centreon.cnf
+mv centreon-mysql.cnf 80-centreon.cnf
 ```
 
 MySQL doit écouter toutes les interfaces au lieu de localhost/127.0.0.1, qui est la valeur par défaut. Éditez le fichier suivant :
