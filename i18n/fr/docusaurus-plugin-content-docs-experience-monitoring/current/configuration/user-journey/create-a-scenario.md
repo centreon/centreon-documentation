@@ -211,16 +211,7 @@ Les réglages s'affichent sous la variable : « Generated code 6 digits valid fo
 
 Format de la clé : lettres A à Z et chiffres 2 à 7 (base32), au moins 16 caractères. Les espaces et les tirets sont ignorés.
 
-#### Dépannage : code refusé par le fournisseur d'identité
-
-| Cause | Explication | Que faire |
-| --- | --- | --- |
-| Code expiré pendant la saisie | Le code a peut-être expiré avant d'être validé par votre fournisseur. | À l'inscription : saisissez le code affiché par votre application dès qu'il apparaît. En exécution : la sonde attend le code suivant s'il reste moins de 10 s ; vérifiez l'horloge de la sonde (sondes internes). |
-| Code déjà utilisé | Votre fournisseur n'accepte peut-être un même code qu'une fois. | Attendez le code suivant (30 ou 60 s) puis réessayez. |
-| Clé mal copiée | La clé saisie ne correspond peut-être pas à celle de votre fournisseur. | Recopiez la clé complète depuis votre fournisseur dans le champ **Default value** de la variable (si la variable est déjà enregistrée, la nouvelle saisie remplace l'ancienne clé). Si votre fournisseur ne l'affiche plus, refaites l'inscription de l'application d'authentification pour obtenir une nouvelle clé. |
-| Paramètres différents | Votre fournisseur utilise peut-être une autre longueur ou période. | Vérifiez les réglages affichés sous la variable : longueur (6 ou 8 chiffres) et durée de validité (30 ou 60 s). |
-
-En exécution, un code refusé fait échouer l'étape qui suit la saisie du code (l'élément attendu après connexion est absent). Les mêmes causes s'appliquent, ainsi que l'horloge de la sonde (voir ci-dessous).
+Si votre fournisseur d'identité refuse le code, consultez [Code MFA (TOTP) refusé](../../performance-analysis/errors-and-unavailability-front-end.md#code-mfa-totp-refusé).
 
 #### Prérequis et limites
 

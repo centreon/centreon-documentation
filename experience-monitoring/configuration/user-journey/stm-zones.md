@@ -72,6 +72,8 @@ Note that it takes up to 24 hours for the probe to gather enough data to start s
 
 3. In the **Advanced configuration** window, scroll down to the **Synthetic Monitoring Zones** section. Your private zone appears under **Private Zones**. Select it and click **Save**.
 
+> If the journey logs in with an MFA code, see [Logging in with an MFA code (TOTP)](create-a-scenario.md#logging-in-with-an-mfa-code-totp). The clock of the machine that hosts the probe must be synchronized (NTP).
+
 After a short while, the probe will run its first check and your internal journey monitoring will be operational. You can analyze it just like a regular [user journey](../../how-to-articles/user-journey-screen.md).
 
 If you are running into any issues, try our [user journey troubleshooting guide](../../performance-analysis/errors-and-unavailability-front-end.md).

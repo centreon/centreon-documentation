@@ -211,16 +211,7 @@ The settings are displayed below the variable: "Generated code 6 digits valid fo
 
 Key format: letters A to Z and digits 2 to 7 (base32), at least 16 characters. Spaces and hyphens are ignored.
 
-#### Troubleshooting: code rejected by the identity provider
-
-| Cause | Explanation | What to do |
-| --- | --- | --- |
-| Code expired while being entered | The code may have expired before your provider validated it. | During enrollment: enter the code displayed by your app as soon as it appears. During runs: the probe waits for the next code if less than 10 s remain; check the probe's clock (internal probes). |
-| Code already used | Your provider may accept a given code only once. | Wait for the next code (30 or 60 s), then try again. |
-| Key copied incorrectly | The key you entered may not match the one from your provider. | Copy the full key again from your provider into the variable's **Default value** field (if the variable is already saved, the new entry replaces the old key). If your provider no longer displays it, enroll the authenticator app again to get a new key. |
-| Different settings | Your provider may use a different length or period. | Check the settings displayed below the variable: length (6 or 8 digits) and validity period (30 or 60 s). |
-
-During runs, a rejected code makes the step that follows the code entry fail (the element expected after login is missing). The same causes apply, as well as the probe's clock (see below).
+If your identity provider rejects the code, see [MFA code (TOTP) rejected](../../performance-analysis/errors-and-unavailability-front-end.md#mfa-code-totp-rejected).
 
 #### Prerequisites and limitations
 
