@@ -165,7 +165,13 @@ service groups, 0 = no service groups added) | 0 |
 
 8. [Deploy the configuration](https://docs.centreon.com/docs/monitoring/monitoring-servers/deploying-a-configuration/).
 
-9. Restart **centengine** on all pollers:
+9. Restart **cbd** on the central server:
+
+   ```shell
+   systemctl restart cbd
+   ```
+
+10. Restart **centengine** on all pollers:
 
    ```shell
    systemctl restart centengine
@@ -334,6 +340,7 @@ metrics"},"template":{"mappings":{"properties":{"service.groups":
 
 ## Changelog
 
+- [26.12](../stream-connectors-rn.md#2026-12) - Bug fix: The package now declares its **lua-sec** dependency. For more technical information, see [PR 428](https://github.com/centreon/centreon-stream-connector-scripts/pull/428).
 - [24.01](../stream-connectors-rn.md#2024-01) - Enhancement: Made elastic username and password optional.
 - [24.01](../stream-connectors-rn.md#2024-01) - Enhancement: Added min/max property with thresholds (warning/critical) in the template.
 - [23.07](../stream-connectors-rn.md#2023-07) - New stream connector: Initial release of Elastic Metrics.

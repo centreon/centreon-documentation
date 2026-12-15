@@ -4,29 +4,29 @@ title: Mail
 description: "Comment configurer le fournisseur de tickets Mail, qui s'appuie sur un serveur SMTP pour envoyer vos incidents par e-mail, avec une commande de test"
 ---
 
-The Mail Open Tickets provider uses the SMTP server to open incidents about your monitoring alerts.
+Le fournisseur Open Tickets Mail utilise le serveur SMTP pour ouvrir des incidents à partir de vos alertes de supervision.
 
-## Feature information
+## Fonctionnalités
 
-| Open ticket | Close ticket (from email) | Handle custom fields |
+| Ouvrir un ticket | Fermer un ticket (depuis l'e-mail) | Gérer les champs personnalisés |
 | -- | -- | -- |
 | ✓ | ✘ | ✘ |
 
-## Prerequisites
+## Prérequis
 
-### Network flow
+### Flux réseau
 
-| Source | Destination | Protocol/Port |
+| Source | Destination | Protocole/Port |
 | -- | -- | -- |
-| Centreon central server | SMTP server | TCP/25 (smtp) |
+| Serveur central Centreon | Serveur SMTP | TCP/25 (smtp) |
 
-### Mail info
+### Informations de messagerie
 
-You need the following information:
+Vous avez besoin des informations suivantes :
 
-- the receiver email address
+- l'adresse e-mail du destinataire
 
-## Test commands
+## Commandes de test
 
 ```bash
 echo "This is a test" | s-nail -r "<from_address>" -s "this is a test ticket"  <to_address>

@@ -167,9 +167,7 @@ According to your Centreon edition, you may have to [add a license](../administr
 ## Install available extensions
 
 Go to **Administration > Extensions > Manager** and click
-**Install all**:
-
-![image](../assets/installation/extensions-manager.png)
+**Install all**.
 
 ## Secure your platform
 

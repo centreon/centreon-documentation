@@ -136,10 +136,6 @@ de l’installer.
 
 Une fois le pack installé, il apparaîtra avec un contour vert et une coche indiquant qu’il est installé.
 
-| **Avant installation**                                           | **Après installation**                                          |
-|------------------------------------------------------------------|-----------------------------------------------------------------|
-| ![image](../assets/configuration/pluginpacks/before_install.png) | ![image](../assets/configuration/pluginpacks/after_install.png) |
-
 #### Gestion des dépendances
 
 Il se peut que durant l’installation, certains objets du pack ne soient pas installés. Ces objets sont souvent des
@@ -161,7 +157,7 @@ que les prérequis nécessaires à son fonctionnement. Cliquez sur l'icône ``i`
 
 1. [Installez le pack](#installer-le-pack).
 2. Vérifiez dans la [procédure de supervision](#vérifier-la-procédure-de-supervision) si des étapes de configuration supplémentaires sont requises.
-3. À la page **Configuration > Connecteurs > Connecteurs de supervision**, réglez **Installation automatique des plugins** sur **ON**.
+3. À la page **Configuration > Connecteurs > Connecteurs de supervision**, réglez **Installation automatique des plugins** sur **ACTIVÉ**.
 4. Utilisez un modèle fourni par le pack pour mettre en supervision un hôte ou un service.
 5. [Déployez la configuration](../monitoring/monitoring-servers/deploying-a-configuration.md) des collecteurs qui superviseront cet hôte ou ce service : les plugins correspondants seront installés automatiquement sur ces collecteurs.
 
@@ -253,22 +249,16 @@ permettant de le mettre à jour. Cliquez sur la flèche pour lancer la mise à j
 
 Confirmez la mise à jour.
 
-![image](../assets/configuration/pluginpacks/update_confirm.png)
-
 Votre pack est maintenant à jour. Vous pouvez maintenant [mettre à jour les plugins](#mettre-à-jour-les-plugins).
-
-![image](../assets/configuration/pluginpacks/update_finish.png)
 
 **Pour mettre à jour tous les packs :**
 
 Vous pouvez également mettre à jour tous les packs en une seule fois : lorsque des mises à jour de packs sont disponibles, un bouton **Tout mettre à jour** apparaît.
 Attention, vous devrez quand même [mettre à jour les plugins](#mettre-à-jour-les-plugins). 
 
-![image](../assets/configuration/pluginpacks/update_all.png)
-
 ### Mettre à jour les plugins
 
-À la page **Configuration > Connecteurs > Connecteurs de supervision**, si **Installation automatique des plugins** est à **ON**, les plugins seront mis à jour automatiquement lorsque vous déploierez la configuration d'un collecteur qui supervise un hôte ou un service qui utilise ce plugin.
+À la page **Configuration > Connecteurs > Connecteurs de supervision**, si **Installation automatique des plugins** est à **ACTIVÉ**, les plugins seront mis à jour automatiquement lorsque vous déploierez la configuration d'un collecteur qui supervise un hôte ou un service qui utilise ce plugin.
 
 Si **Installation automatique des plugins** est à **OFF**, utilisez la commande suivante pour mettre à jour les plugins :
 
@@ -312,22 +302,14 @@ apt-get --only-upgrade install centreon-plugin\*
 ## Désinstaller un connecteur de supervision
 
 Comme pour l’installation, la désinstallation du pack peut se faire soit en survolant le pack souhaité puis en cliquant
-sur la croix rouge :
-
-![image](../assets/configuration/pluginpacks/uninstall.png)
+sur la croix rouge.
 
 Ou alors en cliquant sur le pack, s’ouvre un pop-up affichant le nom, la version et la description du pack, ainsi qu’une
-croix permettant la désinstallation :
-
-![image](../assets/configuration/pluginpacks/uninstall_2.png)
+croix permettant la désinstallation.
 
 Confirmez la désinstallation.
 
-![image](../assets/configuration/pluginpacks/uninstall_confirm.png)
-
 Votre connecteur de supervision est désinstallé.
-
-![image](../assets/configuration/pluginpacks/uninstall_3.png)
 
 #### Gestion des dépendances
 

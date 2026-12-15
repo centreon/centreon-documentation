@@ -53,7 +53,7 @@ apt install centreon-dsm-server centreon-dsm-client
 </Tabs>
 
 Après avoir installé le rpm, vous devez terminer l'installation du module via l'interface Web. Rendez-vous dans le menu
-**Administration > Extensions > Manager** et recherchez **dsm**. Cliquez sur **Install selection**.
+**Administration > Extensions > Gestionnaire** et recherchez **dsm**. Cliquez sur **Install selection**.
 Votre module Centreon DSM est maintenant installé.
 
 Vous pouvez maintenant démarrer et activer le service sur votre serveur :
@@ -117,15 +117,15 @@ modifier l'état de l'emplacement. Sinon, les données resteront en attend de la
 
 ### Configurer les emplacements (slot)
 
-Rendez-vous dans le menu **Administration > Modules > Dynamic Services** et cliquez sur **Add**
+Rendez-vous dans le menu **Administration > Extensions > Dynamic Services > Configurer** et cliquez sur **Ajouter**
 
 ![image](../../assets/configuration/dsm/form-slot.png)
 
 Veuillez suivre le tableau ci-dessous afin de comprendre le rôle de tous les paramètres:
 
-* **Name** : Nom du groupe d'emplacements.
+* **Nom** : Nom du groupe d'emplacements.
 * **Description** : Description du groupe.
-* **Host Name** : Nom de l'hôte auquel seront ajouté les emplacements.
+* **Nom de l'hôte** : Nom de l'hôte auquel seront ajouté les emplacements.
 * **Service template based**: Le modèle de service de base permet de créer des emplacements de service sur l'hôte. Ce
   modèle doit être 100% passif et une macro personnalisée doit être créée dessus. La macro est nommée **ALARM_ID** et
   la valeur par défaut doit être **empty**.
@@ -151,10 +151,10 @@ valeur, vous n'avez pas à effectuer d'autre action. Sinon, vous avez devez
 La dernière étape consiste à configurer les traps que vous souhaitez rediriger vers vos emplacements.
 
 Modifiez un trap SNMP que vous souhaitez rediriger vers les systèmes de emplacements. Rendez-vous dans le menu
-**Configuration > SNMP traps > SNMP traps** et éditez un trap.
+**Configuration > Traps SNMP > Traps SNMP** et éditez un trap.
 
-Pour rediriger les alarmes vers les emplacements, vous devez activer l'option **Execute special command** dans le
-formulaire et ajoutez cette commande dans le champ **special command** :
+Pour rediriger les alarmes vers les emplacements, vous devez activer l'option **Executer une commande spéciale** dans le
+formulaire et ajoutez cette commande dans le champ **Commande spéciale** :
 
 ```shell
 /usr/share/centreon/bin/dsmclient.pl -H @HOSTADDRESS@ -o 'Example output : $*' -i 'linkdown' -s 1 -t @TIME@

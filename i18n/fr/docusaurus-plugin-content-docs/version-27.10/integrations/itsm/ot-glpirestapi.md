@@ -4,17 +4,18 @@ title: GLPI RestAPI
 description: "Configurez le fournisseur GLPI de Centreon Open Tickets basé sur l'API REST de GLPI pour ouvrir des tickets depuis vos alertes (GLPI 9.1 à 11)."
 ---
 
-## How it works
+## Fonctionnement
 
-The GlpiRestApi provider uses the REST API of Glpi to retrieve data in order to
-open a ticket. Since it gathers a lot of configurations objects from Glpi, it
-puts them in cache. Loging out or waiting 10 hours will flush the cache.
+Le fournisseur GlpiRestApi utilise l'API REST de Glpi pour récupérer les données
+nécessaires à l'ouverture d'un ticket. Comme il récupère de nombreux objets de
+configuration depuis Glpi, il les met en cache. Le cache est vidé lorsque vous vous
+déconnectez ou au bout de 10 heures.
 
 ![architecture](../../assets/integrations/open-tickets/ot-glpi-rest-api-architecture.png)
 
-## Compatibility
+## Compatibilité
 
-This connector is compatible with the following Glpi versions:
+Ce connecteur est compatible avec les versions de Glpi suivantes :
 
   - 11
   - 10
@@ -22,24 +23,24 @@ This connector is compatible with the following Glpi versions:
   - 9.4
   - 9.3
   - 9.2
-  - 9.1 (Glpi REST API birth)
+  - 9.1 (apparition de l'API REST de Glpi)
 
-You can’t use this provider with Glpi < 9.1. From the 8.5 to 9.0 version, you
-should use the [old Glpi provider](ot-glpi.md) that uses the Glpi plugin called “webservice”.
+Vous ne pouvez pas utiliser ce fournisseur avec une version de Glpi antérieure à 9.1. Pour les versions 8.5 à 9.0,
+utilisez l'[ancien fournisseur Glpi](ot-glpi.md), qui s'appuie sur le plugin Glpi « webservice ».
 
-## Feature information
+## Fonctionnalités
 
-| Open ticket | Close ticket (from Centreon to Glpi) | Handle custom fields |
+| Ouvrir un ticket | Fermer un ticket (de Centreon vers Glpi) | Gérer les champs personnalisés |
 | -- | -- | -- |
 | ✓ | ✓ | ✘ |
 
-## Requirements
+## Prérequis
 
-You need to [configure Open Tickets](../../alerts-notifications/ticketing.md) in order for resources (hosts and services) to receive a ticket number.
+Vous devez [configurer Open Tickets](../../alerts-notifications/ticketing.md) pour que les ressources (hôtes et services) puissent recevoir un numéro de ticket.
 
-Our provider requires the following parameters:
+Notre fournisseur nécessite les paramètres suivants :
 
-| Parameter    | Example of value                         |
+| Paramètre    | Exemple de valeur                        |
 | ------------ | ---------------------------------------- |
 | Address      | 10.30.2.46                               |
 | User token   | cYpJTf0SAPHHGP561chJJxoGV2kivhDv3nFYxQbl |
@@ -48,23 +49,23 @@ Our provider requires the following parameters:
 | Protocol     | https                                    |
 | Timeout      | 60                                       |
 
-### Network flow
+### Flux réseau
 
 | Source | Destination | Protocol/Port |
 | -- | -- | -- |
-| Centreon central server | Glpi | TCP/443 (https) or TCP/80 (http) |
+| Serveur central Centreon | Glpi | TCP/443 (https) ou TCP/80 (http) |
 
-### Account
+### Compte
 
-You need the following information:
+Vous avez besoin des informations suivantes :
 
-- API token (also known as app token)
-- User token
-- Serveur address
+- Jeton d'API (également appelé app token)
+- Jeton utilisateur (user token)
+- Adresse du serveur
 
-The aforementioned account must at least be able to open a ticket through the **/Ticket API endpoint** and to authenticate itself through the **/initSession API endpoint**.
+Ce compte doit au minimum pouvoir ouvrir un ticket via l'**endpoint d'API /Ticket** et s'authentifier via l'**endpoint d'API /initSession**.
 
-The connector will also try to access the following API endpoints depending on the configuration of your open ticket rule:
+Selon la configuration de votre règle Open Tickets, le connecteur tentera également d'accéder aux endpoints d'API suivants :
 
 - /User
 - /Group
@@ -72,36 +73,36 @@ The connector will also try to access the following API endpoints depending on t
 - /Supplier
 - /itilCategory
 
-Some test commands that you can run from your Centreon central server are available in the [Test commands](#test-commands) section.
+Des commandes de test à exécuter depuis votre serveur central Centreon sont disponibles dans la section [Commandes de test](#commandes-de-test).
 
-## Retrieved data
+## Données récupérées
 
-This open ticket connector can retrieve the following information from your Glpi server:
+Ce connecteur Open Tickets peut récupérer les informations suivantes depuis votre serveur Glpi :
 
-- Entities
-- Users
-- Groups
-- Suppliers
-- ITIL categories
+- Entités
+- Utilisateurs
+- Groupes
+- Fournisseurs
+- Catégories ITIL
 
-> If you need more information regarding retrieved data from an open ticket connector, please read the [retrieved data chapter](../../alerts-notifications/ticketing.md) from the Open Ticket global documentation.
+> Pour plus d'informations sur les données récupérées par un connecteur Open Tickets, consultez le [chapitre sur les données récupérées](../../alerts-notifications/ticketing.md) de la documentation générale d'Open Tickets.
 
-## Additional data
+## Données supplémentaires
 
-This open ticket connector can also send the following information when opening a ticket:
+Ce connecteur Open Tickets peut également envoyer les informations suivantes lors de l'ouverture d'un ticket :
 
-- Urgency
+- Urgence
 - Impact
-- Priority
-- Group and User role
+- Priorité
+- Rôle du groupe et de l'utilisateur
 
-Those information are not retrieved from Glpi. They are configured in your open ticket rule as [custom lists](../../alerts-notifications/ticketing.md#définition-de-liste).
+Ces informations ne sont pas récupérées depuis Glpi. Elles sont configurées dans votre règle Open Tickets sous forme de [listes personnalisées](../../alerts-notifications/ticketing.md#définition-de-liste).
 
-## Test commands
+## Commandes de test
 
-The curl commands listed below must be run from your central server. You need to replace all elements between `<>` for example `<glpi_address>` may be replaced with `my_glpi.local`.
+Les commandes curl ci-dessous doivent être exécutées depuis votre serveur central. Remplacez tous les éléments entre `<>` : par exemple, `<glpi_address>` peut être remplacé par `my_glpi.local`.
 
-### Get a session token
+### Récupérer un jeton de session
 
 ```bash
 curl --location 'https://<glpi_address>/<glpi_api_path>/initSession' \
@@ -110,7 +111,7 @@ curl --location 'https://<glpi_address>/<glpi_api_path>/initSession' \
 --header 'App-Token: <app_token>' 
 ```
 
-### Get Glpi entities
+### Récupérer les entités Glpi
 
 ```bash
 curl --location 'https://<glpi_address>/<glpi_api_path>/getMyEntities?is_recursive=1' \
@@ -119,7 +120,7 @@ curl --location 'https://<glpi_address>/<glpi_api_path>/getMyEntities?is_recursi
 --header 'Session-Token: <session_token>'
 ```
 
-### Get Glpi users
+### Récupérer les utilisateurs Glpi
 
 ```bash
 curl --location 'https://<glpi_address>/<glpi_api_path>/User' \
@@ -128,7 +129,7 @@ curl --location 'https://<glpi_address>/<glpi_api_path>/User' \
 --header 'Session-Token: <session_token>'
 ```
 
-### Get Glpi groups
+### Récupérer les groupes Glpi
 
 ```bash
 curl --location 'https://<glpi_address>/<glpi_api_path>/Group' \
@@ -137,7 +138,7 @@ curl --location 'https://<glpi_address>/<glpi_api_path>/Group' \
 --header 'Session-Token: <session_token>'
 ```
 
-### Get Glpi suppliers
+### Récupérer les fournisseurs Glpi
 
 ```bash
 curl --location 'https://<glpi_address>/<glpi_api_path>/Supplier' \
@@ -146,7 +147,7 @@ curl --location 'https://<glpi_address>/<glpi_api_path>/Supplier' \
 --header 'Session-Token: <session_token>'
 ```
 
-### Get Glpi ITIl categories
+### Récupérer les catégories ITIL Glpi
 
 ```bash
 curl --location 'https://<glpi_address>/<glpi_api_path>/itilCategory' \
@@ -155,9 +156,9 @@ curl --location 'https://<glpi_address>/<glpi_api_path>/itilCategory' \
 --header 'Session-Token: <session_token>'
 ```
 
-### Open a ticket
+### Ouvrir un ticket
 
-Keep in mind that the data in the command down below is just an example and your Glpi server may ask you to add mandatory data
+Les données de la commande ci-dessous ne sont qu'un exemple : votre serveur Glpi peut exiger des données obligatoires supplémentaires.
 
 ```bash
 curl --location 'https://<glpi_address>/<glpi_api_path>/Ticket' \
@@ -172,7 +173,7 @@ curl --location 'https://<glpi_address>/<glpi_api_path>/Ticket' \
   }'
 ```
 
-### Close a ticket
+### Fermer un ticket
 
 ```bash
 curl -X PUT --location 'https://<glpi_address>/<glpi_api_path>/Ticket/<ticket_id>' \
@@ -188,8 +189,8 @@ curl -X PUT --location 'https://<glpi_address>/<glpi_api_path>/Ticket/<ticket_id
 
 ## Configuration
 
-You'll find the required **app token** in the following menu:
+Le **jeton d'API** (app token) nécessaire se trouve dans le menu suivant :
 ![app\_token](../../assets/integrations/open-tickets/ot-glpi-rest-api-app-token.png)
 
-You'll find the **user token** in the following menu:
+Le **jeton utilisateur** (user token) se trouve dans le menu suivant :
 ![user\_token](../../assets/integrations/open-tickets/ot-glpi-rest-api-user-token.png)

@@ -844,7 +844,7 @@ L'installation du serveur MAP installe également Java (OpenJDK 25) si nécessai
 
 ### Étape 4 : vérifier la configuration de la base de données
 
-Assurez-vous que la base de données qui stocke les données MAP de Centreon est optimisée (automatiquement ajoutée par le RPM dans **/etc/my.cnf.d/map.cnf** ou dans **/etc/mysql/map.cnf** pour Debian) :
+Assurez-vous que la base de données qui stocke les données MAP de Centreon est optimisée (paramètres ajoutés automatiquement par le paquet dans **/etc/my.cnf.d/map.cnf** sous Alma/RHEL/Oracle Linux, ou dans **/etc/mysql/conf.d/map.cnf** sous Debian, que la base soit MariaDB ou MySQL) :
 
 ```text
 max_allowed_packet = 20M
@@ -1054,7 +1054,6 @@ Installez le dépôt de Centreon Business : vous pouvez le trouver sur le [porta
 Par défaut, le module MAP n'est pas activé. Suivez cette procédure pour l'activer.
 
 1. Connectez-vous à l'interface Centreon et allez à la page **Administration > Extensions > Map > Options**.
-  ![image](../assets/graph-views/ng/switch-map-engine.png)
 
 2. Dans la section **Informations de connexion**, saisissez l'adresse IP de votre serveur MAP dans le champ **Adresse du serveur Map Engine**. C'est l'adresse qu'utilise votre navigateur web pour joindre MAP.
 

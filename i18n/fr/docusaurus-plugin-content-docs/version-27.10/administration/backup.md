@@ -85,6 +85,40 @@ La fenêtre suivante est affichée :
   - **Hôte distant** : Hôte distant pour l'export SCP
   - **Répertoire distant** : Répertoire distant pour l'export SCP
 
+### Configurer l'export SCP
+
+Le script de sauvegarde s'exécute en tant que **root** et copie les fichiers par SCP en mode non interactif : aucun mot de passe ne peut être saisi. Si vous activez l'export SCP, vous devez donc autoriser l'utilisateur **root** du serveur central à se connecter à l'hôte distant sans mot de passe, à l'aide de clés SSH :
+
+1. Sur le serveur central, connectez-vous en tant que **root** et vérifiez si **root** possède déjà une paire de clés SSH :
+
+   ```shell
+   ls ~/.ssh/id_*.pub
+   ```
+
+   Si aucune clé n'existe, générez-en une (ne définissez pas de phrase de passe) :
+
+   ```shell
+   ssh-keygen -t ed25519
+   ```
+
+2. Copiez la clé publique sur l'hôte distant, avec l'utilisateur et l'hôte définis dans les champs **Utilisateur** et **Hôte distant** :
+
+   ```shell
+   ssh-copy-id <utilisateur_distant>@<hôte_distant>
+   ```
+
+   Répondez **yes** pour ajouter l'empreinte de l'hôte distant à la liste des hôtes connus, puis saisissez le mot de passe de l'utilisateur distant.
+
+3. Vérifiez que **root** peut désormais se connecter à l'hôte distant sans mot de passe :
+
+   ```shell
+   ssh <utilisateur_distant>@<hôte_distant>
+   ```
+
+4. Assurez-vous que le répertoire défini dans le champ **Répertoire distant** existe sur l'hôte distant et que l'utilisateur distant a les droits d'écriture dessus.
+
+Le résultat de l'export est écrit dans **/var/log/centreon/centreon-backup.log**.
+
 > **Répertoire temporaire** ne peut pas être un sous-répertoire de **Répertoire
 > des sauvegardes**.
 

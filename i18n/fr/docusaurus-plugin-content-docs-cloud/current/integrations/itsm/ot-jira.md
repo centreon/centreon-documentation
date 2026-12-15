@@ -4,30 +4,30 @@ title: Jira
 description: "Configurez le fournisseur de tickets Jira qui se connecte à Jira Cloud via l'API REST de Jira, avec les prérequis du compte et des commandes de test"
 ---
 
-## How it works
+## Fonctionnement
 
-The Jira provider connects to your Jira server and retrieve data through the
-Jira REST API.
+Le fournisseur Jira se connecte à votre serveur Jira et récupère des données via
+l'API REST de Jira.
 
 ![architecture](../../assets/integrations/open-tickets/ot-jira-architecture.png)
 
-## Compatibility
+## Compatibilité
 
-This integration is (at least) compatible with Jira cloud.
+Cette intégration est compatible (au minimum) avec Jira Cloud.
 
-## Feature information
+## Fonctionnalités
 
-| Open ticket | Close ticket (from Centreon to Jira) | Handle custom fields |
+| Ouvrir un ticket | Fermer un ticket (de Centreon vers Jira) | Gérer les champs personnalisés |
 | -- | -- | -- |
 | ✓ | ✘ | ✘ |
 
-## Requirements
+## Prérequis
 
-You need to [configure Open Tickets](../../alerts-notifications/ticketing.md) in order for resources (hosts and services) to receive a ticket number.
+Vous devez [configurer Open Tickets](../../alerts-notifications/ticketing.md) pour que les ressources (hôtes et services) puissent recevoir un numéro de ticket.
 
-Our provider requires the following parameters:
+Notre fournisseur nécessite les paramètres suivants :
 
-| Parameter         | Example of value    |
+| Paramètre         | Exemple de valeur   |
 | ----------------- | ------------------- |
 | Address           | xxxxx.atlassian.net |
 | Rest Api Resource | /rest/api/latest/   |
@@ -35,48 +35,48 @@ Our provider requires the following parameters:
 | Password          | MyPassword          |
 | Timeout           | 60                  |
 
-### Network flow
+### Flux réseau
 
-| Source | Destination | Protocol/Port |
+| Source | Destination | Protocole/Port |
 | -- | -- | -- |
-| Centreon central server | jira | TCP/443 (https) or TCP/80 (http) |
+| Serveur central Centreon | jira | TCP/443 (https) ou TCP/80 (http) |
 
-### Account
+### Compte
 
-You need the following information:
+Vous avez besoin des informations suivantes :
 
-- Jira address
-- Rest Api Resource (usually `/rest/api/latest/`)
-- Username
-- Password
+- Adresse de Jira
+- Rest Api Resource (généralement `/rest/api/latest/`)
+- Nom d'utilisateur
+- Mot de passe
 
-The aforementioned account must at least be able to open a ticket through the **/issue API endpoint**.
+Ce compte doit au minimum pouvoir ouvrir un ticket via l'**endpoint d'API /issue**.
 
-The connector will also try to access the following API endpoints depending on the configuration of your open ticket rule:
+Selon la configuration de votre règle Open Tickets, le connecteur tentera également d'accéder aux endpoints d'API suivants :
 
 - /priority
 - /issuetype
 - /project
 - /user/search
 
-Some test commands that you can run from your Centreon central server are available in the [Test commands](#test-commands) section.
+Des commandes de test à exécuter depuis votre serveur central Centreon sont disponibles dans la section [Commandes de test](#commandes-de-test).
 
-## Retrieved data
+## Données récupérées
 
-This open ticket connector can retrieve the following information from your Jira server:
+Ce connecteur Open Tickets peut récupérer les informations suivantes depuis votre serveur Jira :
 
-- Priorities
-- Users
-- Type of issues
-- Projects
+- Priorités
+- Utilisateurs
+- Types de tickets
+- Projets
 
-> If you need more information regarding retrieved data from an open ticket connector, please read the [retrieved data chapter](../../alerts-notifications/ticketing/mapping.md) from the Open Ticket global documentation.
+> Pour plus d'informations sur les données récupérées par un connecteur Open Tickets, consultez le [chapitre sur les données récupérées](../../alerts-notifications/ticketing/mapping.md) de la documentation générale d'Open Tickets.
 
-## Test commands
+## Commandes de test
 
-The curl commands listed below must be run from your central server. You need to replace all elements between `<>` for example `<jira_address>` may be replaced with `my_jira.atlassian.net`.
+Les commandes curl ci-dessous doivent être exécutées depuis votre serveur central. Remplacez tous les éléments entre `<>` : par exemple, `<jira_address>` peut être remplacé par `my_jira.atlassian.net`.
 
-### Get Jira priorities
+### Récupérer les priorités Jira
 
 ```bash
 curl --location 'https://<jira_address>/<rest_api_resource>/priority' \
@@ -84,7 +84,7 @@ curl --location 'https://<jira_address>/<rest_api_resource>/priority' \
 -u '<user>:<user_token>'
 ```
 
-### Get Jira users
+### Récupérer les utilisateurs Jira
 
 ```bash
 curl --location 'https://<jira_address>/<rest_api_resource>/user/search' \
@@ -92,7 +92,7 @@ curl --location 'https://<jira_address>/<rest_api_resource>/user/search' \
 -u '<user>:<user_token>'
 ```
 
-### Get Jira issue types
+### Récupérer les types de tickets Jira
 
 ```bash
 curl --location 'https://<jira_address>/<rest_api_resource>/issuetype' \
@@ -100,7 +100,7 @@ curl --location 'https://<jira_address>/<rest_api_resource>/issuetype' \
 -u '<user>:<user_token>'
 ```
 
-### Get Jira projects
+### Récupérer les projets Jira
 
 ```bash
 curl --location 'https://<jira_address>/<rest_api_resource>/project' \
@@ -108,9 +108,9 @@ curl --location 'https://<jira_address>/<rest_api_resource>/project' \
 -u '<user>:<user_token>'
 ```
 
-### Open a ticket
+### Ouvrir un ticket
 
-Keep in mind that the data in the command below is just an example and your Jira server may ask you to add mandatory data.
+Les données de la commande ci-dessous ne sont qu'un exemple : votre serveur Jira peut exiger des données obligatoires supplémentaires.
 
 ```bash
 curl --location 'https://<jira_address>/<rest_api_resource>/issue' \

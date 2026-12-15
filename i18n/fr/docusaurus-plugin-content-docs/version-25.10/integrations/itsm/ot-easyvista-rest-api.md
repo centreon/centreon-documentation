@@ -4,99 +4,99 @@ title: EasyVista RestAPI
 description: "Configurez le fournisseur de tickets EasyVista utilisant l'API REST d'EasyVista, y compris les champs personnalisés et les tests du connecteur."
 ---
 
-The EasyVista Open Tickets provider uses the EasyVista Rest API to open incidents about your monitoring alerts.
+Le fournisseur Open Tickets EasyVista utilise l'API REST d'EasyVista pour ouvrir des incidents à partir de vos alertes de supervision.
 
-## Feature information
+## Fonctionnalités
 
-| Open ticket | Close ticket (from Centreon to EasyVista) | Handle custom fields |
+| Ouvrir un ticket | Fermer un ticket (de Centreon vers EasyVista) | Gérer les champs personnalisés |
 | -- | -- | -- |
 | ✓ | ✓ | ✓ |
 
-## Requirements
+## Prérequis
 
-You need to [configure Open Tickets](../../alerts-notifications/ticketing.md) in order for resources (hosts and services) to receive a ticket number.
+Vous devez [configurer Open Tickets](../../alerts-notifications/ticketing.md) pour que les ressources (hôtes et services) puissent recevoir un numéro de ticket.
 
-### Network flow
+### Flux réseau
 
 | Source | Destination | Protocol/Port |
 | -- | -- | -- |
-| Centreon central server | Easyvista | TCP/443 (https) or TCP/80 (http) |
+| Serveur central Centreon | Easyvista | TCP/443 (https) ou TCP/80 (http) |
 
-### Account
+### Compte
 
-You need the following information:
+Vous avez besoin des informations suivantes :
 
-- Account
-- Password or token
+- Compte
+- Mot de passe ou jeton
 
-The aforementioned account must be able to open a ticket through the **/requests API endpoint**.
-The connector will also try to access the following API endpoint depending on the configuration of your open ticket rule:
+Ce compte doit pouvoir ouvrir un ticket via l'**endpoint d'API /requests**.
+Selon la configuration de votre règle Open Tickets, le connecteur tentera également d'accéder à l'endpoint d'API suivant :
 - /assets
 
-Some test commands that you can run from your Centreon central server are available in the [Test commands](#test-commands) section.
+Des commandes de test à exécuter depuis votre serveur central Centreon sont disponibles dans la section [Commandes de test](#commandes-de-test).
 
-### Account password or token
+### Mot de passe du compte ou jeton
 
-You can either use:
-- an API token,
-- or the user password method by setting the **Use token** to 1 (token will be needed) or 0 (user and password will be used).
+Vous pouvez utiliser :
+- un jeton d'API,
+- ou la méthode du mot de passe utilisateur, en définissant le paramètre **Use token** à 1 (un jeton sera nécessaire) ou à 0 (l'utilisateur et le mot de passe seront utilisés).
 
-## Retrieved data
+## Données récupérées
 
-This open ticket connector can retrieve the following information from your EasyVista server:
+Ce connecteur Open Tickets peut récupérer les informations suivantes depuis votre serveur EasyVista :
 - Assets
 
-> If you need more information regarding retrieved data from an open ticket connector, please read the [retrieved data chapter](../../alerts-notifications/ticketing.md) from the Open Ticket global documentation.
+> Pour plus d'informations sur les données récupérées par un connecteur Open Tickets, consultez le [chapitre sur les données récupérées](../../alerts-notifications/ticketing.md) de la documentation générale d'Open Tickets.
 
 ## Assets
 
-Every information sent to EasyVista comes from Centreon, except of assets. To be able to retrieve them, you will need to use the following syntax in the **Filter field** of the **Lists definition**. It must be set as follows: **search=field1:value1,field2:value2**. For more information please refer to the [EasyVista documentation](https://wiki.easyvista.com/xwiki/bin/view/Documentation/Integration/WebService%20REST/REST%20API%20-%20See%20a%20list%20of%20assets/).
+Toutes les informations envoyées à EasyVista proviennent de Centreon, à l'exception des assets. Pour les récupérer, utilisez la syntaxe suivante dans le champ **Filter** de la définition des listes (**Lists**) : **search=field1:value1,field2:value2**. Pour plus d'informations, consultez la [documentation d'EasyVista](https://wiki.easyvista.com/xwiki/bin/view/Documentation/Integration/WebService%20REST/REST%20API%20-%20See%20a%20list%20of%20assets/).
 
 ![architecture](../../assets/integrations/easy-vista-rest/filters.png)
   
-### Add EasyVista custom fields
+### Ajouter des champs personnalisés EasyVista
 
-EasyVista allows you to create custom fields for your ticket's form. Since they are not standard, Open Ticket will only allow you to manually configure them. This requires a specific syntax and actions. This section will guide you through this configuration.
+EasyVista vous permet de créer des champs personnalisés dans le formulaire de vos tickets. Comme ces champs ne sont pas standard, Open Tickets ne permet de les configurer que manuellement. Cela nécessite une syntaxe et des actions spécifiques. Cette section vous guide dans cette configuration.
 
-#### Add a custom field in the provider configuration
+#### Ajouter un champ personnalisé dans la configuration du fournisseur
 
-- Add a new **Mapping ticket arguments** with the **+ Add a new entry** button.
-  - In the **Argument** field, select **Custom Field**.
-  - In the **Value** field, enter `{$select.e_<your_field_name>.value}` where `<your_field_name>` must be replaced with the name of your custom field in EasyVista. For example, a **city** custom field could become **\{$select.e_city.value\}**.
+- Ajoutez une nouvelle entrée **Mapping ticket arguments** à l'aide du bouton **+ Add a new entry**.
+  - Dans le champ **Argument**, sélectionnez **Custom Field**.
+  - Dans le champ **Value**, saisissez `{$select.e_<your_field_name>.value}`, en remplaçant `<your_field_name>` par le nom de votre champ personnalisé dans EasyVista. Par exemple, pour un champ personnalisé **city**, vous saisiriez **\{$select.e_city.value\}**.
 
 ![arg list](../../assets/integrations/easy-vista-rest/custom_field.png)
 
-- Add a new **List** for your custom field with the **+Add a new entry** button.
-  - In the **Id** field, you **must** keep the same syntax than before. So for a *e_city* custom field, the Id will be **e_city**.
-  - In the **Label** field, enter a meaningful label.
-  - In the **Type** field, select **Custom**.
-  - The **Filters**, **Mandatory** and **Sort** parameters are optional.
+- Ajoutez une nouvelle entrée **List** pour votre champ personnalisé à l'aide du bouton **+Add a new entry**.
+  - Dans le champ **Id**, vous **devez** reprendre la même syntaxe que précédemment. Ainsi, pour un champ personnalisé *e_city*, l'Id sera **e_city**.
+  - Dans le champ **Label**, saisissez un libellé explicite.
+  - Dans le champ **Type**, sélectionnez **Custom**.
+  - Les paramètres **Filters**, **Mandatory** et **Sort** sont facultatifs.
 
 ![list](../../assets/integrations/easy-vista-rest/custom_type.png)
 
-- Add new **Custom list definitions** for your custom field with the **+Add a new entry** button. This is where you set up the possible values for your fields.
-  - In the **Id** field you **must** keep the same syntax than before. So for a *e_city* custom field, the Id will be **e_city**.
-  - In the **Value** field, you usually set the value that will be sent to EasyVista. In the example below, we have set the zip code of each city.
-  - In the **Label** field, set a value that is meaningful for your users (or more human-readable). Therefore, in our example, it is going to be name of the city.
-  - The **Default** parameter is optional.
+- Ajoutez de nouvelles entrées **Custom list definitions** pour votre champ personnalisé à l'aide du bouton **+Add a new entry**. C'est ici que vous définissez les valeurs possibles de vos champs.
+  - Dans le champ **Id**, vous **devez** reprendre la même syntaxe que précédemment. Ainsi, pour un champ personnalisé *e_city*, l'Id sera **e_city**.
+  - Dans le champ **Value**, indiquez généralement la valeur qui sera envoyée à EasyVista. Dans l'exemple ci-dessous, nous avons indiqué le code postal de chaque ville.
+  - Dans le champ **Label**, indiquez une valeur explicite pour vos utilisateurs (plus lisible). Dans notre exemple, il s'agit donc du nom de la ville.
+  - Le paramètre **Default** est facultatif.
 
-As explained in the example below, in the **Mapping ticket arguments** you could also use `{$select.e_<your_field_name>.placeholder}` instead of `{$select.e_<your_field_name>.value}` if you wish to send the name of the city instead of the zip code.
+Comme le montre l'exemple ci-dessous, dans **Mapping ticket arguments**, vous pouvez aussi utiliser `{$select.e_<your_field_name>.placeholder}` au lieu de `{$select.e_<your_field_name>.value}` si vous souhaitez envoyer le nom de la ville plutôt que son code postal.
 
 ![custom list](../../assets/integrations/easy-vista-rest/custom_list.png)
 
-## CI parameter
+## Paramètre CI
 
-It is possible to send the CI field to EasyVista. When configured (see [custom lists](../../alerts-notifications/ticketing.md#définition-de-liste) for more information) it will send either the name of the host or a selected hostgroup when you tick the "Use hostgroup name as CI" option. When you open a ticket on multiple hosts at once, only groups in which the common hosts belong can be selected. Still in the multiple hosts selection, you will be forced to select one of the host names as CI if you are not using the host group feature.
+Vous pouvez envoyer le champ CI à EasyVista. Une fois configuré (voir [listes personnalisées](../../alerts-notifications/ticketing.md#définition-de-liste) pour plus d'informations), il envoie soit le nom de l'hôte, soit un groupe d'hôtes sélectionné si vous cochez l'option « Use hostgroup name as CI ». Lorsque vous ouvrez un ticket sur plusieurs hôtes à la fois, seuls les groupes auxquels appartiennent tous ces hôtes peuvent être sélectionnés. Toujours dans le cas d'une sélection de plusieurs hôtes, si vous n'utilisez pas la fonctionnalité de groupe d'hôtes, vous devrez sélectionner l'un des noms d'hôtes comme CI.
 
 ![custom list](../../assets/integrations/easy-vista-rest/openticket_demo.gif)
 
-## Test commands
+## Commandes de test
 
-The curl commands listed below must be run from your central server. You need to replace all elements between `<>` for example `<easy_vista_address>` may be replaced with `my_ezv.local`.
+Les commandes curl ci-dessous doivent être exécutées depuis votre serveur central. Remplacez tous les éléments entre `<>` : par exemple, `<easy_vista_address>` peut être remplacé par `my_ezv.local`.
 
-If you are using the user/password authentication, replace the `--header 'Authorization: Bearer <token>'` part with `-u '<user>:<password>'`.
+Si vous utilisez l'authentification par utilisateur et mot de passe, remplacez la partie `--header 'Authorization: Bearer <token>'` par `-u '<user>:<password>'`.
 
-### Open a ticket
+### Ouvrir un ticket
 
 ```bash
 curl 'https://<easy_vista_address>/api/v1/requests' \
@@ -105,7 +105,7 @@ curl 'https://<easy_vista_address>/api/v1/requests' \
 --data '{"requests":[{"catalog_guid:"1234","catalog_code":"1234"}]}'
 ```
 
-### Close a ticket
+### Fermer un ticket
 
 ```bash
 curl -X PUT 'https://<easy_vista_address>/api/v1/requests/<ticket_id>' -H
@@ -114,9 +114,9 @@ curl -X PUT 'https://<easy_vista_address>/api/v1/requests/<ticket_id>' -H
 --data '{"closed":{}}'
 ```
 
-### Get EasyVista assets
+### Récupérer les assets EasyVista
 
-Without filters:
+Sans filtre :
 
 ```bash
 curl -X GET 'https://<easy_vista_address>/api/v1/assets/?fields=asset_tag,HREF' -H
@@ -124,7 +124,7 @@ curl -X GET 'https://<easy_vista_address>/api/v1/assets/?fields=asset_tag,HREF' 
 --header 'Authorization: Bearer <token>'
 ```
 
-With filters:
+Avec filtres :
 
 ```bash
 curl -X GET 'https://<easy_vista_address>/api/v1/assets/?fields=asset_tag,HREF&search=<field>:<value>' -H

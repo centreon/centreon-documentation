@@ -38,9 +38,7 @@ Afin de pouvoir interroger l'API, il est nécessaire d'avoir à disposition une 
 yum install -y centreon-plugin-Applications-Monitoring-Mip-Restapi`
 ```
 
-2. Installer le Plugin-Pack via la page "Configuration > Plugin-Packs > Manager": 
-
-![install\_epp](../../assets/integrations/external/mip-epp-install.png)
+2. Installez le connecteur de supervision depuis la page **Configuration > Connecteurs > Connecteurs de supervision**.
 
 </TabItem>
 <TabItem value="Licence hors ligne" label="Licence hors ligne">
@@ -57,9 +55,7 @@ yum install -y centreon-plugin-Applications-Monitoring-Mip-Restapi`
 yum install -y centreon-pack-applications-monitoring-mip-restapi`
 ```
 
-3. Installer le Plugin-Pack via la page "Configuration > Plugin-Packs > Manager":
-
-![install\_epp](../../assets/integrations/external/mip-epp-install.png)
+3. Installez le connecteur de supervision depuis la page **Configuration > Connecteurs > Connecteurs de supervision**.
 
 </TabItem>
 </Tabs>

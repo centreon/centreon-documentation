@@ -16,21 +16,19 @@ Dans le bandeau supérieur, cliquez sur l'icône profil et utilisez le bouton po
 
 - Mode clair :
 
-![image](../../assets/getting-started/light_mode_switch.png)
+![image](../../assets/getting-started/menu_light_mode.png)
 
 - Mode sombre :
 
-![image](../../assets/getting-started/dark_mode_switch.png)
+![image](../../assets/getting-started/menu_dark_mode.png)
 
 ## Changer la langue de l'interface utilisateur
 
-Dans le bandeau, cliquez sur l'icône profil, puis cliquez sur **Editer Le Profil**:
-
-![image](../../assets/getting-started/change_language_1.png)
+Dans le bandeau, cliquez sur l'icône profil, puis cliquez sur **Editer le profil**.
 
 Dans la liste de sélection des langues, sélectionnez la vôtre :
 
-![image](../../assets/getting-started/change_language_2.png)
+![image](../../assets/getting-started/change_language.png)
 
 Puis cliquez sur **Sauvegarder**. Votre interface est maintenant traduite dans votre
 langue.

@@ -58,7 +58,7 @@ jobs:
     if: >-
       github.event_name == 'push' ||
       (github.event.action != 'closed' && github.event.pull_request.head.repo.full_name == github.repository)
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     outputs:
       slug: ${{ steps.slug.outputs.slug }}
       staging_versions: ${{ steps.sites.outputs.staging_versions }}
@@ -98,7 +98,7 @@ jobs:
     needs: [sites]
     # GitHub-hosted: only the jobs that reach AWS run on the self-hosted
     # documentation runners.
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     strategy:
       # A failed site or locale never cancels the others.
       fail-fast: false
@@ -106,6 +106,9 @@ jobs:
         site: [staging, next]
         locale: [en, fr]
     name: Build ${{ matrix.site }} ${{ matrix.locale }}
+    permissions:
+      contents: read
+      pull-requests: read # PRs labeled skip-last-update (tools/last-update)
     steps:
       - name: Skip a site the PR does not change
         id: want
@@ -123,7 +126,7 @@ jobs:
           persist-credentials: false
 
       - if: steps.want.outputs.build == 'true'
-        uses: pnpm/action-setup@ea17c68df8912ef543352723c149a84f56e3d413 # v6.1.0
+        uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
         with:
           version: 10
           run_install: false
@@ -144,6 +147,12 @@ jobs:
             --config.minimumReleaseAge=2880 \
             --config.blockExoticSubdeps=true
 
+      # Tests of the local plugins: a few seconds, before the long build.
+      - name: Test site plugins
+        if: steps.want.outputs.build == 'true'
+        shell: bash
+        run: pnpm test
+
       - name: Build documentation
         if: steps.want.outputs.build == 'true'
         run: pnpm build --locale ${{ matrix.locale }}
@@ -151,6 +160,8 @@ jobs:
           NODE_OPTIONS: --max_old_space_size=16000
           VERSIONS: ${{ matrix.site == 'staging' && needs.sites.outputs.staging_versions || needs.sites.outputs.next_version }}
           BASE_URL: /${{ needs.sites.outputs.slug }}/${{ matrix.site == 'next' && 'next/' || '' }}
+          # Reads the PRs labeled skip-last-update (tools/last-update).
+          GITHUB_TOKEN: ${{ github.token }}
           # Same output, faster build (opt-in flags of docusaurus.config.js).
           DOCUSAURUS_MDX_CROSS_COMPILER_CACHE: "1"
           DOCUSAURUS_SSG_WORKER_THREADS: "1"
@@ -176,6 +187,14 @@ jobs:
       DISTRIBUTION: ${{ vars.CLOUDFRONT_DISTRIBUTION }}
       PREFIX: ${{ needs.sites.outputs.slug }}
     steps:
+      # The sync script only. Before the downloads: checkout cleans the
+      # workspace.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          sparse-checkout: .github/scripts
+          sparse-checkout-cone-mode: false
+
       # A missing artifact (failed or skipped build) is not an error here: the
       # site status below is read from what was actually downloaded.
       - name: Download the staging builds
@@ -215,35 +234,26 @@ jobs:
             echo "${site}: ${status}"
           done
 
-      - uses: aws-actions/configure-aws-credentials@e1253824e5c10ff9df46874f81ed3ec929e19cfd # v6.3.0
+      - uses: aws-actions/configure-aws-credentials@45666896f5d8e0f10ae255413f3a4cdd03bdc8f5 # v6.3.1
         with:
           role-to-assume: ${{ env.ROLE }}
           aws-region: ${{ env.AWS_REGION }}
 
-      # Hashed assets of both locales (name = content hash): long cache, and
-      # --size-only since a known name always holds the same content, so only
-      # new assets are uploaded. Everything else (HTML, sitemap, images under
-      # img/...) is revalidated on each visit. Each pass only deletes the files
-      # it covers; the staging passes leave next/ and meta.json alone.
+      # Cache and content type of each kind of file: see the script. The
+      # staging site leaves next/ and meta.json alone.
       - name: Sync the staging site
         if: env.STAGING_STATUS == 'built'
+        shell: bash
         run: |
-          aws s3 sync ./build-staging "s3://${BUCKET}/${PREFIX}/" \
-            --delete --exclude "*" --include "assets/*" --include "fr/assets/*" --size-only \
-            --cache-control "public,max-age=31536000,immutable"
-          aws s3 sync ./build-staging "s3://${BUCKET}/${PREFIX}/" \
-            --delete --exclude "assets/*" --exclude "fr/assets/*" --exclude "next/*" --exclude "meta.json" \
-            --cache-control "public,max-age=0,must-revalidate"
+          : "${BUCKET:?}" "${PREFIX:?}"
+          bash .github/scripts/sync-site.sh ./build-staging "s3://${BUCKET}/${PREFIX}/" "next/*" "meta.json"
 
       - name: Sync the next site
         if: env.NEXT_STATUS == 'built'
+        shell: bash
         run: |
-          aws s3 sync ./build-next "s3://${BUCKET}/${PREFIX}/next/" \
-            --delete --exclude "*" --include "assets/*" --include "fr/assets/*" --size-only \
-            --cache-control "public,max-age=31536000,immutable"
-          aws s3 sync ./build-next "s3://${BUCKET}/${PREFIX}/next/" \
-            --delete --exclude "assets/*" --exclude "fr/assets/*" \
-            --cache-control "public,max-age=0,must-revalidate"
+          : "${BUCKET:?}" "${PREFIX:?}"
+          bash .github/scripts/sync-site.sh ./build-next "s3://${BUCKET}/${PREFIX}/next/"
 
       # A site the PR no longer changes falls back to the staging branch
       # preview: drop the stale copy left by an earlier push.
@@ -350,7 +360,7 @@ jobs:
           echo "slug=$slug" >> "$GITHUB_OUTPUT"
           echo "Closed branch '$BRANCH' -> prefix '$slug'"
 
-      - uses: aws-actions/configure-aws-credentials@e1253824e5c10ff9df46874f81ed3ec929e19cfd # v6.3.0
+      - uses: aws-actions/configure-aws-credentials@45666896f5d8e0f10ae255413f3a4cdd03bdc8f5 # v6.3.1
         with:
           role-to-assume: ${{ env.ROLE }}
           aws-region: ${{ env.AWS_REGION }}
@@ -372,6 +382,10 @@ jobs:
     concurrency:
       group: deploy-dev-dashboard
       cancel-in-progress: false
+    permissions:
+      contents: read
+      id-token: write # AWS role through OIDC
+      pull-requests: read # state of the pull request behind each preview
     runs-on: documentation
     environment: preprod
     env:
@@ -383,10 +397,17 @@ jobs:
         with:
           persist-credentials: false
 
-      - uses: aws-actions/configure-aws-credentials@e1253824e5c10ff9df46874f81ed3ec929e19cfd # v6.3.0
+      - uses: aws-actions/configure-aws-credentials@45666896f5d8e0f10ae255413f3a4cdd03bdc8f5 # v6.3.1
         with:
           role-to-assume: ${{ env.ROLE }}
           aws-region: ${{ env.AWS_REGION }}
+
+      # Catches the previews the cleanup job never saw (see the script).
+      - name: Remove the previews of closed pull requests
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: bash .github/scripts/prune-dev-previews.sh
 
       - name: Regenerate the previews page
         run: bash .github/scripts/gen-dev-dashboard.sh

@@ -30,6 +30,8 @@ hôte.
 
 ![image](../../assets/reporting/guide/available-reports/Host-Detail-2_1_png.png)
 
+![image](../../assets/reporting/guide/available-reports/Host-Detail-2_2_png.png)
+
 #### Deuxième page
 
 ![image](../../assets/reporting/guide/available-reports/Host-Detail-2_3_png.png)
@@ -124,6 +126,8 @@ Enfin, une page d'annexe affiche toutes les alarmes apparues sur cet hôte.
 #### Première page
 
 ![image](../../assets/reporting/guide/available-reports/Host-Detail-2_1_png.png)
+
+![image](../../assets/reporting/guide/available-reports/Host-Detail-2_2_png.png)
 
 #### Deuxième page
 
@@ -221,6 +225,8 @@ Pour chaque équipement, le rapport est divisé en quatre parties:
 #### Première partie
 
 ![image](../../assets/reporting/guide/available-reports/Host-Detail-2_1_png.png)
+
+![image](../../assets/reporting/guide/available-reports/Host-Detail-2_2_png.png)
 
 #### Deuxième partie
 

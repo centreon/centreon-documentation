@@ -21,10 +21,7 @@ Accédez à votre interface web Centreon. Allez à la page **Configuration > Hô
 Remplissez les informations de base sur votre hôte et ajoutez les modèles d'hôte suivants :
 
 - OS-Linux-SNMP-custom
-- App-Jvm-actuator-custom
-
-![image](../assets/graph-views/jvm1.png)
-![image](../assets/graph-views/jvm2.png)
+- App-Jvm-Centreon-Map-Engine-custom
 
 Pour superviser la JVM centreon-map, veuillez utiliser les valeurs de macro suivantes :
 
@@ -38,8 +35,6 @@ Pour superviser la JVM centreon-map, veuillez utiliser les valeurs de macro suiv
 > N'oubliez pas de cocher la case "Créer aussi les services liés aux modèles".
 
 Vous pouvez maintenant exporter votre configuration, et votre serveur Centreon MAP sera supervisé.
-
-![image](../assets/graph-views/jvm3.png)
 
 Vous pouvez également vérifier l'URL suivante, qui indique si le serveur est opérationnel ou non :
 

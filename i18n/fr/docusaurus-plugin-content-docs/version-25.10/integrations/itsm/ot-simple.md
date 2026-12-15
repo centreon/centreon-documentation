@@ -4,10 +4,10 @@ title: Simple
 description: "Le fournisseur Simple de Centreon Open Tickets ouvre et ferme des tickets de Centreon vers Centreon. Utilisez-le surtout pour tester votre workflow."
 ---
 
-This provider just opens a ticket from Centreon to Centreon. It is mostly used for test purposes such as checking that the [architecture workflow](../../alerts-notifications/ticketing.md) is working fine.
+Ce fournisseur se contente d'ouvrir un ticket de Centreon vers Centreon. Il sert surtout à faire des tests, par exemple pour vérifier que le [workflow de l'architecture](../../alerts-notifications/ticketing.md) fonctionne correctement.
 
-## Feature information
+## Fonctionnalités
 
-| open ticket | close ticket | Handle custom fields |
+| Ouvrir un ticket | Fermer un ticket | Gérer les champs personnalisés |
 | -- | -- | -- |
 | ✓ | ✓ | ✘ |

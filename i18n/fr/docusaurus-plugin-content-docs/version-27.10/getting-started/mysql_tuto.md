@@ -96,7 +96,7 @@ Rendez-vous dans le menu **Configuration > Connecteurs > Connecteurs de supervis
 
 7. [Déployez la supervision](first-supervision.md#déployer-une-configuration).
 
-8. À la page **Supervision > Status des ressources**, sélectionnez la valeur **Tous** pour le
-filtre **Afficher les détails**. Dans un premier temps, les ressources apparaissent avec le statut **En attente**, ce qui signifie qu'aucun contrôle n'a encore été exécuté. Après quelques minutes, les premiers résultats de la supervision apparaissent :
+8. À la page **Supervision > Statut des ressources**, sélectionnez **Toutes** dans la liste des filtres
+à côté de la barre de recherche. Dans un premier temps, les ressources apparaissent avec le statut **En attente**, ce qui signifie qu'aucun contrôle n'a encore été exécuté. Après quelques minutes, les premiers résultats de la supervision apparaissent :
 
   ![image](../assets/getting-started/quick_start_mysql_4.gif)

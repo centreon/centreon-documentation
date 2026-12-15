@@ -207,7 +207,7 @@ Vous pouvez faire une recherche beaucoup plus fine en utilisant le [Centreon Que
 - **service_severity**: rechercher des services selon le nom de la criticité associée
 - **service_severity_level**: rechercher des services selon le niveau de la criticité associée
 - **s.description** : chercher uniquement sur le nom du service (indiqué dans la colonne **Resource**)
-- **type** : afficher uniquement les hôtes, les services ou les métaservices
+- **type** : afficher uniquement les hôtes, les services, les métaservices ou les services de détection d'anomalies
 
 #### Utiliser la barre de recherche
 
@@ -215,16 +215,16 @@ La barre de recherche montre les critères appliqués sous forme textuelle.
 L'autocomplétion vous aide à saisir les termes de recherche facilement : 
 
 1. Tapez par exemple "h", et la barre suggère tous les critères commençant par 
-"h" (**host_group**, **h.name**, **h.alias**, **h.address**). Sélectionnez le 
+"h" (par exemple **host_group**, **host_category**, **host_severity**, **h.name**, **h.alias**, **h.address**). Sélectionnez le 
 critère désiré avec les flèches haut et bas, puis appuyez sur **Tab** ou **Entrée** pour valider la sélection.
 Le critère et ses valeurs possibles sont séparés par deux points (par exemple, **host:Linux**).
 
 2. Suivant le type de critère, l'autocomplétion peut vous suggérer les valeurs possibles
 pour ce critère (par exemple, pour le critère **Type**, les valeurs peuvent 
-être **Hôte**, **Service** ou **Métaservice**). Sélectionnez la valeur désirée 
+être **host**, **service**, **metaservice** ou **anomaly-detection**). Sélectionnez la valeur désirée 
 avec les flèches haut et bas, puis appuyez sur **Tab** ou **Entrée** pour valider la sélection.
 Un même critère peut avoir plusieurs valeurs possibles. Les valeurs doivent être séparées par des virgules.
-La recherche ramènera toutes les valeurs selon un critère OU, par exemple, **type:service,métaservice** ramènera 
+La recherche ramènera toutes les valeurs selon un critère OU, par exemple, **type:service,metaservice** ramènera 
 toutes les ressources de type services et métaservices.
 
   ![image](../assets/alerts/resources-status/search_tab.gif)
@@ -307,8 +307,7 @@ Vous pouvez exporter la liste complète des évènements au format CSV.
 
 L'onglet **Graphique** vous permet d’afficher de manière visuelle l'évolution des métriques dans le temps pour la ressource sélectionnée. Survolez les courbes avec la souris pour afficher l'heure exacte sous le titre du graphique, et dans la légende, les valeurs des différentes métriques correspondant à l'instant.
 
-Lorsque le curseur ne survole pas les courbes, la légende affiche les valeurs minimum, maximum et moyennes 
-pour chaque métrique.
+Lorsque le curseur ne survole pas les courbes, la légende affiche le nom de chaque métrique.
 
 ![image](../assets/alerts/resources-status/resources-status-values.png)
 
@@ -323,11 +322,9 @@ Vous pouvez également afficher plusieurs métriques en faisant **Ctrl+clic** (o
 
 Les graphiques affichent l'évolution des métriques sur une période donnée. La période affichée peut être définie de différentes façons :
 
-- Des périodes préconfigurées sont disponibles dans l'en-tête du graphique : 1 jour, 7 jours, 31 jours.
+- Des périodes préconfigurées sont disponibles dans l'en-tête du graphique : **1 jour**, **7 jours**, **31 jours**.
 
-- Des sélecteurs de date et d'heure sont disponibles pour les points de début et de fin. Ils sont mis à jour lorsque la période affichée change.
-
-- Utilisez les boutons [\<] et [>] qui apparaissent sur les côtés au survol du bord du graphique pour avancer ou reculer dans le temps de la moitié de la période de temps affichée.
+- Cliquez sur le bouton **Du : ... Au : ...** à côté de ces périodes pour ouvrir les sélecteurs de date et d'heure du début et de la fin de la période. Ce bouton est mis à jour lorsque la période affichée change.
 
 - Sélectionnez une période dans le graphique pour zoomer sur cette période.
 

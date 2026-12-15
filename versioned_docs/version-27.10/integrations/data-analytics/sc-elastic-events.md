@@ -92,7 +92,13 @@ On your Elasticsearch server, you will need:
 
 8. [Deploy the configuration](https://docs.centreon.com/docs/monitoring/monitoring-servers/deploying-a-configuration/).
 
-9. Restart **centengine** on all pollers:
+9. Restart **cbd** on the central server:
+
+   ```shell
+   systemctl restart cbd
+   ```
+
+10. Restart **centengine** on all pollers:
 
    ```shell
    systemctl restart centengine
@@ -198,4 +204,5 @@ curl -u elastic:centreon-es-passwd --header 'content-type: application/json'  -X
 
 ## Changelog
 
+- [26.12](../stream-connectors-rn.md#2026-12) - Bug fix: The package now declares its **lua-sec** dependency. For more technical information, see [PR 428](https://github.com/centreon/centreon-stream-connector-scripts/pull/428).
 - [21.12](../stream-connectors-rn.md#2021-12) - Enhancement: New version of the stream connector based on the Centreon stream connectors library.

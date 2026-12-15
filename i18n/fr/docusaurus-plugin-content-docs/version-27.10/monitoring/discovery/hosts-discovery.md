@@ -16,7 +16,7 @@ Voir aussi [notre tutoriel sur la détection d'instances AWS EC2](../../getting-
     > le [catalogue des Plugin
     > Packs](/pp/integrations/plugin-packs/getting-started/introduction).
     >
-    > Si, à la page **Configuration > Connecteurs > Connecteurs de supervision**, vous avez réglé **Installation automatique des plugins** sur **ON**, le plugin de découverte sera installé automatiquement lorsque la tâche de découverte sera exécutée.
+    > Si, à la page **Configuration > Connecteurs > Connecteurs de supervision**, vous avez réglé **Installation automatique des plugins** sur **ACTIVÉ**, le plugin de découverte sera installé automatiquement lorsque la tâche de découverte sera exécutée.
 
 3. Créez une tâche de découverte pour chaque type de ressources que vous souhaitez découvrir : à la page **Configuration > Hôtes > Découverte**, cliquez sur **+AJOUTER**. 
 Un assistant s'ouvre.
@@ -33,9 +33,7 @@ Vous pouvez dupliquer des tâches de découverte : survolez la tâche désirée 
 
     ![image](../../assets/monitoring/discovery/host-discovery-wizard-step-1-1.png)
 
-    La barre de recherche permet de chercher un fournisseur spécifique :
-
-    ![image](../../assets/monitoring/discovery/host-discovery-wizard-step-1-2.png)
+    La barre de recherche permet de chercher un fournisseur spécifique.
 
 3. Cliquez sur **Suivant**. 
 
@@ -141,17 +139,17 @@ Les états d'une tâche peuvent être :
 
 | Icône                                                                    | état                          |
 |--------------------------------------------------------------------------|-------------------------------|
-| ![image](../../assets/monitoring/discovery/host-discovery-scheduled.png) | **Programmé**                 |
+| ![image](../../assets/monitoring/discovery/host-discovery-scheduled.png) | **Planifiée**                 |
 | ![image](../../assets/monitoring/discovery/host-discovery-running.png)   | **En cours**                  |
 | ![image](../../assets/monitoring/discovery/host-discovery-saving.png)    | **En cours d'enregistrement** |
-| ![image](../../assets/monitoring/discovery/host-discovery-finished.png)  | **Terminé**                   |
-| ![image](../../assets/monitoring/discovery/host-discovery-failed.png)    | **Échoué**                    |
+| ![image](../../assets/monitoring/discovery/host-discovery-finished.png)  | **Terminée**                  |
+| ![image](../../assets/monitoring/discovery/host-discovery-failed.png)    | **En échec**                  |
 
-- Si une tâche est dans l'état **Terminé**, cliquez sur la flèche près de son statut pour analyser le
+- Si une tâche est dans l'état **Terminée**, cliquez sur la flèche près de son statut pour analyser le
 résultat. Allez au chapitre [Analyser le résultat d'une
 tâche de découverte](#analyser-le-résultat-dune-tâche-de-découverte) pour en savoir plus.
 
-- Si une tâche est dans un état **Échoué**, survolez l'icône pour en connaître la
+- Si une tâche est dans l'état **En échec**, survolez l'icône pour en connaître la
 raison.
 
 Plusieurs actions peuvent être réalisées sur les tâches :
@@ -178,20 +176,18 @@ Plusieurs actions peuvent être réalisées sur les tâches :
 
 2. Sélectionnez les hôtes que vous souhaitez ajouter à la liste des hôtes supervisés et cliquez sur le bouton **Sauvegarder**. Cliquez ensuite sur le bouton **Retour** pour revenir à la page **Découverte**.
 
-3. Si vous le souhaitez, vous pouvez éditer les [modificateurs](#comment-utiliser-les-modificateurs) liés à la tâche. Cliquez sur la tâche pour afficher ses paramètres. Dans la section **Modificateurs**, modifiez le modificateur en cliquant sur le bouton d'édition : ![image](../../assets/monitoring/discovery/host-discovery-edit.png#thumbnail1)
+3. Si vous le souhaitez, vous pouvez éditer les [modificateurs](#comment-utiliser-les-modificateurs) liés à la tâche. Cliquez sur la tâche pour afficher ses paramètres. Dans la section **Modificateurs**, modifiez le modificateur en cliquant sur le bouton d'édition.
 
     Les changements seront appliqués directement à la liste des résultats lorsque vous cliquerez sur l'icône **Sauvegarder** en haut à droite du panneau.
     
     Si vous aviez sélectionné **Analyse automatique** et **Modifier les hôtes existants** à l'étape 5 de l'assistant, les hôtes seront mis à jour quand vous réexécuterez la tâche (voir [Éditer une tâche de découverte](#éditer-une-tâche-de-découverte)).
 
 4. Si vous avez sélectionné **Analyse manuelle** à l'étape 5 de l'assistant, sélectionnez les hôtes que vous voulez ajouter ou mettre à jour dans la configuration, puis cliquez
-sur le bouton d'enregistrement : ![image](../../assets/monitoring/discovery/host-discovery-hosts-save.png#thumbnail1)
+sur le bouton d'enregistrement.
 
   Les hôtes sont alors créés ainsi que les services liés à leurs modèles d'hôte.
 
 5. Allez à la page **Configuration > Hôtes > Hôtes** : les hôtes que vous venez de créer apparaissent dans la liste.
-
-  ![image](../../assets/monitoring/discovery/host-discovery-configuration-hosts.png)
 
   Si les hôtes que vous aviez sélectionnés ne sont pas visibles dans la
 liste, retournez à la liste des tâches et regardez si une erreur est
@@ -214,6 +210,8 @@ Certaines tâches de découverte peuvent être éditées :
 1. À la page **Configuration > Hôtes > Découverte**, cliquez dans la ligne
 de la tâche désirée. Un panneau apparaît à droite.
 
+    ![image](../../assets/monitoring/discovery/host-discovery-edit-job.png)
+
 2. Depuis ce panneau, modifiez les paramètres de la tâche.
 
    Si la tâche est réglée sur **Analyse automatique**, vous pouvez mettre à jour certaines propriétés des hôtes en utilisant les modificateurs. Vous pouvez :
@@ -229,7 +227,7 @@ de la tâche désirée. Un panneau apparaît à droite.
 
   Si le module d'autodécouverte découvre un hôte avec un nom déjà existant, ayant été créé manuellement à la page **Configuration > Hôtes > Hôtes**, cet hôte sera également mis à jour par le module d'autodécouverte, même s'il n'a pas été créé par autodécouverte.
 
-2. Cliquez sur l'icône de sauvegarde en haut à droite du panneau : ![image](../../assets/monitoring/discovery/host-discovery-save.png#thumbnail2)
+2. Cliquez sur l'icône de sauvegarde en haut à droite du panneau.
 
 ## Comment utiliser les modificateurs
 
@@ -276,7 +274,7 @@ MODIFICATEUR**.
 2. Sélectionnez le type de modificateur depuis le menu déroulant, et remplissez
 tous les champs requis.
 
-3. Cliquez sur **ENREGISTRER** pour ajouter le modificateur.
+3. Cliquez sur **Sauvegarder** pour ajouter le modificateur.
 
 ### Éditer un modificateur
 
@@ -286,7 +284,7 @@ le panneau d'édition dans la section **Modificateurs**, cliquez sur l'icône
 
 2. Modifiez n'importe quel champ ou le type de modificateur lui-même. Voir [Éditer une tâche de découverte](#éditer-une-tâche-de-découverte).
 
-3. Cliquez sur **ENREGISTRER** pour enregistrer le modificateur.
+3. Cliquez sur **Sauvegarder** pour enregistrer le modificateur.
 
 ### Supprimer un modificateur
 

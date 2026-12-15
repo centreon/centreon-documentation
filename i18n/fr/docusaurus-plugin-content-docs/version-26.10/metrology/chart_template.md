@@ -39,7 +39,5 @@ Se rendre dans le menu **Monitoring \> Performances \> Templates**
 
 ## Utiliser un modèle de graphe
 
-Ajouter un modèlede graphe lors de l'édition d'un service (ou d'un modèle de service) en accédant à l'onglet
-**Service Extended Info** dans le formulaire de configuration :
-
-![image](../assets/metrology/02linkgraph_template.png)
+Ajoutez un modèle de graphe lors de l'édition d'un service (ou d'un modèle de service) : dans l'onglet
+**Extended Info** du formulaire de configuration, sélectionnez-le dans le champ **Graph Template**.

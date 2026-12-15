@@ -82,10 +82,6 @@ changement de statut.
 -   Display XXXXXX : affiche la colonne XXXXX
 -   Refresh Interval (seconds) : rafraichissement automatique du widgets
 
-**Exemple**
-
-![image](../assets/reporting/guide/mbi-hgs-hc-by-host-mtbf-mtrs_param.png)
-
 
 ### MTBF & MTRS par service
 
@@ -132,10 +128,6 @@ changement de statut.
 -   Display XXXXX : afficher ou masquer la colonne XXXXX
 -   Refresh Interval (seconds) : rafraichissement automatique du widgets
 
-**Exemple**
-
-![image](../assets/reporting/guide/mbi-hgs-hc-by-service-mtbf-mtrs_param.png)
-
 
 ## Capacité et performance
 
@@ -161,10 +153,6 @@ métrique pour un service donné.
 -   Base : base 100 ou 1024
 -   Chart type : type de graphique
 -   Refresh Interval (seconds)
-
-**Exemple**
-
-![image](../assets/reporting/guide/mbi-typical-performance-day_param.png)
 
 
 ### Storage list near saturation
@@ -194,10 +182,6 @@ l'espace utilisé augmente sont visibles.
     (simple rule of 3)
 -   Type the name of the time period corresponding to 24x7
 -   Refresh Interval (seconds)
-
-**Exemple**
-
-![image](../assets/reporting/guide/mbi-storage-list-near-saturation_param.png)
 
 
 ### Metric capacity planning
@@ -231,10 +215,6 @@ saturation. Si la courbe décroit, 0 est pris comme seuil de saturation.
 -   Chart type : Type de graphique
 -   Refresh Interval (seconds) : Intervalle de rafraîchissement du
     widget
-
-**Exemple**
-
-![image](../assets/reporting/guide/mbi-metric-capacity-planning_param.png)
 
 
 ### Hostgroups performance metric - TOP X
@@ -281,10 +261,6 @@ groupes & catégories en entrée.
 -   Display Hostcategories: Afficher la colonne Hostcategories
 -   Display ServiceCategories: Afficher la colonne ServiceCategories
 -   Refresh Interval (seconds) : rafraichissement automatique du widgets
-
-**Exemple**
-
-![image](../assets/reporting/guide/mbi-hgs-performances-Top-X_param.png)
 
 
 ### Hostgroups, categories performance analysis by day
@@ -333,10 +309,6 @@ catégories.
 -   Show legend ? : afficher ou masquer la légende
 -   Refresh Interval (seconds) : rafraichissement automatique du widgets
 
-**Exemple**
-
-![image](../assets/reporting/guide/mbi-hgs-hcs-scs-metric-performance-day_param.png)
-
 
 ## Activités Métier
 
@@ -362,10 +334,6 @@ n'y a pas encore de données, comme par exemple "Current Month" en
 -   Select the reporting periods : sélection de la période de reporting
 -   Refresh Interval (seconds) : Intervalle de rafraîchissement
 
-**Exemple**
-
-![image](../assets/reporting/guide/mbi-ba-availability-gauge_param.png)
-
 ### Business Application Availability,Performance and Alerts by day
 
 *Ce widget fonctionner uniquement si Centreon BAM est installé*
@@ -389,10 +357,6 @@ d'alertes d'une BA, par jour.
 -   Max value for graph (let empty for self-adjustement) : Valeur
     maximum de l'axe des ordonnées
 -   Refresh Interval (seconds) : intervalle de rafraîchissement
-
-**Exemple**
-
-![image](../assets/reporting/guide/mbi-ba-availability-graph-day_param.png)
 
 ### Business Application Availability,Performance and Alerts by month
 
@@ -418,10 +382,6 @@ disponibles).
 -   Max value for graph (let empty for self-adjustement) : Valeur
     maximum de l'axe des ordonnées
 -   Refresh Interval (seconds) : intervalle de rafraîchissement
-
-**Exemple**
-
-![image](../assets/reporting/guide/mbi-ba-availability-graph-month_param.png)
 
 ### Business Application MTBF & MTRS
 
@@ -463,10 +423,6 @@ la période, nombre d'évènements, dernier changement de statut.
 -   Display XXXXX : afficher ou masquer la colonne XXXXX
 -   Refresh Interval (seconds) : Intervalle de rafraîchissement
 
-**Exemple**
-
-![image](../assets/reporting/guide/mbi-ba-availability-gauge_param.png)
-
 
 ### Business View Availability,Performance and Alerts by month
 
@@ -492,7 +448,3 @@ sur les 12 derniers mois (si données disponibles).
 -   Max value for graph (let empty for self-adjustement) : Valeur
     maximum de l'axe des ordonnées
 -   Refresh Interval (seconds) : intervalle de rafraîchissement
-
-**Exemple**
-
-![image](../assets/reporting/guide/mbi-bv-availability-graph-month_param.png)

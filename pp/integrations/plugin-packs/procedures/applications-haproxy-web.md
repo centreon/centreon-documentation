@@ -122,6 +122,8 @@ Here is the list of services for this connector, detailing all metrics and statu
 
 ## Prerequisites
 
+> HAProxy 2.1 or later is required: the connector uses the JSON export of the statistics page (`;json`), available since HAProxy 2.1 (see the [HAProxy 2.1 changelog](https://www.haproxy.org/download/2.1/src/CHANGELOG)).
+
 To monitor HAProxy statistics via the API, you need to enable the statistics interface in HAProxy.
 In your `haproxy.cfg` configuration file, add or modify the following section:
 
@@ -135,8 +137,11 @@ listen stats
 ```
 
 > `bind *:8404`: Exposes the statistics page on port 8404.
+> 
 > `stats uri /haproxy?stats`: Defines the URL to access the statistics.
+> 
 > `stats auth username:password`: Sets authentication (choose your own username/password).
+> 
 > `stats refresh 10s`: Refreshes the statistics every 10 seconds (you can adjust this value as needed).
 
 You can verify access to the API page (from a browser or using curl):

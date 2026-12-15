@@ -206,15 +206,17 @@ in one or several fields.
 - **service_severity**: search for services according to the name of their severity
 - **service_severity_level**: search for services according to the level of their severity
 - **s.description**: search only in the name of the service (shown in the **Resource** column)
-- **type**: display only hosts, services or metaservices
+- **type**: display only hosts, services, metaservices or anomaly detection services
 
 #### Using the search bar
 
 The search bar shows all applied criteria as text. Autocomplete helps you enter search terms easily: 
 
-1. Start typing the criterion you want. For instance, type "h": the search bar suggests all criteria starting with "h" (**host_group**, **h.name**, **h.alias**, **h.address**). Select the criterion you want using the **Up** and **Down** arrows, then press **Tab** or **Enter** to confirm the selection. A colon is used between a criterion and its possible values (e.g. **host:Linux**).
+1. Start typing the criterion you want. For instance, type "h": the search bar suggests all criteria starting with "h" (e.g. **host_group**, **host_category**, **host_severity**, **h.name**, **h.alias**, **h.address**). Select the criterion you want using the **Up** and **Down** arrows, then press **Tab** or **Enter** to confirm the selection. A colon is used between a criterion and its possible values (e.g. **host:Linux**).
 
-2. According to the type of criterion, autocomplete can suggest possible values for this criterion (e.g. for the **Type** criterion, the possible values are **Host**, **Service** and **Metaservice**). Select the value you want using the **Up** and **Down** arrows, then press **Tab** or **Enter** to confirm the selection. It is possible to set several values for a criterion. The values should be separated by commas. The search will retrieve all values using an OR criterion, e.g. **type:service,metaservice** will retrieve all services and metaservices.
+2. According to the type of criterion, autocomplete can suggest possible values for this criterion (e.g. for the **Type** criterion, the possible values are **host**, **service**, **metaservice** and **anomaly-detection**). Select the value you want using the **Up** and **Down** arrows, then press **Tab** or **Enter** to confirm the selection. It is possible to set several values for a criterion. The values should be separated by commas. The search will retrieve all values using an OR criterion, e.g. **type:service,metaservice** will retrieve all services and metaservices.
+
+   ![image](../assets/alerts/resources-status/search_tab.gif)
 
 3. Use spaces between search criteria. Criteria are added using an AND criterion: results will match all criteria.
 
@@ -295,7 +297,7 @@ The graph tab enables you to visually display how the metrics evolve for the sel
 
 Hovering over the metric curves will display the precise time under the graph's title and also display, within the legend, the different values for that same point in time.
 
-When the pointer is not hovering over curves, the legend displays Min, Max and Average values for each metric.
+When the pointer is not hovering over curves, the legend displays the name of each metric.
 
 ![image](../assets/alerts/resources-status/resources-status-values.png)
 
@@ -310,14 +312,13 @@ You can also toggle the selection of individual metrics by **Ctrl+click** (or **
 
 Graphs display metric evolution over a given period. This can be defined in the following ways:
 
-- A selection of preconfigured periods is available in the graph header: Last Day, Last 7 Days, Last 31 Days
-- Datetime pickers are available for Start and End points in time. Whenever the displayed period changes, this element is updated accordingly
-- Using the side [\<] and [>] buttons that appear upon hovering the graph's border, you can translate in time by half your current timespan (backward and forward in time, respectively)
+- A selection of preconfigured periods is available in the graph header: **1 day**, **7 days**, **31 days**
+- Click the **From: ... To: ...** button next to these periods to open date and time pickers for the start and end of the period. Whenever the displayed period changes, this button is updated accordingly
 - Selecting a period of time within the graph will zoom in on this period
 
 ![image](../assets/alerts/resources-status/resources-status-graph-time-selection.gif)
 
-The **Display events** toggle (available under the **gear** button) allows you to display some timeline events (downtime, acknowledgment, comment) directly on the graph, via annotations:
+The **Display events** toggle (available next to the period selector) allows you to display some timeline events (downtime, acknowledgment, comment) directly on the graph, via annotations:
 
 ![image](../assets/alerts/resources-status/resources-status-graph-display-events.gif)
 
