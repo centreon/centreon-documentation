@@ -34,6 +34,7 @@ import ExpandCollapseAll from '@site/src/components/ExpandCollapseAll';
   <summary>Enhancements</summary>
 
 - [Installation] 24.04 is now flagged as deprecated in unattended.sh script.
+- [Unattended] Stale 26.07 references are removed.
 - [Packaging] The packages are now built with shared packaging actions, with no change to their content.
 - [Traps] On Debian, SNMP traps now reach Centreon: snmptrapd (which runs as Debian-snmp) forwards them to centreontrapd through a dedicated sudo rule, also on existing installations after an upgrade.
 - [Unattended] Provides the --no-logrotate option for skipping logrotate installation alongside the Centreon packages installation on Debian.
@@ -156,7 +157,7 @@ import ExpandCollapseAll from '@site/src/components/ExpandCollapseAll';
 <details>
   <summary>Bug fixes</summary>
 
-- Fix(centreontrapd): fix host macro substitution in centreontrapd PREEXEC commands.
+- [Traps] Fixed host macro substitution in centreontrapd PREEXEC commands.
 - [Packaging] Added logrotate as a hard dependency.
 
 </details>
@@ -166,7 +167,8 @@ import ExpandCollapseAll from '@site/src/components/ExpandCollapseAll';
 <details open>
   <summary>Enhancements</summary>
 
-- The Windows Storage check now reports free, used and percentage-used space for each disk, in its output and metrics.The Windows Uptime check now shows the date and time of the last reboot in its output.
+- The Windows Storage check now reports free, used and percentage-used space for each disk, in its output and metrics.
+- The Windows Uptime check now shows the date and time of the last reboot in its output.
 - [Packaging] The packages are now built with shared packaging actions, with no change to their content.
 
 </details>
