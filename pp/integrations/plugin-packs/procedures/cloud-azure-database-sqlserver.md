@@ -174,6 +174,8 @@ yum install centreon-plugin-Cloud-Azure-Database-SqlServer-Api
 | AZURESQLSERVERNAME | Filter server name (can be a regexp)                                                                                       |                   |             |
 | AZURESUBSCRIPTION  | Set Azure subscription (required if logged to several subscriptions)                                                       |                   | X           |
 | AZURETENANT        | Set Azure tenant ID                                                                                                        |                   | X           |
+| DUMMYOUTPUT        | Host check output. Default is 'This host template brings no host status checks'. Customize it with your own if needed      | This host template brings no host status checks |             |
+| DUMMYSTATUS        | Host state. Default is OK, do not modify it unless you know what you are doing                                             | OK                |             |
 | PROXYURL           | Proxy URL if any                                                                                                           |                   |             |
 | EXTRAOPTIONS       | Any extra option you may want to add to every command (a --verbose flag for example). All options are listed [here](#available-options).                       |                   |             |
 
@@ -190,16 +192,19 @@ yum install centreon-plugin-Cloud-Azure-Database-SqlServer-Api
 | AZURERESOURCEGROUP | Set resource group                                                                                                         |                   |             |
 | AZURESQLSERVERNAME | Filter server name (can be a regexp)                                                                                       |                   |             |
 | AZURESUBSCRIPTION  | Set Azure subscription (required if logged to several subscriptions)                                                       |                   | X           |
+| DUMMYOUTPUT        | Host check output. Default is 'This host template brings no host status checks'. Customize it with your own if needed      | This host template brings no host status checks |             |
+| DUMMYSTATUS        | Host state. Default is OK, do not modify it unless you know what you are doing                                             | OK                |             |
 | PROXYURL           | Proxy URL if any                                                                                                           |                   |             |
 | EXTRAOPTIONS       | Any extra option you may want to add to every command (a --verbose flag for example). All options are listed [here](#available-options).                       |                   |             |
 
 </TabItem>
 </Tabs>
 
-> Two methods can be used to define the authentication:
->
-> * Full ID of the Resource (`/subscriptions/<subscription_id>/resourceGroups/<resourcegroup_id>/providers/XXXXX/XXXXX/<resource_name>`) in the **AZURERESOURCE** macro.
-> * Resource name in the **AZURERESOURCE** macro, and resource group name in the **AZURERESOURCEGROUP** macro.
+> The host checks the SQL servers of the subscription, or only those of the
+> resource group set in the **AZURERESOURCEGROUP** macro. To match a single
+> server, set its name in the **AZURESQLSERVERNAME** macro. This macro is a
+> regular expression: use `^<server_name>$` to exclude the other servers. The
+> **AZURELOCATION** macro also filters the servers on their location.
 
 5. [Deploy the configuration](/docs/monitoring/monitoring-servers/deploying-a-configuration). The host appears in the list of hosts, and on the **Resources Status** page. The command that is sent by the connector is displayed in the details panel of the host: it shows the values of the macros.
 
