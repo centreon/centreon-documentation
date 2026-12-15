@@ -228,6 +228,10 @@ rm -rf /etc/yum.repos.d/remi*
 dnf module reset php
 ```
 
+:::caution
+L'option `--allowerasing` supprime les paquets en conflit avec PHP 8.2, dont certains connecteurs de supervision et certaines extensions. Avant de confirmer, notez les paquets que `dnf` indique comme devant être supprimés. Après la montée de version, vous devez impérativement les réinstaller : les connecteurs de supervision depuis **Configuration > Connecteurs > Connecteurs de supervision**, les extensions depuis **Administration > Extensions > Gestionnaire**.
+:::
+
 ```shell
 dnf module enable php:8.2
 dnf distro-sync php\* --allowerasing
@@ -268,8 +272,6 @@ Assurez vous que le paramètre `memory_limit` contenu dans `/etc/php/8.2/fpm/con
 
 </TabItem>
 </Tabs>
-
-Notez que ceci peut supprimer des connecteurs et des extensions. Ils devront être réinstallés par la suite.
 
 Puis, terminez la montée de version de la solution Centreon.
 

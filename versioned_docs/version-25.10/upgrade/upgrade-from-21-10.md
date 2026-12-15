@@ -158,6 +158,10 @@ rm -rf /etc/yum.repos.d/remi*
 dnf module reset php
 ```
 
+:::caution
+The `--allowerasing` option removes the packages that conflict with PHP 8.2, including some monitoring connectors and extensions. Before you confirm, write down the packages that `dnf` lists for removal. After the upgrade, you must reinstall them: monitoring connectors from **Configuration > Connectors > Monitoring Connectors**, extensions from **Administration > Extensions > Manager**.
+:::
+
 ```shell
 dnf module install php:8.2
 dnf distro-sync php\* --allowerasing
@@ -172,8 +176,6 @@ systemctl restart php-fpm
 
 </TabItem>
 </Tabs>
-
-Note that this may delete some connectors or extensions which must then be reinstalled afterwards.
 
 ### Upgrade the Centreon solution
 
