@@ -413,9 +413,7 @@ dnf module enable -y mariadb:10.11
 </TabItem>
 <TabItem value="Debian 12" label="Debian 12">
 
-```shell
-curl -LsS https://r.mariadb.com/downloads/mariadb_repo_setup | sudo bash -s -- --os-type=debian --os-version=12 --mariadb-server-version="mariadb-10.11"
-```
+*Nothing to do, MariaDB 10.11 is already available in the official Debian 12 repositories.*
 
 </TabItem>
 </Tabs>
@@ -851,7 +849,7 @@ When installing Centreon MAP Engine server, it will automatically install Java
 ### Step 4: Check the database configuration
 
 Make sure the database that stores Centreon MAP data is optimized
-(automatically added by the RPM in **/etc/my.cnf.d/map.cnf** or in **/etc/mysql/map.cnf** for Debian):
+(settings automatically added by the package in **/etc/my.cnf.d/map.cnf** on Alma/RHEL/Oracle Linux, or in **/etc/mysql/conf.d/map.cnf** on Debian, for both MariaDB and MySQL):
 
 ```text
 max_allowed_packet = 20M

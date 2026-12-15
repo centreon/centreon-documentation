@@ -1,7 +1,7 @@
 ---
 id: advanced-configuration
 title: Configuration avancée
-description: "Configurez les paramètres avancés de Centreon Broker : inversion du flux pour traverser un pare-feu, authentification des flux, entrées et sorties."
+description: "Configurez les paramètres avancés de Centreon Broker : inversion du flux pour traverser un pare-feu, authentification des flux, entrées et sorties."
 ---
 
 ## Centreon Broker et pare-feu
@@ -42,7 +42,7 @@ impactés.
 
 ## Authentification avec Centreon Broker
 
-Si vous souhaitez authentifier les pollers envoyant des données dans votre
+Si vous souhaitez authentifier les collecteurs envoyant des données dans votre
 système de monitoring vous pouvez utiliser le mécanisme d’authentification
 intégré à Centreon Broker. Celui-ci est basé sur l’utilisation de certificats
 X.509.
@@ -67,7 +67,7 @@ openssl x509 -req -in poller.csr -CA ca.crt -CAkey ca.key -CAcreateserial -out p
 
 Placez *central.key*, *central.crt* et *ca.crt* sur le serveur Centreon central
 (dans **/etc/centreon-broker** par exemple) et *poller.key*, *poller.crt* et
-*ca.crt* sur votre poller.
+*ca.crt* sur votre collecteur.
 
 Nous devons maintenant configurer Centreon Broker pour utiliser ces fichiers.
 Allez dans **Configuration > Pollers > Broker configuration**. Pour
@@ -81,7 +81,7 @@ paramètres suivants pour *central-broker-master-input*.
 
 ![image](../../assets/monitoring/monitoring-servers/broker-certificates.png)
 
-De manière similaire pour le poller, vous devez modifier les paramètres de la
+De manière similaire pour le collecteur, vous devez modifier les paramètres de la
 connexion TCP dans l'onglet Output.
 
   - Enable TLS encryption = Yes
@@ -89,859 +89,916 @@ connexion TCP dans l'onglet Output.
   - Public certificate = /etc/centreon-broker/poller.crt
   - Trusted CA's certificate = /etc/centreon-broker/ca.crt
 
-Régénérez la configuration des pollers affectés par ces changements
+Régénérez la configuration des collecteurs affectés par ces changements
 (**Configuration > Pollers > Pollers**) et la mise en place de l'authentification est
 terminée.
 
 ## Pour aller plus loin avec Centreon Broker
 
-> Cette section est uniquement disponible en langue anglaise.
+Cette section explique le fonctionnement de Centreon Broker et la façon de le
+configurer. Elle présente les bonnes pratiques recommandées par Centreon et décrit
+les différentes options utilisées par Centreon Broker.
 
-This section aims to help user understand how Centreon Broker works and how it
-should be configured. It references Centreon's best practices and describe the
-various options used by Centreon Broker.
+### Vue d'ensemble
 
-### General Overview
+Centreon Broker est avant tout un simple moteur de multiplexage. Il reçoit des
+évènements de ses *entrées* et les envoie vers différentes *sorties*. Les *entrées*
+sont généralement d'autres instances de Centreon Broker connectées en TCP/IP,
+tandis que les *sorties* peuvent être une base de données SQL, d'autres brokers,
+un moteur BI/BAM, Centreon Map, etc.
 
-Centreon Broker is at its core a simple multiplexing engine. It takes events from
-*Inputs* and send them to various *Outputs*. *Inputs* are typically other
-instances of Centreon Broker over TCP/IP, while *Outputs* can be a SQL database,
-other brokers, a BI/BAM engine, Centreon Map, etc.
+Chaque *entrée* ou *sortie* a un *type*, qui décrit son rôle, et plusieurs
+paramètres, obligatoires ou facultatifs. En outre, une *sortie* peut avoir un
+*basculement* (failover) : celui-ci démarre lorsque la *sortie* est en erreur, afin
+de conserver les données en rétention.
 
-Each *Input* or *Output* has a *type* that describe what it does and several
-parameters, some of them mandatory and other optional. Additionally, an *Output*
-can have a *Failover* that will start when the *Output* is in an error state to
-allow retention of data.
+Il faut bien distinguer un Centreon Broker autonome (standalone) d'un Centreon
+Broker installé comme module de Centreon Engine. Les deux ont exactement les mêmes
+capacités et prennent en charge les mêmes *entrées* et *sorties*. La différence est
+qu'un Centreon Broker configuré comme module démarre automatiquement en même temps
+que Centreon Engine, et génère automatiquement les évènements associés à ce
+Centreon Engine. Souvent, ces modules n'ont qu'une seule *sortie*, vers une instance
+de Centreon Broker qui joue le rôle de concentrateur.
 
-An important distinction to make is the standalone Centreon Broker versus a
-Centreon Broker installed as Centreon Engine's module. Both have the exact same
-capabilities and support the same *Inputs* and *Outputs*. The difference is that
-Centreon Broker configured as a module will be automatically started when
-Centreon Engine starts and automatically generates the events associated to this
-Centreon Engine. Often, those modules only have one *Output* to an instance of
-Centreon Broker acting as a concentrator.
+### Page de configuration principale
 
-### Main Configuration Page
+Cette page liste toutes les instances de Centreon Broker configurées sur votre
+parc, en mode autonome ou en mode module. Chaque instance a un nom, est associée à
+un collecteur, possède un certain nombre d'*entrées*, de *sorties* et de *loggers*,
+et peut être activée ou désactivée.
 
-This section lists all the instances of Centreon Broker configured in your park,
-either in standalone or module mode. Each instance has a name, is associated
-with a poller, has a number of *Inputs*, *Outputs*, and *Loggers*, and can be
-'enabled' or 'disabled'.
+Par défaut, un collecteur de type « Central » possède trois instances de Centreon
+Broker :
 
-A poller of type 'Central' will have three instances of Centreon Broker by
-default. One Centreon Broker installed as a module for Centreon Engine (here
-called *central-module-master*), one Centreon Broker acting as a stand-alone
-concentrator (here called *central-broker-master*) and one Centreon Broker
-specialized in generating the RRD data used by the graphs (here called
-*central-rrd-master*). A best practice is to always use a separate instance of
-Centreon Broker to generate RRD data. This way, an issue in the RRD stack will
-not cause any issue in your main monitoring.
+- un Centreon Broker installé comme module de Centreon Engine (appelé ici
+  *central-module-master*),
+- un Centreon Broker autonome qui joue le rôle de concentrateur (appelé ici
+  *central-broker-master*),
+- un Centreon Broker dédié à la génération des données RRD utilisées par les
+  graphiques (appelé ici *central-rrd-master*).
 
-As expected, *central-module-master* has only one *Output* and zero *Input*.
-Configured as a module to Centreon Engine, it generates events on its own and
-forward them to the standalone instance of Centreon Broker.
+Nous vous recommandons de toujours utiliser une instance distincte de Centreon
+Broker pour générer les données RRD. Ainsi, un problème dans la chaîne RRD
+n'affectera pas votre supervision principale.
 
-A poller generally only have an instance of Centreon Broker, configured as a
-module for Centreon Engine.
+Comme on peut s'y attendre, *central-module-master* n'a qu'une seule *sortie* et
+aucune *entrée*. Configuré comme module de Centreon Engine, il génère lui-même ses
+évènements et les transmet à l'instance autonome de Centreon Broker.
 
-### Broker General Configuration Page
+Un collecteur n'a généralement qu'une seule instance de Centreon Broker, configurée
+comme module de Centreon Engine.
 
-This section lists all the general options associated with an instance of
+### Page de configuration générale du Broker
+
+Cette section liste toutes les options générales associées à une instance de
 Centreon Broker.
 
-Main options:
+Options principales :
 
   - Poller  
-    The poller where this instance lives.
+    Le collecteur sur lequel se trouve cette instance.
 
   - Name  
-    The name of this instance.
+    Le nom de cette instance.
 
   - Config file name  
-    The name of the configuration file used by this instance.
+    Le nom du fichier de configuration utilisé par cette instance.
 
   - Retention path  
-    When an *Output* is in an error state, a *Failover* is launched. *Failovers*
-    save data in files called retention files. Those in turn are saved in the
-    directory specified here. Best practice is **/var/lib/centreon-broker/**
-    For security reasons, you can use these directories:
+    Lorsqu'une *sortie* est en erreur, un *basculement* est lancé. Les
+    *basculements* enregistrent les données dans des fichiers appelés fichiers de
+    rétention, eux-mêmes stockés dans le répertoire indiqué ici. Bonne pratique :
+    **/var/lib/centreon-broker/**.
+    Pour des raisons de sécurité, vous pouvez utiliser les répertoires suivants :
 
       - **/var/lib/centreon-broker/**
       - **/var/lib/centreon-engine/**
       - **/var/cache/centreon/**
 
   - Status  
-    This is used to enable or disable this instance.
+    Permet d'activer ou de désactiver cette instance.
 
-Log options:
+Options de log :
 
   - Log directory
-    Path where the log file will be created.
+    Chemin du répertoire dans lequel le fichier de log sera créé.
 
   - Log filename	
-    Name of the log file. Default is `<name of this broker configuration entry>`.log
+    Nom du fichier de log. Par défaut : `<nom de cette entrée de configuration du broker>`.log
     
   - Maximum files size (in bytes)
-    A value different from zero will cause the creation of a new numbered log
-    file as soon as the maximum size is reached. Recommended value is `0`.
+    Une valeur différente de zéro entraîne la création d'un nouveau fichier de log
+    numéroté dès que la taille maximale est atteinte. Valeur recommandée : `0`.
     
   - core	
-    Log level for `core` log messages, the main logs of centreon-broker.
+    Niveau de log des messages `core`, les logs principaux de centreon-broker.
     
   - config
-    Log level for `config` log messages.
-    Useful to troubleshoot configuration handling issues.
+    Niveau de log des messages `config`.
+    Utile pour résoudre les problèmes de traitement de la configuration.
     
   - sql
-    Log level for `sql` log messages.
-    Useful to troubleshoot database queries issues.
+    Niveau de log des messages `sql`.
+    Utile pour résoudre les problèmes de requêtes en base de données.
     
   - processing
-    Log level for `processing` log messages. You shouldn't change it unless 
-    you know what you are looking for.
+    Niveau de log des messages `processing`. Ne le modifiez que si vous savez
+    exactement ce que vous cherchez.
     
   - perfdata
-    Log level for `perfdata` log messages.
-    Useful to troubleshoot performance data processing issues.
+    Niveau de log des messages `perfdata`.
+    Utile pour résoudre les problèmes de traitement des données de performance.
     
   - bbdo
-    Log level for `bbdo` log messages.
-    Useful to troubleshoot [broker binary data objects](../../developer/developer-broker-bbdo.md) issues.
+    Niveau de log des messages `bbdo`.
+    Utile pour résoudre les problèmes liés au [protocole BBDO (broker binary data objects)](../../developer/developer-broker-bbdo.md).
     
   - tcp
-    Log level for `tcp` log messages.
-    Useful to troubleshoot network related issues.
+    Niveau de log des messages `tcp`.
+    Utile pour résoudre les problèmes réseau.
     
   - tls
-    Log level for `tls` log messages.
-    Useful to troubleshoot TLS encryption issues.
+    Niveau de log des messages `tls`.
+    Utile pour résoudre les problèmes de chiffrement TLS.
     
   - lua
-    Log level for `lua` log messages.
-    Useful to troubleshoot [Lua Stream Connectors](../../developer/developer-broker-stream-connector.md) issues.
+    Niveau de log des messages `lua`.
+    Utile pour résoudre les problèmes liés aux [Stream connectors Lua](../../developer/developer-broker-stream-connector.md).
     
   - bam
-    Log level for `bam` log messages.
-    Useful to troubleshoot [Business Activity Monitoring](../../service-mapping/introduction.md) issues.
+    Niveau de log des messages `bam`.
+    Utile pour résoudre les problèmes liés au [Business Activity Monitoring](../../service-mapping/introduction.md).
 
-  - Write timestamp (applies to the deprecated logger options)
-    If activated, each log entry is preceded by the timestamp of the time it was
-    written. This is useful to know when an error has occured. Best practice is
-    *Yes*.
+  - Write timestamp (s'applique aux anciennes options de logger, désormais obsolètes)
+    Si cette option est activée, chaque entrée de log est précédée de l'horodatage
+    de son écriture. C'est utile pour savoir quand une erreur s'est produite. Bonne
+    pratique : *Yes*.
 
   - Write thread id  
-    If activated, each log entry is preceded by the ID of the thread being
-    executed at that instant. This is only used for advanced debugging purposes.
-    Best practice is *No*.
+    Si cette option est activée, chaque entrée de log est précédée de l'ID du
+    thread en cours d'exécution à cet instant. Elle ne sert qu'au débogage avancé.
+    Bonne pratique : *No*.
 
-Advanced Options:
+Options avancées :
 
   - Statistics  
-    Centreon Broker has an on-demand status reporting mechanism that can be
-    enabled here. This is used by Centreon Web to check the status of the
-    instance at any time and determine which inputs and outputs are in an error
-    state and to generate various statistics on event processing. Best practice
-    is *Yes*.
+    Centreon Broker dispose d'un mécanisme de rapport d'état à la demande, que
+    vous pouvez activer ici. Centreon Web l'utilise pour vérifier à tout moment
+    l'état de l'instance, savoir quelles entrées et sorties sont en erreur, et
+    générer diverses statistiques sur le traitement des évènements. Bonne
+    pratique : *Yes*.
 
   - Correlation  
-    Centreon Broker has a top-level correlation mechanism. This should only be
-    activated if top-level correlation has been properly configured in Centreon
-    Web. In all other cases, default is *No*.
+    Centreon Broker dispose d'un mécanisme de corrélation de haut niveau. Ne
+    l'activez que si la corrélation de haut niveau a été correctement configurée
+    dans Centreon Web. Dans tous les autres cas, la valeur par défaut est *No*.
 
   - Event queue max size  
-    The maximum size of the in-memory queue in events. If the number of events
-    in memory exceeds this number, Centreon Broker will start to use temporary
-    files to prevent the broker from using too much memory. This, however,
-    causes additional disk I/O. The exact number can be adjusted to use more or
-    less memory. A suggested default is 50000.
+    Taille maximale de la file d'attente en mémoire, en nombre d'évènements. Si le
+    nombre d'évènements en mémoire dépasse cette valeur, Centreon Broker commence
+    à utiliser des fichiers temporaires pour éviter de consommer trop de mémoire.
+    Cela entraîne toutefois davantage d'entrées/sorties disque. Vous pouvez ajuster
+    cette valeur pour utiliser plus ou moins de mémoire. Valeur par défaut
+    suggérée : 50000.
 
-If *Statistics* is enabled, on-demand status can be queried manually through a
-file in */var/lib/centreon-broker/name.stats*.
+Si l'option *Statistics* est activée, vous pouvez consulter manuellement l'état à
+la demande dans le fichier */var/lib/centreon-broker/name.stats*.
 
-### Broker input configuration page
+### Page de configuration des entrées du Broker
 
-This section lists all the inputs activated for this instance of Centreon
-Broker. Centreon Broker can have as many inputs as needed.
+Cette section liste toutes les entrées activées pour cette instance de Centreon
+Broker. Centreon Broker peut avoir autant d'entrées que nécessaire.
 
 #### TCP - IPV4
 
-This type of input is deprecated. Inputs read events from a TCP connection. All inputs have the following
-parameters:
+Ce type d'entrée est obsolète. Ces entrées lisent les évènements depuis une
+connexion TCP. Toutes les entrées ont les paramètres suivants :
 
   - Name  
-    The name of the input. Must be unique.
+    Le nom de l'entrée. Il doit être unique.
 
   - Serialization protocol  
-    The protocol that was used to serialize the data. Can be either 'BBDO' or
-    'NDO'. NDO is an old textual protocol that suffers from very poor
-    performance, poor density of data, and poor security. BBDO is a next-gen
-    binary protocol that is performant and secure. NDO is deprecated. It should
-    never be used in new installation. Best practice is 'BBDO'.
+    Le protocole utilisé pour sérialiser les données : 'BBDO' ou 'NDO'. NDO est
+    un ancien protocole textuel aux performances, à la densité de données et à la
+    sécurité médiocres. BBDO est un protocole binaire de nouvelle génération,
+    performant et sécurisé. NDO est obsolète : ne l'utilisez jamais pour une
+    nouvelle installation. Bonne pratique : 'BBDO'.
 
   - Compression  
-    If compression was used to serialize the data. Can be 'auto', 'yes', or
-    'no'. If left on 'auto' Centreon Broker will detect if compression was used
-    while doing a TCP handshake (or assume no compression was used for files).
-    Default to 'auto' for TCP, 'no' for files.
+    Indique si les données ont été compressées lors de la sérialisation : 'auto',
+    'yes' ou 'no'. Avec 'auto', Centreon Broker détecte si la compression a été
+    utilisée lors de la négociation TCP (pour les fichiers, il considère qu'il n'y
+    a pas de compression). Valeur par défaut : 'auto' pour TCP, 'no' pour les
+    fichiers.
 
   - Filter category  
-    The categories of events accepted by this *Input*. If empty, no restriction
-    on events accepted. If filled, only events of the given type will be
-    processed. *Input* that accept data from Centreon Engines' Broker module
-    should be set to accept only 'Neb' events.
+    Les catégories d'évènements acceptées par cette *entrée*. Si le champ est vide,
+    tous les évènements sont acceptés. S'il est renseigné, seuls les évènements du
+    type indiqué sont traités. Une *entrée* qui reçoit les données du module
+    Broker de Centreon Engine doit être configurée pour n'accepter que les
+    évènements 'Neb'.
 
   - Connection Port  
-    Which port will be used for the connection. Mandatory.
+    Le port utilisé pour la connexion. Obligatoire.
 
   - Host to connect to  
-    This important parameter will decide if this input will listen or attempt to
-    initiate a connection. Left empty, this input will listen on its given port.
-    If filled, this input will attempt to initiate a connection to the given
-    host/port.
+    Ce paramètre important détermine si l'entrée écoute ou tente d'initier une
+    connexion. S'il est vide, l'entrée écoute sur le port indiqué. S'il est
+    renseigné, l'entrée tente d'initier une connexion vers l'hôte et le port
+    indiqués.
 
   - Enable TLS encryption  
-    Enable the encryption of the flux. For the encryption to work, the private
-    key file, the public certificate and the trusted CA's certificate need to be
-    set on both end. Default to 'auto', i.e 'no' unless TCP negociation has been
-    activated and the remote endpoint has activated encryption.
+    Active le chiffrement du flux. Pour que le chiffrement fonctionne, le fichier
+    de clé privée, le certificat public et le certificat de la CA de confiance
+    doivent être définis aux deux extrémités. Valeur par défaut : 'auto', c'est-à-dire
+    'no', sauf si la négociation TCP a été activée et que l'endpoint distant a
+    activé le chiffrement.
 
   - Private Key File  
-    The private key file used for the encryption.
+    Le fichier de clé privée utilisé pour le chiffrement.
 
   - Public certificate  
-    The public certificate used for the encryption.
+    Le certificat public utilisé pour le chiffrement.
 
   - Trusted CA's certificate  
-    The trused CA certificate used for the encryption.
+    Le certificat de la CA de confiance utilisé pour le chiffrement.
 
   - Enable negociation  
-    Enable negociation. If 'yes', this *Intput* will try to negociate encryption
-    and compression with the remote endpoint.
+    Active la négociation. Si la valeur est 'yes', cette *entrée* tente de négocier
+    le chiffrement et la compression avec l'endpoint distant.
 
   - One peer retention mode  
-    By default, a listening input will accept any number of incoming
-    connections. In 'one peer retention' mode only one connection is accepted at
-    the same time, on a first-come first-serve basis. Default to 'no'.
+    Par défaut, une entrée en écoute accepte un nombre illimité de connexions
+    entrantes. En mode 'one peer retention', une seule connexion est acceptée à la
+    fois, selon le principe du premier arrivé, premier servi. Valeur par défaut :
+    'no'.
 
-To reiterate, TCP *Input* can either listen on a given port or can attempt to
-initiate a connection if a host is given. This allow flexible network topology.
+Pour résumer, une *entrée* TCP peut soit écouter sur un port donné, soit tenter
+d'initier une connexion si un hôte est indiqué. Cela permet une topologie réseau
+flexible.
 
 #### BBDO Server
 
-BBDO Server inputs receive events from a remote endpoint. They listen on a given port for a connection by a BBDO Client.
+Les entrées BBDO Server reçoivent des évènements d'un endpoint distant. Elles
+écoutent sur un port donné et attendent la connexion d'un BBDO Client.
 
-*BBDO Server*-type inputs have the following parameters:
+Les entrées de type *BBDO Server* ont les paramètres suivants :
 
   - Listening address
-    Only with TCP transport protocol, if empty or if 0.0.0.0 the server listens for every connection.
-    Otherwise, the server only listens on the interface behind the given address.
+    Uniquement avec le protocole de transport TCP. Si le champ est vide ou vaut
+    0.0.0.0, le serveur écoute toutes les connexions. Sinon, le serveur n'écoute
+    que sur l'interface correspondant à l'adresse indiquée.
 
   - Listening port
-    Port used for the connection. Mandatory.
+    Le port utilisé pour la connexion. Obligatoire.
 
   - Transport protocol
-    Two choices are available: gRPC (based on http2) or TCP (a little faster).
+    Deux choix sont possibles : gRPC (basé sur http2) ou TCP (un peu plus rapide).
 
   - Authorization token
-    Only used with the gRPC transport protocol. This can be used to filter the BBDO flow.
-    A BBDO client will be able to send data to this server only if their authorization tokens match.
+    Uniquement avec le protocole de transport gRPC. Permet de filtrer le flux BBDO :
+    un client BBDO ne peut envoyer des données à ce serveur que si leurs jetons
+    d'autorisation correspondent.
     
   - Enable TLS encryption  
-    Enables the encryption of the flow. For the encryption to work, the private
-    key file, *Public certificate* and *Trusted CA's certificate* need to be set
-    on both ends. Default is *auto*, i.e., *no* unless TCP negotiation has been
-    activated and the remote endpoint has activated encryption.
+    Active le chiffrement du flux. Pour que le chiffrement fonctionne, le fichier
+    de clé privée, *Public certificate* et *Trusted CA's certificate* doivent être
+    définis aux deux extrémités. Valeur par défaut : *auto*, c'est-à-dire *no*,
+    sauf si la négociation TCP a été activée et que l'endpoint distant a activé le
+    chiffrement.
 
   - Private key path  
-    The private key file used for the encryption.
+    Le fichier de clé privée utilisé pour le chiffrement.
 
   - Certificate path
-    The public certificate used for the encryption.
+    Le certificat public utilisé pour le chiffrement.
 
 #### BBDO Client
 
-BBDO Client inputs receive events from a remote endpoint. They establish a connection on a given port to a BBDO Server.
+Les entrées BBDO Client reçoivent des évènements d'un endpoint distant. Elles
+établissent une connexion sur un port donné vers un BBDO Server.
 
-*BBDO Client*-type inputs have the following parameters:
+Les entrées de type *BBDO Client* ont les paramètres suivants :
 
   - Server address
-    The address to connect to.
+    L'adresse à laquelle se connecter.
 
   - Server port  
-    The server port.
+    Le port du serveur.
 
   - Retry interval
-    On failure, the client waits for this value (given in seconds) before retrying to connect.
+    En cas d'échec, le client attend ce délai (en secondes) avant de tenter de se
+    reconnecter.
     
   - Transport protocol
-    Two choices are available: gRPC (based on http2) or TCP (a little faster).
+    Deux choix sont possibles : gRPC (basé sur http2) ou TCP (un peu plus rapide).
 
   - Authorization token
-    Only used with the gRPC transport protocol. This can be used to filter the BBDO flow.
-    A BBDO client will be able to send data to this server only if their authorization tokens match.
+    Uniquement avec le protocole de transport gRPC. Permet de filtrer le flux BBDO :
+    un client BBDO ne peut envoyer des données à ce serveur que si leurs jetons
+    d'autorisation correspondent.
     
   - Enable TLS encryption  
-    Enables the encryption of the flow. For the encryption to work, the private
-    key file, *Public certificate* and *Trusted CA's certificate* need to be set
-    on both ends. Default is *auto*, i.e., *no* unless TCP negotiation has been
-    activated and the remote endpoint has activated encryption.
+    Active le chiffrement du flux. Pour que le chiffrement fonctionne, le fichier
+    de clé privée, *Public certificate* et *Trusted CA's certificate* doivent être
+    définis aux deux extrémités. Valeur par défaut : *auto*, c'est-à-dire *no*,
+    sauf si la négociation TCP a été activée et que l'endpoint distant a activé le
+    chiffrement.
 
   - Trusted CA's certificate path
-    The Trusted CA's certificate file.
+    Le fichier du certificat de la CA de confiance.
 
   - Certificate Common Name
-    The certificate Common Name.
+    Le Common Name du certificat.
 
-### Broker Output Configuration Page
+### Page de configuration des sorties du Broker
 
-This section lists all the *Outputs* activated for this instance of Centreon
-Broker. Centreon Broker can have as many *Outputs* as needed.
+Cette section liste toutes les *sorties* activées pour cette instance de Centreon
+Broker. Centreon Broker peut avoir autant de *sorties* que nécessaire.
 
-For each *Outputs*, the parameters are:
+Pour chaque *sortie*, les paramètres sont les suivants :
 
   - Type
-    There are several types of outputs managed by the Centreon Broker:
+    Centreon Broker gère plusieurs types de sorties :
 
-    1.  **TCP - IPV4** and **TCP - IPV6**: This output forwards data to another
-        server, another Centreon Broker or Centreon Map. Currently, it doesn't work
-        with IPV6. This output is also deprecated because we now have two outputs to
-        replace it that are **BBDO Server** and **BBDO Client**.
-    2.  **BBDO Server**: This output forwards data to a BBDO client, another Centreon Broker or Centreon Map.
-    3.  **BBDO Client**: This output forwards data to a BBDO server, another Centreon Broker or Centreon Map.
-    4.  **File**: Writes data into a file. This output is deprecated.
-    5.  **RRD**: Generates RRD data from performance data.
-    6.  **Storage**: Writes metrics into the database and generates performance
-        data (deprecated).
-    7.  **SQL**: Writes the real-time status into Centreon's database
-        (deprecated).
-    8.  **unified-sql**: Writes the real-time status into Centreon's database.
-        One such output replaces **Storage** and **SQL** outputs at the same
-        time.
-    9.  **Dumper Reader**: Reads from a database when Broker is asked to synchronize
-        databases (obsolete).
-    10.  **Dumper Writer**: Writes into a database when Broker is asked to
-        synchronize databases (obsolete).
-    11.  **BAM Monitoring**: Generates BAM data from raw events and updates real-time
-        BAM status.
-    12. **BAM Reporting**: Writes long-term BAM logs that can then be used by MBI.
-    13. **Generic - Stream connector**: This is a generic output. You need to
-        write a Lua script to explain what you want.
+    1.  **TCP - IPV4** et **TCP - IPV6** : cette sortie transmet les données à un
+        autre serveur, un autre Centreon Broker ou Centreon Map. Actuellement, elle
+        ne fonctionne pas en IPV6. Cette sortie est également obsolète, car elle
+        est remplacée par deux sorties : **BBDO Server** et **BBDO Client**.
+    2.  **BBDO Server** : cette sortie transmet les données à un client BBDO, un autre Centreon Broker ou Centreon Map.
+    3.  **BBDO Client** : cette sortie transmet les données à un serveur BBDO, un autre Centreon Broker ou Centreon Map.
+    4.  **File** : écrit les données dans un fichier. Cette sortie est obsolète.
+    5.  **RRD** : génère des données RRD à partir des données de performance.
+    6.  **Storage** : écrit les métriques dans la base de données et génère des
+        données de performance (obsolète).
+    7.  **SQL** : écrit les statuts temps réel dans la base de données de Centreon
+        (obsolète).
+    8.  **unified-sql** : écrit les statuts temps réel dans la base de données de
+        Centreon. Une seule sortie de ce type remplace à la fois les sorties
+        **Storage** et **SQL**.
+    9.  **Dumper Reader** : lit une base de données lorsque Broker doit synchroniser
+        des bases de données (obsolète).
+    10.  **Dumper Writer** : écrit dans une base de données lorsque Broker doit
+        synchroniser des bases de données (obsolète).
+    11.  **BAM Monitoring** : génère des données BAM à partir des évènements bruts
+        et met à jour les statuts BAM en temps réel.
+    12. **BAM Reporting** : écrit les logs BAM à long terme, qui peuvent ensuite
+        être utilisés par MBI.
+    13. **Generic - Stream connector** : il s'agit d'une sortie générique. Vous
+        devez écrire un script Lua pour décrire le comportement souhaité.
 
   - Failover
-    A *failover* is an output that will be started when in an error state.
-    Examples are TCP connections "gone haywire" or a MySQL server suddenly
-    disconnecting, etc. By default, each output has an automatic failover that
-    will always store data in retention files and replay it when the primary
-    output recovers from its error state. This is desirable 99% of the time.
-    Alternatively, you can specify another output that will act as a failover if
-    needed.
+    Un *basculement* (failover) est une sortie qui démarre lorsque la sortie
+    principale est en erreur, par exemple lorsqu'une connexion TCP « part en
+    vrille » ou qu'un serveur MySQL se déconnecte brusquement. Par défaut, chaque
+    sortie dispose d'un basculement automatique qui stocke toujours les données
+    dans des fichiers de rétention, puis les rejoue lorsque la sortie principale
+    n'est plus en erreur. C'est le comportement souhaité dans 99 % des cas. Si
+    besoin, vous pouvez indiquer une autre sortie qui servira de basculement.
 
   - Retry interval
-    When the output is in an error state, this parameter controls the amount of
-    time the output will wait before retrying. Default is one attempt every 30
-    seconds.
+    Lorsque la sortie est en erreur, ce paramètre définit le délai d'attente de la
+    sortie avant une nouvelle tentative. Par défaut : une tentative toutes les 30
+    secondes.
 
   - Buffering timeout  
-    When this output is in an error state, Centreon Broker will wait a specified
-    time before launching the failover. This is mainly useful if Centreon Broker
-    should wait for another software to initialize before activating its
-    failover. In all other cases, this parameter should not be used. Default is
-    0 seconds.
+    Lorsque cette sortie est en erreur, Centreon Broker attend le délai indiqué
+    avant de lancer le basculement. C'est surtout utile si Centreon Broker doit
+    attendre l'initialisation d'un autre logiciel avant d'activer son basculement.
+    Dans tous les autres cas, n'utilisez pas ce paramètre. Valeur par défaut : 0
+    seconde.
 
   - Filter category
-    The categories of events accepted by this output. If left empty, no
-    restriction on events accepted. If filled, only events of the given type
-    will be processed. The exact best practices are output specific:
+    Les catégories d'évènements acceptées par cette sortie. Si le champ est vide,
+    tous les évènements sont acceptés. S'il est renseigné, seuls les évènements du
+    type indiqué sont traités. Les bonnes pratiques dépendent de la sortie :
 
-    1.  *BAM Reporting* should only accept *BAM* events.
-    2.  *Dump Writer* should only accept *dumper* events.
-    3.  *RRD* should only accept *storage* events.
+    1.  *BAM Reporting* ne doit accepter que les évènements *BAM*.
+    2.  *Dump Writer* ne doit accepter que les évènements *dumper*.
+    3.  *RRD* ne doit accepter que les évènements *storage*.
 
-    In all other cases, no restriction should be configured.
+    Dans tous les autres cas, ne configurez aucune restriction.
 
-Events generated by an output are reinjected into Centreon Broker's event queue.
+Les évènements générés par une sortie sont réinjectés dans la file d'attente
+d'évènements de Centreon Broker.
 
-Some outputs only work when consuming data generated by another output. An RRD
-output consumes data from a storage output, a *dumper writer* output consumes
-data from a *dumper reader*, and a *BAM reporting* output consumes data from a
-*BAM monitoring* output.
+Certaines sorties ne fonctionnent qu'en consommant les données générées par une
+autre sortie. Une sortie RRD consomme les données d'une sortie storage, une sortie
+*dumper writer* consomme les données d'une sortie *dumper reader*, et une sortie
+*BAM reporting* consomme les données d'une sortie *BAM monitoring*.
 
-Centreon Web needs at least an active output *SQL* ouput to activate its
-real-time monitoring capabilities. The storage and RRD outputs are needed to
-activate Centreon Web metric plotting. The BAM monitoring output is needed for
-real-time BAM data and the BAM reporting output for BI reports.
+Centreon Web a besoin d'au moins une sortie *SQL* active pour activer ses
+fonctionnalités de supervision en temps réel. Les sorties storage et RRD sont
+nécessaires pour que Centreon Web puisse tracer les graphiques de métriques. La
+sortie BAM monitoring est nécessaire pour les données BAM en temps réel, et la
+sortie BAM reporting pour les rapports BI.
 
-Due to the fully distributed nature of Centreon Broker, producer and consumer
-outputs can be located on logically or physically different instances as long as
-they are connected to each other.
+Comme Centreon Broker est entièrement distribué, les sorties qui produisent et
+celles qui consomment des données peuvent se trouver sur des instances
+logiquement ou physiquement différentes, tant qu'elles sont connectées entre elles.
 
-**Important**: Centreon Web 2.x features two databases, the configuration
-database and the real-time database. Those are respectively called *centreon*
-and *centreon-storage*. Different outputs expect may different databases in
-their configuration.
+**Important** : Centreon Web 2.x utilise deux bases de données : la base de
+configuration et la base temps réel, appelées respectivement *centreon* et
+*centreon-storage*. Selon la sortie, la configuration attend l'une ou l'autre de
+ces bases de données.
 
-| Output Type    | Expected database |
-| -------------- | ----------------- |
-| SQL            | centreon-storage  |
-| Storage        | centreon-storage  |
-| Unified SQL    | centreon-storage  |
-| Dumper Reader  | centreon          |
-| Dumper Writer  | centreon          |
-| BAM Monitoring | centreon          |
-| BAM Reporting  | centreon-storage  |
+| Type de sortie | Base de données attendue |
+| -------------- | ------------------------ |
+| SQL            | centreon-storage         |
+| Storage        | centreon-storage         |
+| Unified SQL    | centreon-storage         |
+| Dumper Reader  | centreon                 |
+| Dumper Writer  | centreon                 |
+| BAM Monitoring | centreon                 |
+| BAM Reporting  | centreon-storage         |
 
-#### TCP outputs
+#### Sorties TCP
 
-TCP outputs forward events to a remote endpoint. As with TCP inputs, TCP outputs
-can either listen on a given port or attempt to initiate a connection if a host
-parameter is given. This allows for flexible network topology.
+Les sorties TCP transmettent les évènements à un endpoint distant. Comme les
+entrées TCP, les sorties TCP peuvent soit écouter sur un port donné, soit tenter
+d'initier une connexion si un hôte est indiqué. Cela permet une topologie réseau
+flexible.
 
-*TCP*-type outputs have the following parameters:
+Les sorties de type *TCP* ont les paramètres suivants :
 
   - Serialization protocol  
-    The protocol used to serialize the data. Can be either *BBDO* or *NDO*. NDO
-    is an legacy textual protocol with inferior performance, data density and
-    security. BBDO is a next-generation binary protocol that is effective and
-    secure. NDO is deprecated. It should never be used for new installations.
-    Best practice is *BBDO*.
+    Le protocole utilisé pour sérialiser les données : *BBDO* ou *NDO*. NDO est un
+    ancien protocole textuel aux performances, à la densité de données et à la
+    sécurité inférieures. BBDO est un protocole binaire de nouvelle génération,
+    efficace et sécurisé. NDO est obsolète : ne l'utilisez jamais pour une nouvelle
+    installation. Bonne pratique : *BBDO*.
 
   - Enable negotiation  
-    If *yes*, this output will try to negotiate encryption and compression with
-    the remote endpoint.
+    Si la valeur est *yes*, cette sortie tente de négocier le chiffrement et la
+    compression avec l'endpoint distant.
 
   - Connection Port  
-    Port used for the connection. Mandatory.
+    Le port utilisé pour la connexion. Obligatoire.
 
   - Host to connect to  
-    This key parameter decides whether the input will listen or attempt to
-    initiate a connection. If left empty, the input will listen on its given
-    port. If specified, it will attempt to initiate a connection to the given
-    host/port.
+    Ce paramètre clé détermine si la sortie écoute ou tente d'initier une
+    connexion. S'il est vide, la sortie écoute sur le port indiqué. S'il est
+    renseigné, elle tente d'initier une connexion vers l'hôte et le port indiqués.
 
   - Enable TLS encryption  
-    Enables the encryption of the flow. For the encryption to work, the private
-    key file, *Public certificate* and *Trusted CA's certificate* need to be set
-    on both ends. Default is *auto*, i.e., *no* unless TCP negotiation has been
-    activated and the remote endpoint has activated encryption.
+    Active le chiffrement du flux. Pour que le chiffrement fonctionne, le fichier
+    de clé privée, *Public certificate* et *Trusted CA's certificate* doivent être
+    définis aux deux extrémités. Valeur par défaut : *auto*, c'est-à-dire *no*,
+    sauf si la négociation TCP a été activée et que l'endpoint distant a activé le
+    chiffrement.
 
   - Private Key File  
-    The private key file used for the encryption.
+    Le fichier de clé privée utilisé pour le chiffrement.
 
   - Public certificate  
-    The public certificate used for the encryption.
+    Le certificat public utilisé pour le chiffrement.
 
   - Trusted CA's certificate  
-    The trusted CA certificate used for the encryption.
+    Le certificat de la CA de confiance utilisé pour le chiffrement.
 
   - One peer retention mode  
-    By default, a listening input will accept any number of incoming
-    connections. In *one peer retention* mode only one connection at a time is
-    accepted, on a first-come first-serve basis. Default is *no*.
+    Par défaut, une sortie en écoute accepte un nombre illimité de connexions
+    entrantes. En mode *one peer retention*, une seule connexion est acceptée à la
+    fois, selon le principe du premier arrivé, premier servi. Valeur par défaut :
+    *no*.
 
   - Compression  
-    If compression should be used to serialize the data. Can be *auto*, *yes*,
-    or *no*. If left on *auto* Centreon Broker will detect if compression is
-    supported by the endpoint during a TCP negotiation. Default is *auto* for
-    TCP.
+    Indique si les données doivent être compressées lors de la sérialisation :
+    *auto*, *yes* ou *no*. Avec *auto*, Centreon Broker détecte si l'endpoint prend
+    en charge la compression lors de la négociation TCP. Valeur par défaut : *auto*
+    pour TCP.
 
   - Compression Level  
-    The level of compression that should be used, from 1 to 9. Default (or if
-    not filled) is 6. The higher the compression level is, the higher the
-    compression will be at the expense of processing power.
+    Le niveau de compression à utiliser, de 1 à 9. Valeur par défaut (ou si le
+    champ est vide) : 6. Plus le niveau est élevé, plus la compression est forte,
+    au prix d'une consommation de ressources de calcul plus importante.
 
   - Compression Buffer  
-    The size of the compression buffer that should be used. Best practice is *0*
-    or nothing.
+    La taille du tampon de compression à utiliser. Bonne pratique : *0* ou aucune
+    valeur.
 
 #### BBDO Server
 
-BBDO Server outputs forward events to a remote endpoint. They listen on a given port for a connection by a BBDO Client.
+Les sorties BBDO Server transmettent les évènements à un endpoint distant. Elles
+écoutent sur un port donné et attendent la connexion d'un BBDO Client.
 
-*BBDO Server*-type outputs have the following parameters:
+Les sorties de type *BBDO Server* ont les paramètres suivants :
 
   - Listening address
-    Only with TCP transport protocol, if empty or if 0.0.0.0 the server listens for every connection.
-    Otherwise, the server only listens on the interface behind the given address.
+    Uniquement avec le protocole de transport TCP. Si le champ est vide ou vaut
+    0.0.0.0, le serveur écoute toutes les connexions. Sinon, le serveur n'écoute
+    que sur l'interface correspondant à l'adresse indiquée.
 
   - Listening port  
-    Port used for the connection. Mandatory.
+    Le port utilisé pour la connexion. Obligatoire.
 
   - Transport protocol
-    Two choices are available: gRPC (based on http2) or TCP (a little faster).
+    Deux choix sont possibles : gRPC (basé sur http2) ou TCP (un peu plus rapide).
 
   - Authorization token
-    Only used with the gRPC transport protocol. This can be used to filter the BBDO flow.
-    A BBDO client will be able to send data to this server only if their authorization tokens match.
+    Uniquement avec le protocole de transport gRPC. Permet de filtrer le flux BBDO :
+    un client BBDO ne peut envoyer des données à ce serveur que si leurs jetons
+    d'autorisation correspondent.
     
   - Enable TLS encryption  
-    Enables the encryption of the flow. For the encryption to work, the private
-    key file, *Public certificate* and *Trusted CA's certificate* need to be set
-    on both ends. Default is *auto*, i.e., *no* unless TCP negotiation has been
-    activated and the remote endpoint has activated encryption.
+    Active le chiffrement du flux. Pour que le chiffrement fonctionne, le fichier
+    de clé privée, *Public certificate* et *Trusted CA's certificate* doivent être
+    définis aux deux extrémités. Valeur par défaut : *auto*, c'est-à-dire *no*,
+    sauf si la négociation TCP a été activée et que l'endpoint distant a activé le
+    chiffrement.
 
   - Private key path  
-    The private key file used for the encryption.
+    Le fichier de clé privée utilisé pour le chiffrement.
 
   - Certificate path
-    The public certificate used for the encryption.
+    Le certificat public utilisé pour le chiffrement.
 
   - Compression  
-    With this option, data is compressed.
+    Avec cette option, les données sont compressées.
     
   - Enable retention
-    With this option, data cannot be lost. If the peer doesn't read sent data, the data is stacked until the peer succeeds to read it.
+    Avec cette option, aucune donnée ne peut être perdue. Si le pair ne lit pas les
+    données envoyées, celles-ci sont empilées jusqu'à ce qu'il parvienne à les lire.
 
-BBDO Client outputs forward events to a remote endpoint. They establish a connection on a given port to a BBDO Server.
+Les sorties BBDO Client transmettent les évènements à un endpoint distant. Elles
+établissent une connexion sur un port donné vers un BBDO Server.
 
-*BBDO Client*-type outputs have the following parameters:
+Les sorties de type *BBDO Client* ont les paramètres suivants :
 
   - Server address
-    The address to connect to.
+    L'adresse à laquelle se connecter.
 
   - Server port  
-    The server port.
+    Le port du serveur.
 
   - Retry interval
-    On failure, the client waits for this value (given in seconds) before retrying to connect.
+    En cas d'échec, le client attend ce délai (en secondes) avant de tenter de se
+    reconnecter.
     
   - Transport protocol
-    Two choices are available: gRPC (based on http2) or TCP (a little faster).
+    Deux choix sont possibles : gRPC (basé sur http2) ou TCP (un peu plus rapide).
 
   - Authorization token
-    Only used with the gRPC transport protocol. This can be used to filter the BBDO flow.
-    A BBDO client will be able to send data to this server only if their authorization tokens match.
+    Uniquement avec le protocole de transport gRPC. Permet de filtrer le flux BBDO :
+    un client BBDO ne peut envoyer des données à ce serveur que si leurs jetons
+    d'autorisation correspondent.
     
   - Enable TLS encryption  
-    Enables the encryption of the flow. For the encryption to work, the private
-    key file, *Public certificate* and *Trusted CA's certificate* need to be set
-    on both ends. Default is *auto*, i.e., *no* unless TCP negotiation has been
-    activated and the remote endpoint has activated encryption.
+    Active le chiffrement du flux. Pour que le chiffrement fonctionne, le fichier
+    de clé privée, *Public certificate* et *Trusted CA's certificate* doivent être
+    définis aux deux extrémités. Valeur par défaut : *auto*, c'est-à-dire *no*,
+    sauf si la négociation TCP a été activée et que l'endpoint distant a activé le
+    chiffrement.
 
   - Trusted CA's certificate path
-    The Trusted CA's certificate file.
+    Le fichier du certificat de la CA de confiance.
 
   - Certificate Common Name
-    The certificate Common Name.
+    Le Common Name du certificat.
 
   - Compression
-    With this option, data is compressed.
+    Avec cette option, les données sont compressées.
     
-#### File outputs
+#### Sorties File
 
-File *outputs* send events into a file on the disk. Additionally, they have the
-capability of replaying the data of this file if used as a failover output. Most
-file outputs will be used as failovers.
+Les *sorties* File écrivent les évènements dans un fichier sur le disque. Elles
+peuvent aussi rejouer les données de ce fichier lorsqu'elles servent de sortie de
+basculement. La plupart des sorties File sont utilisées comme basculements.
 
-*File* type outputs have the following parameters:
+Les sorties de type *File* ont les paramètres suivants :
 
   - Serialization protocol  
-    The protocol that was used to serialize the data. Can be either *BBDO* or
-    *NDO*. NDO is a legacy textual protocol with inferior performance, data
-    density and security. BBDO is a next-generation binary protocol that is
-    effective and secure. NDO is deprecated. It should never be used for new
-    installations. Best practice is *BBDO*.
+    Le protocole utilisé pour sérialiser les données : *BBDO* ou *NDO*. NDO est un
+    ancien protocole textuel aux performances, à la densité de données et à la
+    sécurité inférieures. BBDO est un protocole binaire de nouvelle génération,
+    efficace et sécurisé. NDO est obsolète : ne l'utilisez jamais pour une nouvelle
+    installation. Bonne pratique : *BBDO*.
 
   - File path  
-    The path of the file being written to.
+    Le chemin du fichier dans lequel les données sont écrites.
 
   - Compression  
-    If compression should be used to serialize the data. Can be *auto*, *yes*,
-    or *no*. *auto* is equal to *no* for files.
+    Indique si les données doivent être compressées lors de la sérialisation :
+    *auto*, *yes* ou *no*. Pour les fichiers, *auto* équivaut à *no*.
 
   - Compression Level  
-    The level of compression to be used, from 1 to 9. Default (or if not filled)
-    is 6. The higher the compression level is, the higher the compression will
-    be at the expense of processing power.
+    Le niveau de compression à utiliser, de 1 à 9. Valeur par défaut (ou si le
+    champ est vide) : 6. Plus le niveau est élevé, plus la compression est forte,
+    au prix d'une consommation de ressources de calcul plus importante.
 
   - Compression Buffer  
-    The size of the compression buffer to be used. Best practice is *0*.
+    La taille du tampon de compression à utiliser. Bonne pratique : *0*.
 
-#### RRD outputs
+#### Sorties RRD
 
-*RRD* outputs generate RRD data (used by Centreon Web to generate graphs) from
-metrics data generated by a storage output. The best practice is to isolate this
-output on its own Centreon Broker instance to ensure that an issue in the RRD
-stack will not have any impact on the main Centreon Broker instance.
+Les sorties *RRD* génèrent des données RRD (utilisées par Centreon Web pour
+générer les graphiques) à partir des métriques produites par une sortie storage.
+Nous vous recommandons d'isoler cette sortie sur sa propre instance de Centreon
+Broker : ainsi, un problème dans la chaîne RRD n'aura aucun impact sur l'instance
+principale de Centreon Broker.
 
-*RRD*-type outputs have the following parameters:
+Les sorties de type *RRD* ont les paramètres suivants :
 
   - RRD file directory for metrics  
-    The directory where the RRD files of the metrics will be written. A
-    recommended default is */var/lib/centreon/metrics/*.
+    Le répertoire dans lequel sont écrits les fichiers RRD des métriques. Valeur
+    par défaut recommandée : */var/lib/centreon/metrics/*.
 
   - RRD file directory for status  
-    The directory where the RRD files of the status will be written. A
-    recommended default is */var/lib/centreon/status/*
+    Le répertoire dans lequel sont écrits les fichiers RRD des statuts. Valeur
+    par défaut recommandée : */var/lib/centreon/status/*.
 
   - TCP port  
-    The port used by RRDCached, if RRDCached has been configured on this server.
-    If not, leave empty.
+    Le port utilisé par RRDCached, si RRDCached a été configuré sur ce serveur.
+    Sinon, laissez le champ vide.
 
   - Unix socket  
-    The Unix socket used by RRDCached, if RRDCached has been configured on this
-    server. If not, leave empty.
+    Le socket Unix utilisé par RRDCached, si RRDCached a été configuré sur ce
+    serveur. Sinon, laissez le champ vide.
 
   - Write metrics  
-    Should RRD metric files be written? Default is *yes*.
+    Indique si les fichiers RRD des métriques doivent être écrits. Valeur par
+    défaut : *yes*.
 
   - Write status  
-    Should RRD status files be written? Default is *yes*.
+    Indique si les fichiers RRD des statuts doivent être écrits. Valeur par
+    défaut : *yes*.
 
-#### Storage Outputs
+#### Sorties Storage
 
-Perfdata storage outputs save metric data into a database and generate RRD data
-used by the RRD output. This output usually generates multiple queries and is
-very performance intensive. If Centreon Broker is slow, try adjusting the
-*maximum queries per transaction* parameter to optimize processing speed.
+Les sorties Storage enregistrent les métriques dans une base de données et
+génèrent les données RRD utilisées par la sortie RRD. Cette sortie génère
+généralement de nombreuses requêtes et est très gourmande en ressources. Si
+Centreon Broker est lent, essayez d'ajuster le paramètre *maximum queries per
+transaction* pour optimiser la vitesse de traitement.
 
-This output can be tasked to rebuild RRD data from a database of stored metric
-data. This is usually a slow, costly process, though you can simultaneously
-process new metric data at a reduced speed.
+Cette sortie peut être chargée de reconstruire les données RRD à partir des
+métriques stockées dans une base de données. C'est en général un processus lent
+et coûteux, mais vous pouvez continuer à traiter les nouvelles métriques en
+parallèle, à vitesse réduite.
 
-*Storage*-type outputs have the following parameters:
+Les sorties de type *Storage* ont les paramètres suivants :
 
   - DB Type  
-    The type of the database being accessed.
+    Le type de la base de données utilisée.
 
   - DB Port  
-    The port of the database being accessed.
+    Le port de la base de données utilisée.
 
   - DB User  
-    The user account for connecting to this database.
+    Le compte utilisateur utilisé pour se connecter à cette base de données.
 
   - DB Name  
-    The name of the database. In Centreon terms, this is the database containing
-    the real-time monitoring data, generally called *centreon-storage*.
+    Le nom de la base de données. Dans Centreon, il s'agit de la base qui contient
+    les données de supervision en temps réel, généralement appelée
+    *centreon-storage*.
 
   - DB Password  
-    The password used by the output to connect to this database.
+    Le mot de passe utilisé par la sortie pour se connecter à cette base de
+    données.
 
   - Maximum queries per transaction  
-    This parameter is used to batch several queries in large transactions. This
-    allows for improved performance but can generate latency if an insufficient
-    number of queries are generated to fill those batches. The default is 20000
-    queries per transaction. If you have a low load and unexpectedly high
-    latency, try lowering this number. If you have a high load and high latency,
-    try raising it.
+    Ce paramètre permet de regrouper plusieurs requêtes dans de grandes
+    transactions. Cela améliore les performances, mais peut générer de la latence
+    si le nombre de requêtes générées est insuffisant pour remplir ces lots. Valeur
+    par défaut : 20000 requêtes par transaction. Si votre charge est faible et
+    votre latence anormalement élevée, essayez de diminuer cette valeur. Si votre
+    charge et votre latence sont élevées, essayez de l'augmenter.
 
   - Transaction commit timeout  
-    Number of seconds allowed before a forced commit is made. Default is
-    infinite. If you have a low load and unexpectedly high latency, try 5
-    seconds.
+    Nombre de secondes autorisées avant qu'un commit soit forcé. Valeur par
+    défaut : infini. Si votre charge est faible et votre latence anormalement
+    élevée, essayez 5 secondes.
 
   - Replication enabled  
-    Should Centreon Broker check that the replication status of this database is
-    complete before trying to insert data? Only useful if replication is enabled
-    for this database.
+    Indique si Centreon Broker doit vérifier que la réplication de cette base de
+    données est terminée avant d'essayer d'insérer des données. N'est utile que
+    si la réplication est activée pour cette base de données.
 
   - Rebuild check interval in seconds  
-    The number of seconds between each rebuild check. Default 300 seconds.
+    Le nombre de secondes entre deux vérifications de reconstruction. Valeur par
+    défaut : 300 secondes.
 
   - Store in performance data in data\_bin  
-    Should this output save the metric data in the database? Default is *yes*.
-    If *no*, this output will generate RRD data without saving them into the
-    database, making a rebuild impossible.
+    Indique si cette sortie doit enregistrer les métriques dans la base de
+    données. Valeur par défaut : *yes*. Avec *no*, cette sortie génère des données
+    RRD sans les enregistrer dans la base de données, ce qui rend toute
+    reconstruction impossible.
 
   - Insert in index data  
-    Should new index data be inserted into the database? Default is *no*. This
-    should never be modified unless prompted by Centreon Support or explicitly
-    advised in the documentation.
+    Indique si les nouvelles données d'index doivent être insérées dans la base de
+    données. Valeur par défaut : *no*. Ne modifiez jamais ce paramètre, sauf à la
+    demande du support Centreon ou si la documentation le recommande explicitement.
 
-#### SQL outputs
+#### Sorties SQL
 
-*SQL* outputs save real-time status data into the real-time database used by
-Centreon Web. This is the most important output for the operation of Centreon
-Web.
+Les sorties *SQL* enregistrent les statuts temps réel dans la base de données
+temps réel utilisée par Centreon Web. C'est la sortie la plus importante pour le
+fonctionnement de Centreon Web.
 
-Moreover, this output has a *garbage collector* that will clean old data from
-the database occasionally. This is an optional process, as old data is marked
-*disabled*, and can actually be useful to keep for debugging purpose.
+Cette sortie dispose en outre d'un *garbage collector* qui supprime
+régulièrement les anciennes données de la base de données. Ce processus est
+facultatif, car les anciennes données sont marquées comme *disabled* ; il peut
+même être utile de les conserver pour le débogage.
 
-*SQL*-type outputs have the following parameters:
+Les sorties de type *SQL* ont les paramètres suivants :
 
   - DB Type  
-    The type of the database being accessed.
+    Le type de la base de données utilisée.
 
   - DB Port  
-    The port of the database being accessed.
+    Le port de la base de données utilisée.
 
   - DB User  
-    The user account for connecting to this database.
+    Le compte utilisateur utilisé pour se connecter à cette base de données.
 
   - DB Name  
-    The name of the database. In Centreon terms, this is the database containing
-    the real-time monitoring data, generally called *centreon-storage*.
+    Le nom de la base de données. Dans Centreon, il s'agit de la base qui contient
+    les données de supervision en temps réel, généralement appelée
+    *centreon-storage*.
 
   - DB Password  
-    The password used by the output to connect to this database.
+    Le mot de passe utilisé par la sortie pour se connecter à cette base de
+    données.
 
   - Maximum queries per transaction  
-    This parameter is used to batch several queries in large transactions. This
-    allows for improved performance but can generate latency if an insufficient
-    number of queries are generated to fill those batches. The default is 20000
-    queries per transaction. If you have a low load and unexpectedly high
-    latency, try lowering this number. If you have a high load and high latency,
-    try raising this number.
+    Ce paramètre permet de regrouper plusieurs requêtes dans de grandes
+    transactions. Cela améliore les performances, mais peut générer de la latence
+    si le nombre de requêtes générées est insuffisant pour remplir ces lots. Valeur
+    par défaut : 20000 requêtes par transaction. Si votre charge est faible et
+    votre latence anormalement élevée, essayez de diminuer cette valeur. Si votre
+    charge et votre latence sont élevées, essayez de l'augmenter.
 
   - Transaction commit timeout  
-    Number of seconds allowed before a forced commit is made. Default is
-    infinite. If you have a low load and unexpectedly high latency, try 5
-    seconds.
+    Nombre de secondes autorisées avant qu'un commit soit forcé. Valeur par
+    défaut : infini. Si votre charge est faible et votre latence anormalement
+    élevée, essayez 5 secondes.
 
   - Replication enabled  
-    Should Centreon Broker check that the replication status of this database is
-    complete before trying to insert data? Only useful if replication is enabled
-    for this database.
+    Indique si Centreon Broker doit vérifier que la réplication de cette base de
+    données est terminée avant d'essayer d'insérer des données. N'est utile que
+    si la réplication est activée pour cette base de données.
 
   - Cleanup check interval  
-    Number of seconds between each run of the garbage collector "cleaning" out
-    old data in the database. Default is never.
+    Nombre de secondes entre deux exécutions du garbage collector qui « nettoie »
+    les anciennes données de la base de données. Valeur par défaut : jamais.
 
   - Instance timeout  
-    Number of seconds before an instance is marked as *unresponding* and all of
-    its hosts and services marked as *unknown*. Default is 300 seconds.
+    Nombre de secondes avant qu'une instance soit marquée comme *unresponding* et
+    que tous ses hôtes et services soient marqués comme *unknown*. Valeur par
+    défaut : 300 secondes.
 
-#### Unified SQL outputs
+#### Sorties Unified SQL
 
-Unified SQL outputs are the union of **Storage** outputs and **SQL** outputs.
-They save metric data into a database and generate RRD data used by the RRD
-output.
+Les sorties Unified SQL réunissent les sorties **Storage** et **SQL**. Elles
+enregistrent les métriques dans une base de données et génèrent les données RRD
+utilisées par la sortie RRD.
 
-This output usually generates multiple queries and is very performance intensive.
-If Centreon Broker is slow, try adjusting the
-**maximum queries per transaction** parameter to optimize processing speed.
+Cette sortie génère généralement de nombreuses requêtes et est très gourmande en
+ressources. Si Centreon Broker est lent, essayez d'ajuster le paramètre
+**maximum queries per transaction** pour optimiser la vitesse de traitement.
 
-This output can be tasked to rebuild RRD data from a database of stored metric
-data. This is usually a slow, costly process, though you can simultaneously
-process new metric data at a reduced speed.
+Cette sortie peut être chargée de reconstruire les données RRD à partir des
+métriques stockées dans une base de données. C'est en général un processus lent
+et coûteux, mais vous pouvez continuer à traiter les nouvelles métriques en
+parallèle, à vitesse réduite.
 
-**Unified SQL** outputs also save real-time status data into the real-time
-database used by Centreon Web. This is the most important output for the
-operation of Centreon Web.
+Les sorties **Unified SQL** enregistrent aussi les statuts temps réel dans la base
+de données temps réel utilisée par Centreon Web. C'est la sortie la plus
+importante pour le fonctionnement de Centreon Web.
 
-Moreover, this output has a **garbage collector** that will clean old data from
-the database occasionally. This is an optional process, as old data is marked
-**disabled**, and can actually be useful to keep for debugging purposes.
+Cette sortie dispose en outre d'un **garbage collector** qui supprime
+régulièrement les anciennes données de la base de données. Ce processus est
+facultatif, car les anciennes données sont marquées comme **disabled** ; il peut
+même être utile de les conserver pour le débogage.
 
-Since **bbdo 3**, this output is the preferred one instead of the **storage** and
-**sql** outputs. That way, you just need one output to the database,
-configurations have to be filled once and there are less conflicts between
-outputs.
+Depuis **BBDO 3**, il est préférable d'utiliser cette sortie plutôt que les sorties
+**storage** et **sql**. Ainsi, une seule sortie suffit vers la base de données, la
+configuration n'est à renseigner qu'une fois et les conflits entre sorties sont
+moins nombreux.
 
-**unified-sql**-type outputs have the following parameters:
+Les sorties de type **unified-sql** ont les paramètres suivants :
 
   - DB Type
-    The type of the database being accessed.
+    Le type de la base de données utilisée.
 
   - DB Port
-    The port of the database being accessed.
+    Le port de la base de données utilisée.
 
   - DB User
-    The user account for connecting to this database.
+    Le compte utilisateur utilisé pour se connecter à cette base de données.
 
   - DB Name
-    The name of the database. In Centreon terms, this is the database containing
-    the real-time monitoring data, generally called *centreon-storage*.
+    Le nom de la base de données. Dans Centreon, il s'agit de la base qui contient
+    les données de supervision en temps réel, généralement appelée
+    *centreon-storage*.
 
   - DB Password
-    The password used by the output to connect to this database.
+    Le mot de passe utilisé par la sortie pour se connecter à cette base de
+    données.
 
   - Maximum queries per transaction
-    This parameter is used to batch several queries in large transactions. This
-    allows for improved performance but can generate latency if an insufficient
-    number of queries are generated to fill those batches. The default is 20000
-    queries per transaction. If you have a low load and unexpectedly high
-    latency, try lowering this number. If you have a high load and high latency,
-    try raising it.
+    Ce paramètre permet de regrouper plusieurs requêtes dans de grandes
+    transactions. Cela améliore les performances, mais peut générer de la latence
+    si le nombre de requêtes générées est insuffisant pour remplir ces lots. Valeur
+    par défaut : 20000 requêtes par transaction. Si votre charge est faible et
+    votre latence anormalement élevée, essayez de diminuer cette valeur. Si votre
+    charge et votre latence sont élevées, essayez de l'augmenter.
 
   - Transaction commit timeout
-    Number of seconds allowed before a forced commit is made. Default is
-    infinite. If you have a low load and unexpectedly high latency, try 5
-    seconds.
+    Nombre de secondes autorisées avant qu'un commit soit forcé. Valeur par
+    défaut : infini. Si votre charge est faible et votre latence anormalement
+    élevée, essayez 5 secondes.
 
   - Replication enabled
-    Should Centreon Broker check that the replication status of this database is
-    complete before trying to insert data? Only useful if replication is enabled
-    for this database.
+    Indique si Centreon Broker doit vérifier que la réplication de cette base de
+    données est terminée avant d'essayer d'insérer des données. N'est utile que
+    si la réplication est activée pour cette base de données.
 
   - Rebuild check interval in seconds
-    The number of seconds between each rebuild check. Default 300 seconds.
+    Le nombre de secondes entre deux vérifications de reconstruction. Valeur par
+    défaut : 300 secondes.
 
   - Store performance data in data\_bin
-    Should this output save the metric data in the database? Default is *yes*.
-    If *no*, this output will generate RRD data without saving them into the
-    database, making a rebuild impossible.
+    Indique si cette sortie doit enregistrer les métriques dans la base de
+    données. Valeur par défaut : *yes*. Avec *no*, cette sortie génère des données
+    RRD sans les enregistrer dans la base de données, ce qui rend toute
+    reconstruction impossible.
 
   - Insert in index data
-    Should new index data be inserted into the database? Default is *no*. This
-    should never be modified unless prompted by Centreon Support or explicitly
-    advised in the documentation.
+    Indique si les nouvelles données d'index doivent être insérées dans la base de
+    données. Valeur par défaut : *no*. Ne modifiez jamais ce paramètre, sauf à la
+    demande du support Centreon ou si la documentation le recommande explicitement.
 
   - Cleanup check interval
-    Number of seconds between each run of the garbage collector "cleaning" out
-    old data in the database. Default is never.
+    Nombre de secondes entre deux exécutions du garbage collector qui « nettoie »
+    les anciennes données de la base de données. Valeur par défaut : jamais.
 
   - Instance timeout
-    Number of seconds before an instance is marked as *unresponding* and all of
-    its hosts and services marked as *unknown*. Default is 300 seconds.
+    Nombre de secondes avant qu'une instance soit marquée comme *unresponding* et
+    que tous ses hôtes et services soient marqués comme *unknown*. Valeur par
+    défaut : 300 secondes.
 
   - Connections count
-    Number of connections to the database maintained by this output. This allows broker to write data in parallel using up to 3 connections:
+    Nombre de connexions à la base de données maintenues par cette sortie. Broker
+    peut ainsi écrire les données en parallèle, avec jusqu'à 3 connexions :
 
-    * 1: all the database traffic goes through only one connection. It is fine for small platforms.
-    * 2: one connection is dedicated to the traffic (BULK INSERT statements) towards the **data_bin** and **logs** tables and the second one handles the rest.
-    * 3: two connections are dedicated to the traffic (BULK INSERT statements) towards the **data_bin** and **logs** tables and the third one handles the rest. We recommend this setting for large platforms.
+    * 1 : tout le trafic vers la base de données passe par une seule connexion. Ce réglage convient aux petites plateformes.
+    * 2 : une connexion est dédiée au trafic (instructions BULK INSERT) vers les tables **data_bin** et **logs**, et la seconde gère le reste.
+    * 3 : deux connexions sont dédiées au trafic (instructions BULK INSERT) vers les tables **data_bin** et **logs**, et la troisième gère le reste. Nous recommandons ce réglage pour les grandes plateformes.
 
-#### Lua outputs
+#### Sorties Lua
 
-*Lua* outputs send metrics information into a script by a key-value system. The
-Lua script should reside on your server.
+Les sorties *Lua* envoient les informations des métriques à un script, sous forme
+de paires clé-valeur. Le script Lua doit se trouver sur votre serveur.
 
   - Path
-    The path of the Lua script in your server.
+    Le chemin du script Lua sur votre serveur.
 
   - Filter category
-    The categories of events accepted by this output. If empty, no restriction
-    on events is accepted. If specified, only events of the given type will be
-    processed. Outputs that accept data from Centreon Engine's Broker module
-    should be set to only accept *Neb* events.
+    Les catégories d'évènements acceptées par cette sortie. Si le champ est vide,
+    tous les évènements sont acceptés. S'il est renseigné, seuls les évènements du
+    type indiqué sont traités. Une sortie qui reçoit les données du module Broker
+    de Centreon Engine doit être configurée pour n'accepter que les évènements
+    *Neb*.
 
-**Lua parameter**
+**Paramètres Lua**
 
   - Type
-    Type of metric value.
+    Le type de la valeur de la métrique.
 
   - Name/Key
-    Name of metric value.
+    Le nom de la valeur de la métrique.
 
   - Value
-    Value of metric.
+    La valeur de la métrique.
 
 #### Dumper reader/writer
 
-A Dumper Reader/Writer pair is used to synchronize part of a database between
-two instances of Centreon Broker. In the future there will be an extensive
-synchronization mechanism, but today it is mainly used to synchronize BA for the
-BAM Poller Display mechanism.
+Une paire Dumper Reader/Writer sert à synchroniser une partie d'une base de
+données entre deux instances de Centreon Broker. Un mécanisme de synchronisation
+plus complet est prévu à l'avenir. Aujourd'hui, cette paire sert surtout à
+synchroniser les activités métier (BA) pour le mécanisme BAM Poller Display.
 
-The BAM Poller Display configuration documentation explains how to properly
-configure those *Outputs*.
+La documentation de configuration de BAM Poller Display explique comment
+configurer correctement ces *sorties*.
 
-*Outputs* of type 'Dumper Reader' and 'Dumper Writer' have the following
-parameters:
+Les *sorties* de type 'Dumper Reader' et 'Dumper Writer' ont les paramètres
+suivants :
 
   - DB Type  
-    The type of the database being accessed.
+    Le type de la base de données utilisée.
 
   - DB Port  
-    The port of the database being accessed.
+    Le port de la base de données utilisée.
 
   - DB User  
-    The user used by this *Output* to connect to this database.
+    L'utilisateur utilisé par cette *sortie* pour se connecter à cette base de
+    données.
 
   - DB Name  
-    The name of this database. In Centreon term, this is the database containing
-    the configuration data, generally called 'centreon'.
+    Le nom de cette base de données. Dans Centreon, il s'agit de la base qui
+    contient les données de configuration, généralement appelée 'centreon'.
 
   - DB Password  
-    The password used by this *Output* to connect to this database.
+    Le mot de passe utilisé par cette *sortie* pour se connecter à cette base de
+    données.

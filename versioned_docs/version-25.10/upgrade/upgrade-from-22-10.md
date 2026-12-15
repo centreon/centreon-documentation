@@ -15,7 +15,7 @@ to version 25.10.
 
 > If you want to migrate your Centreon platform to another server/OS, follow the [migration procedure](../migrate/introduction.md). If your Centreon platform has HA, please contact your Centreon sales representative to discuss any migration scenario.
 
-> Business edition users: MAP Legacy is no longer available in Centreon 25.10. If you are still using MAP Legacy, you will need to migrate to MAP. See [MAP Legacy end of life](https://docs.centreon.com/docs/graph-views/map-legacy-eol/).
+> Business edition users: MAP Legacy is no longer available in Centreon 25.10. If you are still using MAP Legacy, you will need to migrate to MAP. See [MAP Legacy end of life](https://docs.centreon.com/docs/24.10/graph-views/map-legacy-eol/).
 
 > Version 25.10 means the end of support for Debian 11. If you were using Debian 11, you must first migrate to Debian 12 before you can upgrade Centreon. See [Migrate from Debian 11 to Debian 12](../migrate/migrate-from-debian-to-debian.md).
 
@@ -62,15 +62,6 @@ Before upgrading your Centreon platform, make sure the following package reposit
 * centreon-modules, if you are using Centreon Business Edition.
 
 </TabItem>
-<TabItem value="Debian 12" label="Debian 12">
-
-* bookworm, bookworm-updates, bookworm-backports and bookworm security
-* BaseOS
-* AppStream
-* centreon
-* centreon-modules, if you are using Centreon Business Edition.
-
-</TabItem>
 </Tabs>
 
 ## Upgrade the Centreon Central server
@@ -78,6 +69,8 @@ Before upgrading your Centreon platform, make sure the following package reposit
 > When you run a command, check its output. If you get an error message, stop the procedure and fix the issue.
 
 ### Install the new repositories
+
+> Centreon 22.10 has reached its end of life: its packages are now in the archived repositories. If the commands below do not work for your OS, see [Repositories for archived versions](archived-repos.md) to find the repository for your version and OS.
 
 <Tabs groupId="sync">
 <TabItem value="Alma / RHEL / Oracle Linux 8" label="Alma / RHEL / Oracle Linux 8">
@@ -106,25 +99,6 @@ Before upgrading your Centreon platform, make sure the following package reposit
    systemctl stop cbd
    dnf clean all --enablerepo=*
    ```
-
-</TabItem>
-<TabItem value="Debian 12" label="Debian 12">
-
-1. Update your Centreon 22.10 to the latest minor version.
-2. Run the following commands:
-
-```shell
-rm -f /etc/apt/sources.list.d/centreon.list
-echo "deb https://packages.centreon.com/apt-standard/ $(lsb_release -sc)-25.10-stable main" | tee -a /etc/apt/sources.list.d/centreon-25.10-stable.list
-echo "deb https://packages.centreon.com/apt-plugins-stable/ $(lsb_release -sc) main" | tee /etc/apt/sources.list.d/centreon-plugins.list
-```
-
-3. Then import the repository key:
-
-```shell
-wget -O- https://apt-key.centreon.com | gpg --dearmor | tee /etc/apt/trusted.gpg.d/centreon.gpg > /dev/null 2>&1
-apt update
-```
 
 </TabItem>
 </Tabs>
@@ -156,13 +130,6 @@ rm /etc/yum.repos.d/centreon-business-22.10.repo
 
 </TabItem>
 
-<TabItem value="Debian" label="Debian">
-
-```shell
-rm /etc/apt/sources.list.d/centreon-business.list
-```
-
-</TabItem>
 </Tabs>
 
 3. Install the 25.10 Business repository: visit the [support portal](https://support.centreon.com/hc/en-us/categories/10341239833105-Repositories) to get its address.
@@ -228,16 +195,6 @@ dnf module enable php:8.2
 Ensure the `memory_limit` parameter in `/etc/php.d/50-centreon.ini` is set to at least 256mb. If it isn't, insert it manually. 
 
 </TabItem>
-<TabItem value="Debian 12" label="Debian 12">
-
-```shell
-systemctl stop php8.1-fpm
-systemctl disable php8.1-fpm
-```
-
-Ensure the `memory_limit` parameter in `/etc/php/8.2/fpm/conf.d/50-centreon.ini` is set to at least 256mb. If it isn't, insert it manually. 
-
-</TabItem>
 </Tabs>
 
 Then, finish upgrading the Centreon solution.
@@ -259,14 +216,6 @@ dnf clean all --enablerepo=*
 ```
 
 </TabItem>
-<TabItem value="Debian" label="Debian">
-   
-```shell
-apt clean all
-apt update
-```
-
-</TabItem>
 </Tabs>
 
 2. Then upgrade all the components with the following command:
@@ -276,13 +225,6 @@ apt update
 
 ```shell
 dnf update centreon\* php-pecl-gnupg
-```
-
-</TabItem>
-<TabItem value="Debian 12" label="Debian 12">
-
-```shell
-apt install --only-upgrade centreon
 ```
 
 </TabItem>
@@ -358,54 +300,6 @@ If everything is ok, you should have:
 ```
 
 </TabItem>
-<TabItem value="Debian 12" label="Debian 12">
-
-Use the backup file you created in the previous step to copy your customizations to the file **/etc/apache2/sites-available/centreon.conf**.
-
-Check that Apache is configured properly by running the following command:
-
-```shell
-apache2ctl configtest
-```
-
-The expected result is the following:
-
-```shell
-Syntax OK
-```
-
-Check the status of Apache:
-
-```shell
-systemctl status apache2
-```
-
-If everything is ok, you should have:
-
-```shell
-● apache2.service - The Apache HTTP Server
-    Loaded: loaded (/lib/systemd/system/apache2.service; enabled; vendor pres>
-     Active: active (running) since Tue 2022-08-09 05:01:36 UTC; 3h 56min ago
-       Docs: https://httpd.apache.org/docs/2.4/
-   Main PID: 518 (apache2)
-      Tasks: 11 (limit: 2356)
-     Memory: 18.1M
-        CPU: 1.491s
-     CGroup: /system.slice/apache2.service
-             ├─ 518 /usr/sbin/apache2 -k start
-             ├─1252 /usr/sbin/apache2 -k start
-             ├─1254 /usr/sbin/apache2 -k start
-             ├─1472 /usr/sbin/apache2 -k start
-             ├─3857 /usr/sbin/apache2 -k start
-             ├─3858 /usr/sbin/apache2 -k start
-             ├─3859 /usr/sbin/apache2 -k start
-             ├─3860 /usr/sbin/apache2 -k start
-             ├─3876 /usr/sbin/apache2 -k start
-             ├─6261 /usr/sbin/apache2 -k start
-             └─6509 /usr/sbin/apache2 -k start
-```
-
-</TabItem>
 </Tabs>
 
 #### Customized Apache configuration: enable text compression
@@ -431,17 +325,6 @@ following command:
 
 ```shell
 systemctl reload php-fpm httpd
-```
-
-</TabItem>
-<TabItem value="Debian 12" label="Debian 12">
-
-```shell
-apt autoremove
-systemctl daemon-reload
-systemctl enable php8.2-fpm
-systemctl start php8.2-fpm
-systemctl restart apache2
 ```
 
 </TabItem>
@@ -553,14 +436,6 @@ usermod -a -G apache centreon-broker
 ```
 
 </TabItem>
-<TabItem value="Debian 12" label="Debian 12">
-
-```shell
-usermod -a -G centreon-broker www-data
-usermod -a -G www-data centreon-broker
-```
-
-</TabItem>
 </Tabs>
 
 
@@ -642,15 +517,6 @@ dnf config-manager --add-repo https://packages.centreon.com/rpm-standard/25.10/e
 ```
 
 </TabItem>
-<TabItem value="Debian 12" label="Debian 12">
-
-```shell
-rm -f /etc/apt/sources.list.d/centreon*
-echo "deb https://packages.centreon.com/apt-standard/ $(lsb_release -sc)-25.10-stable main" | tee -a /etc/apt/sources.list.d/centreon-25.10-stable.list
-apt update
-```
-
-</TabItem>
 </Tabs>
 
 ### Upgrade the Centreon solution
@@ -665,14 +531,6 @@ dnf clean all --enablerepo=*
 ```
 
 </TabItem>
-<TabItem value="Debian 12" label="Debian 12">
-
-```shell
-apt clean
-apt update
-```
-
-</TabItem>
 </Tabs>
 
 Then upgrade all the components with the following command:
@@ -682,13 +540,6 @@ Then upgrade all the components with the following command:
 
 ```shell
 dnf update centreon\*
-```
-
-</TabItem>
-<TabItem value="Debian 12" label="Debian 12">
-
-```shell
-apt install --only-upgrade centreon-poller
 ```
 
 </TabItem>

@@ -4,50 +4,50 @@ title: BMC Remedy
 description: "Configurez le fournisseur BMC Remedy (BMC ITSM) de Centreon Open Tickets pour ouvrir des incidents à partir des alertes de supervision via l'API SOAP."
 ---
 
-> This provider is called **BMC ITSM** in the Centreon web interface.
+> Dans l'interface web de Centreon, ce fournisseur s'appelle **BMC ITSM**.
 
-## Feature information
+## Fonctionnalités
 
-|Open ticket | Close ticket (from Centreon to BMC Remedy) | Handle custom fields |
+|Ouvrir un ticket | Fermer un ticket (de Centreon vers BMC Remedy) | Gérer les champs personnalisés |
 | -- | -- | -- |
 | ✓ | ✘ | ✘ |
 
-## Prerequisites
+## Prérequis
 
-### Network flow
+### Flux réseau
 
-| Source | Destination | Protocol/Port |
+| Source | Destination | Protocole/Port |
 | -- | -- | -- |
-| Centreon central server | BMC Remedy | TCP/443 (https) or TCP/80 (http) |
+| Serveur central Centreon | BMC Remedy | TCP/443 (https) ou TCP/80 (http) |
 
-### Account
+### Compte
 
-You need the following information:
+Vous avez besoin des informations suivantes :
 
-- Username
-- Password
+- Nom d'utilisateur
+- Mot de passe
 
-The aforementioned account must be able to open a ticket through the SOAP API endpoint **arsys/services/'ARService?server=XXXX&webService=HPD_IncidentInterface_Create_WS** with the **IncidentInterface_Create_WS** namespace.
-Some test commands that you can run from your Centreon central server are available in the [Test commands](#test-commands) section.
+Ce compte doit pouvoir ouvrir un ticket via l'endpoint de l'API SOAP **arsys/services/'ARService?server=XXXX&webService=HPD_IncidentInterface_Create_WS** avec l'espace de noms **IncidentInterface_Create_WS**.
+La section [Commandes de test](#commandes-de-test) fournit des commandes que vous pouvez exécuter depuis votre serveur central Centreon.
 
-## Data sent
+## Données envoyées
 
-This open ticket provider can send the following information when opening a ticket:
+Lors de l'ouverture d'un ticket, ce fournisseur Open Tickets peut envoyer les informations suivantes :
 
 - Action
 - Status
 - Source
 - Service Type
 
-## Test commands
+## Commandes de test
 
-The curl commands listed below must be run from your central server. You need to replace all elements between `<>`. For example `<URL>` may be replaced with `http://127.0.0.1/arsys/services/ARService?server=XXXX&webService=HPD_IncidentInterface_Create_WS`.
+Exécutez les commandes curl ci-dessous depuis votre serveur central. Remplacez tous les éléments entre `<>`. Par exemple, vous pouvez remplacer `<URL>` par `http://127.0.0.1/arsys/services/ARService?server=XXXX&webService=HPD_IncidentInterface_Create_WS`.
 
-In the **--data** part of the curl command, all `<UPPER CASE>` information must be replaced with their appropriate values (therefore, `<TITLE>` may be replaced with "Test ticket" )
+Dans la partie **--data** de la commande curl, remplacez toutes les informations `<EN MAJUSCULES>` par les valeurs appropriées (par exemple, vous pouvez remplacer `<TITLE>` par "Ticket de test").
 
-### Open a ticket
+### Ouvrir un ticket
 
-Keep in mind that the data in the command below is just an example and your footprints server may ask you to add mandatory data.
+Les données de la commande ci-dessous ne sont qu'un exemple : votre serveur BMC Remedy peut exiger des données obligatoires supplémentaires.
 
 ```bash
 curl --location 'https://<URL>' \

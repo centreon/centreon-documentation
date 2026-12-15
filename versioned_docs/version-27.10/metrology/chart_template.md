@@ -38,7 +38,5 @@ Go to the **Monitoring \> Performances \> Templates** menu
 
 ## Using a graph template
 
-You can add this layout model when editing a service (or a service template) by going into the **Service Extended Info**
-tab in configuration form:
-
-![image](../assets/metrology/02linkgraph_template.png)
+You can add this layout model when editing a service (or a service template): in the **Extended Info** tab of the
+configuration form, select it in the **Graph Template** field.

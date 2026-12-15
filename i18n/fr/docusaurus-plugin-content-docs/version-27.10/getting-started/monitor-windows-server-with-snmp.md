@@ -143,19 +143,11 @@ Dans l'interface Web, accédez à **Configuration > Connecteurs > Connecteurs de
 
 5. Rendez-vous dans le menu **Configuration > Services > Services par hôte**. Un ensemble d'indicateurs a été déployé automatiquement :
 
-   ![image](../assets/getting-started/prise_en_main_windows_snmp_14.gif)
-
-   :::note
-   Cette animation peut montrer une version antérieure de l'interface. Les étapes décrites restent valables.
-   :::
+   ![image](../assets/getting-started/prise_en_main_windows_snmp_14.png)
 
 6. [Déployez la configuration](../monitoring/monitoring-servers/deploying-a-configuration.md).
 
-7. Rendez-vous dans le menu **Monitoring > Status des Resources** et positionnez le filtre sur **Tous** pour récupérer tous les indicateurs quel que soit leur état.
-
-   Les premiers résultats de la supervision apparaissent avec le statut **En attente**, ce qui signifie que le moteur de supervision n'a pas encore vérifié leur statut :
-
-   ![image](../assets/getting-started/prise_en_main_windows_snmp_17.png)
+7. Rendez-vous dans le menu **Supervision > Statut des ressources** et positionnez le filtre sur **Tous** pour récupérer tous les indicateurs quel que soit leur état. Les ressources apparaissent d'abord avec le statut **En attente**, ce qui signifie que le moteur de supervision n'a pas encore vérifié leur statut.
 
    Après quelques minutes, les premiers résultats de la supervision apparaissent :
 
@@ -169,7 +161,7 @@ Le connecteur de supervision **Windows SNMP** apporte de nombreux modèles de su
 
 Avec **Centreon IT Edition**, vous pouvez ajouter très rapidement et très simplement la supervision de vos cartes réseau, partitions, processus et services en utilisant la fonctionnalité de [découverte des services](../monitoring/discovery/services-discovery.md).
 
-1. Rendez-vous dans le menu **Configuration > Services > Manuelle**. Commencez à saisir dans le champ **Host** le nom de l’hôte sur lequel réaliser la découverte et l’interface vous proposera de compléter automatiquement ce dernier.
+1. Rendez-vous dans le menu **Configuration > Services > Manuelle**. Commencez à saisir dans le champ **Hôte** le nom de l’hôte sur lequel réaliser la découverte et l’interface vous proposera de compléter automatiquement ce dernier.
 
 2. Sélectionnez ensuite la commande de découverte à exécuter dans la liste déroulante qui vient d’apparaître en dessous du champ **Rule**. Cliquez sur le bouton **Scan** et patientez durant l’analyse des éléments disponibles. Le résultat s’affiche. Sélectionnez les éléments à intégrer à la supervision et cliquez sur le bouton **Save** :
 

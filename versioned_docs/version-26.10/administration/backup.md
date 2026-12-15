@@ -78,6 +78,40 @@ The following window is displayed:
   - **Remote host** Remote host for SCP export
   - **Remote directory** Remote directory for SCP export
 
+### Set up the SCP export
+
+The backup script runs as **root** and copies the files using SCP in batch mode, which means no password can be entered. If you enable the SCP export, you must therefore allow the **root** user of the central server to connect to the remote host without a password, using SSH keys:
+
+1. On the central server, log in as **root** and check whether **root** already has an SSH key pair:
+
+   ```shell
+   ls ~/.ssh/id_*.pub
+   ```
+
+   If no key exists, generate one (do not set a passphrase):
+
+   ```shell
+   ssh-keygen -t ed25519
+   ```
+
+2. Copy the public key to the remote host, using the user and the host defined in the **Remote user** and **Remote host** fields:
+
+   ```shell
+   ssh-copy-id <remote_user>@<remote_host>
+   ```
+
+   Answer **yes** to add the fingerprint of the remote host to the list of known hosts, then enter the password of the remote user.
+
+3. Check that **root** can now connect to the remote host without a password:
+
+   ```shell
+   ssh <remote_user>@<remote_host>
+   ```
+
+4. Make sure the directory defined in the **Remote directory** field exists on the remote host and that the remote user has write permissions on it.
+
+The result of the export is written to **/var/log/centreon/centreon-backup.log**.
+
 > **Temporary directory** can not be a folder of **Backup directory**.
 
 ## Restore of Centreon central server

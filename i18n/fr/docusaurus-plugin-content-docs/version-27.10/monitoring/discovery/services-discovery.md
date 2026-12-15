@@ -13,31 +13,23 @@ Pour cela, se connecter et accéder au menu **Configuration > Services >
 Manuelle**.
 
 Commencez à saisir le nom de l’hôte sur lequel réaliser la découverte et
-l’interface vous proposera de compléter automatiquement ce dernier :
-
-![image](../../assets/configuration/autodisco/manual_scan_select_host.png)
+l’interface vous proposera de compléter automatiquement ce dernier.
 
 Sélectionnez ensuite la commande de découverte à exécuter dans la liste
-déroulante qui vient d’apparaître :
-
-![image](../../assets/configuration/autodisco/manual_scan_select_command.png)
+déroulante qui vient d’apparaître.
 
 > Si cette liste est vide, cela signifie que cet hôte n’appartient pas à un
 > modèle d’hôtes lié à une règle de découverte.
 
 Cliquez sur le bouton **Scan** et patientez durant l’analyse des éléments
-disponibles :
-
-![image](../../assets/configuration/autodisco/manual_scan_wait.png)
+disponibles.
 
 Le résultat s’affiche. Sélectionnez les éléments à intégrer à la supervision et
 cliquez sur le bouton **Save** :
 
 ![image](../../assets/configuration/autodisco/manual_scan_result.png)
 
-Les éléments ont été ajoutés et il n’est plus possible de les sélectionner :
-
-![image](../../assets/configuration/autodisco/manual_scan_added.png)
+Les éléments ont été ajoutés et il n’est plus possible de les sélectionner.
 
 > Dans la liste de résultats de la découverte des éléments, il se peut que
 > certains éléments ne puissent être sélectionnés. Cela indique qu’ils font déjà
@@ -74,10 +66,10 @@ Voici une description des premiers champs à saisir :
     XML
   - **Command Discover** : la commande de découverte exécutée pour lister les
     éléments
-  - **Service template**: le modèle de service utilisé pour créer les nouveaux
+  - **Modèle de service** : le modèle de service utilisé pour créer les nouveaux
     services
 
-Rendez-vous dans le second onglet **Inclusions/Exclusions & Macros** tab. Vous
+Rendez-vous dans le second onglet **Inclusions / Exclusions & Macros**. Vous
 devriez voir les attributs XML disponibles :
 
 ![image](../../assets/configuration/autodisco/create_rule_3.png)
@@ -97,16 +89,16 @@ Saisissez le nom du service qui sera créé via le champ **Service display name*
 
 Puis compléter la règle :
 
-  - **Hosts templates** : Les modèles qui seront utilisés pour définir la liste
+  - **Host templates** : Les modèles qui seront utilisés pour définir la liste
     des hôtes pour lesquels les règles de découverte seront exécutées
-  - **Linked Instances** : permet d’exécuter la règle que pour les hôtes liés
+  - **Lié au collecteur** : permet d’exécuter la règle que pour les hôtes liés
     aux collecteurs sélectionnées.
 
 > Laisser vide pour exécuter la règle depuis n’importe quel collecteur.
 
   - **Contacts** : Les contacts qui seront notifiés sur la création ou la
     désactivation de services à la suite de la découverte
-  - **Contact groups** : Les groupes de contacts qui seront notifiés sur la
+  - **Groupes de contacts** : Les groupes de contacts qui seront notifiés sur la
     création ou la désactivation de services à la suite de la découverte
   - **Disable elements not found** : Permettre au module de désactiver les
     services associés aux éléments qui ne sont plus trouvés
@@ -116,7 +108,7 @@ Puis compléter la règle :
   - **Activate** : Activer ou désactiver la règle (la règle sera ignorée par le
     processus de découverte si elle est désactivée). Sélectionnez **Activate** afin de pouvoir lancer une découverte via l'API.
 
-Cliquer sur **Save** pour sauvegarder la règle de découverte.
+Cliquer sur **Sauvegarder** pour sauvegarder la règle de découverte.
 
 ### Inclusions/Exclusions & Macros
 
@@ -145,7 +137,7 @@ Les règles d’inclusion/exclusion sont définies à partir de l’algorithme s
 
 ### Options avancées
 
-Le dernier onglet **Advanced** permet d’appliquer des regexp sur le champ
+Le dernier onglet **Avancé** permet d’appliquer des regexp sur le champ
 **Service display name** ou tout attribut du flux XML. Cliquer sur **Add a new
 entry** pour ajouter une nouvelle entrée en définissant l’expression et le
 résultat attendu :
@@ -202,14 +194,14 @@ Chaque sonde de découverte doit disposer de deux commandes :
 
 ### Commande pour récupérer la liste des attributs XML
 
-Rendez-vous dans le menu **Configuration > Commandes > Découverte** et cliquez sur
+Rendez-vous dans le menu **Configuration > Commandes > Commandes** et cliquez sur
 **Ajouter** pour ajouter une nouvelle commande.
 
 Saisissez les champs suivants :
 
-  - **Command Name** : nom de la commande
-  - **Command type** : sélectionnez l’option **Discovery**
-  - **Command Line** : saisissez la ligne de commande pour exécuter la sonde et
+  - **Nom** : nom de la commande
+  - **Type de commande** : sélectionnez l’option **Découverte**
+  - **Ligne de commande** : saisissez la ligne de commande pour exécuter la sonde et
     récupérer la liste des attributs XML
 
 > Toute commande utilisant les sondes du projet Centreon Plugin doit définir
@@ -240,14 +232,14 @@ Sauvegardez votre commande.
 
 ### Commande pour récupérer la liste des items d'un hôte
 
-Rendez-vous dans le menu **Configuration > Commandes > Découverte** et cliquez sur
+Rendez-vous dans le menu **Configuration > Commandes > Commandes** et cliquez sur
 **Ajouter** pour ajouter une nouvelle commande.
 
 Saisissez les champs suivants :
 
-  - **Command Name** : nom de la commande
-  - **Command type** : sélectionnez l’option **Discovery**
-  - **Command Line**: saisir la ligne de commande pour exécuter la sonde et
+  - **Nom** : nom de la commande
+  - **Type de commande** : sélectionnez l’option **Découverte**
+  - **Ligne de commande** : saisissez la ligne de commande pour exécuter la sonde et
     récupérer la liste des éléments disponibles
 
 ![image](../../assets/configuration/autodisco/command_disco.png)

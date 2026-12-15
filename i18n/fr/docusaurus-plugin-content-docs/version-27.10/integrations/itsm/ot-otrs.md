@@ -4,27 +4,27 @@ title: OTRS RestAPI
 description: "Configurez le fournisseur OTRS de Centreon Open Tickets basé sur l'API REST d'OTRS, y compris l'import du webservice et la configuration pour OTRS 4 et 5."
 ---
 
-## How it works
+## Fonctionnement
 
-The OTRS provider uses the REST API of OTRS to retrieve data in order to open a
+Le fournisseur OTRS utilise l'API REST d'OTRS pour récupérer les données nécessaires à l'ouverture d'un
 ticket.
 
 ![architecture](../../assets/integrations/open-tickets/ot-otrs-architecture.png)
 
-## Compatibility
+## Compatibilité
 
-This connector is at least compatible with the following versions of OTRS:
+Ce connecteur est compatible (au minimum) avec les versions d'OTRS suivantes :
 
   - OTRS 5
   - OTRS 4
 
-## Requirements
+## Prérequis
 
-You need to [configure Open Tickets](../../alerts-notifications/ticketing.md) in order for resources (hosts and services) to receive a ticket number.
+Vous devez [configurer Open Tickets](../../alerts-notifications/ticketing.md) pour que les ressources (hôtes et services) puissent recevoir un numéro de ticket.
 
-Our provider requires the following parameters:
+Notre fournisseur nécessite les paramètres suivants :
 
-| Parameter       | Example of value                   |
+| Paramètre       | Exemple de valeur                  |
 | --------------- | ---------------------------------- |
 | Address         | 192.168.0.8                        |
 | Rest link       | nph-genericinterface.pl/Webservice |
@@ -34,29 +34,29 @@ Our provider requires the following parameters:
 | Password        | MyPassword                         |
 | Timeout         | 60                                 |
 
-## Possibilities
+## Données récupérées
 
-As of now, the provider is able to retrieve the following objects from OTRS:
+Actuellement, le fournisseur peut récupérer les objets suivants depuis OTRS :
 
-  - Queues
-  - Priorities
-  - States
+  - Files d'attente (Queues)
+  - Priorités
+  - États
   - Types
-  - Customer users
+  - Utilisateurs clients
 
 ## Configuration
 
-Sadly, some extra configuration is required in order to gather this data from
+Une configuration supplémentaire est malheureusement nécessaire pour récupérer ces données depuis
 OTRS.
 
-1.  copying custom webservice files
+1.  Copier les fichiers personnalisés du webservice
 
-copy the content of `extra/Custom` and `extra/Kernal` in `/opt/otrs/` on your
-OTRS server.
+Copiez le contenu de `extra/Custom` et `extra/Kernal` dans `/opt/otrs/` sur votre
+serveur OTRS.
 
-2.  Edit the configuration file
+2.  Modifier le fichier de configuration
 
-Add the following lines in the `/opt/otrs/Kernel/Config.pm` file
+Ajoutez les lignes suivantes dans le fichier `/opt/otrs/Kernel/Config.pm` :
 
 ``` perl
 # ---------------------------------------------------- #
@@ -92,8 +92,8 @@ $Self->{'GenericInterface::Operation::Module'}->{'CustomerUser::CustomerUserGet'
 };
 ```
 
-3.  Import the webservice
+3.  Importer le webservice
 
-On your OTRS web interface, use the import web service button and select the
-appropriate yaml file wich is `extra/export/otrs4/centreon.yml` or
-`extra/export/otrs5/centreon.yml`
+Dans l'interface web d'OTRS, utilisez le bouton d'import de web service et sélectionnez le
+fichier YAML approprié : `extra/export/otrs4/centreon.yml` ou
+`extra/export/otrs5/centreon.yml`.

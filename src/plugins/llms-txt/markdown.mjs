@@ -28,6 +28,10 @@ import remarkStringify from 'remark-stringify';
 const DOC_BODY_CLASS = 'theme-doc-markdown';
 const TABS_CLASS = 'theme-tabs-container';
 const CODE_BLOCK_CLASS = 'theme-code-block';
+// Set by src/theme/Mermaid: the diagram is drawn in the browser only, its
+// source is kept in a hidden code block.
+const MERMAID_CLASS = 'theme-mermaid';
+const MERMAID_SOURCE_CLASS = 'theme-mermaid-source';
 const ADMONITION_CLASS = 'theme-admonition';
 const ADMONITION_TYPE_PREFIX = 'theme-admonition-';
 const DOC_CARD_CLASS = 'theme-doc-card-container';
@@ -242,6 +246,15 @@ function rewriteCardList(section, context) {
   );
 }
 
+/**
+ * Whether the element is hidden from screen readers (aria-hidden): a visual
+ * duplicate of content given in text elsewhere, such as the legend of an
+ * ArchitectureDiagram (src/components/ArchitectureDiagram).
+ */
+function isAriaHidden(node) {
+  return String(node.properties?.ariaHidden) === 'true';
+}
+
 /** Rewrites one node into the nodes that replace it. */
 function rewriteNode(node, context) {
   if (node.type === 'comment') {
@@ -250,7 +263,7 @@ function rewriteNode(node, context) {
   if (!isElement(node)) {
     return [node];
   }
-  if (DROPPED_TAGS.has(node.tagName) || isFormControl(node) || hasClass(node, 'hash-link')) {
+  if (DROPPED_TAGS.has(node.tagName) || isFormControl(node) || hasClass(node, 'hash-link') || isAriaHidden(node)) {
     return [];
   }
 
@@ -259,6 +272,11 @@ function rewriteNode(node, context) {
   }
   if (hasClass(node, CODE_BLOCK_CLASS)) {
     return [rewriteCodeBlock(node)];
+  }
+  if (hasClass(node, MERMAID_CLASS)) {
+    // A diagram comes out as its Mermaid source, readable as is.
+    const source = findFirst(node, (child) => isElement(child) && hasClass(child, MERMAID_SOURCE_CLASS));
+    return source ? [rewriteCodeBlock(source)] : [];
   }
   if (hasClass(node, ADMONITION_CLASS)) {
     return [rewriteAdmonition(node, context)];

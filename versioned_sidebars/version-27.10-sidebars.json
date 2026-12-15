@@ -243,6 +243,10 @@
             {
               "type": "doc",
               "id": "monitoring/monitoring-servers/advanced-configuration"
+            },
+            {
+              "type": "doc",
+              "id": "monitoring/monitoring-servers/broker-tls-db"
             }
           ]
         },
@@ -1349,6 +1353,10 @@
               "id": "migrate/migrate-from-debian-to-debian"
             }
           ]
+        },
+        {
+          "type": "doc",
+          "id": "upgrade/archived-repos"
         }
       ]
     },

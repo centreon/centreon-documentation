@@ -230,7 +230,7 @@ Si l'adresse IP de votre serveur Centreon a changé, éditez la configuration de
 l'ensemble des modules broker de vos collecteurs et modifiez l'adresse IP de
 connexion au serveur Centreon central (output IPv4). Consultez le chapitre
 [Configuration
-avancée](../monitoring/monitoring-servers/advanced-configuration.md#tcp-outputs)
+avancée](../monitoring/monitoring-servers/advanced-configuration.md#sorties-tcp)
 pour plus d'information.
 
 Les informations de connexion de l'utilisateur **centreon-gorgone** nouvellement créé doivent être les mêmes que celles de l'utilisateur **centreon-gorgone** sur l'ancien serveur. Éditez le fichier `etc/centreon-gorgone/config.d/31-centreon-api.yaml` et entrez les information de connexion de l'ancien utilisateur. Exemple :

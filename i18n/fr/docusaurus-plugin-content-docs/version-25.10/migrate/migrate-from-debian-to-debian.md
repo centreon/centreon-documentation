@@ -203,7 +203,7 @@ Si vous utilisez vos propres plugins personnalisés, synchronisez les répertoir
    - Éditez la configuration de l'ensemble des modules Broker de vos collecteurs et modifiez l'adresse IP de
    connexion au serveur Centreon central (output IPv4). Consultez le chapitre
    [Configuration
-   avancée](../monitoring/monitoring-servers/advanced-configuration.md#tcp-outputs)
+   avancée](../monitoring/monitoring-servers/advanced-configuration.md#sorties-tcp)
    pour plus d'information.
    - L'empreinte de votre plateforme a également changé : [contactez Centreon](mailto:support@centreon.com) pour obtenir une nouvelle licence.
 

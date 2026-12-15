@@ -159,9 +159,7 @@ Une fois que votre fichier **/usr/share/centreon-broker/lua/bbdo2file.lua** est 
 chown centreon-engine:centreon-engine /usr/share/centreon-broker/lua/bbdo2file.lua
 ```
 
-Ensuite, configurez le nouvel output dans l'interface Web Centreon dans **Configuration > Collecteurs > Configuration de Centreon Broker > Central Broker**. Dans l’onglet **Output**, sélectionnez **Generic – Stream connector**, puis cliquez sur **Ajouter** :
-
-![image](../assets/developer/lua/add_stream_connector.png)
+Ensuite, configurez le nouvel output dans l'interface Web Centreon dans **Configuration > Collecteurs > Configuration de Centreon Broker > Central Broker**. Dans l’onglet **Output**, sélectionnez **Generic – Stream connector**, puis cliquez sur **Ajouter**.
 
 Définissez le nom de cet output et le chemin vers le connecteur Lua :
 
@@ -718,9 +716,7 @@ Le script complet peut être téléchargé [ici](https://github.com/centreon/cen
 
 ### Configurer Centreon Broker
 
-Configurez le nouvel output dans l'interface Web Centreon dans **Configuration > Collecteurs > Configuration de Centreon Broker > Central Broker**. Dans l’onglet **Output**, sélectionnez **Generic – Stream connector**, puis cliquez sur **Ajouter** :
-
-![image](../assets/developer/lua/add_stream_connector.png)
+Configurez le nouvel output dans l'interface Web Centreon dans **Configuration > Collecteurs > Configuration de Centreon Broker > Central Broker**. Dans l’onglet **Output**, sélectionnez **Generic – Stream connector**, puis cliquez sur **Ajouter**.
 
 Définissez le nom de cet output et le chemin vers le connecteur Lua :
 
