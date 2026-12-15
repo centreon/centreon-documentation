@@ -29,11 +29,21 @@ html[data-theme='dark'] .home {
   --home-new-bg: rgba(55, 214, 174, 0.14);
 }
 
-/* Same 1440px block as the navbar and footer (see "LAYOUT WIDTH" in custom.css) */
+/* A 1440px block aligned on the left (see "LAYOUT WIDTH" in custom.css). On
+   computers, it starts where the text of the doc pages starts, as if the
+   sidebar were there: the sidebar (--doc-sidebar-width), the 7px padding of
+   the doc container and the 1rem padding of the content column. The bands
+   (hero, sections) keep the whole width. */
 .container {
   max-width: 1440px;
-  margin: 0 auto;
+  margin: 0;
   padding: 0 var(--ifm-navbar-padding-horizontal);
+}
+@media (min-width: 997px) {
+  .container {
+    max-width: calc(1440px + var(--doc-sidebar-width) + 7px + 1rem - var(--ifm-navbar-padding-horizontal));
+    padding-left: calc(var(--doc-sidebar-width) + 7px + 1rem);
+  }
 }
 
 .sectionTitle {
@@ -408,7 +418,7 @@ html[data-theme] .heroSearch :global(.navbar__search-input:focus) {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: 1rem;
-  margin: 1.25rem auto 2rem;
+  margin: 1.25rem 0 2rem;
 }
 
 .news {

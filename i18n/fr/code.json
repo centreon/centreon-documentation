@@ -586,42 +586,6 @@
     "message": "Mis à jour en {date}",
     "description": "Content page redesign (Programme Bijou)"
   },
-  "reader.settings": {
-    "message": "Options de lecture",
-    "description": "Reader preferences (Programme Bijou)"
-  },
-  "reader.font": {
-    "message": "Taille du texte",
-    "description": "Reader preferences (Programme Bijou)"
-  },
-  "reader.font.small": {
-    "message": "Petite",
-    "description": "Reader preferences (Programme Bijou)"
-  },
-  "reader.font.normal": {
-    "message": "Normale",
-    "description": "Reader preferences (Programme Bijou)"
-  },
-  "reader.font.large": {
-    "message": "Grande",
-    "description": "Reader preferences (Programme Bijou)"
-  },
-  "reader.width": {
-    "message": "Largeur du contenu",
-    "description": "Reader preferences (Programme Bijou)"
-  },
-  "reader.width.standard": {
-    "message": "Standard",
-    "description": "Reader preferences (Programme Bijou)"
-  },
-  "reader.width.wide": {
-    "message": "Large",
-    "description": "Reader preferences (Programme Bijou)"
-  },
-  "reader.width.full": {
-    "message": "Pleine",
-    "description": "Reader preferences (Programme Bijou)"
-  },
   "navbar.product.cim": {
     "message": "Infra Monitoring",
     "description": "navbar.product.cim"

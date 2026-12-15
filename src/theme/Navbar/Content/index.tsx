@@ -17,7 +17,6 @@ import NavbarSearch from '@theme/Navbar/Search';
 import {useActivePlugin} from '@docusaurus/plugin-content-docs/client';
 
 import ProductSwitcher from '../ProductSwitcher';
-import ReaderSettings from '../ReaderSettings';
 
 import styles from './styles.module.css';
 
@@ -27,15 +26,13 @@ function useNavbarItems() {
 }
 
 // Items of the right of the navbar (search, version, languages), then the
-// reading settings, which only matter on documentation pages, and the color
-// mode toggle.
-function NavbarRightItems({items, isDocPage}: {items: NavbarItemConfig[]; isDocPage: boolean}): ReactNode {
+// color mode toggle.
+function NavbarRightItems({items}: {items: NavbarItemConfig[]}): ReactNode {
   return (
     <>
       {items.map((item, i) => (
         <NavbarItem {...item} key={i} />
       ))}
-      {isDocPage && <ReaderSettings />}
       <NavbarColorModeToggle className={styles.colorModeToggle} />
     </>
   );
@@ -89,7 +86,7 @@ export default function NavbarContent(): ReactNode {
       }
       right={
         <>
-          <NavbarRightItems items={rightItems} isDocPage={!!pluginId} />
+          <NavbarRightItems items={rightItems} />
           {!searchBarItem && (
             <NavbarSearch>
               <SearchBar />

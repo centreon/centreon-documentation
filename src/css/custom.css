@@ -137,9 +137,13 @@ html[data-theme='dark'] ul.tabs {
 
 
 /* MAIN CONTAINER */
-@media (min-width:1200px) {
+/* The gap between the sidebar and the content is the same as the gap
+   between the content and the table of contents (32px to its line): the
+   sidebar card stops 9px before the edge of its column, and the content
+   column has a 16px padding, so 9 + 7 + 16 = 32px. */
+@media (min-width: 997px) {
   main[class^="docMainContainer"] {
-    padding-left: 16px;
+    padding-left: 7px;
   }
 }
 
@@ -205,7 +209,7 @@ html .theme-code-block {
 .theme-doc-markdown.markdown {
   font-size: 18px;
 }
-/* Code blocks follow the text size (and the reader's text size setting):
+/* Code blocks follow the text size:
    see --ifm-code-font-size in the "code" section at the end of this file */
 .theme-doc-markdown.markdown pre code {
   font-size: inherit;
@@ -329,19 +333,20 @@ html[data-theme="dark"] .navbar kbd[class^=searchHint] {
   color: rgba(255, 255, 255, 0.8);
 }
 
-/* LAYOUT WIDTH: one width for every page. The navbar, the footer, the
-   homepage, the product landings and the doc pages (sidebar + content + table
-   of contents) all fit in the same centered 1440px block. */
+/* LAYOUT WIDTH: every page starts on the same left line, the one of the
+   logo. The navbar and the footer span the whole window, and frame the page
+   from edge to edge. The doc pages and the product landings put their sidebar
+   against the left edge; the homepage keeps its content within 1440px,
+   aligned on the left. */
 .navbar__inner {
-  max-width: calc(1440px - 2 * var(--ifm-navbar-padding-horizontal));
-  margin: 0 auto;
+  max-width: none;
 }
 /* The footer has no side padding of its own: its content is inset like the
    navbar's (the navbar element carries that padding) */
 html .site-footer__inner {
   width: calc(100% - 2 * var(--ifm-navbar-padding-horizontal));
-  max-width: calc(1440px - 2 * var(--ifm-navbar-padding-horizontal));
-  margin: 0 auto;
+  max-width: none;
+  margin: 0 var(--ifm-navbar-padding-horizontal);
   padding: 0;
 }
 
@@ -613,13 +618,6 @@ aside.theme-doc-sidebar-container a.menu__link {
   font-size: 0.825rem;
 }
 
-/* A readable text column, as in the mockup */
-.theme-doc-markdown.markdown,
-.theme-doc-breadcrumbs,
-.theme-doc-footer,
-.pagination-nav {
-  max-width: 48rem;
-}
 .theme-doc-markdown.markdown {
   font-size: 15.5px;
 }
@@ -664,11 +662,27 @@ aside.theme-doc-sidebar-container a.menu__link {
   max-width: none;
 }
 
-/* Doc pages: the layout root (sidebar, content, table of contents) */
+/* Doc pages and product landings take the whole window: the sidebar against
+   the left edge, and the content next to it. On content pages, the table of
+   contents sits against the right edge and the content fills the room in
+   between; a product landing is aligned on the left (see ProductLanding). */
 html.docs-wrapper .main-wrapper > div {
   width: 100%;
-  max-width: 1440px;
-  margin: 0 auto;
+  max-width: none;
+}
+html.docs-wrapper:not(:has([data-product-landing])) main .container {
+  max-width: none;
+}
+/* Readable lines on very wide screens: the content column (text and its
+   padding) is never wider than on a 1920px screen, with or without a table
+   of contents. */
+:root {
+  --doc-content-max-width: 84rem;
+}
+html.docs-wrapper:not(:has([data-product-landing])) .theme-doc-markdown.markdown,
+html.docs-wrapper:not(:has([data-product-landing])) .theme-doc-footer,
+html.docs-wrapper:not(:has([data-product-landing])) .pagination-nav {
+  max-width: calc(var(--doc-content-max-width) - 2 * var(--ifm-spacing-horizontal));
 }
 /* Product landings: no extra inner container, the content spans the column */
 html:has([data-product-landing]) .main-wrapper main .container {
@@ -677,47 +691,6 @@ html:has([data-product-landing]) .main-wrapper main .container {
   padding-right: 1.5rem;
 }
 
-
-/* READER PREFERENCES (text size and content width, set from the "Aa" button
-   of the navbar). Headings are sized in em, so they follow the text size. */
-/* Not on phones and tablets, where the button is hidden: the system text
-   size applies there, and a choice made on a computer must not stick. */
-@media (min-width: 997px) {
-  html[data-reader-font='s'] .theme-doc-markdown.markdown {
-    font-size: 14.5px;
-  }
-  html[data-reader-font='l'] .theme-doc-markdown.markdown {
-    font-size: 17.5px;
-  }
-}
-
-html[data-reader-width='wide'] .theme-doc-markdown.markdown,
-html[data-reader-width='wide'] .theme-doc-breadcrumbs,
-html[data-reader-width='wide'] .theme-doc-footer,
-html[data-reader-width='wide'] .pagination-nav {
-  max-width: 64rem;
-}
-html[data-reader-width='wide'].docs-wrapper:not(:has([data-product-landing])) .main-wrapper > div {
-  max-width: 1760px;
-}
-html[data-reader-width='wide'].docs-wrapper:not(:has([data-product-landing])) .navbar__inner,
-html[data-reader-width='wide'].docs-wrapper:not(:has([data-product-landing])) .site-footer__inner {
-  max-width: calc(1760px - 2 * var(--ifm-navbar-padding-horizontal));
-}
-
-html[data-reader-width='full'] .theme-doc-markdown.markdown,
-html[data-reader-width='full'] .theme-doc-breadcrumbs,
-html[data-reader-width='full'] .theme-doc-footer,
-html[data-reader-width='full'] .pagination-nav {
-  max-width: none;
-}
-html[data-reader-width='full'].docs-wrapper:not(:has([data-product-landing])) .main-wrapper > div {
-  max-width: none;
-}
-html[data-reader-width='full'].docs-wrapper:not(:has([data-product-landing])) .navbar__inner,
-html[data-reader-width='full'].docs-wrapper:not(:has([data-product-landing])) .site-footer__inner {
-  max-width: none;
-}
 
 /* ---------- Doc pages: content next to the right column ---------- */
 /* Breadcrumbs are hidden (they stay in the HTML for search engines) */
@@ -729,23 +702,26 @@ html:has([data-product-landing]) nav.theme-doc-breadcrumbs {
   display: block;
   margin-bottom: 0.75rem;
 }
-/* The content column is only as wide as the text, so the right column sits
-   right next to it (instead of a fixed 75% / 25% split). Docusaurus caps the
-   column with a layered "max-width: 75% !important", which an unlayered rule
-   cannot override: the width is set through flex-basis instead. */
+/* The content column takes all the room left by the table of contents
+   (instead of a fixed 75% / 25% split), up to the width it has on a 1920px
+   screen: beyond, lines would get too long to read, so the column stops
+   growing; it stays next to the sidebar and the table of contents stays
+   against the right edge.
+   Docusaurus caps the column with a layered "max-width: 75% !important",
+   which an unlayered rule cannot override: a min-width, which wins over a
+   smaller max-width, sets its width instead. */
 @media (min-width: 997px) {
+  main .row:has(.theme-doc-toc-desktop) {
+    --doc-toc-width: 16.5rem;
+  }
   main .row:has(.theme-doc-toc-desktop) > .col:first-child {
-    flex: 0 1 calc(48rem + 2 * var(--ifm-spacing-horizontal));
+    flex: 0 0 min(calc(100% - var(--doc-toc-width)), var(--doc-content-max-width));
+    min-width: min(calc(100% - var(--doc-toc-width)), var(--doc-content-max-width));
   }
   main .row:has(.theme-doc-toc-desktop) > .col--3 {
-    flex: 0 0 16.5rem;
-    max-width: 16.5rem;
-  }
-  html[data-reader-width='wide'] main .row:has(.theme-doc-toc-desktop) > .col:first-child {
-    flex-basis: calc(64rem + 2 * var(--ifm-spacing-horizontal));
-  }
-  html[data-reader-width='full'] main .row:has(.theme-doc-toc-desktop) > .col:first-child {
-    flex: 1 1 0;
+    flex: 0 0 var(--doc-toc-width);
+    max-width: var(--doc-toc-width);
+    margin-left: auto;
   }
   /* Up to ~1370px, the 75% cap of the content column plus the table of
      contents are wider than the row: without this, the table of contents
@@ -757,9 +733,8 @@ html:has([data-product-landing]) nav.theme-doc-breadcrumbs {
 /* Laptops and landscape tablets: a narrower table of contents leaves the text
    a readable width next to the sidebar */
 @media (min-width: 997px) and (max-width: 1279px) {
-  main .row:has(.theme-doc-toc-desktop) > .col--3 {
-    flex-basis: 13rem;
-    max-width: 13rem;
+  main .row:has(.theme-doc-toc-desktop) {
+    --doc-toc-width: 13rem;
   }
 }
 
@@ -1002,5 +977,27 @@ html:root {
   }
   .navbar [class*='navbarSearchContainer']:focus-within .navbar__search {
     top: calc(50% - 18px);
+  }
+}
+
+/* ---------- Page transitions ---------- */
+/* The content fades in when a page opens: the doc content (the sidebar, the
+   navbar and the table of contents stay still) and the homepage. The
+   elements are mounted again on each navigation, so the animation runs on
+   each page. Off for the readers who ask for less motion. */
+@keyframes page-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .theme-doc-markdown,
+  main.home-page {
+    animation: page-fade-in 0.2s ease-out both;
   }
 }
