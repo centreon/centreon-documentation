@@ -33,7 +33,6 @@ import ExpandCollapseAll from '@site/src/components/ExpandCollapseAll';
 <details open>
   <summary>Enhancements</summary>
 
-- [MAP] Fixed the map and geoview APIs returning a null privilege to administrators instead of OWNER.
 - [Packaging] The packages are now built with shared packaging actions, with no change to their content.
 
 </details>
@@ -44,6 +43,7 @@ import ExpandCollapseAll from '@site/src/components/ExpandCollapseAll';
 - Fixed an issue where Geoview creation and import API endpoints returned an HTTP 200 status code instead of HTTP 201 Created.
 - Fixed an issue where saving a map failed when a shape label exceeded 255 characters.
 - Fixed an issue where the Centreon MAP engine failed to start when connecting to a MySQL database with TLS disabled.
+- [MAP] Fixed the map and geoview APIs returning a null privilege to administrators instead of OWNER.
 - [MAP] Graphs in maps no longer show "No metric" when the Centreon web server compresses its responses.
 
 </details>
