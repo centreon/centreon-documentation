@@ -679,10 +679,6 @@ module.exports = {
                 },
                 {
                   "type": "doc",
-                  "id": "cma/cma-features-by-version"
-                },
-                {
-                  "type": "doc",
                   "id": "cma/cma-setup"
                 },
                 {
