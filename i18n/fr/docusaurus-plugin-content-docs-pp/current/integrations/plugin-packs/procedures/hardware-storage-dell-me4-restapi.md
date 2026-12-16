@@ -286,7 +286,7 @@ yum install centreon-plugin-Hardware-Storage-Dell-Me4-Restapi
 
 | Macro                            | Description                                                                                                                                                                      | Valeur par défaut          | Obligatoire |
 |:---------------------------------|:---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|:---------------------------|:-----------:|
-| UNKNOWNPORTSTATUS                | Define the conditions to match for the status to be UNKNOWN (default: '%\{status\} =~ /unknown/i'). You can use the following variables: %\{status\}, %\{health\}, %\{display\}  | %\{health\} =~ /unknown/i  |             |
+| UNKNOWNPORTSTATUS                | Define the conditions to match for the status to be UNKNOWN (default: '%\{health\} =~ /unknown/i'). You can use the following variables: %\{status\}, %\{health\}, %\{display\}  | %\{health\} =~ /unknown/i  |             |
 | FILTERPORTNAME                   | Filter port name (can be a regexp)                                                                                                                                               |                            |             |
 | WARNINGINTERFACEDISPARITYERRORS  | Threshold                                                                                                                                                                        |                            |             |
 | CRITICALINTERFACEDISPARITYERRORS | Threshold                                                                                                                                                                        |                            |             |
@@ -294,8 +294,8 @@ yum install centreon-plugin-Hardware-Storage-Dell-Me4-Restapi
 | CRITICALINTERFACEINVALIDDWORDS   | Threshold                                                                                                                                                                        |                            |             |
 | WARNINGINTERFACELOSTDWORDS       | Threshold                                                                                                                                                                        |                            |             |
 | CRITICALINTERFACELOSTDWORDS      | Threshold                                                                                                                                                                        |                            |             |
-| WARNINGPORTSTATUS                | Define the conditions to match for the status to be WARNING (default: '%\{status\} =~ /degraded/i'). You can use the following variables: %\{status\}, %\{health\}, %\{display\} | %\{health\} =~ /degraded/i |             |
-| CRITICALPORTSTATUS               | Define the conditions to match for the status to be CRITICAL (default: '%\{status\} =~ /fault/i'). You can use the following variables: %\{status\}, %\{health\}, %\{display\}   | %\{health\} =~ /fault/i    |             |
+| WARNINGPORTSTATUS                | Define the conditions to match for the status to be WARNING (default: '%\{health\} =~ /degraded/i'). You can use the following variables: %\{status\}, %\{health\}, %\{display\} | %\{health\} =~ /degraded/i |             |
+| CRITICALPORTSTATUS               | Define the conditions to match for the status to be CRITICAL (default: '%\{health\} =~ /fault/i'). You can use the following variables: %\{status\}, %\{health\}, %\{display\}   | %\{health\} =~ /fault/i \|\| %\{status\} =~ /error/i |             |
 | WARNINGREADIOPS                  | Threshold                                                                                                                                                                        |                            |             |
 | CRITICALREADIOPS                 | Threshold                                                                                                                                                                        |                            |             |
 | WARNINGREADTRAFFIC               | Threshold                                                                                                                                                                        |                            |             |
@@ -305,6 +305,8 @@ yum install centreon-plugin-Hardware-Storage-Dell-Me4-Restapi
 | WARNINGWRITETRAFFIC              | Threshold                                                                                                                                                                        |                            |             |
 | CRITICALWRITETRAFFIC             | Threshold                                                                                                                                                                        |                            |             |
 | EXTRAOPTIONS                     | Any extra option you may want to add to the command (a --verbose flag for example). Toutes les options sont listées [ici](#options-disponibles).                                                                               | --verbose                  |             |
+
+> Pour être alerté sur un port déconnecté, ajoutez `%{status} =~ /disconnected/i` à la macro CRITICALPORTSTATUS (ou WARNINGPORTSTATUS). Valeurs possibles de `%{status}` : up, warning, error, notPresent, disconnected.
 
 </TabItem>
 <TabItem value="Volume-Statistics" label="Volume-Statistics">
@@ -361,7 +363,7 @@ telle que celle-ci (remplacez les valeurs d'exemple par les vôtres) :
 	--filter-port-name='' \
 	--unknown-port-status='%\{health\} =~ /unknown/i' \
 	--warning-port-status='%\{health\} =~ /degraded/i' \
-	--critical-port-status='%\{health\} =~ /fault/i' \
+	--critical-port-status='%\{health\} =~ /fault/i || %\{status\} =~ /error/i' \
 	--warning-read-iops='' \
 	--critical-read-iops='' \
 	--warning-write-iops='' \
@@ -527,9 +529,9 @@ Les options disponibles pour chaque modèle de services sont listées ci-dessous
 |:-------------------------|:-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | --filter-counters        |   Only display some counters (regexp can be used). Example to check SSL connections only : --filter-counters='^xxxx\|yyyy$'                                                          |
 | --filter-port-name       |   Filter port name (can be a regexp).                                                                                                                                                |
-| --unknown-port-status    |   Define the conditions to match for the status to be UNKNOWN (default: '%\{status\} =~ /unknown/i'). You can use the following variables: %\{status\}, %\{health\}, %\{display\}    |
-| --warning-port-status    |   Define the conditions to match for the status to be WARNING (default: '%\{status\} =~ /degraded/i'). You can use the following variables: %\{status\}, %\{health\}, %\{display\}   |
-| --critical-port-status   |   Define the conditions to match for the status to be CRITICAL (default: '%\{status\} =~ /fault/i'). You can use the following variables: %\{status\}, %\{health\}, %\{display\}     |
+| --unknown-port-status    |   Define the conditions to match for the status to be UNKNOWN (default: '%\{health\} =~ /unknown/i'). You can use the following variables: %\{status\}, %\{health\}, %\{display\}    |
+| --warning-port-status    |   Define the conditions to match for the status to be WARNING (default: '%\{health\} =~ /degraded/i'). You can use the following variables: %\{status\}, %\{health\}, %\{display\}   |
+| --critical-port-status   |   Define the conditions to match for the status to be CRITICAL (default: '%\{health\} =~ /fault/i'). You can use the following variables: %\{status\}, %\{health\}, %\{display\}     |
 | --warning-* --critical-* |   Thresholds. Can be: 'read-iops', 'write-iops', 'read-traffic', 'write-traffic', 'interface-disparity-errors', 'interface-lost-dwords', 'interface-invalid-dwords'.                 |
 
 </TabItem>
