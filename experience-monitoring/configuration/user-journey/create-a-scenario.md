@@ -195,7 +195,7 @@ If the monitored site asks for a multi-factor authentication (MFA) code at login
 2. To complete this enrollment, your provider asks for a first code. Add the key (or scan the QR code) in an authenticator app or in your team's password manager, then enter the code it displays.
 3. In the journey editor, on the **Variables** tab, click **Add an MFA code (TOTP)**, then paste the same key in the **Default value** field of the new row.
 4. Save the journey (**Save**). The key will no longer be displayed. To replace it, enter a new key in the same field; left empty, the field keeps the saved key.
-5. In the [Fill form](#possible-actions-in-a-user-journey) action, insert the variable (for example `{{login_totp}}`) in the field where the site asks for the code.
+5. In the [Fill form](#possible-actions-in-a-user-journey) action, insert the variable (for example `login_totp`) in the field where the site asks for the code.
 
 At each run, the probe computes a new code from the key.
 

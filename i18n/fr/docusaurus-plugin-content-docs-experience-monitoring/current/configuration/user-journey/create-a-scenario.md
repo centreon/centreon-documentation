@@ -195,7 +195,7 @@ Si le site supervisé demande un code d'authentification multifacteur (MFA) à l
 2. Pour finaliser cette inscription, votre fournisseur demande un premier code. Ajoutez la clé (ou scannez le QR code) dans une application d'authentification ou dans le gestionnaire de mots de passe de votre équipe, puis saisissez le code qu'il affiche.
 3. Dans l'éditeur du parcours, onglet **Variables**, cliquez sur **Add an MFA code (TOTP)**, puis collez la même clé dans le champ **Default value** de la nouvelle ligne.
 4. Enregistrez le parcours (**Save**). La clé ne sera plus affichée. Pour la remplacer, saisissez une nouvelle clé dans le même champ ; laissé vide, il conserve la clé enregistrée.
-5. Dans l'action [Remplir un formulaire](#actions-possibles-dans-un-parcours-utilisateur), insérez la variable (par exemple `{{login_totp}}`) dans le champ où le site demande le code.
+5. Dans l'action [Remplir un formulaire](#actions-possibles-dans-un-parcours-utilisateur), insérez la variable (par exemple `login_totp`) dans le champ où le site demande le code.
 
 À chaque exécution, la sonde calcule un nouveau code à partir de la clé.
 
