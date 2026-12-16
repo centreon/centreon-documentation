@@ -4,6 +4,12 @@ title: Centreon Experience Monitoring release notes
 description: "New features and improvements in each Centreon Experience Monitoring release, such as token management, internal probes and user journey actions."
 ---
 
+## December 14th, 2026
+
+**Logging in with an MFA code in user journeys**
+
+User journeys can now log in to sites protected by multi-factor authentication (MFA). Add a [TOTP variable](configuration/user-journey/create-a-scenario.md#logging-in-with-an-mfa-code-totp) that holds the authenticator app key of the journey's service account, then insert it in the login form: at each run, the probe computes a new code from this key. Only TOTP codes are supported, not push notifications, SMS or emails. If you host [internal probes](configuration/user-journey/stm-zones.md), make sure the clock of the machine that hosts the probe is synchronized (NTP).
+
 ## November 25th, 2026
 
 **Secret credentials in user journeys**
