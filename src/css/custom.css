@@ -1004,3 +1004,8 @@ html:root {
     top: calc(50% - 18px);
   }
 }
+
+/* Callouts without a label: wrap the admonition in <div className="admonition-no-label"> */
+.admonition-no-label .theme-admonition > div:first-child {
+  display: none;
+}
