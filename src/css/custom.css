@@ -1006,6 +1006,15 @@ html:root {
 }
 
 /* Callouts without a label: wrap the admonition in <div className="admonition-no-label"> */
+.admonition-no-label .theme-admonition {
+  --ifm-alert-background-color: var(--ifm-blockquote-background-color);
+  --ifm-alert-background-color-highlight: var(--ifm-blockquote-background-color);
+  --ifm-alert-border-color: var(--ifm-blockquote-border-color);
+  --ifm-alert-foreground-color: var(--ifm-font-color-base);
+  --ifm-alert-border-left-width: var(--ifm-blockquote-border-left-width);
+  --ifm-alert-padding-vertical: var(--ifm-blockquote-padding-vertical);
+  --ifm-alert-padding-horizontal: var(--ifm-blockquote-padding-horizontal);
+}
 .admonition-no-label .theme-admonition > div:first-child {
   display: none;
 }
