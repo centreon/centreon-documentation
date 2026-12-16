@@ -30,6 +30,12 @@ Release date: Month Dth, YYYY. [Update procedure](configuration/user-journey/stm
 Do not copy the update procedure into the entry: link to it.
 -->
 
+## 1.0.6
+
+Release date: December 17th, 2026. [Update procedure](configuration/user-journey/stm-zones.md#update-a-probe).
+
+- **Enhancement**: The probe can log in to sites protected by multi-factor authentication (MFA). Each time a journey uses a [TOTP variable](configuration/user-journey/create-a-scenario.md#logging-in-with-an-mfa-code-totp), the probe computes a new code from the key stored in the variable. If the code has less than 10 seconds of validity left, the probe waits for the next one. To run journeys that use a TOTP variable on an internal probe, update your probes to 1.0.6 and make sure the clock of the machine that hosts the probe is synchronized (NTP).
+
 ## 1.0.5
 
 Release date: November 25th, 2026. [Update procedure](configuration/user-journey/stm-zones.md#update-a-probe).

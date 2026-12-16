@@ -30,6 +30,12 @@ Date de sortie : J mois AAAA. [Procédure de mise à jour](configuration/user-jo
 Ne pas recopier la procédure de mise à jour dans l'entrée : mettre un lien.
 -->
 
+## 1.0.6
+
+Date de sortie : 17 décembre 2026. [Procédure de mise à jour](configuration/user-journey/stm-zones.md#mettre-à-jour-une-sonde).
+
+- **Amélioration** : la sonde peut se connecter à des sites protégés par une authentification multifacteur (MFA). Chaque fois qu'un parcours utilise une [variable TOTP](configuration/user-journey/create-a-scenario.md#se-connecter-avec-un-code-mfa-totp), la sonde calcule un nouveau code à partir de la clé enregistrée dans la variable. S'il reste moins de 10 secondes de validité au code, la sonde attend le suivant. Pour exécuter sur une sonde interne des parcours qui utilisent une variable TOTP, mettez vos sondes à jour en version 1.0.6 et vérifiez que l'horloge de la machine qui héberge la sonde est synchronisée (NTP).
+
 ## 1.0.5
 
 Date de sortie : 25 novembre 2026. [Procédure de mise à jour](configuration/user-journey/stm-zones.md#mettre-à-jour-une-sonde).
