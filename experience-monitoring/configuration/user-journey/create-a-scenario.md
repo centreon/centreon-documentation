@@ -215,11 +215,11 @@ If your identity provider rejects the code, see [MFA code (TOTP) rejected](../..
 
 #### Prerequisites and limitations
 
-- **Internal probe clock**: the clock of the machine hosting the probe must be synchronized (NTP). Depending on your identity provider's tolerance, an offset of a few tens of seconds can be enough to have codes rejected.
-- **One service account, several journeys**: some identity providers accept a code only once. Two journeys that use the same service account and run within the same 30- or 60-second window could then fail. Preferably use one service account per journey, or stagger their runs.
-- **Recommendations**: [recommendation audits](#daily-recommendations-audits) also replay the journey once a day and compute their own code. By default, they use the same service account. To avoid any conflict with the journey's runs, you can dedicate another account to them: enter its login, password and TOTP key in the **Recommendation audits value** column of the **Variables** tab.
-- **Service account lockout**: your identity provider may lock an account after several rejected codes. During enrollment, after two rejections, check the key and the settings before trying again. If a journey fails at the code step, fix it or pause it quickly: each run submits a rejected code.
-- **Supported MFA methods**: TOTP codes only. Configure the service account to use an authenticator app code, not a push notification, an SMS or an email.
+- Internal probe clock: the clock of the machine hosting the probe must be synchronized (NTP). Depending on your identity provider's tolerance, a difference of a few tens of seconds can be enough to reject the codes.
+- One service account, several journeys: some identity providers accept a code only once. Two journeys that use the same service account and run within the same 30- or 60-second window could then fail. Preferably use one service account per journey, or delay their runs.
+- Recommendations: [recommendation audits](#daily-recommendations-audits) also replay the journey once a day and compute their own code. By default, they use the same service account. To avoid any conflict with the journey's runs, you can dedicate another account to them: enter its login, password and TOTP key in the **Recommendation audits value** column of the **Variables** tab.
+- Service account lockout: your identity provider may lock an account after several rejected codes. During enrollment, after two rejections, check the key and the settings before trying again. If a journey fails at the code step, fix it or pause it quickly: each run submits a rejected code.
+- Supported MFA methods: TOTP codes only. Configure the service account to use an authenticator app code, not a push notification, an SMS or an email.
 
 ## Step or Action configuration
 

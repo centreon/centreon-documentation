@@ -215,11 +215,9 @@ Si votre fournisseur d'identité refuse le code, consultez [Code MFA (TOTP) refu
 
 #### Prérequis et limites
 
-- **Horloge des sondes internes** : l'horloge de la machine qui héberge la sonde doit être synchronisée (NTP). Selon la tolérance de votre fournisseur d'identité, un décalage de quelques dizaines de secondes peut suffire à faire refuser les codes.
-- **Un compte de service, plusieurs parcours** : certains fournisseurs d'identité n'acceptent un code qu'une fois. Deux parcours qui utilisent le même compte de service et s'exécutent dans la même fenêtre de 30 ou 60 s pourraient alors échouer. Utilisez de préférence un compte de service par parcours, ou décalez leurs exécutions.
-- **Recommandations** : les [recommandations](#audits-de-recommandations-quotidiens) rejouent aussi le parcours, une fois par jour, et calculent leur propre code. Par défaut, elles utilisent le même compte de service. Pour éviter tout conflit avec les exécutions du parcours, vous pouvez leur dédier un autre compte : renseignez son identifiant, son mot de passe et sa clé TOTP dans la colonne **Recommendation audits value** de l'onglet **Variables**.
-- **Verrouillage du compte de service** : votre fournisseur d'identité peut verrouiller un compte après plusieurs codes refusés. À l'inscription, après deux refus, vérifiez la clé et les paramètres avant de réessayer. Si un parcours échoue à l'étape du code, corrigez-le ou mettez-le en pause rapidement : chaque exécution soumet un code refusé.
-- **Méthodes MFA prises en charge** : codes TOTP uniquement. Configurez le compte de service pour qu'il utilise un code d'application d'authentification, pas une notification push, un SMS ou un email.
+- Recommandations : les [recommandations](#audits-de-recommandations-quotidiens) rejouent aussi le parcours, une fois par jour, et calculent leur propre code. Par défaut, elles utilisent le même compte de service. Pour éviter tout conflit avec les exécutions du parcours, vous pouvez leur dédier un autre compte : renseignez son identifiant, son mot de passe et sa clé TOTP dans la colonne **Valeur pour les recommandations** de l'onglet **Variables**.
+- Verrouillage du compte de service : votre fournisseur d'identité peut verrouiller un compte après plusieurs codes refusés. À l'inscription, après deux refus, vérifiez la clé et les paramètres avant de réessayer. Si un parcours échoue à l'étape du code, corrigez-le ou mettez-le en pause rapidement : chaque exécution soumet un code refusé.
+- Méthodes MFA prises en charge : codes TOTP uniquement. Configurez le compte de service pour qu'il utilise un code d'application d'authentification, pas une notification push, un SMS ou un email.
 
 ## Configuration d'une étape ou d'une action
 
