@@ -10,6 +10,10 @@ title: Centreon Experience Monitoring - notes de release
 
 Les parcours utilisateurs peuvent désormais se connecter à des sites protégés par une authentification multifacteur (MFA). Ajoutez une [variable TOTP](configuration/user-journey/create-a-scenario.md#se-connecter-avec-un-code-mfa-totp) contenant la clé d'application d'authentification du compte de service du parcours, puis insérez-la dans le formulaire de connexion : à chaque exécution, la sonde calcule un nouveau code à partir de cette clé. Seuls les codes TOTP sont pris en charge, pas les notifications push, les SMS ou les emails. Si vous hébergez des [sondes internes](configuration/user-journey/stm-zones.md), mettez-les à jour en [version 1.0.6](stm-zones-release-notes.md#106) et vérifiez que l'horloge de la machine qui héberge la sonde est synchronisée (NTP).
 
+**Correction de la mesure du Speed Index**
+
+Correction d'un bug qui empêchait, dans certains cas, de mesurer le [Speed Index](experience-monitoring-glossary.md#speed-index).
+
 ## 25 novembre 2026
 
 **Identifiants secrets dans les parcours utilisateurs**
