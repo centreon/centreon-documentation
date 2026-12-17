@@ -1155,7 +1155,7 @@ updated on the fly (for example with an external command)
 
 | Category | element | ID    |
 | -------- | ------- | ----- |
-| 1        | 41      | 65577 |
+| 1        | 28      | 65564 |
 
 This event is a Protobuf event, so items are not serialized as in BBDO v2
 events, but using the Protobuf 3 serialization mechanism. When BBDO v3 is

@@ -1099,7 +1099,7 @@ Cet évènement a été introduit en BBDO v3. Il est émis lorsque la configurat
 
 | Catégorie | élément | ID    |
 | --------- | ------- | ----- |
-| 1         | 41      | 65577 |
+| 1         | 28      | 65564 |
 
 Cet évènement est un évènement Protobuf, de sorte que les éléments ne sont pas sérialisés comme dans les évènements BBDOv2, mais en utilisant le mécanisme de sérialisation Protobuf 3.
 
