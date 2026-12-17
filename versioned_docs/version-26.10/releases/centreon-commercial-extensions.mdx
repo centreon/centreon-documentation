@@ -51,7 +51,7 @@ import ExpandCollapseAll from '@site/src/components/ExpandCollapseAll';
 - Fixed corruption of MBI XML configuration profiles during installation when the database password contains special characters.
 - Fixed downtime icons in Centreon MAP. When the improved status calculation was enabled, downtime icons on groups, hosts and services were sometimes wrong. They now appear when a downtime starts. They disappear when it ends or is cancelled.
 - The "Test connection to server" button now succeeds when the MAP server address is an IP address or short host name.
-- [MAP] Lists all metrics of a service in the Metric Link selector, instead of only the first 10.
+- Lists all metrics of a service in the Metric Link selector, instead of only the first 10.
 
 </details>
 
@@ -67,8 +67,8 @@ import ExpandCollapseAll from '@site/src/components/ExpandCollapseAll';
 <details>
   <summary>Bug fixes</summary>
 
-- [BAM] Exporting the configuration no longer fails when a business activity dependency references a disabled business activity.
-- [BAM] Fixed the Business Activities listing still showing the old name right after saving a BA from its tree.
+- Exporting the configuration no longer fails when a business activity dependency references a disabled business activity.
+- Fixed the Business Activities listing still showing the old name right after saving a BA from its tree.
 
 </details>
 
@@ -88,9 +88,9 @@ import ExpandCollapseAll from '@site/src/components/ExpandCollapseAll';
 - Fixed an issue where Centreon MBI failed to connect to database servers with TLS disabled, causing the reporting service (CBIS) to shut down.
 - Fixed corruption of MBI XML configuration profiles during installation when the database password contains special characters.
 - Removed cron error messages that occurred when jobs were executed before the Centreon installation was finalized.
-- [MBI] Fixed recurring jobs running at midnight instead of the day and time chosen in the job form.
-- [MBI] The Business Activity Availability dashboard widget now displays data for non-admin users who have access to the Business Activity.
-- [MBI] The Metric capacity planning widget now works with metrics whose name contains a "#" character, such as those of the Veeam connector.
+- Fixed recurring jobs running at midnight instead of the day and time chosen in the job form.
+- The Business Activity Availability dashboard widget now displays data for non-admin users who have access to the Business Activity.
+- The Metric capacity planning widget now works with metrics whose name contains a "#" character, such as those of the Veeam connector.
 
 </details>
 
