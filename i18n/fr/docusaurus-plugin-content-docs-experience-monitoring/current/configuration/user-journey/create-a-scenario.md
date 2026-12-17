@@ -193,21 +193,21 @@ Si le site supervisé demande un code d'authentification multifacteur (MFA) à l
 
 1. Dans votre fournisseur d'identité, ajoutez une application d'authentification au compte de service utilisé par le parcours. Choisissez l'option qui affiche la clé (souvent « saisir la clé manuellement » sous le QR code) et copiez-la.
 2. Pour finaliser cette inscription, votre fournisseur demande un premier code. Ajoutez la clé (ou scannez le QR code) dans une application d'authentification ou dans le gestionnaire de mots de passe de votre équipe, puis saisissez le code qu'il affiche.
-3. Dans l'éditeur du parcours, onglet **Variables**, cliquez sur **Add an MFA code (TOTP)**, puis collez la même clé dans le champ **Default value** de la nouvelle ligne.
-4. Enregistrez le parcours (**Save**). La clé ne sera plus affichée. Pour la remplacer, saisissez une nouvelle clé dans le même champ ; laissé vide, il conserve la clé enregistrée.
+3. Dans l'éditeur du parcours, onglet **Variables**, cliquez sur **Ajouter un code MFA (TOTP)**, puis collez la même clé dans le champ **Valeur par défaut** de la nouvelle ligne.
+4. Enregistrez le parcours (**Sauvegarder**). La clé ne sera plus affichée. Pour la remplacer, saisissez une nouvelle clé dans le même champ ; laissé vide, il conserve la clé enregistrée.
 5. Dans l'action [Remplir un formulaire](#actions-possibles-dans-un-parcours-utilisateur), insérez la variable (par exemple `login_totp`) dans le champ où le site demande le code.
 
 À chaque exécution, la sonde calcule un nouveau code à partir de la clé.
 
 #### Paramètres TOTP
 
-Les réglages s'affichent sous la variable : « Generated code 6 digits valid for 30 s · Algorithm SHA1 ». Les valeurs par défaut sont celles de la plupart des fournisseurs et des applications d'authentification courantes. Ne les modifiez que si votre fournisseur l'indique.
+Les réglages s'affichent sous la variable : « Code généré 6 chiffres valable 30s Algorithme SHA1 ». Les valeurs par défaut sont celles de la plupart des fournisseurs et des applications d'authentification courantes. Ne les modifiez que si votre fournisseur l'indique.
 
 | Paramètre | Valeurs possibles | Défaut |
 | --- | --- | --- |
 | Algorithme | SHA1 | SHA1 |
-| Longueur du code (**Generated code**) | 6 ou 8 chiffres | 6 |
-| Durée de validité (**valid for**) | 30 ou 60 s | 30 s |
+| Longueur du code (**Code généré**) | 6 ou 8 chiffres | 6 |
+| Durée de validité (**valable**) | 30 ou 60s | 30s |
 
 Format de la clé : lettres A à Z et chiffres 2 à 7 (base32), au moins 16 caractères. Les espaces et les tirets sont ignorés.
 
@@ -215,9 +215,11 @@ Si votre fournisseur d'identité refuse le code, consultez [Code MFA (TOTP) refu
 
 #### Prérequis et limites
 
+- Horloge des sondes internes : l'horloge de la machine qui héberge la sonde doit être synchronisée (NTP). Selon la tolérance de votre fournisseur d'identité, un décalage de quelques dizaines de secondes peut suffire à faire refuser les codes.
+- Un compte de service, plusieurs parcours : certains fournisseurs d'identité n'acceptent un code qu'une fois. Deux parcours qui utilisent le même compte de service et s'exécutent dans la même fenêtre de 30 ou 60 secondes pourraient alors échouer. Utilisez de préférence un compte de service par parcours, ou décalez leurs exécutions.
 - Recommandations : les [recommandations](#audits-de-recommandations-quotidiens) rejouent aussi le parcours, une fois par jour, et calculent leur propre code. Par défaut, elles utilisent le même compte de service. Pour éviter tout conflit avec les exécutions du parcours, vous pouvez leur dédier un autre compte : renseignez son identifiant, son mot de passe et sa clé TOTP dans la colonne **Valeur pour les recommandations** de l'onglet **Variables**.
 - Verrouillage du compte de service : votre fournisseur d'identité peut verrouiller un compte après plusieurs codes refusés. À l'inscription, après deux refus, vérifiez la clé et les paramètres avant de réessayer. Si un parcours échoue à l'étape du code, corrigez-le ou mettez-le en pause rapidement : chaque exécution soumet un code refusé.
-- Méthodes MFA prises en charge : codes TOTP uniquement. Configurez le compte de service pour qu'il utilise un code d'application d'authentification, pas une notification push, un SMS ou un email.
+- Uniquement les codes TOTP sont pris en charge. Configurez le compte de service pour qu'il utilise un code d'application d'authentification, pas une notification push, un SMS ou un email.
 
 ## Configuration d'une étape ou d'une action
 
