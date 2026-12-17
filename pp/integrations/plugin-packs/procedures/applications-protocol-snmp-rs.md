@@ -1,7 +1,7 @@
 ---
 id: applications-protocol-snmp-rs
 title: Generic SNMP (Rust)
-description: "Monitor any SNMP-enabled device with the Rust SNMP plugin, currently in beta: generic OID checks, including the time since the host has been running."
+description: "Monitor any SNMP-enabled device with the Rust SNMP plugin, currently in beta: the time since the host has been running and any numeric value read from a single OID."
 ---
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
@@ -34,6 +34,15 @@ The connector brings the following service templates (sorted by the host templat
 > The services listed above are created automatically when the **App-Protocol-SNMP-Rs-custom** host template is used.
 
 </TabItem>
+<TabItem value="Not attached to a host template" label="Not attached to a host template">
+
+| Service Alias | Service Template                          | Service Description                                        |
+|:--------------|:------------------------------------------|:-----------------------------------------------------------|
+| Numeric-Value | App-Protocol-SNMP-Numeric-Value-Rs-custom | Monitors a metric obtained by requesting a single leaf OID |
+
+> The services listed above are not created automatically when a host template is applied. To use them, [create a service manually](/docs/monitoring/basic-objects/services), then apply the service template you want.
+
+</TabItem>
 </Tabs>
 
 ### Collected metrics & status
@@ -41,6 +50,13 @@ The connector brings the following service templates (sorted by the host templat
 Here is the list of services for this connector, detailing all metrics and statuses linked to each service.
 
 <Tabs groupId="sync">
+<TabItem value="Numeric-Value" label="Numeric-Value">
+
+| Name                                                      | Unit                               |
+|:----------------------------------------------------------|:-----------------------------------|
+| Value of the `PERFDATA_NAME` macro (default: `my_metric`) | Value of the `PERFDATA_UNIT` macro |
+
+</TabItem>
 <TabItem value="Uptime" label="Uptime">
 
 | Name                  | Unit |
@@ -63,8 +79,6 @@ Please ensure that the addresses of the Centreon pollers are included in this li
 
 The target server must be reachable from the Centreon poller on the UDP/161
 SNMP port.
-
-
 
 ## Installing the monitoring connector
 
@@ -93,7 +107,14 @@ dnf install centreon-pack-applications-protocol-snmp-rs
 ```
 
 </TabItem>
-<TabItem value="Debian 11 & 12" label="Debian 11 & 12">
+<TabItem value="Alma / RHEL / Oracle Linux 10" label="Alma / RHEL / Oracle Linux 10">
+
+```bash
+dnf install centreon-pack-applications-protocol-snmp-rs
+```
+
+</TabItem>
+<TabItem value="Debian 11, 12 & 13" label="Debian 11, 12 & 13">
 
 ```bash
 apt install centreon-pack-applications-protocol-snmp-rs
@@ -133,7 +154,14 @@ dnf install centreon-plugin-applications-protocol-snmp-rs
 ```
 
 </TabItem>
-<TabItem value="Debian 11 & 12" label="Debian 11 & 12">
+<TabItem value="Alma / RHEL / Oracle Linux 10" label="Alma / RHEL / Oracle Linux 10">
+
+```bash
+dnf install centreon-plugin-applications-protocol-snmp-rs
+```
+
+</TabItem>
+<TabItem value="Debian 11, 12 & 13" label="Debian 11, 12 & 13">
 
 ```bash
 apt install centreon-plugin-applications-protocol-snmp-rs
@@ -151,8 +179,8 @@ apt install centreon-plugin-applications-protocol-snmp-rs
 3. Apply the **App-Protocol-SNMP-Rs-custom** template to the host. A list of macros appears. Macros allow you to define how the connector will connect to the resource, and to customize the connector's behavior.
 4. Fill in the macros you want. Some macros are mandatory.
 
-| Macro              | Description                                                                                                                                        | Default value | Mandatory |
-|:-------------------|:---------------------------------------------------------------------------------------------------------------------------------------------------|:--------------|:---------:|
+| Macro                | Description                                                                                                                                        | Default value | Mandatory |
+|:---------------------|:---------------------------------------------------------------------------------------------------------------------------------------------------|:--------------|:---------:|
 | SNMP\_EXTRA\_OPTIONS | Any extra option you may want to add to every command (a --verbose flag for example). All options are listed [here](#available-options).           |               |           |
 
 5. [Deploy the configuration](/docs/monitoring/monitoring-servers/deploying-a-configuration). The host appears in the list of hosts, and on the **Resources Status** page. The command that is sent by the connector is displayed in the details panel of the host: it shows the values of the macros.
@@ -163,13 +191,32 @@ apt install centreon-plugin-applications-protocol-snmp-rs
 2. Fill in the macros you want (e.g. to change the thresholds for the alerts). Some macros are mandatory (see the table below).
 
 <Tabs groupId="sync">
+<TabItem value="Numeric-Value" label="Numeric-Value">
+
+| Macro             | Description                                                                                                                                                                                                       | Default value                                | Mandatory |
+|:------------------|:------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|:---------------------------------------------|:---------:|
+| OID               | OID of the value to monitor, a single leaf OID (e.g. .1.3.6.1.4.1.2021.10.1.5.1). The result of the GET is available through the `{query}` macro. If empty, the collection queries sysUpTime (.1.3.6.1.2.1.1.3.0) |                                              |           |
+| VALUE\_EXPRESSION | Expression computing the value from the raw one, `{query}` (e.g. `{query} / 10`)                                                                                                                                  | \{query\}                                    |           |
+| PERFDATA\_NAME    | Name of the metric in the performance data                                                                                                                                                                        | my\_metric                                   |           |
+| PERFDATA\_UNIT    | Unit of the metric (e.g. %, B, s)                                                                                                                                                                                 |                                              |           |
+| WARNING           | Warning threshold for the metric                                                                                                                                                                                  |                                              |           |
+| CRITICAL          | Critical threshold for the metric                                                                                                                                                                                 |                                              |           |
+| OUTPUT\_OK        | Output message when the status is OK. `{metrics.value}` is replaced by the computed value                                                                                                                         | OK: current value is \{metrics.value\}       |           |
+| OUTPUT\_WARNING   | Output message when the status is WARNING. `{metrics.value}` is replaced by the computed value                                                                                                                    | WARNING: current value is \{metrics.value\}  |           |
+| OUTPUT\_CRITICAL  | Output message when the status is CRITICAL. `{metrics.value}` is replaced by the computed value                                                                                                                   | CRITICAL: current value is \{metrics.value\} |           |
+| OUTPUT\_UNKNOWN   | Output message when the status is UNKNOWN. `{metrics.value}` is replaced by the computed value                                                                                                                    | UNKNOWN: current value is \{metrics.value\}  |           |
+| EXTRA\_OPTIONS    | Any extra option you may want to add to the command (a --verbose flag for example). All options are listed [here](#available-options).                                                                            |                                              |           |
+
+> For example, to monitor the 1-minute load average of a Linux host (UCD-SNMP-MIB), set **OID** to `.1.3.6.1.4.1.2021.10.1.5.1`, **VALUE_EXPRESSION** to `{query} / 100`, **PERFDATA_NAME** to `load1` and **WARNING** to `4`.
+
+</TabItem>
 <TabItem value="Uptime" label="Uptime">
 
-| Macro            | Description                                                                                                                                      | Default value | Mandatory |
-|:-----------------|:-------------------------------------------------------------------------------------------------------------------------------------------------|:--------------|:---------:|
-| WARNING_SECONDS  | Warning threshold for the metric 'system.uptime.seconds'                                                                                         | 3600:         |           |
-| CRITICAL_SECONDS | Critical threshold for the metric 'system.uptime.seconds'                                                                                        |               |           |
-| EXTRA_OPTIONS    | Any extra option you may want to add to the command (a --verbose flag for example). All options are listed [here](#available-options).           |               |           |
+| Macro             | Description                                                                                                                                      | Default value | Mandatory |
+|:------------------|:-------------------------------------------------------------------------------------------------------------------------------------------------|:--------------|:---------:|
+| WARNING\_SECONDS  | Warning threshold for the metric 'system.uptime.seconds'                                                                                         | 3600:         |           |
+| CRITICAL\_SECONDS | Critical threshold for the metric 'system.uptime.seconds'                                                                                        |               |           |
+| EXTRA\_OPTIONS    | Any extra option you may want to add to the command (a --verbose flag for example). All options are listed [here](#available-options).           |               |           |
 
 </TabItem>
 </Tabs>
@@ -185,13 +232,13 @@ is able to monitor a resource using a command like this one (replace the sample 
 ```bash
 /usr/lib/centreon/plugins/centreon-plugin-rust-snmp -H '10.0.0.1' -c 'my-snmp-community' -v '2c'  \
 	--json '/usr/lib/centreon/plugins/rs-collections/applications-protocol-snmp/uptime.json' \
-	--warning-seconds='' \
+	--warning-seconds='3600:' \
 	--critical-seconds='' 
 ```
 
 The expected command output is shown below:
 
-```
+```bash
 OK: Uptime: 64750s | 'system.uptime.seconds'=64750s;;;0;
 ```
 
@@ -218,38 +265,66 @@ the command:
 
 The plugin brings the following modes:
 
-| Mode                                                                                                                                                                                                     | Linked service template               |
-|:---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|:--------------------------------------|
-| cpu [[code](https://github.com/centreon/centreon-plugins/blob/develop/rust-plugins/rs-collections/applications-protocol-snmp/cpu.json)]                   | Non utilisé dans ce connecteur de supervision |
-| processcount [[code](https://github.com/centreon/centreon-plugins/blob/develop/rust-plugins/rs-collections/applications-protocol-snmp/processcount.json)] | Non utilisé dans ce connecteur de supervision |
-| storage [[code](https://github.com/centreon/centreon-plugins/blob/develop/rust-plugins/rs-collections/applications-protocol-snmp/storage.json)]           | Non utilisé dans ce connecteur de supervision |
-| sysdesc [[code](https://github.com/centreon/centreon-plugins/blob/develop/rust-plugins/rs-collections/applications-protocol-snmp/sysdesc.json)]           | Non utilisé dans ce connecteur de supervision |
-| uptime [[code](https://github.com/centreon/centreon-plugins/blob/develop/rust-plugins/rs-collections/applications-protocol-snmp/uptime.json)]             | App-Protocol-SNMP-Uptime-Rs-custom            |
+| Mode                                                                                                                                                                      | Linked service template                   |
+|:--------------------------------------------------------------------------------------------------------------------------------------------------------------------------|:------------------------------------------|
+| cpu [[code](https://github.com/centreon/centreon-plugins/blob/develop/rust-plugins/rs-collections/applications-protocol-snmp/cpu.json)]                                   | Not used in this Monitoring Connector     |
+| processcount [[code](https://github.com/centreon/centreon-plugins/blob/develop/rust-plugins/rs-collections/applications-protocol-snmp/processcount.json)]                 | Not used in this Monitoring Connector     |
+| single-numeric-value [[code](https://github.com/centreon/centreon-plugins/blob/develop/rust-plugins/rs-collections/applications-protocol-snmp/single-numeric-value.json)] | App-Protocol-SNMP-Numeric-Value-Rs-custom |
+| storage [[code](https://github.com/centreon/centreon-plugins/blob/develop/rust-plugins/rs-collections/applications-protocol-snmp/storage.json)]                           | Not used in this Monitoring Connector     |
+| sysdesc [[code](https://github.com/centreon/centreon-plugins/blob/develop/rust-plugins/rs-collections/applications-protocol-snmp/sysdesc.json)]                           | Not used in this Monitoring Connector     |
+| uptime [[code](https://github.com/centreon/centreon-plugins/blob/develop/rust-plugins/rs-collections/applications-protocol-snmp/uptime.json)]                             | App-Protocol-SNMP-Uptime-Rs-custom        |
 
 ### Available options
+
+#### Generic options
+
+All generic options are listed here:
+
+| Option                   | Description                                                                                                                         |
+|:-------------------------|:------------------------------------------------------------------------------------------------------------------------------------|
+| --hostname               | Hostname or IP address (default: localhost)                                                                                         |
+| --port                   | SNMP port (default: 161)                                                                                                            |
+| --snmp-version           | SNMP version (default: 2c)                                                                                                          |
+| --json                   | JSON command definition file                                                                                                        |
+| --filter-in              | Include filter (can be used multiple times)                                                                                         |
+| --filter-out             | Exclude filter (can be used multiple times)                                                                                         |
+| --no-data-status         | Status when the filters keep no data: OK, WARNING, CRITICAL or UNKNOWN (default: UNKNOWN)                                           |
+| --check-format           | Check JSON file validity and exit (0: valid, 1: valid with warnings, 2: invalid, 3: unreadable file)                                |
+| --check-response         | Display raw SNMP response                                                                                                           |
+| --list-counters          | List the SNMP queries, metrics and aggregations of the collection, the options overriding them and the macros each section can read |
+| --help                   | Print this help message                                                                                                             |
+| --snmp-community         | SNMP community (default: public)                                                                                                    |
+| --value-\<SUFFIX\>       | Expression computing the metric (e.g. `{query} / 10`)                                                                               |
+| --uom-\<SUFFIX\>         | Unit of the metric                                                                                                                  |
+| --name-\<SUFFIX\>        | New name of the metric, in its perfdata                                                                                             |
+| --min-\<SUFFIX\>         | Minimum of the metric, in its perfdata                                                                                              |
+| --max-\<SUFFIX\>         | Maximum of the metric, in its perfdata                                                                                              |
+| --oid-\<NAME\>           | OID of the SNMP query named NAME in the collection                                                                                  |
+| --output-\<FIELD\>       | Field of the output section (e.g. `--output-ok`, `--output-detail-ok`)                                                              |
+| --set \<PATH\>=\<VALUE\> | Override a field of the collection (can be used multiple times)                                                                     |
+| --version                | Print the plugin version and the collection format it supports                                                                      |
+
+The `--<option>-<SUFFIX>` and `--oid-<NAME>` options apply to the metrics and SNMP queries of the collection given with `--json`. Use `--list-counters` to display the suffixes and names available for a collection. An empty value changes nothing.
 
 #### Modes options
 
 All available options for each service template are listed below:
 
 <Tabs groupId="sync">
+<TabItem value="Numeric-Value" label="Numeric-Value">
+
+| Option            | Description                        |
+|:------------------|:-----------------------------------|
+| --warning-metric  | Warning threshold for the metric.  |
+| --critical-metric | Critical threshold for the metric. |
+
+</TabItem>
 <TabItem value="Uptime" label="Uptime">
 
-| Option             | Description                                                                               |
-|:-------------------|:------------------------------------------------------------------------------------------|
-| --warning-seconds  | Warning threshold for the metric 'system.uptime.seconds'.                                 |
-| --critical-seconds | Critical threshold for the metric 'system.uptime.seconds'.                                |
-| --hostname         | Hostname or IP address (default: localhost)                                               |
-| --port             | SNMP port (default: 161)                                                                  |
-| --snmp-version     | SNMP version (default: 2c)                                                                |
-| --json             | JSON command definition file                                                              |
-| --filter-in        | Include filter (can be used multiple times)                                               |
-| --filter-out       | Exclude filter (can be used multiple times)                                               |
-| --no-data-status   | Status when the filters keep no data: OK, WARNING, CRITICAL or UNKNOWN (default: UNKNOWN) |
-| --check-format     | Check JSON file validity and exit                                                         |
-| --check-response   | Display raw SNMP response                                                                 |
-| --list-counters    | List all available metrics                                                                |
-| --help             | Print this help message                                                                   |
+| Option             | Description                                                |
+|:-------------------|:-----------------------------------------------------------|
+| --warning-seconds  | Warning threshold for the metric 'system.uptime.seconds'.  |
+| --critical-seconds | Critical threshold for the metric 'system.uptime.seconds'. |
 
 </TabItem>
 </Tabs>
@@ -260,7 +335,7 @@ All available options for a given mode can be displayed by adding the
 ```bash
 /usr/lib/centreon/plugins/centreon-plugin-rust-snmp -H '10.0.0.1' -c 'my-snmp-community' -v '2c'  \
 	--json '/usr/lib/centreon/plugins/rs-collections/applications-protocol-snmp/uptime.json' \
-	--warning-seconds='' \
+	--warning-seconds='3600:' \
 	--help
 ```
 
