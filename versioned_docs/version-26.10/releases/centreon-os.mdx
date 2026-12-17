@@ -36,10 +36,10 @@ import ExpandCollapseAll from '@site/src/components/ExpandCollapseAll';
 - [API] All listing endpoints now reject unknown search filter keys with an explicit error instead of silently accepting them.
 - [Packaging] The packages are now built with shared packaging actions, with no change to their content.
 - [Platform update] The update process now applies all database changes automatically and completes its remaining steps even if one fails.
-- [Traps] On Debian, SNMP traps now reach Centreon: snmptrapd (which runs as Debian-snmp) forwards them to centreontrapd through a dedicated sudo rule, also on existing installations after an upgrade.
+- [Traps] On Debian, SNMP traps now reach Centreon: snmptrapd (which runs as Debian-snmp) forwards them to centreontrapd through a dedicated sudo rule.
 - [Unattended] Provides the --no-logrotate option for skipping logrotate installation alongside the Centreon packages installation on Debian.
-- [Unattended] Stale 26.07 references are removed.
-- [Unattended]: Centreon services are now restarted after the install wizard, so they use the new configuration without a reboot.
+- [Unattended] Stale 26.07 references removed.
+- [Unattended] Centreon services are now restarted after the install wizard, so they use the new configuration without a reboot.
 - [Web] The About page moves from the Administration menu to the user menu and is now available to all users.
 
 </details>
@@ -47,8 +47,8 @@ import ExpandCollapseAll from '@site/src/components/ExpandCollapseAll';
 <details>
   <summary>Bug fixes</summary>
 
-- Fixed the unattended installation script with the --tls enabled option: the web interface and the API now connect to the database over TLS. Before, the TLS settings written by the script were ignored and these connections were not encrypted.
-- Removed cron error messages that occurred when jobs were executed before the Centreon installation was finalized.
+- [Install] Fixed the unattended installation script with the --tls enabled option: the web interface and the API now connect to the database over TLS. Before, the TLS settings written by the script were ignored and these connections were not encrypted.
+- [Install] Removed cron error messages that occurred when jobs were executed after Centreon was installed but before its configuration.
 - [API] Submitting a passive result without output or performance data no longer fills the web log with error entries.
 - [Administration] The metrics list of a service in Data settings now paginates correctly and keeps the selected service when you change pages.
 - [Anomaly Detection] Anomaly detection services added to a service group now show up when you edit the group, and they are no longer removed when you save it again.
@@ -138,7 +138,7 @@ import ExpandCollapseAll from '@site/src/components/ExpandCollapseAll';
 <details open>
   <summary>Enhancements</summary>
 
-- A service missing from Broker's index is now logged as a warning instead of critical, avoiding false alerts after a resource deletion.
+- [Broker] A service missing from Broker's index is now logged as a warning instead of critical, avoiding false alerts after a resource deletion.
 - [Packaging] The packages are now built with shared packaging actions, with no change to their content.
 
 </details>
@@ -146,7 +146,7 @@ import ExpandCollapseAll from '@site/src/components/ExpandCollapseAll';
 <details>
   <summary>Bug fixes</summary>
 
-- Fixed an encoding issue in the Centreon Monitoring Agent (CMA) on Windows that made SSL certificate checks fail when the certificate subject contained accented characters.
+- [CMA] Fixed an encoding issue in the Centreon Monitoring Agent (CMA) on Windows that made SSL certificate checks fail when the certificate subject contained accented characters.
 - [BAM] Fixed the inherited downtimes of Business Activities being cancelled and re-created at the first poller restart after a Broker restart.
 - [Broker] Fixed an issue where Centreon Broker ignored the database TLS settings exported by Centreon Web, causing database connections to silently fall back to unencrypted plain text.
 - [Broker] Pollers that don't negotiate TLS are now refused when TLS is enabled on the central Broker input.
@@ -177,10 +177,9 @@ import ExpandCollapseAll from '@site/src/components/ExpandCollapseAll';
 <details>
   <summary>Bug fixes</summary>
 
-- Fix(centreontrapd): fix host macro substitution in centreontrapd PREEXEC commands.
-- Fixed a bug where plugin where not installed on debian pollers if apt update was not run manually.
-- Fixed an issue in Centreon MBI where rebuilding performance data over a partial date range failed with a duplicate primary key SQL error during weekly centile calculations.
-- Removed cron error messages that occurred when jobs were executed before the Centreon installation was finalized.
+- [Centreontrapd] Fixed an issue with host macro substitution in centreontrapd PREEXEC commands.
+- [Debian] Fixed a bug where plugin were not installed on debian pollers if apt update was not run manually.
+- [MBI] Fixed an issue with MBI where rebuilding performance data over a partial date range failed with a duplicate primary key SQL error during weekly centile calculations.
 - [Config] Enhanced ETL resilience when handling data directories copied from other hosts.
 
 </details>
@@ -190,8 +189,8 @@ import ExpandCollapseAll from '@site/src/components/ExpandCollapseAll';
 <details open>
   <summary>Enhancements</summary>
 
-- The Windows Storage check now reports free, used and percentage-used space for each disk, in its output and metrics.The Windows Uptime check now shows the date and time of the last reboot in its output.
-- You can now use two backslashes () in the CMA FILTERFS argument. Before, you had to write four (\\\\). The four-backslash form still works.
+- [Windows] The Windows Storage check now reports free, used and percentage-used space for each disk, in its output and metrics. The Windows Uptime check now shows the date and time of the last reboot in its output.
+- [CMA] You can now use two backslashes (`\\`) in the CMA FILTERFS argument. Before, you had to write four (`\\\\`). The four-backslash form still works.
 - [Packaging] The packages are now built with shared packaging actions, with no change to their content.
 
 </details>
@@ -199,9 +198,9 @@ import ExpandCollapseAll from '@site/src/components/ExpandCollapseAll';
 <details>
   <summary>Bug fixes</summary>
 
-- Fixed an encoding issue in the Centreon Monitoring Agent (CMA) on Windows that made SSL certificate checks fail when the certificate subject contained accented characters.
-- Fixed an issue where empty regex filters in CMA service checks incorrectly excluded services instead of being ignored.
-- [Monitoring Agent, Broker] Fixed a crash of centagent and cbd at shutdown while TLS connections were still open.
+- [CMA] Fixed an encoding issue with CMA on Windows that made SSL certificate checks fail when the certificate subject contained accented characters.
+- [CMA] Fixed an issue where empty regex filters in CMA service checks incorrectly excluded services instead of being ignored.
+- [Monitoring Agent, Broker] Fixed an issue that crashed centagent and cbd at shutdown while TLS connections were still open.
 
 </details>
 
