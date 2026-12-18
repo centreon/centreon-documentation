@@ -13,14 +13,150 @@ import ExpandCollapseAll from '@site/src/components/ExpandCollapseAll';
 
 | Component | Releases |
 |----------|----------|
-| **Centreon MAP** | [26.10.1 (November 19, 2026)](#centreon-map-26101)<br/>[26.10.0 (October 20, 2026)](#centreon-map-26100) |
-| **Centreon BAM** | [26.10.2 (December 3, 2026)](#centreon-bam-26102)<br/>[26.10.1 (November 19, 2026)](#centreon-bam-26101)<br/>[26.10.0 (October 20, 2026)](#centreon-bam-26100) |
-| **Centreon MBI** | [26.10.2 (December 3, 2026)](#centreon-mbi-26102)<br/>[26.10.1 (November 19, 2026)](#centreon-mbi-26101)<br/>[26.10.0 (October 20, 2026)](#centreon-mbi-26100) |
-| **Centreon Auto Discovery** | [26.10.1 (November 19, 2026)](#centreon-auto-discovery-26101)<br/>[26.10.0 (October 20, 2026)](#centreon-auto-discovery-26100) |
-| **Centreon License Manager** | [26.10.2 (December 3, 2026)](#centreon-license-manager-26102)<br/>[26.10.1 (November 19, 2026)](#centreon-license-manager-26101)<br/>[26.10.0 (October 20, 2026)](#centreon-license-manager-26100) |
-| **Centreon Anomaly Detection** | [26.10.1 (November 19, 2026)](#centreon-anomaly-detection-26101)<br/>[26.10.0 (October 20, 2026)](#centreon-anomaly-detection-26100) |
-| **Centreon IT Edition Extensions** | [26.10.1 (November 19, 2026)](#centreon-it-edition-extensions-26101)<br/>[26.10.0 (October 20, 2026)](#centreon-it-edition-extensions-26100) |
-| **Centreon Monitoring Connectors Manager** | [26.10.1 (November 19, 2026)](#centreon-monitoring-connectors-manager-26101)<br/>[26.10.0 (October 20, 2026)](#centreon-monitoring-connectors-manager-26100) |
+| **Centreon MAP** | [26.10.2 (December 17, 2026)](#centreon-map-26102)<br/>[26.10.1 (November 19, 2026)](#centreon-map-26101)<br/>[26.10.0 (October 20, 2026)](#centreon-map-26100) |
+| **Centreon BAM** | [26.10.3 (December 17, 2026)](#centreon-bam-26103)<br/>[26.10.2 (December 3, 2026)](#centreon-bam-26102)<br/>[26.10.1 (November 19, 2026)](#centreon-bam-26101)<br/>[26.10.0 (October 20, 2026)](#centreon-bam-26100) |
+| **Centreon MBI** | [26.10.3 (December 17, 2026)](#centreon-mbi-26103)<br/>[26.10.2 (December 3, 2026)](#centreon-mbi-26102)<br/>[26.10.1 (November 19, 2026)](#centreon-mbi-26101)<br/>[26.10.0 (October 20, 2026)](#centreon-mbi-26100) |
+| **Centreon Auto Discovery** | [26.10.2 (December 17, 2026)](#centreon-auto-discovery-26102)<br/>[26.10.1 (November 19, 2026)](#centreon-auto-discovery-26101)<br/>[26.10.0 (October 20, 2026)](#centreon-auto-discovery-26100) |
+| **Centreon License Manager** | [26.10.3 (December 17, 2026)](#centreon-license-manager-26103)<br/>[26.10.2 (December 3, 2026)](#centreon-license-manager-26102)<br/>[26.10.1 (November 19, 2026)](#centreon-license-manager-26101)<br/>[26.10.0 (October 20, 2026)](#centreon-license-manager-26100) |
+| **Centreon Anomaly Detection** | [26.10.2 (December 17, 2026)](#centreon-anomaly-detection-26102)<br/>[26.10.1 (November 19, 2026)](#centreon-anomaly-detection-26101)<br/>[26.10.0 (October 20, 2026)](#centreon-anomaly-detection-26100) |
+| **Centreon IT Edition Extensions** | [26.10.2 (December 17, 2026)](#centreon-it-edition-extensions-26102)<br/>[26.10.1 (November 19, 2026)](#centreon-it-edition-extensions-26101)<br/>[26.10.0 (October 20, 2026)](#centreon-it-edition-extensions-26100) |
+| **Centreon Monitoring Connectors Manager** | [26.10.2 (December 17, 2026)](#centreon-monitoring-connectors-manager-26102)<br/>[26.10.1 (November 19, 2026)](#centreon-monitoring-connectors-manager-26101)<br/>[26.10.0 (October 20, 2026)](#centreon-monitoring-connectors-manager-26100) |
+
+</details>
+
+## December 17, 2026
+
+### Centreon MAP 26.10.2
+
+<details open>
+  <summary>Enhancements</summary>
+
+- You can now hide the label of links on a map, as already possible for resources, for better readability.
+- [MAP] Fixed the map and geo view APIs returning a null privilege to administrators instead of OWNER.
+- [Packaging] The packages are now built with shared packaging actions, with no change to their content.
+
+</details>
+
+<details>
+  <summary>Bug fixes</summary>
+
+- Fixed an issue in Centreon MAP where aggregated statuses for host groups, service groups, and meta-services were not updated live until the MAP engine was restarted.
+- Fixed an issue in Centreon MAP where business activities hosted on a remote server or an additional poller did not display their real-time status and output on maps.
+- Fixed an issue in Centreon Map where disabling the Display legend or Display thresholds options in the Line Chart widget properties had no effect on the graph display.
+- Fixed an issue where Geoview creation and import API endpoints returned an HTTP 200 status code instead of HTTP 201 Created.
+- Fixed an issue where MAP views failed to reflect host or service changes and deletions after configuration export without restarting the MAP service.
+- Fixed an issue where public playlist geoviews ignored MAP options and always enabled marker clustering and blinking.
+- Fixed an issue where saving a map failed when a shape label exceeded 255 characters.
+- Fixed an issue where the Centreon MAP engine failed to start when connecting to a MySQL database with TLS disabled.
+- Fixed corruption of MBI XML configuration profiles during installation when the database password contains special characters.
+- Fixed downtime icons in Centreon MAP. When the improved status calculation was enabled, downtime icons on groups, hosts and services were sometimes wrong. They now appear when a downtime starts. They disappear when it ends or is cancelled.
+- The "Test connection to server" button now succeeds when the MAP server address is an IP address or short host name.
+- Lists all metrics of a service in the Metric Link selector, instead of only the first 10.
+
+</details>
+
+### Centreon BAM 26.10.3
+
+<details open>
+  <summary>Enhancements</summary>
+
+- [Packaging] The packages are now built with shared packaging actions, with no change to their content.
+
+</details>
+
+<details>
+  <summary>Bug fixes</summary>
+
+- Exporting the configuration no longer fails when a business activity dependency references a disabled business activity.
+- Fixed the Business Activities listing still showing the old name right after saving a BA from its tree.
+
+</details>
+
+### Centreon MBI 26.10.3
+
+<details open>
+  <summary>Enhancements</summary>
+
+- Aligning the report model generator with report parameters to ensure that regenerating parameter forms no longer causes regressions affecting selectors and field markers.
+- [Packaging] The packages are now built with shared packaging actions, with no change to their content.
+
+</details>
+
+<details>
+  <summary>Bug fixes</summary>
+
+- Fixed an issue where Centreon MBI failed to connect to database servers with TLS disabled, causing the reporting service (CBIS) to shut down.
+- Fixed corruption of MBI XML configuration profiles during installation when the database password contains special characters.
+- Removed cron error messages that occurred when jobs were executed before the Centreon installation was finalized.
+- Fixed recurring jobs running at midnight instead of the day and time chosen in the job form.
+- The Business Activity Availability dashboard widget now displays data for non-admin users who have access to the Business Activity.
+- The Metric capacity planning widget now works with metrics whose name contains a "#" character, such as those of the Veeam connector.
+
+</details>
+
+### Centreon Anomaly Detection 26.10.2
+
+<details open>
+  <summary>Enhancements</summary>
+
+- [Packaging] The packages are now built with shared packaging actions, with no change to their content.
+
+</details>
+
+### Centreon Auto Discovery 26.10.2
+
+<details open>
+  <summary>Enhancements</summary>
+
+- [Packaging] The packages are now built with shared packaging actions, with no change to their content.
+
+</details>
+
+<details>
+  <summary>Bug fixes</summary>
+
+- [Configuration] Host discovery jobs that use a mapper on an array value with a selected index can be edited again.
+
+</details>
+
+### Centreon License Manager 26.10.3
+
+<details open>
+  <summary>Enhancements</summary>
+
+- [Packaging] The packages are now built with shared packaging actions, with no change to their content.
+
+</details>
+
+### Centreon IT Edition Extensions 26.10.2
+
+<details open>
+  <summary>Enhancements</summary>
+
+- [Packaging] The packages are now built with shared packaging actions, with no change to their content.
+
+</details>
+
+<details>
+  <summary>Bug fixes</summary>
+
+- [Dashboards] The playlist list now loads, and new playlists appear, even when a playlist contains a dashboard whose name has a comma.
+
+</details>
+
+### Centreon Monitoring Connectors Manager 26.10.2
+
+<details open>
+  <summary>Enhancements</summary>
+
+- [Packaging] The packages are now built with shared packaging actions, with no change to their content.
+
+</details>
+
+<details>
+  <summary>Bug fixes</summary>
+
+- [Monitoring Connectors] Updating monitoring connectors no longer fails with a duplicate entry error, so all pending updates can be applied.
 
 </details>
 

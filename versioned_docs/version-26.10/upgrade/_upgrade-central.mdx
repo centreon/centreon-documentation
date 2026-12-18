@@ -20,7 +20,7 @@ export const ArchivedReposNote = ({show, children}) => (show ? <>{children}</> :
 
 </ArchivedReposNote>
 
-<Tabs groupId="sync">
+<Tabs groupId="os" queryString>
 <TabItem value="Alma / RHEL / Oracle Linux 9" label="Alma / RHEL / Oracle Linux 9">
 
 1. Update your Centreon {props.oldCentreonVersion} to the latest minor version.
@@ -55,7 +55,7 @@ dnf config-manager --add-repo https://packages.centreon.com/rpm-standard/26.10/e
 
 2. If you have installed Business extensions, delete the configuration of the {props.oldCentreonVersion} repository:
 
-<Tabs groupId="sync">
+<Tabs groupId="os" queryString>
 <TabItem value="Alma / RHEL / Oracle Linux 9" label="Alma / RHEL / Oracle Linux 9">
 
 <CodeBlock language="shell">{`rm /etc/yum.repos.d/centreon-business-${props.oldCentreonVersion}.repo`}</CodeBlock>
@@ -83,7 +83,7 @@ rm /var/lib/centreon-broker/* -f
 
 Centreon 26.10 uses PHP in version 8.4.
 
-<Tabs groupId="sync">
+<Tabs groupId="os" queryString>
 <TabItem value="Alma / RHEL / Oracle Linux 9" label="Alma / RHEL / Oracle Linux 9">
 
 You need to install the Remi repo and the switch the PHP stream from version {props.oldPhpVersion} to 8.4 by executing the following commands:
@@ -106,7 +106,7 @@ Then, finish upgrading the Centreon solution.
 
 1. Clean the cache:
 
-<Tabs groupId="sync">
+<Tabs groupId="os" queryString>
 <TabItem value="Alma / RHEL / Oracle Linux 9" label="Alma / RHEL / Oracle Linux 9">
 
 ```shell
@@ -118,7 +118,7 @@ dnf clean all --enablerepo=*
 
 2. Then upgrade all the components with the following command:
 
-<Tabs groupId="sync">
+<Tabs groupId="os" queryString>
 <TabItem value="Alma / RHEL / Oracle Linux 9" label="Alma / RHEL / Oracle Linux 9">
 
 ```shell
@@ -152,7 +152,7 @@ The following files may be affected. You won't necessarily get an .rpmnew file f
 
 This section only applies if you customized your Apache configuration.
 
-<Tabs groupId="sync">
+<Tabs groupId="os" queryString>
 <TabItem value="Alma / RHEL / Oracle Linux 9" label="Alma / RHEL / Oracle Linux 9">
 
 When you upgrade your platform, the Apache configuration file is not upgraded automatically. The new configuration file brought by the rpm does not replace the old file. You must copy the changes manually to your customized configuration file.
@@ -243,7 +243,7 @@ AddOutputFilterByType DEFLATE text/html text/plain text/xml text/css text/javasc
 
 1. Before starting the web upgrade process, upgrade the [Centreon BAM module](../service-mapping/upgrade.md) and reload the Apache server with the following command:
 
-   <Tabs groupId="sync">
+   <Tabs groupId="os" queryString>
    <TabItem value="Alma / RHEL / Oracle Linux 9" label="Alma / RHEL / Oracle Linux 9">
 
    ```shell
@@ -255,7 +255,7 @@ AddOutputFilterByType DEFLATE text/html text/plain text/xml text/css text/javasc
 
 2. Finalize the upgrade process:
 
-   <Tabs groupId="sync">
+   <Tabs groupId="sync" queryString>
    <TabItem value="Using the wizard" label="Using the wizard">
 
    1. Log on to the Centreon web interface to continue the update process. Click **Next**:
@@ -312,7 +312,7 @@ AddOutputFilterByType DEFLATE text/html text/plain text/xml text/css text/javasc
 
 4. Update the permissions on the centreon-broker configuration files.
 
-   <Tabs groupId="sync">
+   <Tabs groupId="os" queryString>
    <TabItem value="Alma / RHEL / Oracle Linux 9" label="Alma / RHEL / Oracle Linux 9">
 
    ```shell

@@ -18,7 +18,7 @@ Le connecteur de supervision **RRDcached** apporte 2 modèles d'hôte :
 Le connecteur apporte les modèles de service suivants
 (classés selon le modèle d'hôte auquel ils sont rattachés) :
 
-<Tabs groupId="sync">
+<Tabs groupId="sync" queryString>
 <TabItem value="App-Rrdcached-Tcp-custom" label="App-Rrdcached-Tcp-custom">
 
 | Alias       | Modèle de service                     | Description                              |
@@ -45,7 +45,7 @@ Le connecteur apporte les modèles de service suivants
 
 Voici le tableau des services pour ce connecteur, détaillant les métriques rattachées à chaque service.
 
-<Tabs groupId="sync">
+<Tabs groupId="sync" queryString>
 <TabItem value="Ping-Socket*" label="Ping-Socket*">
 
 Aucune métrique pour ce service.
@@ -77,7 +77,7 @@ Pour l'installer sur un serveur central Centreon, vous pouvez suivre [ce how-to]
 
 1. Déclarer le service **rrdcached**.
 
-<Tabs groupId="sync">
+<Tabs groupId="sync" queryString>
 <TabItem value="TCP" label="TCP">
 
 ```
@@ -143,7 +143,7 @@ systemctl start rrdcached
 
 À l'onglet **Output**, dans l'output **Output 1 - RRD file generator**, les champs suivants doivent être adaptés
 
-<Tabs groupId="sync">
+<Tabs groupId="sync" queryString>
 <TabItem value="TCP" label="TCP">
 
 | Paramètre                       | Valeur   |
@@ -180,7 +180,7 @@ Au contraire, si la plateforme utilise une licence *offline*, installez le paque
 sur le **serveur central** via la commande correspondant au gestionnaire de paquets
 associé à sa distribution :
 
-<Tabs groupId="sync">
+<Tabs groupId="sync" queryString>
 <TabItem value="Alma / RHEL / Oracle Linux 8" label="Alma / RHEL / Oracle Linux 8">
 
 ```bash
@@ -225,7 +225,7 @@ que vous ne souhaitez pas découvrir des éléments pour la première fois, alor
 
 Utilisez les commandes ci-dessous en fonction du gestionnaire de paquets de votre système d'exploitation :
 
-<Tabs groupId="sync">
+<Tabs groupId="sync" queryString>
 <TabItem value="Alma / RHEL / Oracle Linux 8" label="Alma / RHEL / Oracle Linux 8">
 
 ```bash
@@ -260,7 +260,7 @@ yum install centreon-plugin-Applications-RRDCached
 
 ### Utiliser un modèle d'hôte issu du connecteur
 
-<Tabs groupId="sync">
+<Tabs groupId="sync" queryString>
 <TabItem value="App-Rrdcached-Tcp-custom" label="App-Rrdcached-Tcp-custom">
 
 1. Ajoutez un hôte à Centreon depuis la page **Configuration > Hôtes**.
@@ -300,7 +300,7 @@ yum install centreon-plugin-Applications-RRDCached
 1. Si vous avez utilisé un modèle d'hôte et coché la case **Créer aussi les services liés aux modèles**, les services associés au modèle ont été créés automatiquement, avec les modèles de services correspondants. Sinon, [créez les services désirés manuellement](/docs/monitoring/basic-objects/services) et appliquez-leur un modèle de service.
 2. Renseignez les macros désirées (par exemple, ajustez les seuils d'alerte). Les macros indiquées ci-dessous comme requises (**Obligatoire**) doivent être renseignées.
 
-<Tabs groupId="sync">
+<Tabs groupId="sync" queryString>
 <TabItem value="Ping-Socket" label="Ping-Socket">
 
 | Macro            | Description                                                                                        | Valeur par défaut     | Obligatoire |
@@ -425,7 +425,7 @@ Les options génériques sont listées ci-dessous :
 
 Les options spécifiques aux **custom modes** sont listées ci-dessous :
 
-<Tabs groupId="sync">
+<Tabs groupId="sync" queryString>
 <TabItem value="tcp" label="tcp">
 
 | Option           | Description                                  |
@@ -449,7 +449,7 @@ Les options spécifiques aux **custom modes** sont listées ci-dessous :
 
 Les options disponibles pour chaque modèle de services sont listées ci-dessous :
 
-<Tabs groupId="sync">
+<Tabs groupId="sync" queryString>
 <TabItem value="Ping-Socket*" label="Ping-Socket*">
 
 | Option | Description |

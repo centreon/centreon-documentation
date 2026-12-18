@@ -40,7 +40,7 @@ instruction below as it is not required to have the connector displayed within t
 If the platform uses an *offline* license, install the package on the **central server**
 with the command corresponding to the operating system's package manager:
 
-<Tabs groupId="sync">
+<Tabs groupId="sync" queryString>
 <TabItem value="Alma / RHEL / Oracle Linux 8" label="Alma / RHEL / Oracle Linux 8">
 
 ```bash
@@ -78,7 +78,7 @@ the **Configuration > Connectors > Monitoring Connectors** menu.
 
 The license applicable to **nmap** does not allow to automatically embed it in a software solution, so it must be installed manually.
 
-<Tabs groupId="sync">
+<Tabs groupId="sync" queryString>
 <TabItem value="Alma / RHEL / Oracle Linux 8" label="Alma / RHEL / Oracle Linux 8">
 
 ```bash
@@ -115,7 +115,7 @@ You still have to manually install the plugin on the poller(s) when:
 
 Use the commands below according to your operating system's package manager:
 
-<Tabs groupId="sync">
+<Tabs groupId="sync" queryString>
 <TabItem value="Alma / RHEL / Oracle Linux 8" label="Alma / RHEL / Oracle Linux 8">
 
 ```bash
@@ -225,7 +225,7 @@ All generic options are listed here:
 
 All available options for each service template are listed below:
 
-<Tabs groupId="sync">
+<Tabs groupId="sync" queryString>
 <TabItem value="Discovery" label="Discovery">
 
 | Option         | Description                                                                                                                                                                                                                                            |

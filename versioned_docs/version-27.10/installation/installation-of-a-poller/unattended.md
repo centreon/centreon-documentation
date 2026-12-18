@@ -16,7 +16,7 @@ The script will perform all installation steps. You must then [attach the poller
 
 1. Update your system:
 
-   <Tabs groupId="os">
+   <Tabs groupId="os" queryString>
    <TabItem value="RHEL 9" label="RHEL 9">
 
    ```shell

@@ -23,7 +23,7 @@ Le connecteur de supervision **IBM Softlayer API** apporte un modèle d'hôte :
 Le connecteur apporte les modèles de service suivants
 (classés selon le modèle d'hôte auquel ils sont rattachés) :
 
-<Tabs groupId="sync">
+<Tabs groupId="sync" queryString>
 <TabItem value="Cloud-Ibm-Softlayer-Api-custom" label="Cloud-Ibm-Softlayer-Api-custom">
 
 | Alias        | Modèle de service                           | Description                                                  |
@@ -40,7 +40,7 @@ Le connecteur apporte les modèles de service suivants
 
 Voici le tableau des services pour ce connecteur, détaillant les métriques et statuts rattachés à chaque service.
 
-<Tabs groupId="sync">
+<Tabs groupId="sync" queryString>
 <TabItem value="Events" label="Events">
 
 | Nom                    | Unité |
@@ -79,7 +79,7 @@ curl -u "NOM_UTILISATEUR:API_KEY" https://api.softlayer.com/rest/v3.1/SoftLayer_
 
 La procédure d'installation des connecteurs de supervision diffère légèrement [suivant que votre licence est offline ou online](../getting-started/how-to-guides/connectors-licenses.md).
 
-<Tabs groupId="sync">
+<Tabs groupId="sync" queryString>
 <TabItem value="Alma / RHEL / Oracle Linux 8" label="Alma / RHEL / Oracle Linux 8">
 
 ```bash
@@ -124,7 +124,7 @@ que vous ne souhaitez pas découvrir des éléments pour la première fois, alor
 
 Utilisez les commandes ci-dessous en fonction du gestionnaire de paquets de votre système d'exploitation :
 
-<Tabs groupId="sync">
+<Tabs groupId="sync" queryString>
 <TabItem value="Alma / RHEL / Oracle Linux 8" label="Alma / RHEL / Oracle Linux 8">
 
 ```bash
@@ -177,7 +177,7 @@ yum install centreon-plugin-Cloud-Ibm-Softlayer-Api
 1. Si vous avez utilisé un modèle d'hôte et coché la case **Créer aussi les services liés aux modèles**, les services associés au modèle ont été créés automatiquement, avec les modèles de services correspondants. Sinon, [créez les services désirés manuellement](/docs/monitoring/basic-objects/services) et appliquez-leur un modèle de service.
 2. Renseignez les macros désirées (par exemple, ajustez les seuils d'alerte). Les macros indiquées ci-dessous comme requises (**Obligatoire**) doivent être renseignées.
 
-<Tabs groupId="sync">
+<Tabs groupId="sync" queryString>
 <TabItem value="Events" label="Events">
 
 | Macro             | Description                                                                                                                                                                                              | Valeur par défaut                      | Obligatoire |
@@ -331,7 +331,7 @@ Les options génériques sont listées ci-dessous :
 
 Les options disponibles pour chaque modèle de services sont listées ci-dessous :
 
-<Tabs groupId="sync">
+<Tabs groupId="sync" queryString>
 <TabItem value="Events" label="Events">
 
 | Option           | Description                                                                                                                                                                                                                                                       |

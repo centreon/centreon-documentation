@@ -47,7 +47,7 @@ Les acquittements s'appliquent aux activités métier (BA) comme suit :
 
 Pour acquitter une alerte, plusieurs solutions sont possibles :
 
-<Tabs groupId="sync">
+<Tabs groupId="sync" queryString>
 <TabItem value="Page Statut des ressources" label="Page Statut des ressources">
 
 1. Allez à la page **Supervision > Statut des ressources**.
@@ -57,10 +57,6 @@ Pour acquitter une alerte, plusieurs solutions sont possibles :
     - Survolez la ressource désirée, puis cliquez sur l'icône **Acquitter** qui apparaît à gauche :
 
     ![image](../assets/alerts/resources-status/ack-hover.gif)
-
-    :::note
-    Cette animation peut montrer une version antérieure de l'interface. Les étapes décrites restent valables.
-    :::
 
     Une fenêtre apparaît :
 
@@ -138,7 +134,7 @@ Dans la fenêtre qui s'affiche :
 
 Pour supprimer l'acquittement d'un incident sur un objet :
 
-<Tabs groupId="sync">
+<Tabs groupId="sync" queryString>
 <TabItem value="À partir de la page Statut des ressources" label="À partir de la page Statut des ressources">
 
 1. Allez à la page **Supervision > Statut des ressources**.

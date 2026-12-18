@@ -39,7 +39,7 @@ Lorsque vous passez d'une version majeure de Centreon à une autre, vous devez :
 
 Pour connaître la version de MariaDB installée sur une machine, tapez la commande suivante :
 
-<Tabs groupId="sync">
+<Tabs groupId="os" queryString>
 <TabItem value="Alma / RHEL / Oracle Linux 8" label="Alma / RHEL / Oracle Linux 8">
 
 ```shell
@@ -109,7 +109,7 @@ Il est nécessaire de désinstaller puis réinstaller MariaDB pour changer de ve
 
 2. Désinstallez la version actuelle :
 
-<Tabs groupId="sync">
+<Tabs groupId="os" queryString>
 <TabItem value="Alma / Oracle Linux 8" label="Alma / Oracle Linux 8">
 
 ```shell
@@ -171,8 +171,8 @@ dpkg -r --ignore-depends=mariadb-server,mariadb-client,mariadb-shared,mariadb-co
 
 3. Installez la version 10.11 :
 
-<Tabs groupId="sync">
-<TabItem value="Alma / Oracle Linux 8" label="Alma / Oracle Linux 8">
+<Tabs groupId="os" queryString>
+<TabItem value="Alma / RHEL / Oracle Linux 8" label="Alma / RHEL / Oracle Linux 8">
 
 ```shell
 dnf module enable -y mariadb:10.11
@@ -180,23 +180,7 @@ dnf install mariadb-server-10.11\* mariadb-10.11\*
 ```
 
 </TabItem>
-<TabItem value="RHEL 8" label="RHEL 8">
-
-```shell
-dnf module enable -y mariadb:10.11
-dnf install mariadb-server-10.11\* mariadb-10.11\*
-```
-
-</TabItem>
-<TabItem value="Alma / Oracle Linux 9" label="Alma / Oracle Linux 9">
-
-```shell
-dnf module enable -y mariadb:10.11
-dnf install mariadb-server-10.11\* mariadb-10.11\*
-```
-
-</TabItem>
-<TabItem value="RHEL 9" label="RHEL 9">
+<TabItem value="Alma / RHEL / Oracle Linux 9" label="Alma / RHEL / Oracle Linux 9">
 
 ```shell
 dnf module enable -y mariadb:10.11
@@ -293,7 +277,7 @@ Suivez ces étapes pour changer de version mineure de MariaDB (par exemple, pour
 
 1. Mettez à jour MariaDB :
 
-<Tabs groupId="sync">
+<Tabs groupId="os" queryString>
 <TabItem value="Alma / RHEL / Oracle Linux 8" label="Alma / RHEL / Oracle Linux 8">
 
 ```shell

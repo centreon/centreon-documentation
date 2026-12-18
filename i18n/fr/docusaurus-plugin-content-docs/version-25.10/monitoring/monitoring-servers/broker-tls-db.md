@@ -66,7 +66,7 @@ Pour vérifier uniquement l'identité du serveur sans authentification par certi
 
 Configurez votre serveur de base de données pour prendre en charge les connexions SSL.
 
-<Tabs groupId="sync">
+<Tabs groupId="db" queryString>
 <TabItem value="MariaDB" label="MariaDB">
 
 Éditez `/etc/mysql/mariadb.conf.d/99-tls.cnf` :

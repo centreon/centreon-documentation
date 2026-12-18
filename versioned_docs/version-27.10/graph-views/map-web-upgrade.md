@@ -43,7 +43,7 @@ For security reasons, the keys used to sign Centreon RPMs are rotated regularly.
 
 2. To update the Centreon MAP module, run the following commands:
 
-<Tabs groupId="sync">
+<Tabs groupId="os" queryString>
 <TabItem value="Alma / RHEL / Oracle Linux 9" label="Alma / RHEL / Oracle Linux 9">
 
  - On the central server:

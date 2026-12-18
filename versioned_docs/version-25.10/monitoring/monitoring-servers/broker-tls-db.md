@@ -66,7 +66,7 @@ To verify only the server's identity without client certificate authentication:
 
 Configure your database server to support SSL connections.
 
-<Tabs groupId="sync">
+<Tabs groupId="db" queryString>
 <TabItem value="MariaDB" label="MariaDB">
 
 Edit `/etc/mysql/mariadb.conf.d/99-tls.cnf`:

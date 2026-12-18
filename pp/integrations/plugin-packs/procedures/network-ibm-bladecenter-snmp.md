@@ -27,7 +27,7 @@ the following indicators:
 * Ntp: Check time offset of server with ntp server
 * Uptime: Elapsed time since the last reboot
 
-<Tabs groupId="sync">
+<Tabs groupId="sync" queryString>
 <TabItem value="Cpu" label="Cpu">
 
 | Metric name                    | Description                              | Unit   |
@@ -94,7 +94,7 @@ Poller on the UDP/161 SNMP port.
 
 ## Installation
 
-<Tabs groupId="sync">
+<Tabs groupId="sync" queryString>
 <TabItem value="Online License" label="Online License">
 
 1. Install the package on every Centreon poller expected to monitor an IBM BladeCenter switch module:

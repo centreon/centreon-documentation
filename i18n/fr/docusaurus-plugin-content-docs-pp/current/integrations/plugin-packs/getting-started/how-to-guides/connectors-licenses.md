@@ -27,7 +27,7 @@ Avec une licence offline (plateformes OnPrem uniquement):
 * La page **Configuration > Connecteurs de supervision** affiche les connecteurs dont les paquets `centreon-pack-*` sont installés sur le serveur central.
 * Vous ne voyez et ne recevez pas automatiquement les nouveaux connecteurs et les mises à jour des connecteurs installés. Pour récupérer les nouveaux connecteurs et mettre à jour ceux existants, utilisez la commande suivante :
 
-<Tabs groupId="sync">
+<Tabs groupId="sync" queryString>
 <TabItem value="Alma / RHEL / Oracle Linux 8 & 9" label="Alma / RHEL / Oracle Linux 8 & 9">
 
 ```shell
@@ -46,7 +46,7 @@ apt install centreon-pack-*
 
 Ou, pour uniquement mettre à jour les connecteurs installés :
 
-<Tabs groupId="sync">
+<Tabs groupId="sync" queryString>
 <TabItem value="Alma / RHEL / Oracle Linux 8 & 9" label="Alma / RHEL / Oracle Linux 8 & 9">
 
 ```shell

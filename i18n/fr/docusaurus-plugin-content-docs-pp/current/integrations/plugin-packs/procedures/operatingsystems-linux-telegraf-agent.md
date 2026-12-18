@@ -36,7 +36,7 @@ Le connecteur de supervision **Linux Telegraf Agent** apporte un modèle d'hôte
 Le connecteur apporte les modèles de service suivants
 (classés selon le modèle d'hôte auquel ils sont rattachés) :
 
-<Tabs groupId="sync">
+<Tabs groupId="sync" queryString>
 <TabItem value="OS-Linux-Telegraf-Agent-custom" label="OS-Linux-Telegraf-Agent-custom">
 
 | Alias  | Modèle de service                     | Description                                                                                                                                                               |
@@ -84,7 +84,7 @@ Le connecteur apporte les modèles de service suivants
 
 Voici le tableau des services pour ce connecteur, détaillant les métriques et statuts rattachés à chaque service.
 
-<Tabs groupId="sync">
+<Tabs groupId="sync" queryString>
 <TabItem value="Cmd-Generic" label="Cmd-Generic">
 
 | Nom                     | Unité |
@@ -365,7 +365,7 @@ Les prérequis ci-dessous doivent être appliqués sur les serveurs Linux à sup
 
 1. Acceptez le certificat du collecteur (s'il est autosigné).
 
-<Tabs groupId="sync">
+<Tabs groupId="sync" queryString>
 <TabItem value="Alma / RHEL / Oracle Linux 8" label="Alma / RHEL / Oracle Linux 8">
 
 ```bash
@@ -406,7 +406,7 @@ La réponse attendue à ce stade est :
 
 2. Installer l'agent Telegraf et ses dépendances.
 
-<Tabs groupId="sync">
+<Tabs groupId="sync" queryString>
 <TabItem value="Alma / RHEL / Oracle Linux 8" label="Alma / RHEL / Oracle Linux 8">
 
 ```bash
@@ -494,7 +494,7 @@ systemctl restart telegraf
 
 5. Ajoutez le dépôt des plugins Centreon et installez le plugin local pour Linux.
 
-<Tabs groupId="sync">
+<Tabs groupId="sync" queryString>
 <TabItem value="Alma / RHEL / Oracle Linux 8" label="Alma / RHEL / Oracle Linux 8">
 
 ```bash
@@ -638,7 +638,7 @@ Au contraire, si la plateforme utilise une licence *offline*, installez le paque
 sur le **serveur central** via la commande correspondant au gestionnaire de paquets
 associé à sa distribution :
 
-<Tabs groupId="sync">
+<Tabs groupId="sync" queryString>
 <TabItem value="Alma / RHEL / Oracle Linux 8" label="Alma / RHEL / Oracle Linux 8">
 
 ```bash
@@ -710,7 +710,7 @@ Ce connecteur de supervision s'appuie sur une intégration prise en charge par C
 1. Si vous avez utilisé un modèle d'hôte et coché la case **Créer aussi les services liés aux modèles**, les services associés au modèle ont été créés automatiquement, avec les modèles de services correspondants. Sinon, [créez les services désirés manuellement](/docs/monitoring/basic-objects/services) et appliquez-leur un modèle de service.
 2. Renseignez les macros désirées (par exemple, ajustez les seuils d'alerte). Les macros indiquées ci-dessous comme requises (**Obligatoire**) doivent être renseignées.
 
-<Tabs groupId="sync">
+<Tabs groupId="sync" queryString>
 <TabItem value="Cmd-Generic" label="Cmd-Generic">
 
 | Macro          | Description                                                                                                                                       | Valeur par défaut | Obligatoire |
@@ -1137,7 +1137,7 @@ Les options génériques sont listées ci-dessous :
 
 Les options disponibles pour chaque modèle de services sont listées ci-dessous :
 
-<Tabs groupId="sync">
+<Tabs groupId="sync" queryString>
 <TabItem value="Cmd-Generic" label="Cmd-Generic">
 
 | Option                 | Description                                                                                                                                       |

@@ -14,7 +14,7 @@ Currently, there is no need to upgrade pollers running version 25.10. Just updat
 ## Update a poller to the latest 25.10 version
 
 
-<Tabs groupId="sync">
+<Tabs groupId="sync" queryString>
 <TabItem value="Alma / RHEL / Oracle Linux 8" label="Alma / RHEL / Oracle Linux 8">
 
 1. Clean the cache:
@@ -77,7 +77,7 @@ and choose the **Restart** method for the Engine process.
 
 5. Run the following command:
 
-<Tabs groupId="sync">
+<Tabs groupId="sync" queryString>
 <TabItem value="Alma / RHEL / Oracle Linux 8" label="Alma / RHEL / Oracle Linux 8">
 
 Nothing to do for this OS.

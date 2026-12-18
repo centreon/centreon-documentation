@@ -38,7 +38,7 @@ Il existe plusieurs manières de définir un temps d'arrêt :
 -   Depuis l'interface de supervision temps réel
 -   Depuis le menu **Downtime**
 
-<Tabs groupId="sync">
+<Tabs groupId="sync" queryString>
 <TabItem value="Page Statut des ressources" label="Page Statut des ressources">
 
 1. Allez à la page **Supervision > Statut des ressources**.
@@ -48,10 +48,6 @@ Il existe plusieurs manières de définir un temps d'arrêt :
     - Survolez la ressource désirée, puis cliquez sur l'icône **Planifier une maintenance** qui apparaît à gauche :
 
     ![image](../assets/alerts/resources-status/dt-hover.gif)
-
-    :::note
-    Cette animation peut montrer une version antérieure de l'interface. Les étapes décrites restent valables.
-    :::
 
     La fenêtre suivante apparaît :
 

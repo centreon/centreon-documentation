@@ -17,7 +17,7 @@ The following versions are available in the archived repositories: 22.04, 22.10,
 
 > If you use Business extensions, visit the [support portal](https://support.centreon.com/hc/en-us/categories/10341239833105-Repositories) to get the address of the Business repository for your version.
 
-<Tabs groupId="sync">
+<Tabs groupId="os" queryString>
 <TabItem value="EL" label="EL">
 
 The repository files have the following URL format:
@@ -45,7 +45,7 @@ dnf clean all --enablerepo=*
 On CentOS 7 and RHEL/Oracle Linux 7, use `yum-config-manager` instead of `dnf config-manager`, and `yum` instead of `dnf`.
 
 </TabItem>
-<TabItem value="Debian" label="Debian">
+<TabItem value="Debian 13" label="Debian 13">
 
 > Debian was not supported in Centreon versions older than 22.04.
 

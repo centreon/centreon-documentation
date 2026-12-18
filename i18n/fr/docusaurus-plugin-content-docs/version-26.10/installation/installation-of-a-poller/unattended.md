@@ -16,7 +16,7 @@ Le script exécutera toutes les étapes de l'installation. Vous devrez ensuite [
 
 1. Mettez votre système à jour :
 
-   <Tabs groupId="os">
+   <Tabs groupId="os" queryString>
    <TabItem value="RHEL 9" label="RHEL 9">
 
    ```shell

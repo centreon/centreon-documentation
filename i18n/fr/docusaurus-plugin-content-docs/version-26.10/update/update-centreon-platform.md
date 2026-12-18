@@ -27,7 +27,7 @@ Si vous utilisez un fournisseur Open Ticket avec des configurations personnalis�
 
 Eliminez les paquets debuginfo avant de poursuivre à moins d'en avoir un besoin spécifique.
 
-<Tabs groupId="sync">
+<Tabs groupId="os" queryString>
 <TabItem value="Alma / RHEL / Oracle Linux 9" label="Alma / RHEL / Oracle Linux 9">
 
   ```shell
@@ -55,7 +55,7 @@ Eliminez les paquets debuginfo avant de poursuivre à moins d'en avoir un besoin
 
 Avant de réaliser la montée de version de votre plateforme Centreon, assurez-vous que les dépôts de paquets suivants sont activés :
 
-<Tabs groupId="sync">
+<Tabs groupId="os" queryString>
 <TabItem value="EL" label="EL">
 
 * EPEL
@@ -80,7 +80,7 @@ Avant de réaliser la montée de version de votre plateforme Centreon, assurez-v
 
 Assurez-vous que tous les utilisateurs sont déconnectés avant de commencer la procédure de mise à jour.
 
-<Tabs groupId="sync">
+<Tabs groupId="os" queryString>
 <TabItem value="Alma / RHEL / Oracle Linux 9" label="Alma / RHEL / Oracle Linux 9">
 
 Videz le cache :
@@ -131,7 +131,7 @@ Mettez à jour l'ensemble des composants :
 
 Vous devez maintenant finaliser la mise à jour :
 
-<Tabs groupId="sync">
+<Tabs groupId="sync" queryString>
 <TabItem value="Avec l'assistant d'interface" label="Avec l'assistant d'interface">
 
 1. Connectez-vous à l'interface web Centreon pour démarrer le processus de
@@ -240,7 +240,7 @@ Cette procédure est identique à la mise à jour d'un serveur Centreon Central.
 
 ## Mise à jour des collecteurs
 
-<Tabs groupId="poller-update">
+<Tabs groupId="poller-update" queryString>
 <TabItem value="Avec la commande d'installation" label="Avec la commande d'installation">
 
 Il est possible d'obtenir la commande d'installation d'un collecteur existant depuis l'interface de votre serveur central.
@@ -255,7 +255,7 @@ Exécuter la commande d'installation d'un collecteur existant le met à jour.
 </TabItem>
 <TabItem value="Mise à jour manuelle" label="Mise à jour manuelle">
 
-<Tabs groupId="sync">
+<Tabs groupId="os" queryString>
 <TabItem value="Alma / RHEL / Oracle Linux 9" label="Alma / RHEL / Oracle Linux 9">
 
 1. Videz le cache :
@@ -318,7 +318,7 @@ en choisissant la méthode **Redémarrer** pour le processus Engine.
 
 5. Exécutez la commande suivante :
 
-<Tabs groupId="sync">
+<Tabs groupId="os" queryString>
 <TabItem value="Alma / RHEL / Oracle Linux 9" label="Alma / RHEL / Oracle Linux 9">
 
 Rien à faire pour cet OS.

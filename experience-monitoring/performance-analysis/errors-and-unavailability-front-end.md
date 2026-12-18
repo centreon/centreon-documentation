@@ -103,7 +103,7 @@ This error concerns journeys that log in with a [TOTP variable](../configuration
 
 | Cause | Explanation | What to do |
 | --- | --- | --- |
-| Code expired while being entered | The code may have expired before your provider validated it. | During enrollment: enter the code displayed by your app as soon as it appears. During runs: the probe waits for the next code if less than 10 s remain; check the probe's clock (internal probes). |
+| Code expired while being entered | The code may have expired before your provider validated it. | During enrollment: enter the code displayed by your app as soon as it appears. During runs: check the probe's clock (internal probes). |
 | Code already used | Your provider may accept a given code only once. | Wait for the next code (30 or 60 s), then try again. |
 | Key copied incorrectly | The key you entered may not match the one from your provider. | Copy the full key again from your provider into the variable's **Default value** field (if the variable is already saved, the new entry replaces the old key). If your provider no longer displays it, enroll the authenticator app again to get a new key. |
 | Different settings | Your provider may use a different length or period. | Check the settings displayed below the variable: length (6 or 8 digits) and validity period (30 or 60 s). |

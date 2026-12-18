@@ -45,8 +45,16 @@ N'utilisez cette section que si vous avez de nombreux collecteurs dont la config
 2. Mettez à jour vos collecteurs en version 26.10.
 3. Sur le serveur central, exécutez les commandes suivantes pour rediriger le trafic du port 8086 vers Gorgone sur le serveur central.
 
-  <Tabs groupId="os">
-  <TabItem value="Alma / RHEL / Oracle Linux 9/10" label="Alma / RHEL / Oracle Linux 9/10">
+  <Tabs groupId="os" queryString>
+  <TabItem value="Alma / RHEL / Oracle Linux 9" label="Alma / RHEL / Oracle Linux 9">
+
+  ```shell
+  cp /usr/share/centreon/examples/centreon-apache-https-gorgone.conf /etc/httpd/conf.d/
+  systemctl restart httpd
+  ```
+
+  </TabItem>
+  <TabItem value="Alma / RHEL / Oracle Linux 10" label="Alma / RHEL / Oracle Linux 10">
 
   ```shell
   cp /usr/share/centreon/examples/centreon-apache-https-gorgone.conf /etc/httpd/conf.d/
@@ -73,8 +81,16 @@ N'utilisez cette section que si vous avez de nombreux collecteurs dont la config
 2. Mettez à jour vos collecteurs en version 26.10.
 3. Sur le serveur central, exécutez les commandes suivantes pour rediriger le trafic du port 8086 vers Gorgone sur le serveur central.
 
-  <Tabs groupId="os">
-  <TabItem value="Alma / RHEL / Oracle Linux 9/10" label="Alma / RHEL / Oracle Linux 9/10">
+  <Tabs groupId="os" queryString>
+  <TabItem value="Alma / RHEL / Oracle Linux 9" label="Alma / RHEL / Oracle Linux 9">
+
+   ```shell
+   cp /usr/share/centreon/examples/centreon-apache-gorgone.conf /etc/httpd/conf.d/
+   systemctl restart httpd
+   ```
+
+  </TabItem>
+  <TabItem value="Alma / RHEL / Oracle Linux 10" label="Alma / RHEL / Oracle Linux 10">
 
    ```shell
    cp /usr/share/centreon/examples/centreon-apache-gorgone.conf /etc/httpd/conf.d/

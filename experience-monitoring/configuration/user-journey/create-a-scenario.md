@@ -61,7 +61,7 @@ To access the advanced settings, open your journey in edit mode, click the three
 
 Remember to click **Save** after any changes in this window.
 
-<Tabs groupId="sync">
+<Tabs groupId="sync" queryString>
 <TabItem value="General" label="General">
 
 Give your journey a clear, unique name. This name appears in reports and throughout the Experience Monitoring interface.
@@ -194,8 +194,8 @@ If the monitored site asks for a multi-factor authentication (MFA) code at login
 1. In your identity provider, add an authenticator app to the service account used by the journey. Choose the option that displays the key (often "enter the key manually" below the QR code) and copy it.
 2. To complete this enrollment, your provider asks for a first code. Add the key (or scan the QR code) in an authenticator app or in your team's password manager, then enter the code it displays.
 3. In the journey editor, on the **Variables** tab, click **Add an MFA code (TOTP)**, then paste the same key in the **Default value** field of the new row.
-4. Save the journey. The key will no longer be displayed. To replace it, enter a new key in the same field; left empty, the field keeps the saved key.
-5. In the [Fill form](#possible-actions-in-a-user-journey) action, insert the variable (for example `{{login_totp}}`) in the field where the site asks for the code.
+4. Save the journey (**Save**). The key will no longer be displayed. To replace it, enter a new key in the same field; left empty, the field keeps the saved key.
+5. In the [Fill form](#possible-actions-in-a-user-journey) action, insert the variable (for example `login_totp`) in the field where the site asks for the code.
 
 At each run, the probe computes a new code from the key.
 
@@ -215,11 +215,11 @@ If your identity provider rejects the code, see [MFA code (TOTP) rejected](../..
 
 #### Prerequisites and limitations
 
-- **Internal probe clock**: the clock of the machine hosting the probe must be synchronized (NTP). Depending on your identity provider's tolerance, an offset of a few tens of seconds can be enough to have codes rejected.
-- **One service account, several journeys**: some identity providers accept a code only once. Two journeys that use the same service account and run within the same 30- or 60-second window could then fail. Preferably use one service account per journey, or stagger their runs.
-- **Recommendations**: [recommendation audits](#daily-recommendations-audits) also replay the journey once a day and compute their own code. By default, they use the same service account. To avoid any conflict with the journey's runs, you can dedicate another account to them: enter its login, password and TOTP key in the **Recommendation audits value** column of the **Variables** tab.
-- **Service account lockout**: your identity provider may lock an account after several rejected codes. During enrollment, after two rejections, check the key and the settings before trying again. If a journey fails at the code step, fix it or pause it quickly: each run submits a rejected code.
-- **Supported MFA methods**: TOTP codes only. Configure the service account to use an authenticator app code, not a push notification, an SMS or an email.
+- Internal probe clock: the clock of the machine hosting the probe must be synchronized (NTP). Depending on your identity provider's tolerance, a difference of a few tens of seconds can be enough to reject the codes.
+- One service account, several journeys: some identity providers accept a code only once. Two journeys that use the same service account and run within the same 30- or 60-second window could then fail. Preferably use one service account per journey, or delay their runs.
+- Recommendations: [recommendation audits](#daily-recommendations-audits) also replay the journey once a day and compute their own code. By default, they use the same service account. To avoid any conflict with the journey's runs, you can dedicate another account to them: enter its login, password and TOTP key in the **Recommendation audits value** column of the **Variables** tab.
+- Service account lockout: your identity provider may lock an account after several rejected codes. During enrollment, after two rejections, check the key and the settings before trying again. If a journey fails at the code step, fix it or pause it quickly: each run submits a rejected code.
+- Only TOTP codes are supported. Configure the service account to use an authenticator app code, not a push notification, an SMS or an email.
 
 ## Step or Action configuration
 
@@ -242,7 +242,7 @@ Give a name to this new step and click the + icon inside the step to choose an a
 
 There are 6 possible actions that the probe can perform when following a User Journey:
 
-<Tabs groupId="sync">
+<Tabs groupId="sync" queryString>
 <TabItem value="Navigate" label="Navigate">
 
 Choose a URL to navigate to. This action is the same as entering a URL in the address bar and going there. A User Journey always starts with a navigation action. 

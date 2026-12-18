@@ -40,7 +40,7 @@ When the agent connects to the poller and a **fingerprint** is set in its config
 
 Where the CA is stored depends on the host's operating system:
 
-<Tabs groupId="sync">
+<Tabs groupId="os" queryString>
 <TabItem value="Windows" label="Windows">
 
 The CA is added to the system-wide **Local Computer > Trusted Root Certification Authorities** certificate store. This store is not limited to CMA: all applications on the host that rely on the Windows certificate store trust this CA.
@@ -61,7 +61,7 @@ The poller's CA certificate is valid for 10 years. The host trusts this CA until
 
 #### Checking the CA installed on the host
 
-<Tabs groupId="sync">
+<Tabs groupId="os" queryString>
 <TabItem value="Windows" label="Windows">
 
 Run the following command in PowerShell as an administrator, replacing **&lt;FINGERPRINT&gt;** with the fingerprint used by the agent (**fingerprint** value of the agent's registry key):
@@ -95,7 +95,7 @@ Uninstalling the agent does not remove the CA. To stop trusting the poller's CA,
 
 > If the fingerprint is still set in the agent's configuration, the agent retrieves the CA again the next time it starts. Remove the fingerprint as well, unless you want the agent to install the CA again.
 
-<Tabs groupId="sync">
+<Tabs groupId="os" queryString>
 <TabItem value="Windows" label="Windows">
 
 1. In PowerShell, as an administrator, remove the CA from the store:
@@ -138,7 +138,7 @@ These scripts are downloaded and retrieved by the installation command described
 > * Windows: `-CustomCheckFile 'C:\Program Files\Centreon\custom_checks.json'`
 > * Linux: `--log-file '/opt/centreon agent/logs/centagent.log'`
 
-<Tabs groupId="sync">
+<Tabs groupId="os" queryString>
 <TabItem value="Windows" label="Windows">
 
 ### Syntax

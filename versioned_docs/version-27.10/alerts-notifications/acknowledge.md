@@ -46,7 +46,7 @@ Acknowledgements apply to Business Activities (BAs) as follows:
 
 To acknowledge an alert, there are several solutions:
 
-<Tabs groupId="sync">
+<Tabs groupId="sync" queryString>
 <TabItem value="From the Resources Status page" label="From the Resources Status page">
 
 1. Go to **Monitoring > Resources Status**.
@@ -56,10 +56,6 @@ To acknowledge an alert, there are several solutions:
     - Click on the resource to open its **Detail panel** and click the **Acknowledge** button below the tabs.
 
         ![image](../assets/alerts/resources-status/ack-hover.gif)
-
-        :::note
-        This animation may show an earlier version of the interface. The steps described remain valid.
-        :::
 
     A window appears:
 
@@ -143,7 +139,7 @@ In the window that appears:
 
 To delete the acknowledgment of an incident on an object:
 
-<Tabs groupId="sync">
+<Tabs groupId="sync" queryString>
 <TabItem value="From the Resources Status page" label="From the Resources Status page">
 
 1. Go to **Monitoring > Resources Status**.
