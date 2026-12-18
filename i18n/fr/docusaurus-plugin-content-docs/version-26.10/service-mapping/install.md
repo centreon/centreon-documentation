@@ -28,7 +28,7 @@ Ajoutez le dépôt Centreon Business. Vous pouvez le trouver sur le
 
 Ensuite, installez le paquet en exécutant la commande suivante :
 
-<Tabs groupId="sync">
+<Tabs groupId="os" queryString>
 <TabItem value="Alma / RHEL / Oracle Linux 9" label="Alma / RHEL / Oracle Linux 9">
 
 ``` shell

@@ -31,7 +31,7 @@ serveur distant, collecteur).
 1. Connectez-vous en tant que `root` en utilisant votre client SSH préféré. 
 2. Exécutez la commande adaptée à votre système :
 
-<Tabs groupId="sync">
+<Tabs groupId="os" queryString>
 <TabItem value="Alma / RHEL / Oracle Linux 8" label="Alma / RHEL / Oracle Linux 8">
 
 ```shell

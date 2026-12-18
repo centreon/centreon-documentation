@@ -43,7 +43,7 @@ We recommend encrypting the communications of both the web server and the databa
 You can install the central server with a local database on the server or
 a remote database on a dedicated server.
 
-<Tabs groupId="sync">
+<Tabs groupId="sync" queryString>
   <TabItem value="With a local database" label="With a local database">
     <DatabaseLocalInstall />
   </TabItem>
@@ -91,7 +91,7 @@ You are required to set the PHP time zone.
 > Replace **Europe/Paris** with your time zone. You can find the list of
 > supported time zones [here](http://php.net/manual/en/timezones.php).
 
-<Tabs groupId="os">
+<Tabs groupId="os" queryString>
 <TabItem value="Alma / RHEL / Oracle Linux 9" label="Alma / RHEL / Oracle Linux 9">
 
 Run the following command as `root`:
@@ -144,7 +144,7 @@ systemctl restart php8.4-fpm
 To make services start automatically during system bootup, run these commands
 on the central server:
 
-<Tabs groupId="os">
+<Tabs groupId="os" queryString>
 <TabItem value="Alma / RHEL / Oracle Linux 9" label="Alma / RHEL / Oracle Linux 9">
 
 ```shell
@@ -181,7 +181,7 @@ Then execute the following command (on the central server if you are using a loc
 1. Restart the Apache server with the
 following command:
 
-<Tabs groupId="os">
+<Tabs groupId="os" queryString>
 <TabItem value="Alma / RHEL / Oracle Linux 9" label="Alma / RHEL / Oracle Linux 9">
 
 ```shell

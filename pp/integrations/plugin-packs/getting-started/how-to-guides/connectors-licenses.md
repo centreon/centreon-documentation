@@ -27,7 +27,7 @@ With an offline license (ONPrem platforms only):
 * The **Configuration > Connectors > Monitoring Connectors** page displays only the connectors whose `centreon-pack-*` packages are installed on the central platform.
 * You do not automatically see or retrieve new connectors and updates for installed connectors. To retrieve new connectors and update existing ones, use the following command:
 
-<Tabs groupId="sync">
+<Tabs groupId="sync" queryString>
 <TabItem value="Alma / RHEL / Oracle Linux 8 & 9" label="Alma / RHEL / Oracle Linux 8 & 9">
 
 ```shell
@@ -46,7 +46,7 @@ apt install centreon-pack-*
 
 Or, to only update the installed connectors:
 
-<Tabs groupId="sync">
+<Tabs groupId="sync" queryString>
 <TabItem value="Alma / RHEL / Oracle Linux 8 & 9" label="Alma / RHEL / Oracle Linux 8 & 9">
 
 ```shell

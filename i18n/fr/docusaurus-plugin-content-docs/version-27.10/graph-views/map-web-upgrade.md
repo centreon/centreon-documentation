@@ -41,7 +41,7 @@ Pour des raisons de sécurité, les clés utilisées pour signer les RPMs Centre
   
 2. Pour mettre à jour le module Centreon MAP, exécutez les commandes suivantes :
 
-<Tabs groupId="sync">
+<Tabs groupId="os" queryString>
 <TabItem value="Alma / RHEL / Oracle Linux 9" label="Alma / RHEL / Oracle Linux 9">
 
  - Sur le serveur central :

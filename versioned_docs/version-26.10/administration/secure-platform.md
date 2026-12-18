@@ -28,7 +28,7 @@ passwd <account_name>
 In addition, it is important to verify that the Apache account does not have connection rights to the terminal.
 Execute the following command:
 
-<Tabs groupId="sync">
+<Tabs groupId="os" queryString>
 <TabItem value="Alma / RHEL / Oracle Linux 9" label="Alma / RHEL / Oracle Linux 9">
 
 ```shell
@@ -54,7 +54,7 @@ cat /etc/passwd | grep www-data
 
 You must have **/sbin/nologin** like:
 
-<Tabs groupId="sync">
+<Tabs groupId="os" queryString>
 <TabItem value="Alma / RHEL / Oracle Linux 9" label="Alma / RHEL / Oracle Linux 9">
 
 ```shell
@@ -130,11 +130,11 @@ shutdown -r now
 
 Depending on the type of server, install the packages with the following command:
 
-<Tabs groupId="sync">
+<Tabs groupId="os" queryString>
 
 <TabItem value="Alma / RHEL / Oracle Linux 9" label="Alma / RHEL / Oracle Linux 9">
 
-<Tabs groupId="sync">
+<Tabs groupId="sync" queryString>
 <TabItem value="Central / Remote Server" label="Central / Remote Server">
 
    ```shell
@@ -178,7 +178,7 @@ Depending on the type of server, install the packages with the following command
 </TabItem>
 <TabItem value="Alma / RHEL / Oracle Linux 10" label="Alma / RHEL / Oracle Linux 10">
 
-<Tabs groupId="sync">
+<Tabs groupId="sync" queryString>
 <TabItem value="Central / Remote Server" label="Central / Remote Server">
 
    ```shell
@@ -294,7 +294,7 @@ chmod 660 /etc/centreon/centreon.conf.php
 
 If you haven't already done so, set a password for the **root** user of the database (this is mandatory):
 
-<Tabs groupId="sync">
+<Tabs groupId="db" queryString>
 <TabItem value="MariaDB" label="MariaDB">
 
 ```shell
@@ -315,7 +315,7 @@ mysql_secure_installation
 
 ## Enable firewalld
 
-<Tabs groupId="sync">
+<Tabs groupId="os" queryString>
 <TabItem value="Alma / RHEL / Oracle Linux 9" label="Alma / RHEL / Oracle Linux 9">
 
 Install firewalld:
@@ -359,7 +359,7 @@ Then add rules for firewalld:
 
 Execute the following commands (change the port numbers if you have customized them):
 
-<Tabs groupId="sync">
+<Tabs groupId="sync" queryString>
 <TabItem value="Central / Remote Server" label="Central / Remote Server">
 
 ```shell
@@ -454,7 +454,7 @@ Fail2Ban is an intrusion prevention software framework that protects computer se
 
 Install the inotify module:
 
-<Tabs groupId="sync">
+<Tabs groupId="os" queryString>
 <TabItem value="Alma / RHEL / Oracle Linux 9" label="Alma / RHEL / Oracle Linux 9">
 
 ```shell
@@ -480,7 +480,7 @@ apt install python3-inotify
 
 Install fail2ban:
 
-<Tabs groupId="sync">
+<Tabs groupId="os" queryString>
 <TabItem value="Alma / RHEL / Oracle Linux 9" label="Alma / RHEL / Oracle Linux 9">
 
 ```shell
@@ -600,7 +600,7 @@ To customize the Centreon URI:
 
 1. Edit the Apache configuration file for Centreon Web:
 
-<Tabs groupId="sync">
+<Tabs groupId="os" queryString>
 <TabItem value="Alma / RHEL / Oracle Linux 9" label="Alma / RHEL / Oracle Linux 9">
 
 ```shell
@@ -632,7 +632,7 @@ Define base_uri "/centreon"
 
 3. Restart Apache:
 
-<Tabs groupId="sync">
+<Tabs groupId="os" queryString>
 <TabItem value="Alma / RHEL / Oracle Linux 9" label="Alma / RHEL / Oracle Linux 9">
 
 ```shell
@@ -677,7 +677,7 @@ It is possible to enable the http2 protocol to improve Centreon's network perfor
 
 To use http2, you need to follow these steps:
 
-<Tabs groupId="sync">
+<Tabs groupId="os" queryString>
 <TabItem value="Alma / RHEL / Oracle Linux 9" label="Alma / RHEL / Oracle Linux 9">
 
 1. [Configure https on Centreon](#secure-the-web-server-with-https)
@@ -807,7 +807,7 @@ systemctl restart apache2
 
 1. Install **mod_security** :
 
-<Tabs groupId="sync">
+<Tabs groupId="os" queryString>
 <TabItem value="Alma / RHEL / Oracle Linux 9" label="Alma / RHEL / Oracle Linux 9">
 
 ```shell
@@ -834,7 +834,7 @@ a2enmod security2
 
 2. Edit the following file and adjust the settings as you want:
 
-<Tabs groupId="sync">
+<Tabs groupId="os" queryString>
 <TabItem value="Alma / RHEL / Oracle Linux 9" label="Alma / RHEL / Oracle Linux 9">
 
 ```shell
@@ -860,7 +860,7 @@ a2enmod security2
 
 We recommend the following configuration:
 
-<Tabs groupId="sync">
+<Tabs groupId="os" queryString>
 <TabItem value="Alma / RHEL / Oracle Linux 9" label="Alma / RHEL / Oracle Linux 9">
 
 ```text
@@ -919,7 +919,7 @@ We recommend the following configuration:
 
 3. Restart Apache :
 
-<Tabs groupId="sync">
+<Tabs groupId="os" queryString>
 <TabItem value="Alma / RHEL / Oracle Linux 9" label="Alma / RHEL / Oracle Linux 9">
 
 ```shell

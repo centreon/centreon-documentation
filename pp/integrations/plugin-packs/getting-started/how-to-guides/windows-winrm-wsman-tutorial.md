@@ -13,7 +13,7 @@ WS-Management (Web Services-Management) is a DMTF open standard defining a SOAP-
 
 ## WinRM configuration
 
-<Tabs groupId="sync">
+<Tabs groupId="sync" queryString>
 <TabItem value="Local Configuration" label="Local Configuration">
 
 ### WSMAN configuration

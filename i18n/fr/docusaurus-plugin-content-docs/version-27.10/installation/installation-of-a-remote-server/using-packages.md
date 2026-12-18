@@ -43,7 +43,7 @@ Cette section décrit comment installer un serveur distant Centreon.
 Vous pouvez installer ce serveur avec une base de données locale au serveur, ou
 avec une base de données distante sur un serveur dédié.
 
-<Tabs groupId="sync">
+<Tabs groupId="sync" queryString>
   <TabItem value="Avec une base de données locale" label="Avec une base de données locale">
     <DatabaseLocalInstall />
 
@@ -90,7 +90,7 @@ hostnamectl set-hostname remote1
 Pour que les services démarrent automatiquement au démarrage du système, exécutez les commandes suivantes
 sur le serveur distant :
 
-<Tabs groupId="sync">
+<Tabs groupId="os" queryString>
 <TabItem value="Alma / RHEL / Oracle Linux 9" label="Alma / RHEL / Oracle Linux 9">
 
 ```shell
@@ -127,7 +127,7 @@ Exécutez ensuite la commande suivante (sur le serveur distant si vous utilisez 
 1. Démarrez le serveur Apache avec la
 commande suivante :
 
-<Tabs groupId="sync">
+<Tabs groupId="os" queryString>
 <TabItem value="Alma / RHEL / Oracle Linux 9" label="Alma / RHEL / Oracle Linux 9">
 
 ```shell
