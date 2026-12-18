@@ -172,7 +172,7 @@ dpkg -r --ignore-depends=mariadb-server,mariadb-client,mariadb-shared,mariadb-co
 3. Install version 10.11:
 
 <Tabs groupId="os" queryString>
-<TabItem value="Alma / Oracle Linux 8" label="Alma / Oracle Linux 8">
+<TabItem value="Alma / RHEL / Oracle Linux 8" label="Alma / RHEL / Oracle Linux 8">
 
 ```shell
 dnf module enable -y mariadb:10.11
@@ -180,23 +180,7 @@ dnf install mariadb-server-10.11\* mariadb-10.11\*
 ```
 
 </TabItem>
-<TabItem value="RHEL 8" label="RHEL 8">
-
-```shell
-dnf module enable -y mariadb:10.11
-dnf install mariadb-server-10.11\* mariadb-10.11\*
-```
-
-</TabItem>
-<TabItem value="Alma / Oracle Linux 9" label="Alma / Oracle Linux 9">
-
-```shell
-dnf module enable -y mariadb:10.11
-dnf install mariadb-server-10.11\* mariadb-10.11\*
-```
-
-</TabItem>
-<TabItem value="RHEL 9" label="RHEL 9">
+<TabItem value="Alma / RHEL / Oracle Linux 9" label="Alma / RHEL / Oracle Linux 9">
 
 ```shell
 dnf module enable -y mariadb:10.11

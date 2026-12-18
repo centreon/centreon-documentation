@@ -93,9 +93,14 @@ Assurez-vous que le module Apache `proxy_wstunnel` est activé :
 
 <Tabs groupId="os" queryString>
 
-<TabItem value="Alma / RHEL / Oracle Linux 9/10" label="Alma / RHEL / Oracle Linux 9/10">
+<TabItem value="Alma / RHEL / Oracle Linux 9" label="Alma / RHEL / Oracle Linux 9">
   
 Contrairement aux paquets .deb, le paquet **httpd** d'Alma Linux 9 active déjà le module **proxy_wstunnel** par défaut : il n'y a donc rien à faire.
+
+</TabItem>
+<TabItem value="Alma / RHEL / Oracle Linux 10" label="Alma / RHEL / Oracle Linux 10">
+  
+Contrairement aux paquets .deb, le paquet **httpd** d'Alma Linux 10 active déjà le module **proxy_wstunnel** par défaut : il n'y a donc rien à faire.
 
 </TabItem>
 
@@ -114,7 +119,14 @@ systemctl restart apache2
 1. Modifiez votre fichier de configuration Apache. Celui-ci se trouve ici :
 
   <Tabs groupId="os" queryString>
-  <TabItem value="Alma / RHEL / Oracle Linux 9/10" label="Alma / RHEL / Oracle Linux 9/10">
+  <TabItem value="Alma / RHEL / Oracle Linux 9" label="Alma / RHEL / Oracle Linux 9">
+    
+  ```shell
+  /etc/httpd/conf.d/10-centreon.conf
+  ``` 
+
+  </TabItem>
+  <TabItem value="Alma / RHEL / Oracle Linux 10" label="Alma / RHEL / Oracle Linux 10">
     
   ```shell
   /etc/httpd/conf.d/10-centreon.conf
@@ -146,7 +158,14 @@ systemctl restart apache2
 3. Redémarrez Apache
 
   <Tabs groupId="os" queryString>
-  <TabItem value="Alma / RHEL / Oracle Linux 9/10" label="Alma / RHEL / Oracle Linux 9/10">
+  <TabItem value="Alma / RHEL / Oracle Linux 9" label="Alma / RHEL / Oracle Linux 9">
+    
+  ```shell
+  systemctl restart httpd
+  ``` 
+
+  </TabItem>
+  <TabItem value="Alma / RHEL / Oracle Linux 10" label="Alma / RHEL / Oracle Linux 10">
     
   ```shell
   systemctl restart httpd

@@ -46,7 +46,15 @@ This section should be used only if you have many pollers whose configuration ca
 3. On the central server, execute the following commands to redirect the traffic from port 8086 to the central server's Gorgone.
 
   <Tabs groupId="os" queryString>
-  <TabItem value="Alma / RHEL / Oracle Linux 9/10" label="Alma / RHEL / Oracle Linux 9/10">
+  <TabItem value="Alma / RHEL / Oracle Linux 9" label="Alma / RHEL / Oracle Linux 9">
+
+  ```shell
+  cp /usr/share/centreon/examples/centreon-apache-https-gorgone.conf /etc/httpd/conf.d/
+  systemctl restart httpd
+  ```
+
+  </TabItem>
+  <TabItem value="Alma / RHEL / Oracle Linux 10" label="Alma / RHEL / Oracle Linux 10">
 
   ```shell
   cp /usr/share/centreon/examples/centreon-apache-https-gorgone.conf /etc/httpd/conf.d/
@@ -74,7 +82,15 @@ This section should be used only if you have many pollers whose configuration ca
 3. On the central server, execute the following commands to redirect the traffic from port 8086 to the central server's Gorgone.
 
   <Tabs groupId="os" queryString>
-  <TabItem value="Alma / RHEL / Oracle Linux 9/10" label="Alma / RHEL / Oracle Linux 9/10">
+  <TabItem value="Alma / RHEL / Oracle Linux 9" label="Alma / RHEL / Oracle Linux 9">
+
+   ```shell
+   cp /usr/share/centreon/examples/centreon-apache-gorgone.conf /etc/httpd/conf.d/
+   systemctl restart httpd
+   ```
+
+  </TabItem>
+  <TabItem value="Alma / RHEL / Oracle Linux 10" label="Alma / RHEL / Oracle Linux 10">
 
    ```shell
    cp /usr/share/centreon/examples/centreon-apache-gorgone.conf /etc/httpd/conf.d/

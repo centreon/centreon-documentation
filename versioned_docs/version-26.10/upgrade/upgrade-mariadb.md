@@ -66,14 +66,7 @@ In this example, we will switch from version 10.11 to version 11.8. Adapt the pr
 2. Execute the following command:
 
 <Tabs groupId="os" queryString>
-<TabItem value="Alma / Oracle Linux 9" label="Alma / Oracle Linux 9">
-
-```shell
-dnf module reset mariadb -y
-```
-
-</TabItem>
-<TabItem value="RHEL 9" label="RHEL 9">
+<TabItem value="Alma / RHEL / Oracle Linux 9" label="Alma / RHEL / Oracle Linux 9">
 
 ```shell
 dnf module reset mariadb -y
