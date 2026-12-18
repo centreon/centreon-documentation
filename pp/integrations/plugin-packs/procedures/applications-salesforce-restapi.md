@@ -1,6 +1,6 @@
 ---
 id: applications-salesforce-restapi
-title: Salesforce
+title: Salesforce Rest API
 description: "Monitor your Salesforce cloud instance via the Salesforce status REST API: track the instance status and the number of ongoing incidents affecting it."
 ---
 import Tabs from '@theme/Tabs';

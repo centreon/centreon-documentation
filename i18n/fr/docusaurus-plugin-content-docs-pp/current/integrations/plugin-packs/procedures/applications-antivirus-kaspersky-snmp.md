@@ -1,6 +1,6 @@
 ---
 id: applications-antivirus-kaspersky-snmp
-title: Kaspersky
+title: Kaspersky SNMP
 description: "Supervisez Kaspersky Security Center en SNMP : déploiement antivirus, statut de la protection, mises à jour, évènements et découverte réseau."
 ---
 import Tabs from '@theme/Tabs';

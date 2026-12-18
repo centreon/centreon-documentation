@@ -1,6 +1,6 @@
 ---
 id: applications-kafka-jmx
-title: Kafka
+title: Kafka JMX
 description: "Monitor Apache Kafka via JMX/Jolokia: leader and active controller counts, offline and under-replicated partitions, unclean leader elections, and traffic."
 ---
 import Tabs from '@theme/Tabs';

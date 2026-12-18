@@ -1,6 +1,6 @@
 ---
 id: applications-wsus-nsclient
-title: Microsoft WSUS Server
+title: Microsoft WSUS Server NSClient++
 description: "Supervisez les serveurs Microsoft WSUS via NRPE ou l'API REST NSClient++ : statut des ordinateurs, statistiques serveur, synchronisation et mises à jour."
 ---
 import Tabs from '@theme/Tabs';

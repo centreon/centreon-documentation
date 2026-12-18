@@ -1,6 +1,6 @@
 ---
 id: applications-monitoring-alyvix-restapi
-title: Alyvix Server
+title: Alyvix Server Rest API
 description: "Monitor Alyvix Server via its REST API: testcase state, duration, and freshness, plus transaction state and duration, with testcase discovery."
 ---
 import Tabs from '@theme/Tabs';

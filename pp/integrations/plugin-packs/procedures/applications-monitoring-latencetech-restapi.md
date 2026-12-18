@@ -1,6 +1,6 @@
 ---
 id: applications-monitoring-latencetech-restapi
-title: LatenceTech RestAPI
+title: LatenceTech Rest API
 description: "Monitor LatenceTech network probes via REST API: connectivity, latency, forecast, throughput, radio, and TWAMP metrics, with agent host discovery."
 ---
 import Tabs from '@theme/Tabs';

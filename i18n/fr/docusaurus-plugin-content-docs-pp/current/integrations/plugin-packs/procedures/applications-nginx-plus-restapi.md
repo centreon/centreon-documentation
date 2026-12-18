@@ -1,6 +1,6 @@
 ---
 id: applications-nginx-plus-restapi
-title: Nginx Plus Restapi
+title: Nginx Plus Rest API
 description: "Supervisez Nginx Plus via son API REST : trafic et réponses des zones HTTP, connexions et statistiques des handshakes SSL."
 ---
 import Tabs from '@theme/Tabs';

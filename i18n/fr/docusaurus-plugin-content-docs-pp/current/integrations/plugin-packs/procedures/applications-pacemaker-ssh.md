@@ -1,6 +1,6 @@
 ---
 id: applications-pacemaker-ssh
-title: Pacemaker
+title: Pacemaker SSH
 description: "Supervisez les clusters Pacemaker via SSH : statut des nœuds et ressources, quorum, connexion, actions et migrations en échec et contraintes de ressources."
 ---
 import Tabs from '@theme/Tabs';

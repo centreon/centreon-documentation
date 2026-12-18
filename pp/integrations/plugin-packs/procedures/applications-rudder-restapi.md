@@ -1,6 +1,6 @@
 ---
 id: applications-rudder-restapi
-title: Rudder
+title: Rudder Rest API
 description: "Monitor Rudder configuration compliance via REST API, tracking node, rule, and global compliance status plus key statistics."
 ---
 import Tabs from '@theme/Tabs';

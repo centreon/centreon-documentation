@@ -1,6 +1,6 @@
 ---
 id: applications-sendmail-snmp
-title: Sendmail
+title: Sendmail SNMP
 description: "Supervisez l'utilisation MTA de Sendmail via SNMP en suivant les messages et volumes reçus, stockés, transmis et rejetés."
 ---
 import Tabs from '@theme/Tabs';

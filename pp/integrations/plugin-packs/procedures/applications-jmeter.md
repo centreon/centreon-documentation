@@ -1,6 +1,6 @@
 ---
 id: applications-jmeter
-title: JMeter
+title: JMeter CLI
 description: "Monitor Apache JMeter scenarios by running them from the command line: scenario execution time, number of steps, and availability percentage."
 ---
 import Tabs from '@theme/Tabs';

@@ -1,6 +1,6 @@
 ---
 id: applications-peoplesoft-jmx
-title: Peoplesoft
+title: Peoplesoft JMX
 description: "Supervisez les applications PeopleSoft en JMX grâce à l'agent Jolokia déployé sur la JVM : longueur de la file d'attente et nombre de sessions ouvertes."
 ---
 import Tabs from '@theme/Tabs';

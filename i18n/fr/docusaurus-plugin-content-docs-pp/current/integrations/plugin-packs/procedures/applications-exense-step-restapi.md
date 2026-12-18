@@ -1,6 +1,6 @@
 ---
 id: applications-exense-step-restapi
-title: Exense Step REST API
+title: Exense Step Rest API
 description: "Supervisez Exense Step via l'API REST : exécutions des plans, taux d'échec, dernière exécution, durée et statut, avec découverte des plans et des tenants."
 ---
 import Tabs from '@theme/Tabs';

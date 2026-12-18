@@ -1,6 +1,6 @@
 ---
 id: applications-databases-cassandra-jmx
-title: Cassandra
+title: Cassandra JMX
 description: "Monitor Apache Cassandra via JMX/Jolokia: cache usage and hit rate, client request latency, timeouts and failures, and thread pool task activity."
 ---
 import Tabs from '@theme/Tabs';

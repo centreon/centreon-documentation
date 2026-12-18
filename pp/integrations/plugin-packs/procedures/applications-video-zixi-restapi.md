@@ -1,6 +1,6 @@
 ---
 id: applications-video-zixi-restapi
-title: ZIXI
+title: ZIXI Rest API
 description: "Monitor Zixi Broadcaster via REST API: input and output stream status and traffic, license usage and expiration, and system CPU, memory, and disk."
 ---
 import Tabs from '@theme/Tabs';

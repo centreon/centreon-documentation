@@ -1,6 +1,6 @@
 ---
 id: applications-openweathermap-restapi
-title: OpenWeatherMap
+title: OpenWeatherMap Rest API
 description: "Monitor OpenWeatherMap current weather data via REST API: temperature, humidity, cloud coverage, and wind speed by city."
 ---
 import Tabs from '@theme/Tabs';

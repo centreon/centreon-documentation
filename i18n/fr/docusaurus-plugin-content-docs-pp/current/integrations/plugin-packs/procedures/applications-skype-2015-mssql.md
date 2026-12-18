@@ -1,6 +1,6 @@
 ---
 id: applications-skype-2015-mssql
-title: Skype 2015
+title: Skype 2015 Database
 description: "Supervisez Skype for Business 2015 via sa base MSSQL : qualité des appels (QoE) audio, vidéo et partage d'applications, appels médiocres, types de session."
 ---
 import Tabs from '@theme/Tabs';

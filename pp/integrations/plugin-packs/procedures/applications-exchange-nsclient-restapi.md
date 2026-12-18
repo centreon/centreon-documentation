@@ -1,6 +1,6 @@
 ---
 id: applications-exchange-nsclient-restapi
-title: Microsoft Exchange NSClient RestAPI
+title: Microsoft Exchange NSClient Rest API
 description: "Monitor Microsoft Exchange via NSClient++ REST API: databases, services, queues, replication health, and ActiveSync, IMAP, MAPI, and OWA mailbox checks."
 ---
 import Tabs from '@theme/Tabs';

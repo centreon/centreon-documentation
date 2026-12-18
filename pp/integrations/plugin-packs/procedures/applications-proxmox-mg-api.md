@@ -1,6 +1,6 @@
 ---
 id: applications-proxmox-mg-api
-title: Proxmox Mail Gateway
+title: Proxmox Mail Gateway API
 description: "Monitor Proxmox Mail Gateway via REST API: incoming and outgoing mail counts and traffic, spam and virus counts, and software version."
 ---
 import Tabs from '@theme/Tabs';

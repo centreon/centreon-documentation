@@ -1,6 +1,6 @@
 ---
 id: applications-cisco-cms-restapi
-title: Cisco CMS
+title: Cisco CMS Rest API
 description: "Monitor Cisco Meeting Server (CMS) via REST API: alarms, active calls and participants, call legs and media rates, database status, and licenses."
 ---
 import Tabs from '@theme/Tabs';

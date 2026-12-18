@@ -1,6 +1,6 @@
 ---
 id: applications-proxmox-mg-api
-title: Proxmox Mail Gateway
+title: Proxmox Mail Gateway API
 description: "Supervisez Proxmox Mail Gateway via l'API REST : nombre et trafic des mails entrants et sortants, spams, virus détectés et version du logiciel."
 ---
 import Tabs from '@theme/Tabs';

@@ -1,6 +1,6 @@
 ---
 id: applications-hibernate-jmx
-title: Hibernate
+title: Hibernate JMX
 description: "Supervisez les statistiques Hibernate via JMX et l'agent Jolokia : connexions, requêtes, insertions, mises à jour et fermetures."
 ---
 import Tabs from '@theme/Tabs';

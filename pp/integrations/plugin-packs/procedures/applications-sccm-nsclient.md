@@ -1,6 +1,6 @@
 ---
 id: applications-sccm-nsclient
-title: Microsoft SCCM
+title: Microsoft SCCM NSClient++
 description: "Monitor Microsoft SCCM via NRPE or REST API with the centreon-nsclient agent on Windows: track database replication link status and site status."
 ---
 import Tabs from '@theme/Tabs';

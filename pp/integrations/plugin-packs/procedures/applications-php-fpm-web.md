@@ -1,6 +1,6 @@
 ---
 id: applications-php-fpm-web
-title: PHP FPM
+title: PHP FPM Web
 description: "Monitor PHP-FPM via its web status page, over HTTP or HTTPS: active and idle processes, listen queue length, and number of requests per second."
 ---
 import Tabs from '@theme/Tabs';

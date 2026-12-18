@@ -1,6 +1,6 @@
 ---
 id: applications-redis-sentinel
-title: Redis Sentinel
+title: Redis Sentinel CLI
 description: "Monitor Redis Sentinel via redis-cli: track cluster quorum status, replica detection, and ping latency for Redis and Sentinel nodes."
 ---
 import Tabs from '@theme/Tabs';

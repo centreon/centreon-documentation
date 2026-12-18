@@ -1,6 +1,6 @@
 ---
 id: applications-weblogic-jmx
-title: Weblogic Server
+title: Weblogic Server JMX
 description: "Supervisez WebLogic Server via JMX/Jolokia : mémoire Java (heap, non-heap, détaillée), nombre de classes, threads et work managers."
 ---
 import Tabs from '@theme/Tabs';

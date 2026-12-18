@@ -1,6 +1,6 @@
 ---
 id: applications-webservers-apache-serverstatus
-title: Apache Server
+title: Apache Server Web
 description: "Supervisez les serveurs Apache via la page mod_status : débit des requêtes, temps de réponse, état des slots, charge CPU et workers actifs ou inactifs."
 ---
 import Tabs from '@theme/Tabs';

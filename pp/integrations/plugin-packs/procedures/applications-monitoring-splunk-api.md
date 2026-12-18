@@ -1,6 +1,6 @@
 ---
 id: applications-monitoring-splunk-api
-title: Splunk
+title: Splunk API
 description: "Monitor Splunk via its REST API: index update times, splunkd health by feature, and number of results or numeric and string values from search queries."
 ---
 import Tabs from '@theme/Tabs';

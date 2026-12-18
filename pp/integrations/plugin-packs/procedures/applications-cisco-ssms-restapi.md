@@ -1,6 +1,6 @@
 ---
 id: applications-cisco-ssms-restapi
-title: Cisco SSMS
+title: Cisco SSMS Rest API
 description: "Monitor Cisco Smart Software Manager On-Prem via REST API: minor and major alerts per account, plus license status, used and free licenses."
 ---
 import Tabs from '@theme/Tabs';

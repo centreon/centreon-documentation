@@ -1,6 +1,6 @@
 ---
 id: applications-antivirus-mcafee-webgateway-snmp
-title: McAfee Web Gateway
+title: McAfee Web Gateway SNMP
 description: "The McAfee Web Gateway SNMP connector is no longer maintained and has been replaced: use the Skyhigh Security Web Gateway SNMP connector instead."
 ---
 

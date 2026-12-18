@@ -1,6 +1,6 @@
 ---
 id: applications-solr-jmx
-title: Solr
+title: Solr JMX
 description: "Supervisez Apache Solr via JMX avec l'agent Jolokia : évictions, recherches, insertions et hits du cache, débit et temps de réponse des request handlers."
 ---
 import Tabs from '@theme/Tabs';

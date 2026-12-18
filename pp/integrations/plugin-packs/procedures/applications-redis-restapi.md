@@ -1,6 +1,6 @@
 ---
 id: applications-redis-restapi
-title: Redis Restapi (deprecated)
+title: Redis Rest API (deprecated)
 description: "This deprecated Redis REST API monitoring connector has been replaced by the Redis Labs Enterprise Cluster REST API connector."
 ---
 
