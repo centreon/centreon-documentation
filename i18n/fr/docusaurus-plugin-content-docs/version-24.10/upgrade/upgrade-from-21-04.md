@@ -178,6 +178,14 @@ rm -rf /etc/yum.repos.d/remi*
 dnf module reset php
 ```
 
+<div className="admonition-no-label">
+
+:::caution
+L'option `--allowerasing` supprime les paquets en conflit avec PHP 8.2, dont certains connecteurs de supervision et certaines extensions. Avant de confirmer, notez les paquets que `dnf` indique comme devant être supprimés. Après la montée de version, vous devez impérativement les réinstaller : les connecteurs de supervision depuis **Configuration > Connecteurs > Connecteurs de supervision**, les extensions depuis **Administration > Extensions > Gestionnaire**.
+:::
+
+</div>
+
 ```shell
 dnf module install php:8.2
 dnf distro-sync php\* --allowerasing
@@ -202,62 +210,6 @@ dnf module reset php
 
 ```shell
 dnf module install php:8.2
-```
-
-</TabItem>
-</Tabs>
-
-Puis, finissez la montée de version de la solution Centreon.
-
-1. Videz le cache :
-
-<Tabs groupId="os" queryString>
-<TabItem value="Alma / RHEL / Oracle Linux 8" label="Alma / RHEL / Oracle Linux 8">
-
-```shell
-dnf clean all --enablerepo=*
-```
-
-</TabItem>
-<TabItem value="Alma / RHEL / Oracle Linux 9" label="Alma / RHEL / Oracle Linux 9">
-
-```shell
-dnf clean all --enablerepo=*
-```
-
-</TabItem>
-<TabItem value="Debian 12" label="Debian 12">
-
-```shell
-apt clean all
-apt update
-```
-
-</TabItem>
-</Tabs>
-
-2. Mettez à jour l'ensemble des composants :
-
-<Tabs groupId="os" queryString>
-<TabItem value="Alma / RHEL / Oracle Linux 8" label="Alma / RHEL / Oracle Linux 8">
-
-```shell
-dnf update centreon\* php-pecl-gnupg
-```
-
-</TabItem>
-</Tabs>
-
-> Acceptez les nouvelles clés GPG des dépôts si nécessaire.
-
-<Tabs groupId="os" queryString>
-<TabItem value="Alma / RHEL / Oracle Linux 8" label="Alma / RHEL / Oracle Linux 8">
-
-Exécutez les commandes suivantes :
-
-```shell
-systemctl enable php-fpm
-systemctl restart php-fpm
 ```
 
 </TabItem>

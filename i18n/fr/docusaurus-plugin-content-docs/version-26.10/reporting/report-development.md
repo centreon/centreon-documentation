@@ -95,6 +95,7 @@ pas nécessaire de copier la structure complète d'un « data set »,
 seules les colonnes nécessaires peuvent être copiées. Le lien de données
 est réalisé lors de l'ajout d'un nouveau composant :
 
+![image](../assets/reporting/dev-guide/100000000000010E00000111F1CD232C.png)
 ![image](../assets/reporting/dev-guide/1000000000000226000001CF01C06F25.png)
 
 Si la structure du « data set » est modifiée, il est nécessaire de

@@ -28,7 +28,7 @@ Exemple de graphique de performances :
 
 Il existe plusieurs manières de visualiser les graphiques de performances :
 
-* Visualiser le graphique dans la liste des services, depuis le menu **Monitoring \> Status Details \> Services**, en
+* Visualiser le graphique dans la liste des ressources, depuis le menu **Supervision \> Statut des ressources**, en
   survolant l'icône ![image](../assets/common/column-chart.png)
 * Visualiser les graphiques depuis la page de détails d'un hôte en cliquant sur l'icône  **View graphs for host**
 * Visualiser le graphique depuis la page de détails d'un service

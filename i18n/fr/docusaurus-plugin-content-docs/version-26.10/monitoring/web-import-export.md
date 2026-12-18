@@ -47,7 +47,7 @@ apt install centreon-awie
 
 ### Installer le module via l'interface
 
-Allez à la page **Administration > Extensions > Manager** et recherchez **awie**. Cliquez sur **Install**
+Allez à la page **Administration > Extensions > Gestionnaire** et recherchez **awie**. Cliquez sur **Install**
 dans la tuile **Api Web Import Export**.
 
 Le module est maintenant installé.
@@ -156,7 +156,7 @@ Dans la page **Exporter**, chaque fois que vous cliquez sur le bouton **Export**
 
 C'est ce fichier que vous chargerez dans la page **Importer** d'une autre plateforme Centreon Web.
 
-Allez à la page **Configuration > Import/Export > Import**.
+Allez à la page **Configuration > Import/Export > Importer**.
 
 Sélectionnez le fichier ZIP **centreon-clapi-export** souhaité et cliquez sur le bouton **Import** :
 

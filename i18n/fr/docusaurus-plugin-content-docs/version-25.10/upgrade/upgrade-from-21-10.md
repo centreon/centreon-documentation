@@ -144,8 +144,8 @@ rm /var/lib/centreon-broker/* -f
 
 Centreon 25.10 utilise PHP en version 8.2.
 
-<Tabs groupId="os" queryString>
-<TabItem value="RHEL 8" label="RHEL 8">
+<Tabs groupId="sync">
+<TabItem value="RHEL / Alma / Oracle Linux 8" label="RHEL / Alma / Oracle Linux 8">
 
 Vous devez changer le flux PHP de la version 8.0 à 8.2 en exécutant les commandes suivantes et en répondant **y**
 pour confirmer :
@@ -158,31 +158,13 @@ rm -rf /etc/yum.repos.d/remi*
 dnf module reset php
 ```
 
-```shell
-dnf module install php:8.2
-dnf distro-sync php\* --allowerasing
-```
+<div className="admonition-no-label">
 
-Assurez vous que le paramètre `memory_limit` contenu dans `/etc/php.d/50-centreon.ini` est fixé à au moins 256M. Ajoutez cette limite manuellement si nécessaire.
+:::caution
+L'option `--allowerasing` supprime les paquets en conflit avec PHP 8.2, dont certains connecteurs de supervision et certaines extensions. Avant de confirmer, notez les paquets que `dnf` indique comme devant être supprimés. Après la montée de version, vous devez impérativement les réinstaller : les connecteurs de supervision depuis **Configuration > Connecteurs > Connecteurs de supervision**, les extensions depuis **Administration > Extensions > Gestionnaire**.
+:::
 
-```shell
-su - apache -s /bin/bash -c "/usr/share/centreon/bin/console cache:clear"
-systemctl restart php-fpm
-```
-
-</TabItem>
-<TabItem value="Alma / Oracle Linux 8" label="Alma / Oracle Linux 8">
-
-Vous devez changer le flux PHP de la version 8.0 à 8.2 en exécutant les commandes suivantes et en répondant **y**
-pour confirmer :
-
-```shell
-dnf config-manager --disable remi-modular remi-safe
-dnf module disable composer:2
-dnf module disable php:remi-8.1
-rm -rf /etc/yum.repos.d/remi*
-dnf module reset php
-```
+</div>
 
 ```shell
 dnf module install php:8.2

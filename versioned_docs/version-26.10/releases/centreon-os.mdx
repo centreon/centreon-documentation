@@ -13,15 +13,194 @@ import ExpandCollapseAll from '@site/src/components/ExpandCollapseAll';
 
 | Component | Releases |
 |----------|----------|
-| **Centreon Web** | [26.10.2 (December 3, 2026)](#centreon-web-26102)<br/>[26.10.1 (November 19, 2026)](#centreon-web-26101)<br/>[26.10.0 (October 20, 2026)](#centreon-web-26100) |
-| **Centreon Collect** | [26.10.2 (November 26, 2026)](#centreon-collect-26102)<br/>[26.10.1 (November 19, 2026)](#centreon-collect-26101)<br/>[26.10.0 (October 20, 2026)](#centreon-collect-26100) |
-| **Centreon Common** | [26.10.1 (November 19, 2026)](#centreon-common-26101) |
-| **Centreon Gorgone** | [26.10.2 (November 26, 2026)](#centreon-gorgone-26102)<br/>[26.10.1 (November 19, 2026)](#centreon-gorgone-26101)<br/>[26.10.0 (October 20, 2026)](#centreon-gorgone-26100) |
-| **Centreon Monitoring Agent** | [26.10.1 (November 19, 2026)](#centreon-monitoring-agent-26101)<br/>[26.10.0 (October 20, 2026)](#centreon-monitoring-agent-26100) |
-| **Centreon Open Tickets** | [26.10.1 (November 19, 2026)](#centreon-open-tickets-26101)<br/>[26.10.0 (October 20, 2026)](#centreon-open-tickets-26100) |
-| **Centreon AWIE** | [26.10.0 (October 20, 2026)](#centreon-awie-26100) |
-| **Centreon DSM** | [26.10.0 (October 20, 2026)](#centreon-dsm-26100) |
-| **Centreon High Availability** | [26.10.0 (October 20, 2026)](#centreon-high-availability-26100) |
+| **Centreon Web** | [26.10.3 (December 17, 2026)](#centreon-web-26103)<br/>[26.10.2 (December 3, 2026)](#centreon-web-26102)<br/>[26.10.1 (November 19, 2026)](#centreon-web-26101)<br/>[26.10.0 (October 20, 2026)](#centreon-web-26100) |
+| **Centreon Collect** | [26.10.3 (December 17, 2026)](#centreon-collect-26103)<br/>[26.10.2 (November 26, 2026)](#centreon-collect-26102)<br/>[26.10.1 (November 19, 2026)](#centreon-collect-26101)<br/>[26.10.0 (October 20, 2026)](#centreon-collect-26100) |
+| **Centreon Common** | [26.10.2 (December 17, 2026)](#centreon-common-26102)<br/>[26.10.1 (November 19, 2026)](#centreon-common-26101) |
+| **Centreon Gorgone** | [26.10.3 (December 17, 2026)](#centreon-gorgone-26103)<br/>[26.10.2 (November 26, 2026)](#centreon-gorgone-26102)<br/>[26.10.1 (November 19, 2026)](#centreon-gorgone-26101)<br/>[26.10.0 (October 20, 2026)](#centreon-gorgone-26100) |
+| **Centreon Monitoring Agent** | [26.10.2 (December 17, 2026)](#centreon-monitoring-agent-26102)<br/>[26.10.1 (November 19, 2026)](#centreon-monitoring-agent-26101)<br/>[26.10.0 (October 20, 2026)](#centreon-monitoring-agent-26100) |
+| **Centreon Open Tickets** | [26.10.2 (December 17, 2026)](#centreon-open-tickets-26102)<br/>[26.10.1 (November 19, 2026)](#centreon-open-tickets-26101)<br/>[26.10.0 (October 20, 2026)](#centreon-open-tickets-26100) |
+| **Centreon AWIE** | [26.10.1 (December 17, 2026)](#centreon-awie-26101)<br/>[26.10.0 (October 20, 2026)](#centreon-awie-26100) |
+| **Centreon DSM** | [26.10.1 (December 17, 2026)](#centreon-dsm-26101)<br/>[26.10.0 (October 20, 2026)](#centreon-dsm-26100) |
+| **Centreon High Availability** | [26.10.1 (December 17, 2026)](#centreon-high-availability-26101)<br/>[26.10.0 (October 20, 2026)](#centreon-high-availability-26100) |
+
+</details>
+
+## December 17, 2026
+
+### Centreon Web 26.10.3
+
+<details open>
+  <summary>Enhancements</summary>
+
+- [ACL] Access rights are recalculated much faster and with less memory, and users no longer see partial rights while they are being updated.
+- [API] All listing endpoints now reject unknown search filter keys with an explicit error instead of silently accepting them.
+- [Packaging] The packages are now built with shared packaging actions, with no change to their content.
+- [Platform update] The update process now applies all database changes automatically and completes its remaining steps even if one fails.
+- [Traps] On Debian, SNMP traps now reach Centreon: snmptrapd (which runs as Debian-snmp) forwards them to centreontrapd through a dedicated sudo rule.
+- [Unattended] Provides the --no-logrotate option for skipping logrotate installation alongside the Centreon packages installation on Debian.
+- [Unattended] Stale 26.07 references removed.
+- [Unattended] Centreon services are now restarted after the install wizard, so they use the new configuration without a reboot.
+- [Web] The About page moves from the Administration menu to the user menu and is now available to all users.
+
+</details>
+
+<details>
+  <summary>Bug fixes</summary>
+
+- [Install] Fixed the unattended installation script with the --tls enabled option: the web interface and the API now connect to the database over TLS. Before, the TLS settings written by the script were ignored and these connections were not encrypted.
+- [Install] Removed cron error messages that occurred when jobs were executed after Centreon was installed but before its configuration.
+- [API] Submitting a passive result without output or performance data no longer fills the web log with error entries.
+- [Administration] The metrics list of a service in Data settings now paginates correctly and keeps the selected service when you change pages.
+- [Anomaly Detection] Anomaly detection services added to a service group now show up when you edit the group, and they are no longer removed when you save it again.
+- [Authentication] Users are no longer randomly logged out when a temporary database error occurs while their session is still valid.
+- [Configuration] Hosts no longer lose the severity inherited from their template on some pollers when exporting several pollers at once.
+- [Configuration] Non-admin users can now remove any host from a host group; previously some removals were silently ignored despite a success message.
+- [Configuration] The API now refuses to add a host template under license (IT-100) to a host or host template once the license host limit is reached.
+- [Custom Views] Removing a shared view no longer deletes it for other users; it is now completely deleted only when the last user removes it.
+- [Custom Views] The Graph Monitoring widget follows the dark theme again instead of showing a white background with dark axes and text.
+- [Dashboards] The quick access menu now lists all dashboards, not only search results.
+- [Downtimes] Recurrent downtimes now apply in their creator's timezone, like simple downtimes, and the form shows which timezone is used.
+- [Event Logs] Searches are faster and no longer freeze the web interface.
+- [Event Logs] System Logs and their CSV export are no longer empty for non-admin users, and show the engine logs of the pollers they can access.
+- [Event Logs] The Monitoring > Event Logs page shows matching log entries again instead of an empty list, whatever filters are selected.
+- [Media] Default MAP and connector images were always available to ACL-restricted users, and images no longer appear twice in image lists.
+- [Monitoring] Host and service status detail pages no longer fail to open when a contact or contact group is inherited more than once.
+- [Packaging] Added logrotate as a hard dependency.
+- [Recurrent downtimes] Access rights now apply to every action, not only editing, and only enabled resources can be linked to a downtime.
+- [Resources Status] Fixed an error repeatedly logged in the browser console after leaving the page.
+- [Top Banner] Status counters now all show a tooltip that names the status and its counts, instead of a bare number.
+
+</details>
+
+<details>
+  <summary>Security fixes</summary>
+
+- This release contains security fixes. Details will be available soon on [The Watch](https://thewatch.centreon.com/latest-security-bulletins-64).
+
+</details>
+
+
+### Centreon Open Tickets 26.10.2
+
+<details open>
+  <summary>Enhancements</summary>
+
+- [Packaging] The packages are now built with shared packaging actions, with no change to their content.
+
+</details>
+
+<details>
+  <summary>Security fixes</summary>
+
+- This release contains security fixes. Details will be available soon on [The Watch](https://thewatch.centreon.com/latest-security-bulletins-64).
+
+</details>
+
+
+### Centreon AWIE 26.10.1
+
+<details open>
+  <summary>Enhancements</summary>
+
+- [Packaging] The packages are now built with shared packaging actions, with no change to their content.
+
+</details>
+
+<details>
+  <summary>Security fixes</summary>
+
+- This release contains security fixes. Details will be available soon on [The Watch](https://thewatch.centreon.com/latest-security-bulletins-64).
+
+</details>
+
+
+### Centreon DSM 26.10.1
+
+<details open>
+  <summary>Enhancements</summary>
+
+- [Packaging] The DSM daemon options are no longer overwritten on package upgrade.
+- [Packaging] The packages are now built with shared packaging actions, with no change to their content.
+
+</details>
+
+### Centreon High Availability 26.10.1
+
+<details open>
+  <summary>Enhancements</summary>
+
+- [Packaging] The packages are now built with shared packaging actions, with no change to their content.
+
+</details>
+
+### Centreon Collect 26.10.3
+
+<details open>
+  <summary>Enhancements</summary>
+
+- [Broker] A service missing from Broker's index is now logged as a warning instead of critical, avoiding false alerts after a resource deletion.
+- [Packaging] The packages are now built with shared packaging actions, with no change to their content.
+
+</details>
+
+<details>
+  <summary>Bug fixes</summary>
+
+- [CMA] Fixed an encoding issue in the Centreon Monitoring Agent (CMA) on Windows that made SSL certificate checks fail when the certificate subject contained accented characters.
+- [BAM] Fixed the inherited downtimes of Business Activities being cancelled and re-created at the first poller restart after a Broker restart.
+- [Broker] Fixed an issue where Centreon Broker ignored the database TLS settings exported by Centreon Web, causing database connections to silently fall back to unencrypted plain text.
+- [Broker] Pollers that don't negotiate TLS are now refused when TLS is enabled on the central Broker input.
+- [Monitoring Agent, Broker] Fixed a crash of centagent and cbd at shutdown while TLS connections were still open.
+- [Unattended] centengine is now properly restarted after a fresh install.
+
+</details>
+
+### Centreon Common 26.10.2
+
+<details open>
+  <summary>Enhancements</summary>
+
+- [Packaging] Fixed chmod errors displayed by centreon-common when cache directories are empty.
+- [Packaging] The packages are now built with shared packaging actions, with no change to their content.
+
+</details>
+
+### Centreon Gorgone 26.10.3
+
+<details open>
+  <summary>Enhancements</summary>
+
+- [Packaging] The packages are now built with shared packaging actions, with no change to their content.
+
+</details>
+
+<details>
+  <summary>Bug fixes</summary>
+
+- [Centreontrapd] Fixed an issue with host macro substitution in centreontrapd PREEXEC commands.
+- [Debian] Fixed a bug where plugin were not installed on debian pollers if apt update was not run manually.
+- [MBI] Fixed an issue with MBI where rebuilding performance data over a partial date range failed with a duplicate primary key SQL error during weekly centile calculations.
+- [Config] Enhanced ETL resilience when handling data directories copied from other hosts.
+
+</details>
+
+### Centreon Monitoring Agent 26.10.2
+
+<details open>
+  <summary>Enhancements</summary>
+
+- [Windows] The Windows Storage check now reports free, used and percentage-used space for each disk, in its output and metrics. The Windows Uptime check now shows the date and time of the last reboot in its output.
+- [CMA] You can now use two backslashes (`\\`) in the CMA FILTERFS argument. Before, you had to write four (`\\\\`). The four-backslash form still works.
+- [Packaging] The packages are now built with shared packaging actions, with no change to their content.
+
+</details>
+
+<details>
+  <summary>Bug fixes</summary>
+
+- [CMA] Fixed an encoding issue with CMA on Windows that made SSL certificate checks fail when the certificate subject contained accented characters.
+- [CMA] Fixed an issue where empty regex filters in CMA service checks incorrectly excluded services instead of being ignored.
+- [Monitoring Agent, Broker] Fixed an issue that crashed centagent and cbd at shutdown while TLS connections were still open.
 
 </details>
 

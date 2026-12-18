@@ -49,10 +49,6 @@ Il existe plusieurs manières de définir un temps d'arrêt :
 
     ![image](../assets/alerts/resources-status/dt-hover.gif)
 
-    :::note
-    Cette animation peut montrer une version antérieure de l'interface. Les étapes décrites restent valables.
-    :::
-
     La fenêtre suivante apparaît :
 
     ![image](../assets/alerts/resources-status/dt-popup.png)
@@ -169,7 +165,7 @@ Il existe deux types de temps d'arrêts :
     défini dans le formulaire.
 
 Pour ajouter un temps d'arrêt récurrent, rendez-vous dans le menu
-`Monitoring > Downtimes > Recurrent Downtimes` et cliquez sur **Add**.
+**Supervision > Planifier des plages de maintenance > Plages de maintenance récurrentes** et cliquez sur **Ajouter**.
 
 ![image](../assets/alerts/05recurrentdowntimes.png)
 
