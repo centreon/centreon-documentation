@@ -68,6 +68,19 @@ S’il s'agit bien d'une erreur et que la page ne s'affiche pas correctement, il
 
 Assez rare, cela indique qu'il n'a pas été possible de récupérer l'IP du site, ce qui est le plus souvent révélateur d'un problème au niveau du DNS qui est censé la fournir.
 
+### Code MFA (TOTP) refusé
+
+Cette erreur concerne les parcours qui se connectent avec une [variable TOTP](../configuration/user-journey/create-a-scenario.md#se-connecter-avec-un-code-mfa-totp) : le fournisseur d'identité a refusé le code saisi par la sonde, ou celui que vous avez saisi lors de l'inscription de l'application d'authentification.
+
+| Cause | Explication | Que faire |
+| --- | --- | --- |
+| Code expiré pendant la saisie | Le code a peut-être expiré avant d'être validé par votre fournisseur. | À l'inscription : saisissez le code affiché par votre application dès qu'il apparaît. En exécution : vérifiez l'horloge de la sonde (sondes internes). |
+| Code déjà utilisé | Votre fournisseur n'accepte peut-être un même code qu'une fois. | Attendez le code suivant (30 ou 60 s) puis réessayez. |
+| Clé mal copiée | La clé saisie ne correspond peut-être pas à celle de votre fournisseur. | Recopiez la clé complète depuis votre fournisseur dans le champ **Valeur par défaut** de la variable (si la variable est déjà enregistrée, la nouvelle saisie remplace l'ancienne clé). Si votre fournisseur ne l'affiche plus, refaites l'inscription de l'application d'authentification pour obtenir une nouvelle clé. |
+| Paramètres différents | Votre fournisseur utilise peut-être une autre longueur ou période. | Vérifiez les réglages affichés sous la variable : longueur (6 ou 8 chiffres) et durée de validité (30 ou 60 s). |
+
+En exécution, un code refusé fait échouer l'étape qui suit la saisie du code (l'élément attendu après connexion est absent). Les mêmes causes s'appliquent, ainsi que l'horloge de la sonde (voir [Prérequis et limites](../configuration/user-journey/create-a-scenario.md#prérequis-et-limites)).
+
 ### Les conteneurs sans racine se ferment à la fin de la session utilisateur
 
 Ce problème ne concerne que les [zones STM](../configuration/user-journey/stm-zones.md)
