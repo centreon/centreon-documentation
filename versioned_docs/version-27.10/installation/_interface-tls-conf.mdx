@@ -20,10 +20,11 @@ sed -e 's|/etc/pki/tls/certs/ca.crt|/etc/pki/centreon-tls/web.pem|g' \
     > /etc/httpd/conf.d/00-centreon-tls.conf
 ```
 
-3. Enable and restart Centreon services:
+3. Check the Apache configuration, then restart Apache to apply it:
 
 ```shell
-systemctl daemon-reload
+apachectl configtest
+systemctl restart httpd
 ```
 
 </TabItem>
@@ -45,30 +46,12 @@ sed -e 's|/etc/pki/tls/certs/ca.crt|/etc/pki/centreon-tls/web.pem|g' \
     > /etc/httpd/conf.d/00-centreon-tls.conf
 ```
 
-3. Enable and restart Centreon services:
+3. Check the Apache configuration, then restart Apache to apply it:
 
 ```shell
-systemctl daemon-reload
+apachectl configtest
+systemctl restart httpd
 ```
-
-<Tabs groupId="db">
-
-<TabItem value="MariaDB" label="MariaDB">
-
-```shell
-systemctl restart mariadb
-```
-
-</TabItem>
-<TabItem value="MySQL" label="MySQL">
-
-```shell
-systemctl restart mysqld
-```
-
-</TabItem>
-</Tabs>
-
 
 </TabItem>
 <TabItem value="Debian 13" label="Debian 13">
@@ -92,6 +75,13 @@ systemctl restart mysqld
 
     ```shell
     a2ensite 00-centreon-tls
+    ```
+
+4. Check the Apache configuration, then restart Apache to apply it:
+
+    ```shell
+    apache2ctl configtest
+    systemctl restart apache2
     ```
 
 </TabItem>
