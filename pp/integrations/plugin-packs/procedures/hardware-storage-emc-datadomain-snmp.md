@@ -114,98 +114,55 @@ Here is the list of services for this connector, detailing all metrics and statu
 </TabItem>
 <TabItem value="Hardware-Battery" label="Hardware-Battery">
 
-| Name                       | Unit  |
-|:---------------------------|:------|
-| hardware.fan.count         | count |
-| fan status                 | N/A   |
-| hardware.temperature.count | count |
-| temperature status         | N/A   |
-| hardware.psu.count         | count |
-| psu status                 | N/A   |
-| hardware.disk.count        | count |
-| disk status                | N/A   |
-| hardware.battery.count     | count |
-| battery status             | N/A   |
+| Name                                               | Unit  |
+|:---------------------------------------------------|:------|
+| status                                             | N/A   |
+| *battery*~hardware.battery.nvram.charge.percentage | %     |
+| hardware.battery.count                             | count |
 
 </TabItem>
 <TabItem value="Hardware-Disk" label="Hardware-Disk">
 
-| Name                       | Unit  |
-|:---------------------------|:------|
-| hardware.fan.count         | count |
-| fan status                 | N/A   |
-| hardware.temperature.count | count |
-| temperature status         | N/A   |
-| hardware.psu.count         | count |
-| psu status                 | N/A   |
-| hardware.disk.count        | count |
-| disk status                | N/A   |
-| hardware.battery.count     | count |
-| battery status             | N/A   |
+| Name                | Unit  |
+|:--------------------|:------|
+| status              | N/A   |
+| hardware.disk.count | count |
 
 </TabItem>
 <TabItem value="Hardware-Fan" label="Hardware-Fan">
 
-| Name                       | Unit  |
-|:---------------------------|:------|
-| hardware.fan.count         | count |
-| fan status                 | N/A   |
-| hardware.temperature.count | count |
-| temperature status         | N/A   |
-| hardware.psu.count         | count |
-| psu status                 | N/A   |
-| hardware.disk.count        | count |
-| disk status                | N/A   |
-| hardware.battery.count     | count |
-| battery status             | N/A   |
+| Name               | Unit  |
+|:-------------------|:------|
+| status             | N/A   |
+| hardware.fan.count | count |
 
 </TabItem>
 <TabItem value="Hardware-Global" label="Hardware-Global">
 
-| Name                       | Unit  |
-|:---------------------------|:------|
-| hardware.fan.count         | count |
-| fan status                 | N/A   |
-| hardware.temperature.count | count |
-| temperature status         | N/A   |
-| hardware.psu.count         | count |
-| psu status                 | N/A   |
-| hardware.disk.count        | count |
-| disk status                | N/A   |
-| hardware.battery.count     | count |
-| battery status             | N/A   |
+| Name               | Unit  |
+|:-------------------|:------|
+| battery.status     | N/A   |
+| disk.status        | N/A   |
+| fan.status         | N/A   |
+| psu.status         | N/A   |
+| temperature.status | N/A   |
 
 </TabItem>
 <TabItem value="Hardware-Psu" label="Hardware-Psu">
 
-| Name                       | Unit  |
-|:---------------------------|:------|
-| hardware.fan.count         | count |
-| fan status                 | N/A   |
-| hardware.temperature.count | count |
-| temperature status         | N/A   |
-| hardware.psu.count         | count |
-| psu status                 | N/A   |
-| hardware.disk.count        | count |
-| disk status                | N/A   |
-| hardware.battery.count     | count |
-| battery status             | N/A   |
+| Name               | Unit  |
+|:-------------------|:------|
+| status             | N/A   |
+| hardware.psu.count | count |
 
 </TabItem>
 <TabItem value="Hardware-Temperature" label="Hardware-Temperature">
 
-| Name                       | Unit  |
-|:---------------------------|:------|
-| hardware.fan.count         | count |
-| fan status                 | N/A   |
-| hardware.temperature.count | count |
-| temperature status         | N/A   |
-| hardware.psu.count         | count |
-| psu status                 | N/A   |
-| hardware.disk.count        | count |
-| disk status                | N/A   |
-| hardware.battery.count     | count |
-| battery status             | N/A   |
+| Name                                     | Unit  |
+|:-----------------------------------------|:------|
+| status                                   | N/A   |
+| temperature~hardware.temperature.celsius | C     |
+| hardware.temperature.count               | count |
 
 </TabItem>
 <TabItem value="Interfaces" label="Interfaces">
@@ -364,6 +321,9 @@ yum install centreon-plugin-Hardware-Storage-Emc-Datadomain-Snmp
 2. Fill in the **Name**, **Alias** & **IP Address/DNS** fields according to your resource's settings.
 3. Apply the **HW-Storage-EMC-DataDomain-SNMP-custom** template to the host.
 
+> When using SNMP v3, use the **SNMPEXTRAOPTIONS** macro to add specific authentication parameters.
+> More information in the [Troubleshooting SNMP](../getting-started/how-to-guides/troubleshooting-plugins.md#snmpv3-options-mapping) section.
+
 | Macro            | Description                                                                                                                                                  | Default value | Mandatory |
 |:-----------------|:-------------------------------------------------------------------------------------------------------------------------------------------------------------|:--------------|:---------:|
 | TIMEZONE         | Set equipment timezone if different from UTC. Valid time zones can be found in `/usr/share/zoneinfo`. Format example : Europe/Paris and America/Los\_Angeles |               |           |
@@ -509,7 +469,7 @@ yum install centreon-plugin-Hardware-Storage-Emc-Datadomain-Snmp
 
 | Macro               | Description                                                                                                                                                                             | Default value                                       | Mandatory |
 |:--------------------|:----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|:----------------------------------------------------|:---------:|
-| CUSTOMINSTANCESNAME | Customize the name composition rule for the instances the metrics will be attached to %(source) %(destination)'). You can use the following variables: %(type) %(source) %(destination) | %(type) %(source) %(destination)                    |           |
+| CUSTOMINSTANCESNAME | Customize the name composition rule for the instances the metrics will be attached to. You can use the following variables: %(type) %(source) %(destination) | %(type) %(source) %(destination)                    |           |
 | WARNINGSTATUS       | Define the conditions to match for the status to be WARNING. You can use the following variables: %\{state\}, %\{status\}, %\{source\}, %\{destination\}, %\{type\}                     | %\{state\} =~ /disabledNeedsResync\|uninitialized/i |           |
 | CRITICALSTATUS      | Define the conditions to match for the status to be CRITICAL. You can use the following variables: %\{state\}, %\{status\}, %\{source\}, %\{destination\}, %\{type\}                    | %\{state\} =~ /initializing\|recovering/i           |           |
 | EXTRAOPTIONS        | Any extra option you may want to add to the command (a --verbose flag for example). All options are listed [here](#available-options).                                                  | --verbose                                           |           |
@@ -622,13 +582,13 @@ All generic options are listed here:
 | --snmp-tls-trust-cert                      | A trusted CA certificate used to verify a remote host's certificate. If you use this option, you must also define --snmp-tls-their-hostname.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
 | --verbose                                  | Display extended status information (long output).                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
 | --debug                                    | Display debug messages.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
-| --show-password                            | By default, sensitive information in command lines is hidden in debug output and replaced with `***` (however, debug logs may still display sensitive information). Using the C option will display the passwords in plain text.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
+| --show-password                            | By default, sensitive information in command lines is hidden in debug output and replaced with `***` (however, debug logs may still display sensitive information). Using the --show-password option will display the passwords in plain text.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
 | --filter-perfdata                          | Filter perfdata that match the regexp. Example: adding --filter-perfdata='avg' will remove all metrics that do not contain 'avg' from performance data.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
 | --filter-perfdata-adv                      | Filter perfdata based on a "if" condition using the following variables: label, value, unit, warning, critical, min, max. Variables must be written either %\{variable\} or %(variable). Example: adding --filter-perfdata-adv='not (%(value) == 0 and %(max) eq "")' will remove all metrics whose value equals 0 and that don't have a maximum value.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
 | --explode-perfdata-max                     | Create a new metric for each metric that comes with a maximum limit. The new metric will be named identically with a '\_max' suffix. Example: it will split 'used\_prct'=26.93%;0:80;0:90;0;100 into 'used\_prct'=26.93%;0:80;0:90;0;100 'used\_prct\_max'=100%;;;;                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
-| --change-perfdata --extend-perfdata        | Change or extend perfdata. Syntax: --extend-perfdata=searchlabel,newlabel,target\[,\[\<new-unit-of-mesure\>\],\[min\],\[max\]\]  Common examples:  onvert storage free perfdata into used: --change-perfdata='free,used,invert()'  Convert storage free perfdata into used: --change-perfdata='used,free,invert()'  Scale traffic values automatically: --change-perfdata='traffic,,scale(auto)'  Scale traffic values in Mbps: --change-perfdata='traffic\_in,,scale(Mbps),mbps'  Change traffic values in percent: --change-perfdata='traffic\_in,,percent()'  =back                                                                                                                                                                                                                                                                                                                                                                                                       |
-| --change-perfdata                          | Change or extend perfdata. Syntax: --extend-perfdata=searchlabel,newlabel,target\[,\[\<new-unit-of-mesure\>\],\[min\],\[max\]\]  Common examples:  onvert storage free perfdata into used: --change-perfdata='free,used,invert()'  Convert storage free perfdata into used: --change-perfdata='used,free,invert()'  Scale traffic values automatically: --change-perfdata='traffic,,scale(auto)'  Scale traffic values in Mbps: --change-perfdata='traffic\_in,,scale(Mbps),mbps'  Change traffic values in percent: --change-perfdata='traffic\_in,,percent()'  =back                                                                                                                                                                                                                                                                                                                                                                                                       |
-| --extend-perfdata                          | Change or extend perfdata. Syntax: --extend-perfdata=searchlabel,newlabel,target\[,\[\<new-unit-of-mesure\>\],\[min\],\[max\]\]  Common examples:  onvert storage free perfdata into used: --change-perfdata='free,used,invert()'  Convert storage free perfdata into used: --change-perfdata='used,free,invert()'  Scale traffic values automatically: --change-perfdata='traffic,,scale(auto)'  Scale traffic values in Mbps: --change-perfdata='traffic\_in,,scale(Mbps),mbps'  Change traffic values in percent: --change-perfdata='traffic\_in,,percent()'  =back                                                                                                                                                                                                                                                                                                                                                                                                       |
+| --change-perfdata --extend-perfdata        | Change or extend perfdata. Syntax: --extend-perfdata=searchlabel,newlabel,target\[,\[\<new-unit-of-mesure\>\],\[min\],\[max\]\]  Common examples:  Convert storage free perfdata into used: --change-perfdata='free,used,invert()'  CConvert storage free perfdata into used: --change-perfdata='used,free,invert()'  Scale traffic values automatically: --change-perfdata='traffic,,scale(auto)'  Scale traffic values in Mbps: --change-perfdata='traffic\_in,,scale(Mbps),mbps'  Change traffic values in percent: --change-perfdata='traffic\_in,,percent()'  =back                                                                                                                                                                                                                                                                                                                                                                                                       |
+| --change-perfdata                          | Change or extend perfdata. Syntax: --extend-perfdata=searchlabel,newlabel,target\[,\[\<new-unit-of-mesure\>\],\[min\],\[max\]\]  Common examples:  Convert storage free perfdata into used: --change-perfdata='free,used,invert()'  CConvert storage free perfdata into used: --change-perfdata='used,free,invert()'  Scale traffic values automatically: --change-perfdata='traffic,,scale(auto)'  Scale traffic values in Mbps: --change-perfdata='traffic\_in,,scale(Mbps),mbps'  Change traffic values in percent: --change-perfdata='traffic\_in,,percent()'  =back                                                                                                                                                                                                                                                                                                                                                                                                       |
+| --extend-perfdata                          | Change or extend perfdata. Syntax: --extend-perfdata=searchlabel,newlabel,target\[,\[\<new-unit-of-mesure\>\],\[min\],\[max\]\]  Common examples:  Convert storage free perfdata into used: --change-perfdata='free,used,invert()'  CConvert storage free perfdata into used: --change-perfdata='used,free,invert()'  Scale traffic values automatically: --change-perfdata='traffic,,scale(auto)'  Scale traffic values in Mbps: --change-perfdata='traffic\_in,,scale(Mbps),mbps'  Change traffic values in percent: --change-perfdata='traffic\_in,,percent()'  =back                                                                                                                                                                                                                                                                                                                                                                                                       |
 | --extend-perfdata-group                    | Add new aggregated metrics (min, max, average or sum) for groups of metrics defined by a regex match on the metrics' names. Syntax: --extend-perfdata-group=regex,\<names-of-new-metrics\>,calculation\[,\[\<new-unit-of-mesure\>\],\[min\],\[max\]\] regex: regular expression \<names-of-new-metrics\>: how the new metrics' names are composed (can use $1, $2... for groups defined by () in regex). calculation: how the values of the new metrics should be calculated \<new-unit-of-mesure\> (optional): unit of measure for the new metrics min (optional): lowest value the metrics can reach max (optional): highest value the metrics can reach  Common examples:  um wrong packets from all interfaces (with interface need  --units-errors=absolute): --extend-perfdata-group=',packets\_wrong,sum(packets\_(discard\|error)\_(in\|out))'  Sum traffic by interface: --extend-perfdata-group='traffic\_in\_(.*),traffic\_$1,sum(traffic\_(in\|out)\_$1)'  =back |
 | --change-short-output --change-long-output | Modify the short/long output that is returned by the plugin. Syntax: --change-short-output=pattern~replacement~modifier Most commonly used modifiers are i (case insensitive) and g (replace all occurrences). Example: adding --change-short-output='OK~Up~gi' will replace all occurrences of 'OK', 'ok', 'Ok' or 'oK' with 'Up'                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
 | --change-short-output                      | Modify the short/long output that is returned by the plugin. Syntax: --change-short-output=pattern~replacement~modifier Most commonly used modifiers are i (case insensitive) and g (replace all occurrences). Example: adding --change-short-output='OK~Up~gi' will replace all occurrences of 'OK', 'ok', 'Ok' or 'oK' with 'Up'                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
