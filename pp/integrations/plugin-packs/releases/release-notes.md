@@ -11,7 +11,7 @@ import TabItem from '@theme/TabItem';
 
 ### December {#2026-12}
 
-<Tabs groupId="sync">
+<Tabs groupId="sync" queryString>
 <TabItem value="New connectors" label="New connectors">
 
 - [**IBM FlashSystem API**](../procedures/hardware-storage-ibm-flashsystem-restapi.md) - Initial release, from community contribution [PR 6406](https://github.com/centreon/centreon-plugins/pull/6406), in collaboration with IBM.
