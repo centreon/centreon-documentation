@@ -27,13 +27,13 @@ The connector brings the following service templates (sorted by the host templat
 <Tabs groupId="sync">
 <TabItem value="OS-Windows-SNMP-Rs-custom" label="OS-Windows-SNMP-Rs-custom">
 
-| Service Alias | Service Template                      | Service Description                                  |
-|:--------------|:--------------------------------------|:-----------------------------------------------------|
+| Service Alias | Service Template                      | Service Description                               |
+|:--------------|:--------------------------------------|:--------------------------------------------------|
 | Cpu           | OS-Windows-Cpu-SNMP-Rs-custom         | Check the rate of CPU utilization for the machine |
-| Disk-Global   | OS-Windows-Disk-Global-SNMP-Rs-custom | Check the rate of free space on disks                |
-| Memory        | OS-Windows-Memory-SNMP-Rs-custom      | Monitor the memory (RAM) usage                       |
-| Swap          | OS-Windows-Swap-SNMP-Rs-custom        | Check the virtual memory utilization rate  |
-| Uptime        | OS-Windows-Uptime-SNMP-Rs-custom      | Time since the host has been running                 |
+| Disk-Global   | OS-Windows-Disk-Global-SNMP-Rs-custom | Check the rate of free space on disks             |
+| Memory        | OS-Windows-Memory-SNMP-Rs-custom      | Monitor the memory (RAM) usage                    |
+| Swap          | OS-Windows-Swap-SNMP-Rs-custom        | Check the virtual memory utilization rate         |
+| Uptime        | OS-Windows-Uptime-SNMP-Rs-custom      | Time since the host has been running              |
 
 > The services listed above are created automatically when the **OS-Windows-SNMP-Rs-custom** host template is used.
 
@@ -109,6 +109,10 @@ Here is the list of services for this connector, detailing all metrics and statu
 
 To use this pack, the SNMP service must be properly configured on your Windows server. Please refer to the [Microsoft Knowledgebase to configure SNMP on your server](https://support.microsoft.com/en-us/kb/324263).
 
+### SNMP v3
+
+The native Windows SNMP service only supports SNMP v1 and v2c. To use SNMP v3, install a third-party SNMP agent that supports it, select version **3** in the **SNMP version** field of the host, then fill in the **SNMP\_V3\_USERNAME** macro and, depending on the security level configured on the agent, **SNMP\_V3\_AUTH\_PROTOCOL** and **SNMP\_V3\_AUTH\_PASSPHRASE** (authentication), **SNMP\_V3\_PRIV\_PROTOCOL** and **SNMP\_V3\_PRIV\_PASSPHRASE** (encryption). Passphrases must be at least 8 characters long.
+
 ### Network flow
 
 The target resource must be reachable from the Centreon poller on the UDP/161 SNMP port.
@@ -140,7 +144,14 @@ dnf install centreon-pack-operatingsystems-windows-snmp-rs
 ```
 
 </TabItem>
-<TabItem value="Debian 11 & 12" label="Debian 11 & 12">
+<TabItem value="Alma / RHEL / Oracle Linux 10" label="Alma / RHEL / Oracle Linux 10">
+
+```bash
+dnf install centreon-pack-operatingsystems-windows-snmp-rs
+```
+
+</TabItem>
+<TabItem value="Debian 11, 12 & 13" label="Debian 11, 12 & 13">
 
 ```bash
 apt install centreon-pack-operatingsystems-windows-snmp-rs
@@ -180,7 +191,14 @@ dnf install centreon-plugin-operatingsystems-windows-snmp-rs
 ```
 
 </TabItem>
-<TabItem value="Debian 11 & 12" label="Debian 11 & 12">
+<TabItem value="Alma / RHEL / Oracle Linux 10" label="Alma / RHEL / Oracle Linux 10">
+
+```bash
+dnf install centreon-plugin-operatingsystems-windows-snmp-rs
+```
+
+</TabItem>
+<TabItem value="Debian 11, 12 & 13" label="Debian 11, 12 & 13">
 
 ```bash
 apt install centreon-plugin-operatingsystems-windows-snmp-rs
@@ -198,9 +216,14 @@ apt install centreon-plugin-operatingsystems-windows-snmp-rs
 3. Apply the **OS-Windows-SNMP-Rs-custom** template to the host. A list of macros appears. Macros allow you to define how the connector will connect to the resource, and to customize the connector's behavior.
 4. Fill in the macros you want. Some macros are mandatory.
 
-| Macro              | Description                                                                                                                                        | Default value | Mandatory |
-|:---------------------|:-----------------------------------------------------------------------------------------------------------------------------------------|:--------------|:---------:|
-| SNMP\_EXTRA\_OPTIONS | Any extra option you may want to add to every command (a --verbose flag for example). All options are listed [here](#available-options). |               |           |
+| Macro                      | Description                                                                                                                              | Default value | Mandatory |
+|:---------------------------|:-----------------------------------------------------------------------------------------------------------------------------------------|:--------------|:---------:|
+| SNMP\_V3\_USERNAME         | Security name of the user (required with SNMP v3)                                                                                        |               |           |
+| SNMP\_V3\_AUTH\_PROTOCOL   | Authentication protocol: MD5, SHA, SHA224, SHA256, SHA384 or SHA512. Without it, the requests are neither authenticated nor encrypted    |               |           |
+| SNMP\_V3\_PRIV\_PROTOCOL   | Privacy (encryption) protocol: DES, AES, AES192, AES192C, AES256 or AES256C. Requires the authentication options                         |               |           |
+| SNMP\_V3\_AUTH\_PASSPHRASE | Authentication passphrase, at least 8 characters                                                                                         |               |           |
+| SNMP\_V3\_PRIV\_PASSPHRASE | Privacy passphrase, at least 8 characters                                                                                                |               |           |
+| SNMP\_EXTRA\_OPTIONS       | Any extra option you may want to add to every command (a --verbose flag for example). All options are listed [here](#available-options). |               |           |
 
 5. [Deploy the configuration](/docs/monitoring/monitoring-servers/deploying-a-configuration). The host appears in the list of hosts, and on the **Resources Status** page. The command that is sent by the connector is displayed in the details panel of the host: it shows the values of the macros.
 
@@ -212,70 +235,70 @@ apt install centreon-plugin-operatingsystems-windows-snmp-rs
 <Tabs groupId="sync">
 <TabItem value="Cpu" label="Cpu">
 
-| Macro            | Description                                                                                                                                      | Default value | Mandatory |
-|:-----------------|:-------------------------------------------------------------------------------------------------------------------------------------------------|:--------------|:---------:|
-| WARNING_AVERAGE  | Warning threshold for the overall average                                                                                                                                                 | 90            |           |
-| CRITICAL_AVERAGE | Critical threshold for the overall average                                                                                                                                                 | 95            |           |
-| WARNING_CORE     | Warning threshold for the metric 'core.cpu.usage.percent'                                                                                        |               |           |
-| CRITICAL_CORE    | Critical threshold for the metric 'core.cpu.usage.percent'                                                                                       |               |           |
-| EXTRA_OPTIONS    | Any extra option you may want to add to the command (a --verbose flag for example). All options are listed [here](#available-options).           |               |           |
+| Macro             | Description                                                                                                                                      | Default value | Mandatory |
+|:------------------|:-------------------------------------------------------------------------------------------------------------------------------------------------|:--------------|:---------:|
+| WARNING\_AVERAGE  | Warning threshold for the metric 'avg.cpu.usage.percent'                                                                                         | 90            |           |
+| CRITICAL\_AVERAGE | Critical threshold for the metric 'avg.cpu.usage.percent'                                                                                        | 95            |           |
+| WARNING\_CORE     | Warning threshold for the metric 'core.cpu.usage.percent'                                                                                        |               |           |
+| CRITICAL\_CORE    | Critical threshold for the metric 'core.cpu.usage.percent'                                                                                       |               |           |
+| EXTRA\_OPTIONS    | Any extra option you may want to add to the command (a --verbose flag for example). All options are listed [here](#available-options).           |               |           |
 
 </TabItem>
 <TabItem value="Disk-Global" label="Disk-Global">
 
-| Macro            | Description                                                                                                                                      | Default value | Mandatory |
-|:-----------------|:-------------------------------------------------------------------------------------------------------------------------------------------------|:--------------|:---------:|
-| INCLUDE_NAME     | Include filter (can be used multiple times)                                                                                                      | .*            |           |
-| WARNING_BYTES    | Warning threshold for the metric 'storage.usage.bytes'                                                                                           |               |           |
-| CRITICAL_BYTES   | Critical threshold for the metric 'storage.usage.bytes'                                                                                          |               |           |
-| WARNING_PERCENT  | Warning threshold for the metric 'storage.usage.percent'                                                                                         | 80            |           |
-| CRITICAL_PERCENT | Critical threshold for the metric 'storage.usage.percent'                                                                                        | 90            |           |
-| EXTRA_OPTIONS    | Any extra option you may want to add to the command (a --verbose flag for example). All options are listed [here](#available-options).           |               |           |
+| Macro             | Description                                                                                                                            | Default value | Mandatory |
+|:------------------|:---------------------------------------------------------------------------------------------------------------------------------------|:--------------|:---------:|
+| INCLUDE\_NAME     | Include filter (can be used multiple times)                                                                                            | .*            |           |
+| WARNING\_BYTES    | Warning threshold for the metric 'storage.usage.bytes'                                                                                 |               |           |
+| CRITICAL\_BYTES   | Critical threshold for the metric 'storage.usage.bytes'                                                                                |               |           |
+| WARNING\_PERCENT  | Warning threshold for the metric 'storage.usage.percent'                                                                               | 80            |           |
+| CRITICAL\_PERCENT | Critical threshold for the metric 'storage.usage.percent'                                                                              | 90            |           |
+| EXTRA\_OPTIONS    | Any extra option you may want to add to the command (a --verbose flag for example). All options are listed [here](#available-options). |               |           |
 
 </TabItem>
 <TabItem value="Memory" label="Memory">
 
-| Macro            | Description                                                                                                                                      | Default value | Mandatory |
-|:-----------------|:-------------------------------------------------------------------------------------------------------------------------------------------------|:--------------|:---------:|
-| WARNING_BYTES    | Warning threshold for the metric 'memory.usage.bytes'                                                                                            |               |           |
-| CRITICAL_BYTES   | Critical threshold for the metric 'memory.usage.bytes'                                                                                           |               |           |
-| WARNING_PERCENT  | Warning threshold for the metric 'memory.usage.percent'                                                                                          | 90            |           |
-| CRITICAL_PERCENT | Critical threshold for the metric 'memory.usage.percent'                                                                                         | 95            |           |
-| EXTRA_OPTIONS    | Any extra option you may want to add to the command (a --verbose flag for example). All options are listed [here](#available-options).           |               |           |
+| Macro             | Description                                                                                                                                      | Default value | Mandatory |
+|:------------------|:-------------------------------------------------------------------------------------------------------------------------------------------------|:--------------|:---------:|
+| WARNING\_BYTES    | Warning threshold for the metric 'memory.usage.bytes'                                                                                            |               |           |
+| CRITICAL\_BYTES   | Critical threshold for the metric 'memory.usage.bytes'                                                                                           |               |           |
+| WARNING\_PERCENT  | Warning threshold for the metric 'memory.usage.percent'                                                                                          | 90            |           |
+| CRITICAL\_PERCENT | Critical threshold for the metric 'memory.usage.percent'                                                                                         | 95            |           |
+| EXTRA\_OPTIONS    | Any extra option you may want to add to the command (a --verbose flag for example). All options are listed [here](#available-options).           |               |           |
 
 </TabItem>
 <TabItem value="Process-Generic" label="Process-Generic">
 
-| Macro           | Description                                                                                                                                      | Default value | Mandatory |
-|:----------------|:-------------------------------------------------------------------------------------------------------------------------------------------------|:--------------|:---------:|
-| INCLUDE_NAME    | Include filter (can be used multiple times)                                                                                                      | .*            |           |
-| EXCLUDE_NAME    | Exclude filter (can be used multiple times)                                                                                                      | ^$            |           |
-| NO_DATA_STATUS  | Status when the filters keep no data: OK, WARNING, CRITICAL or UNKNOWN                                                                           | CRITICAL      |           |
-| WARNING_CPU     | Warning threshold for the metric 'process.cpu.percent'                                                                                           |               |           |
-| CRITICAL_CPU    | Critical threshold for the metric 'process.cpu.percent'                                                                                          |               |           |
-| WARNING_MEMORY  | Warning threshold for the metric 'process.memory.bytes'                                                                                          |               |           |
-| CRITICAL_MEMORY | Critical threshold for the metric 'process.memory.bytes'                                                                                         |               |           |
-| EXTRA_OPTIONS   | Any extra option you may want to add to the command (a --verbose flag for example). All options are listed [here](#available-options).           |               |           |
+| Macro            | Description                                                                                                                            | Default value | Mandatory |
+|:-----------------|:---------------------------------------------------------------------------------------------------------------------------------------|:--------------|:---------:|
+| INCLUDE\_NAME    | Include filter (can be used multiple times)                                                                                            | .*            |           |
+| EXCLUDE\_NAME    | Exclude filter (can be used multiple times)                                                                                            | ^$            |           |
+| NO\_DATA\_STATUS | Status when the filters keep no data: OK, WARNING, CRITICAL or UNKNOWN                                                                 | CRITICAL      |           |
+| WARNING\_CPU     | Warning threshold for the metric 'process.cpu.percent'                                                                                 |               |           |
+| CRITICAL\_CPU    | Critical threshold for the metric 'process.cpu.percent'                                                                                |               |           |
+| WARNING\_MEMORY  | Warning threshold for the metric 'process.memory.bytes'                                                                                |               |           |
+| CRITICAL\_MEMORY | Critical threshold for the metric 'process.memory.bytes'                                                                               |               |           |
+| EXTRA\_OPTIONS   | Any extra option you may want to add to the command (a --verbose flag for example). All options are listed [here](#available-options). |               |           |
 
 </TabItem>
 <TabItem value="Swap" label="Swap">
 
-| Macro            | Description                                                                                                                                      | Default value | Mandatory |
-|:-----------------|:-------------------------------------------------------------------------------------------------------------------------------------------------|:--------------|:---------:|
-| WARNING_BYTES    | Warning threshold for the metric 'memory.usage.bytes'                                                                                            |               |           |
-| CRITICAL_BYTES   | Critical threshold for the metric 'memory.usage.bytes'                                                                                           |               |           |
-| WARNING_PERCENT  | Warning threshold for the metric 'memory.usage.percent'                                                                                          | 80            |           |
-| CRITICAL_PERCENT | Critical threshold for the metric 'memory.usage.percent'                                                                                         | 90            |           |
-| EXTRA_OPTIONS    | Any extra option you may want to add to the command (a --verbose flag for example). All options are listed [here](#available-options).           |               |           |
+| Macro             | Description                                                                                                                                      | Default value | Mandatory |
+|:------------------|:-------------------------------------------------------------------------------------------------------------------------------------------------|:--------------|:---------:|
+| WARNING\_BYTES    | Warning threshold for the metric 'memory.usage.bytes'                                                                                            |               |           |
+| CRITICAL\_BYTES   | Critical threshold for the metric 'memory.usage.bytes'                                                                                           |               |           |
+| WARNING\_PERCENT  | Warning threshold for the metric 'memory.usage.percent'                                                                                          | 80            |           |
+| CRITICAL\_PERCENT | Critical threshold for the metric 'memory.usage.percent'                                                                                         | 90            |           |
+| EXTRA\_OPTIONS    | Any extra option you may want to add to the command (a --verbose flag for example). All options are listed [here](#available-options).           |               |           |
 
 </TabItem>
 <TabItem value="Uptime" label="Uptime">
 
-| Macro            | Description                                                                                                                                      | Default value | Mandatory |
-|:-----------------|:-------------------------------------------------------------------------------------------------------------------------------------------------|:--------------|:---------:|
-| WARNING_SECONDS  | Warning threshold for the metric 'system.uptime.seconds'                                                                                         | 3600:         |           |
-| CRITICAL_SECONDS | Critical threshold for the metric 'system.uptime.seconds'                                                                                        |               |           |
-| EXTRA_OPTIONS    | Any extra option you may want to add to the command (a --verbose flag for example). All options are listed [here](#available-options).           |               |           |
+| Macro             | Description                                                                                                                                      | Default value | Mandatory |
+|:------------------|:-------------------------------------------------------------------------------------------------------------------------------------------------|:--------------|:---------:|
+| WARNING\_SECONDS  | Warning threshold for the metric 'system.uptime.seconds'                                                                                         | 3600:         |           |
+| CRITICAL\_SECONDS | Critical threshold for the metric 'system.uptime.seconds'                                                                                        |               |           |
+| EXTRA\_OPTIONS    | Any extra option you may want to add to the command (a --verbose flag for example). All options are listed [here](#available-options).           |               |           |
 
 </TabItem>
 </Tabs>
@@ -289,17 +312,24 @@ Once the plugin is installed, log into your Centreon poller's CLI using the
 is able to monitor a resource using a command like this one (replace the sample values by yours):
 
 ```bash
-/usr/lib/centreon/plugins/centreon-plugin-rust-snmp -H '10.0.0.1' -c 'my-snmp-community' -v '2c'  \
+/usr/lib/centreon/plugins/centreon-plugin-rust-snmp -H '10.0.0.1' -c 'my-snmp-community' -v '2c' \
+	--snmpv3-username='' \
+	--snmpv3-auth-protocol='' \
+	--snmpv3-auth-passphrase='' \
+	--snmpv3-priv-protocol='' \
+	--snmpv3-priv-passphrase=''  \
 	--json '/usr/lib/centreon/plugins/rs-collections/operatingsystems-windows-snmp/uptime.json' \
-	--warning-seconds='' \
+	--warning-seconds='3600:' \
 	--critical-seconds='' 
 ```
 
 The expected command output is shown below:
 
+```bash
+OK: Uptime: 64750s | 'system.uptime.seconds'=64750s;3600:;;0;
 ```
-OK: Uptime: 64750s | 'system.uptime.seconds'=64750s;;;0;
-```
+
+To query the device with SNMP v3, replace `-c 'my-snmp-community' -v '2c'` with `-v '3'` and fill in the SNMPv3 options, e.g. `--snmpv3-username='centreon' --snmpv3-auth-protocol='SHA256' --snmpv3-auth-passphrase='my-auth-passphrase' --snmpv3-priv-protocol='AES' --snmpv3-priv-passphrase='my-priv-passphrase'`.
 
 ### Troubleshooting
 
@@ -313,25 +343,22 @@ In the Centreon interface, you don't need to specify a mode explicitly: its use 
 However, you will need to specify the correct mode for the template if you want to test the execution command for the 
 connector in your terminal.
 
-All available modes can be displayed by adding the `--list-mode` parameter to
-the command:
+All available modes can be displayed by listing the collections installed with the plugin:
 
 ```bash
-/usr/lib/centreon/plugins/centreon-plugin-rust-snmp -H '10.0.0.1' -c 'my-snmp-community' -v '2c'  \
-	--json '/usr/lib/centreon/plugins/rs-collections/operatingsystems-windows-snmp/uptime.json' \
-	--list-mode
+ls /usr/lib/centreon/plugins/rs-collections/operatingsystems-windows-snmp/
 ```
 
 The plugin brings the following modes:
 
-| Mode                                                                                                                                                                                                     | Linked service template                                              |
-|:---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|:---------------------------------------------------------------------|
-| cpu [[code](https://github.com/centreon/centreon-plugins/blob/develop/rust-plugins/rs-collections/applications-protocol-snmp/cpu.json)]                   | OS-Windows-Cpu-SNMP-Rs-custom                                        |
-| memory [[code](https://github.com/centreon/centreon-plugins/blob/develop/rust-plugins/rs-collections/operatingsystems-windows-snmp/memory.json)]          | OS-Windows-Memory-SNMP-Rs-custom<br />OS-Windows-Swap-SNMP-Rs-custom |
-| processcount [[code](https://github.com/centreon/centreon-plugins/blob/develop/rust-plugins/rs-collections/applications-protocol-snmp/processcount.json)] | OS-Windows-Process-Generic-SNMP-Rs-custom                            |
-| storage [[code](https://github.com/centreon/centreon-plugins/blob/develop/rust-plugins/rs-collections/applications-protocol-snmp/storage.json)]           | OS-Windows-Disk-Global-SNMP-Rs-custom                                |
-| sysdesc [[code](https://github.com/centreon/centreon-plugins/blob/develop/rust-plugins/rs-collections/applications-protocol-snmp/sysdesc.json)]           | Non utilisé dans ce connecteur de supervision                        |
-| uptime [[code](https://github.com/centreon/centreon-plugins/blob/develop/rust-plugins/rs-collections/applications-protocol-snmp/uptime.json)]             | OS-Windows-Uptime-SNMP-Rs-custom                                     |
+| Mode                                                                                                                                                                      | Linked service template                                              |
+|:--------------------------------------------------------------------------------------------------------------------------------------------------------------------------|:---------------------------------------------------------------------|
+| cpu [[code](https://github.com/centreon/centreon-plugins/blob/develop/rust-plugins/rs-collections/applications-protocol-snmp/cpu.json)]                                   | OS-Windows-Cpu-SNMP-Rs-custom                                        |
+| memory [[code](https://github.com/centreon/centreon-plugins/blob/develop/rust-plugins/rs-collections/operatingsystems-windows-snmp/memory.json)]                          | OS-Windows-Memory-SNMP-Rs-custom<br />OS-Windows-Swap-SNMP-Rs-custom |
+| processcount [[code](https://github.com/centreon/centreon-plugins/blob/develop/rust-plugins/rs-collections/applications-protocol-snmp/processcount.json)]                 | OS-Windows-Process-Generic-SNMP-Rs-custom                            |
+| storage [[code](https://github.com/centreon/centreon-plugins/blob/develop/rust-plugins/rs-collections/applications-protocol-snmp/storage.json)]                           | OS-Windows-Disk-Global-SNMP-Rs-custom                                |
+| sysdesc [[code](https://github.com/centreon/centreon-plugins/blob/develop/rust-plugins/rs-collections/applications-protocol-snmp/sysdesc.json)]                           | Not used in this Monitoring Connector                                |
+| uptime [[code](https://github.com/centreon/centreon-plugins/blob/develop/rust-plugins/rs-collections/applications-protocol-snmp/uptime.json)]                             | OS-Windows-Uptime-SNMP-Rs-custom                                     |
 
 ### Available options
 
@@ -339,19 +366,37 @@ The plugin brings the following modes:
 
 All generic options are listed here:
 
-| Option           | Description                                                                               |
-|:-----------------|:------------------------------------------------------------------------------------------|
-| --hostname       | Hostname or IP address (default: localhost)                                               |
-| --port           | SNMP port (default: 161)                                                                  |
-| --snmp-version   | SNMP version (default: 2c)                                                                |
-| --json           | JSON command definition file                                                              |
-| --filter-in      | Include filter (can be used multiple times)                                               |
-| --filter-out     | Exclude filter (can be used multiple times)                                               |
-| --no-data-status | Status when the filters keep no data: OK, WARNING, CRITICAL or UNKNOWN (default: UNKNOWN) |
-| --check-format   | Check JSON file validity and exit                                                         |
-| --check-response | Display raw SNMP response                                                                 |
-| --list-counters  | List all available metrics                                                                |
-| --help           | Print this help message                                                                   |
+| Option                      | Description                                                                                                                                                                                                                                                                 |
+|:----------------------------|:----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| --hostname                  | Hostname or IP address (default: localhost)                                                                                                                                                                                                                                 |
+| --port                      | SNMP port (default: 161)                                                                                                                                                                                                                                                    |
+| --snmp-version              | SNMP version: 1, 2c or 3 (default: 2c)                                                                                                                                                                                                                                      |
+| --snmp-community            | SNMP community, SNMP v1 and v2c only (default: public)                                                                                                                                                                                                                      |
+| --snmpv3-username           | Security name of the user (required with SNMP v3)                                                                                                                                                                                                                           |
+| --snmpv3-auth-protocol      | Authentication protocol: MD5, SHA, SHA224, SHA256, SHA384 or SHA512. Without it, the requests are neither authenticated nor encrypted                                                                                                                                       |
+| --snmpv3-auth-passphrase    | Authentication passphrase, at least 8 characters                                                                                                                                                                                                                            |
+| --snmpv3-priv-protocol      | Privacy (encryption) protocol: DES, AES, AES192, AES192C, AES256 or AES256C (AES192/AES256: Blumenthal key extension, AES192C/AES256C: Reeder). Requires the authentication options                                                                                         |
+| --snmpv3-priv-passphrase    | Privacy passphrase, at least 8 characters                                                                                                                                                                                                                                   |
+| --snmpv3-context-name       | Context of the data to read, for an agent that holds several of them (e.g. one per VLAN or per virtual instance). Default: empty, the default context of the agent                                                                                                          |
+| --snmpv3-security-engine-id | Engine ID of the agent (its snmpEngineID.0 object, 1.3.6.1.6.3.10.2.1.1.0), in hexadecimal, e.g. 0x80001f8880a1b2c3d4. By default the plugin discovers it with a first, unauthenticated request: giving it saves that request. A wrong value fails with 'unknown engine ID' |
+| --snmpv3-context-engine-id  | Engine ID of the SNMP entity that holds the data to read, in hexadecimal. Default: the engine ID of the agent. Only needed through an SNMP proxy                                                                                                                            |
+| --json                      | JSON command definition file (required)                                                                                                                                                                                                                                     |
+| --filter-in                 | Include filter (can be used multiple times)                                                                                                                                                                                                                                 |
+| --filter-out                | Exclude filter (can be used multiple times)                                                                                                                                                                                                                                 |
+| --no-data-status            | Status when the filters keep no data: OK, WARNING, CRITICAL or UNKNOWN (default: UNKNOWN)                                                                                                                                                                                   |
+| --value-\<SUFFIX\>          | Expression computing the metric (e.g. '\{query\} / 10')                                                                                                                                                                                                                     |
+| --uom-\<SUFFIX\>            | Unit of the metric                                                                                                                                                                                                                                                          |
+| --name-\<SUFFIX\>           | New name of the metric, in its perfdata                                                                                                                                                                                                                                     |
+| --min-\<SUFFIX\>            | Minimum of the metric, in its perfdata                                                                                                                                                                                                                                      |
+| --max-\<SUFFIX\>            | Maximum of the metric, in its perfdata                                                                                                                                                                                                                                      |
+| --oid-\<NAME\>              | OID of the SNMP query named NAME in the collection                                                                                                                                                                                                                          |
+| --output-\<FIELD\>          | Field of the output section (e.g. --output-ok, --output-detail-ok)                                                                                                                                                                                                          |
+| --set                       | Override a field of the collection (can be used multiple times)                                                                                                                                                                                                             |
+| --check-format              | Check JSON file validity and exit (0: valid, 1: valid with warnings, 2: invalid, 3: unreadable file)                                                                                                                                                                        |
+| --check-response            | Display raw SNMP response                                                                                                                                                                                                                                                   |
+| --list-counters             | List the SNMP queries, metrics and aggregations of the collection, the options overriding them and the macros each section can read                                                                                                                                         |
+| --version                   | Print the plugin version and the collection format it supports                                                                                                                                                                                                              |
+| --help                      | Print this help message                                                                                                                                                                                                                                                     |
 
 #### Modes options
 
@@ -360,12 +405,12 @@ All available options for each service template are listed below:
 <Tabs groupId="sync">
 <TabItem value="Cpu" label="Cpu">
 
-| Option          | Description                                                 |
-|:----------------|:------------------------------------------------------------|
-| --warning-core  | Warning threshold for the metric 'core.cpu.usage.percent'.  |
-| --critical-core | Critical threshold for the metric 'core.cpu.usage.percent'. |
-| --warning-avg   | Warning threshold for the metric 'avg.cpu.usage.percent'.   |
-| --critical-avg  | Critical threshold for the metric 'avg.cpu.usage.percent'.  |
+| Option             | Description                                                 |
+|:-------------------|:------------------------------------------------------------|
+| --warning-core     | Warning threshold for the metric 'core.cpu.usage.percent'.  |
+| --critical-core    | Critical threshold for the metric 'core.cpu.usage.percent'. |
+| --warning-average  | Warning threshold for the metric 'avg.cpu.usage.percent'.   |
+| --critical-average | Critical threshold for the metric 'avg.cpu.usage.percent'.  |
 
 </TabItem>
 <TabItem value="Disk-Global" label="Disk-Global">
@@ -422,9 +467,8 @@ All available options for a given mode can be displayed by adding the
 `--help` parameter to the command:
 
 ```bash
-/usr/lib/centreon/plugins/centreon-plugin-rust-snmp -H '10.0.0.1' -c 'my-snmp-community' -v '2c'  \
+/usr/lib/centreon/plugins/centreon-plugin-rust-snmp -H '10.0.0.1' -c 'my-snmp-community' -v '2c' \
 	--json '/usr/lib/centreon/plugins/rs-collections/operatingsystems-windows-snmp/uptime.json' \
-	--warning-seconds='' \
 	--help
 ```
 
