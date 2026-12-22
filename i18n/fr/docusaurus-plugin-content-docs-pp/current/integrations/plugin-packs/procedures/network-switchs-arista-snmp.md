@@ -814,5 +814,6 @@ affichée en ajoutant le paramètre `--help` à la commande :
 
 ## Historique des modifications
 
+- [26.12](../releases/release-notes.md#2026-12) - Enhancement: Added service discovery rules on interfaces for the **Traffic** and **Packet-Errors** services (disabled by default), from a [community idea](https://thewatch.centreon.com/ideas/plugin-arista-switch-snmp-ajouter-les-interfaces-et-le-discovery-6043). Added native SNMP v3 host macros.
 - [26.01](../releases/release-notes.md#2026-01) - Enhancement: Added **bgp** service template.
 - [22.04](../releases/release-notes.md#2022-04) - Enhancement: Changed threshold options for Memory service.

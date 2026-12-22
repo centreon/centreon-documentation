@@ -568,6 +568,9 @@ All available options for a given mode can be displayed by adding the
 
 ## Changelog
 
+- [26.12](../releases/release-notes.md#2026-12) - Enhancement: Added the `FILTERPERSPECTIVE` macro (`--filter-perspective` option) to the **RUM** command, to restrict the counters to one value of the selected perspective.
+- [26.12](../releases/release-notes.md#2026-12) - Breaking change: In the **RUM** mode, the instances of the `city` and `country` perspectives are now named after the city or the country (e.g. `Paris (FR)`, `France (FR)`) instead of the country code: graphs based on the old instance names will be split.
+- [26.12](../releases/release-notes.md#2026-12) - Bug fix: Fixed the **RUM** mode with the `city` perspective, which returned the countries instead of the cities. The **User-Journey-Statistics** service now returns UNKNOWN when the API returns no data, instead of OK without metrics, and its `TIMEFRAME` default value is now 86400. Open incidents are displayed without an end time in the **user-journey-incidents** mode.
 - [26.10](../releases/release-notes.md#2026-10) - Enhancement: Changed the default value of the `timeframe` option (from 3600 to 86400 seconds).
 - [26.02](../releases/release-notes.md#2026-02) - Bug fix: The connector now returns an OK status when no incidents are found (instead of UNKNOWN).
 - [26.01](../releases/release-notes.md#2026-01) - New connector: Initial release.

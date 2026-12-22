@@ -865,6 +865,7 @@ affichée en ajoutant le paramètre `--help` à la commande :
 
 ## Historique des modifications
 
+- [26.12](../releases/release-notes.md#2026-12) - Bug fix: Fixed the **filesystems** mode on systems with a Cloud Tier: the values of a filesystem changed on every check, taken from the Active Tier, the Cloud Tier or the total.
 - [25.07](../releases/release-notes.md#2025-07) - Bug fix: Fixed an issue where default value for `timezone` option was empty, leading to an unknown status being returned in **cleaning** mode.
 - [25.05](../releases/release-notes.md#2025-05) - Enhancement: Added new threshold macro `SERVICEWARNINGSPACEUSAGEPRCT` and `SERVICECRITICALSPACEUSAGEPRCT` in filesystems template.
 - [25.05](../releases/release-notes.md#2025-05) - Bug fix: Fixed wrong threshold default values in filesystems template.

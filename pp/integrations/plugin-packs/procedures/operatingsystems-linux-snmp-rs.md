@@ -509,4 +509,5 @@ All available options for a given mode can be displayed by adding the
 
 ## Changelog
 
+- [26.12](../releases/release-notes.md#2026-12) - Enhancement: The Rust SNMP plugin now supports SNMP v1 and SNMP v3, added the SNMP v3 options (`--snmpv3-*`) to the commands.
 - [26.09](../releases/release-notes.md#2026-09) - New connector: Initial release (experimental).

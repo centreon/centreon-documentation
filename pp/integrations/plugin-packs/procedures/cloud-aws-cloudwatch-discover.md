@@ -254,6 +254,7 @@ Please find the [troubleshooting documentation](../getting-started/how-to-guides
 
 ## Changelog
 
+- [26.12](../releases/release-notes.md#2026-12) - Bug fix: Fixed the `--aws-role-arn` option with the `awscli` custom mode: the role was assumed before the source credentials were set, and checks failed with `Unable to locate credentials`.
 - [26.04](../releases/release-notes.md#2026-04) - Enhancement: Combined two filters in **listmetrics** mode, from community contribution (PR [#4743](https://github.com/centreon/centreon-plugins/pull/4743)).
 - [25.08](../releases/release-notes.md#2025-08) - Bug fix: Fixed AWS discovery that failed when `aws-access-key` and `aws-secret-key` were not set.
 - [23.10](../releases/release-notes.md#2023-10) - Bug fix: Added the missing is\_password attribute to the host discovery provider.

@@ -559,5 +559,7 @@ All available options for a given mode can be displayed by adding the
 
 ## Changelog
 
+- [26.12](../releases/release-notes.md#2026-12) - Enhancement: Disconnected ports are now reported with the `disconnected` status in the **Interfaces** service. They do not alert by default: use the `CRITICALPORTSTATUS` macro to alert on them (issue [#6360](https://github.com/centreon/centreon-plugins/issues/6360)).
+- [26.12](../releases/release-notes.md#2026-12) - Breaking change: The **Interfaces** service now goes CRITICAL when the array reports a port in error. The port status values now follow the official Dell PowerVault documentation: `down` and `notInstalled` are renamed `warning` and `error`, so custom thresholds based on `%{status}` must be adapted (issue [#6360](https://github.com/centreon/centreon-plugins/issues/6360)).
 - [26.04](../releases/release-notes.md#2026-04) - Enhancement: Enhanced compatibility with Dell SAN for **interfaces** mode, based on community contribution (PR [#5912](https://github.com/centreon/centreon-plugins/pull/5912)).
 - [22.05](../releases/release-notes.md#2022-05) - Bug fix: Fixed controller-statistics command options.

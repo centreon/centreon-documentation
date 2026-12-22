@@ -743,6 +743,7 @@ affichée en ajoutant le paramètre `--help` à la commande :
 
 ## Historique des modifications
 
+- [26.12](../releases/release-notes.md#2026-12) - Bug fix: Updated for the new version of the AS400 daemon, which fixes authentication failures (`Password is incorrect`) on IBM i V7R6 (issue [#6517](https://github.com/centreon/centreon-plugins/issues/6517)).
 - [26.08](../releases/release-notes.md#2026-08) - Bug fix: Fixed AS400 daemon CVEs related to Log4j and Undertow.
 - [26.06](../releases/release-notes.md#2026-06) - Bug fix: Fixed daemon CVEs related to Log4j.
 - [26.04](../releases/release-notes.md#2026-04) - Bug fix: Handled exceptions in refresh.
