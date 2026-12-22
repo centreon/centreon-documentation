@@ -361,5 +361,4 @@ All available options for a given mode can be displayed by adding the
 
 ## Changelog
 
-- [26.12](../releases/release-notes.md#2026-12) - Enhancement: Added SNMP v3 support (SNMP\_V3\_\* host macros).
 - [26.09](../releases/release-notes.md#2026-09) - New connector: Initial release (experimental).
