@@ -38,16 +38,16 @@ Le connecteur apporte les modèles de service suivants
 </TabItem>
 <TabItem value="Non rattachés à un modèle d'hôte" label="Non rattachés à un modèle d'hôte">
 
-| Alias                      | Modèle de service                                 | Description                                                                                            | Découverte |
-|:---------------------------|:--------------------------------------------------|:-------------------------------------------------------------------------------------------------------|:----------:|
-| Packet-Errors-Generic-Id   | Net-Arista-Packet-Errors-Generic-Id-SNMP-custom   | Contrôle le pourcentage de paquets en erreur/écartés de plusieurs interfaces réseau                    |            |
-| Packet-Errors-Generic-Name | Net-Arista-Packet-Errors-Generic-Name-SNMP-custom | Contrôle le pourcentage de paquets en erreur/écartés d'une interface réseau                            | X          |
-| Packet-Errors-Global       | Net-Arista-Packet-Errors-Global-SNMP-custom       | Contrôle le pourcentage de paquets en erreur/écartés de plusieurs interfaces réseau                    |            |
-| Tcpcon-Generic             | Net-Arista-Tcpcon-Generic-SNMP-custom             | Contrôle permettant de vérifier les connexions TCP                                                     |            |
-| Traffic-Generic-Id         | Net-Arista-Traffic-Generic-Id-SNMP-custom         | Contrôle de la bande passante de l'interface. Pour chaque contrôle apparaîtra le nom de l'interface (« |            |
-| Traffic-Generic-Name       | Net-Arista-Traffic-Generic-Name-SNMP-custom       | Contrôle de la bande passante de l'interface. Pour chaque contrôle apparaîtra le nom de l'interface (« | X          |
-| Traffic-Global             | Net-Arista-Traffic-Global-SNMP-custom             | Contrôle de la bande passante des interfaces. Pour chaque contrôle apparaîtra le nom de l'interface (« |            |
-| Uptime                     | Net-Arista-Uptime-SNMP-custom                     | Durée depuis laquelle l'équipement tourne sans interruption                                            |            |
+| Alias                      | Modèle de service                                 | Description                                                                                                                                     | Découverte |
+|:---------------------------|:--------------------------------------------------|:------------------------------------------------------------------------------------------------------------------------------------------------|:----------:|
+| Packet-Errors-Generic-Id   | Net-Arista-Packet-Errors-Generic-Id-SNMP-custom   | Contrôle le pourcentage de paquets en erreur/écartés de plusieurs interfaces réseau                                                             |            |
+| Packet-Errors-Generic-Name | Net-Arista-Packet-Errors-Generic-Name-SNMP-custom | Contrôle le pourcentage de paquets en erreur/écartés d'une interface réseau                                                                     | X          |
+| Packet-Errors-Global       | Net-Arista-Packet-Errors-Global-SNMP-custom       | Contrôle le pourcentage de paquets en erreur/écartés de plusieurs interfaces réseau                                                             |            |
+| Tcpcon-Generic             | Net-Arista-Tcpcon-Generic-SNMP-custom             | Contrôle permettant de vérifier les connexions TCP                                                                                              |            |
+| Traffic-Generic-Id         | Net-Arista-Traffic-Generic-Id-SNMP-custom         | Contrôle de la bande passante de l'interface. Pour chaque contrôle apparaîtra le nom de l'interface (« label » raccourci décrivant l'interface) |            |
+| Traffic-Generic-Name       | Net-Arista-Traffic-Generic-Name-SNMP-custom       | Contrôle de la bande passante de l'interface. Pour chaque contrôle apparaîtra le nom de l'interface (« label » raccourci décrivant l'interface) | X          |
+| Traffic-Global             | Net-Arista-Traffic-Global-SNMP-custom             | Contrôle de la bande passante des interfaces. Pour chaque contrôle apparaîtra le nom de l'interface (« label » raccourci décrivant l'interface) |            |
+| Uptime                     | Net-Arista-Uptime-SNMP-custom                     | Durée depuis laquelle l'équipement tourne sans interruption                                                                                     |            |
 
 > Les services listés ci-dessus ne sont pas créés automatiquement lorsqu'un modèle d'hôte est appliqué. Pour les utiliser, [créez un service manuellement](/docs/monitoring/basic-objects/services) et appliquez le modèle de service souhaité.
 
