@@ -75,6 +75,10 @@ Please refer to the official documentation from the manufacturer/publisher.
 Your resource may require a list of addresses authorized to query it to be set up.
 Please ensure that the addresses of the Centreon pollers are included in this list.
 
+### SNMP v3
+
+To use SNMP v3, select version **3** in the **SNMP version** field of the host, then fill in the **SNMP\_V3\_USERNAME** macro and, depending on the security level configured on the agent, **SNMP\_V3\_AUTH\_PROTOCOL** and **SNMP\_V3\_AUTH\_PASSPHRASE** (authentication), **SNMP\_V3\_PRIV\_PROTOCOL** and **SNMP\_V3\_PRIV\_PASSPHRASE** (encryption). Passphrases must be at least 8 characters long.
+
 ### Network flow
 
 The target server must be reachable from the Centreon poller on the UDP/161
@@ -179,9 +183,14 @@ apt install centreon-plugin-applications-protocol-snmp-rs
 3. Apply the **App-Protocol-SNMP-Rs-custom** template to the host. A list of macros appears. Macros allow you to define how the connector will connect to the resource, and to customize the connector's behavior.
 4. Fill in the macros you want. Some macros are mandatory.
 
-| Macro                | Description                                                                                                                                        | Default value | Mandatory |
-|:---------------------|:---------------------------------------------------------------------------------------------------------------------------------------------------|:--------------|:---------:|
-| SNMP\_EXTRA\_OPTIONS | Any extra option you may want to add to every command (a --verbose flag for example). All options are listed [here](#available-options).           |               |           |
+| Macro                      | Description                                                                                                                              | Default value | Mandatory |
+|:---------------------------|:-----------------------------------------------------------------------------------------------------------------------------------------|:--------------|:---------:|
+| SNMP\_V3\_USERNAME         | Security name of the user (required with SNMP v3)                                                                                        |               |           |
+| SNMP\_V3\_AUTH\_PROTOCOL   | Authentication protocol: MD5, SHA, SHA224, SHA256, SHA384 or SHA512. Without it, the requests are neither authenticated nor encrypted    |               |           |
+| SNMP\_V3\_PRIV\_PROTOCOL   | Privacy (encryption) protocol: DES, AES, AES192, AES192C, AES256 or AES256C. Requires the authentication options                         |               |           |
+| SNMP\_V3\_AUTH\_PASSPHRASE | Authentication passphrase, at least 8 characters                                                                                         |               |           |
+| SNMP\_V3\_PRIV\_PASSPHRASE | Privacy passphrase, at least 8 characters                                                                                                |               |           |
+| SNMP\_EXTRA\_OPTIONS       | Any extra option you may want to add to every command (a --verbose flag for example). All options are listed [here](#available-options). |               |           |
 
 5. [Deploy the configuration](/docs/monitoring/monitoring-servers/deploying-a-configuration). The host appears in the list of hosts, and on the **Resources Status** page. The command that is sent by the connector is displayed in the details panel of the host: it shows the values of the macros.
 
@@ -230,7 +239,12 @@ Once the plugin is installed, log into your Centreon poller's CLI using the
 is able to monitor a resource using a command like this one (replace the sample values by yours):
 
 ```bash
-/usr/lib/centreon/plugins/centreon-plugin-rust-snmp -H '10.0.0.1' -c 'my-snmp-community' -v '2c'  \
+/usr/lib/centreon/plugins/centreon-plugin-rust-snmp -H '10.0.0.1' -c 'my-snmp-community' -v '2c' \
+	--snmpv3-username='' \
+	--snmpv3-auth-protocol='' \
+	--snmpv3-auth-passphrase='' \
+	--snmpv3-priv-protocol='' \
+	--snmpv3-priv-passphrase=''  \
 	--json '/usr/lib/centreon/plugins/rs-collections/applications-protocol-snmp/uptime.json' \
 	--warning-seconds='3600:' \
 	--critical-seconds='' 
@@ -239,8 +253,10 @@ is able to monitor a resource using a command like this one (replace the sample 
 The expected command output is shown below:
 
 ```bash
-OK: Uptime: 64750s | 'system.uptime.seconds'=64750s;;;0;
+OK: Uptime: 64750s | 'system.uptime.seconds'=64750s;3600:;;0;
 ```
+
+To query the device with SNMP v3, replace `-c 'my-snmp-community' -v '2c'` with `-v '3'` and fill in the SNMPv3 options, e.g. `--snmpv3-username='centreon' --snmpv3-auth-protocol='SHA256' --snmpv3-auth-passphrase='my-auth-passphrase' --snmpv3-priv-protocol='AES' --snmpv3-priv-passphrase='my-priv-passphrase'`.
 
 ### Troubleshooting
 
@@ -254,13 +270,10 @@ In the Centreon interface, you don't need to specify a mode explicitly: its use 
 However, you will need to specify the correct mode for the template if you want to test the execution command for the 
 connector in your terminal.
 
-All available modes can be displayed by adding the `--list-mode` parameter to
-the command:
+All available modes can be displayed by listing the collections installed with the plugin:
 
 ```bash
-/usr/lib/centreon/plugins/centreon-plugin-rust-snmp -H '10.0.0.1' -c 'my-snmp-community' -v '2c'  \
-	--json '/usr/lib/centreon/plugins/rs-collections/applications-protocol-snmp/uptime.json' \
-	--list-mode
+ls /usr/lib/centreon/plugins/rs-collections/applications-protocol-snmp/
 ```
 
 The plugin brings the following modes:
@@ -280,29 +293,37 @@ The plugin brings the following modes:
 
 All generic options are listed here:
 
-| Option                   | Description                                                                                                                         |
-|:-------------------------|:------------------------------------------------------------------------------------------------------------------------------------|
-| --hostname               | Hostname or IP address (default: localhost)                                                                                         |
-| --port                   | SNMP port (default: 161)                                                                                                            |
-| --snmp-version           | SNMP version (default: 2c)                                                                                                          |
-| --json                   | JSON command definition file                                                                                                        |
-| --filter-in              | Include filter (can be used multiple times)                                                                                         |
-| --filter-out             | Exclude filter (can be used multiple times)                                                                                         |
-| --no-data-status         | Status when the filters keep no data: OK, WARNING, CRITICAL or UNKNOWN (default: UNKNOWN)                                           |
-| --check-format           | Check JSON file validity and exit (0: valid, 1: valid with warnings, 2: invalid, 3: unreadable file)                                |
-| --check-response         | Display raw SNMP response                                                                                                           |
-| --list-counters          | List the SNMP queries, metrics and aggregations of the collection, the options overriding them and the macros each section can read |
-| --help                   | Print this help message                                                                                                             |
-| --snmp-community         | SNMP community (default: public)                                                                                                    |
-| --value-\<SUFFIX\>       | Expression computing the metric (e.g. `{query} / 10`)                                                                               |
-| --uom-\<SUFFIX\>         | Unit of the metric                                                                                                                  |
-| --name-\<SUFFIX\>        | New name of the metric, in its perfdata                                                                                             |
-| --min-\<SUFFIX\>         | Minimum of the metric, in its perfdata                                                                                              |
-| --max-\<SUFFIX\>         | Maximum of the metric, in its perfdata                                                                                              |
-| --oid-\<NAME\>           | OID of the SNMP query named NAME in the collection                                                                                  |
-| --output-\<FIELD\>       | Field of the output section (e.g. `--output-ok`, `--output-detail-ok`)                                                              |
-| --set \<PATH\>=\<VALUE\> | Override a field of the collection (can be used multiple times)                                                                     |
-| --version                | Print the plugin version and the collection format it supports                                                                      |
+| Option                      | Description                                                                                                                                                                                                                                                                 |
+|:----------------------------|:----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| --hostname                  | Hostname or IP address (default: localhost)                                                                                                                                                                                                                                 |
+| --port                      | SNMP port (default: 161)                                                                                                                                                                                                                                                    |
+| --snmp-version              | SNMP version: 1, 2c or 3 (default: 2c)                                                                                                                                                                                                                                      |
+| --snmp-community            | SNMP community, SNMP v1 and v2c only (default: public)                                                                                                                                                                                                                      |
+| --snmpv3-username           | Security name of the user (required with SNMP v3)                                                                                                                                                                                                                           |
+| --snmpv3-auth-protocol      | Authentication protocol: MD5, SHA, SHA224, SHA256, SHA384 or SHA512. Without it, the requests are neither authenticated nor encrypted                                                                                                                                       |
+| --snmpv3-auth-passphrase    | Authentication passphrase, at least 8 characters                                                                                                                                                                                                                            |
+| --snmpv3-priv-protocol      | Privacy (encryption) protocol: DES, AES, AES192, AES192C, AES256 or AES256C (AES192/AES256: Blumenthal key extension, AES192C/AES256C: Reeder). Requires the authentication options                                                                                         |
+| --snmpv3-priv-passphrase    | Privacy passphrase, at least 8 characters                                                                                                                                                                                                                                   |
+| --snmpv3-context-name       | Context of the data to read, for an agent that holds several of them (e.g. one per VLAN or per virtual instance). Default: empty, the default context of the agent                                                                                                          |
+| --snmpv3-security-engine-id | Engine ID of the agent (its snmpEngineID.0 object, 1.3.6.1.6.3.10.2.1.1.0), in hexadecimal, e.g. 0x80001f8880a1b2c3d4. By default the plugin discovers it with a first, unauthenticated request: giving it saves that request. A wrong value fails with 'unknown engine ID' |
+| --snmpv3-context-engine-id  | Engine ID of the SNMP entity that holds the data to read, in hexadecimal. Default: the engine ID of the agent. Only needed through an SNMP proxy                                                                                                                            |
+| --json                      | JSON command definition file (required)                                                                                                                                                                                                                                     |
+| --filter-in                 | Include filter (can be used multiple times)                                                                                                                                                                                                                                 |
+| --filter-out                | Exclude filter (can be used multiple times)                                                                                                                                                                                                                                 |
+| --no-data-status            | Status when the filters keep no data: OK, WARNING, CRITICAL or UNKNOWN (default: UNKNOWN)                                                                                                                                                                                   |
+| --value-\<SUFFIX\>          | Expression computing the metric (e.g. `{query} / 10`)                                                                                                                                                                                                                       |
+| --uom-\<SUFFIX\>            | Unit of the metric                                                                                                                                                                                                                                                          |
+| --name-\<SUFFIX\>           | New name of the metric, in its perfdata                                                                                                                                                                                                                                     |
+| --min-\<SUFFIX\>            | Minimum of the metric, in its perfdata                                                                                                                                                                                                                                      |
+| --max-\<SUFFIX\>            | Maximum of the metric, in its perfdata                                                                                                                                                                                                                                      |
+| --oid-\<NAME\>              | OID of the SNMP query named NAME in the collection                                                                                                                                                                                                                          |
+| --output-\<FIELD\>          | Field of the output section (e.g. `--output-ok`, `--output-detail-ok`)                                                                                                                                                                                                      |
+| --set \<PATH\>=\<VALUE\>    | Override a field of the collection (can be used multiple times)                                                                                                                                                                                                             |
+| --check-format              | Check JSON file validity and exit (0: valid, 1: valid with warnings, 2: invalid, 3: unreadable file)                                                                                                                                                                        |
+| --check-response            | Display raw SNMP response                                                                                                                                                                                                                                                   |
+| --list-counters             | List the SNMP queries, metrics and aggregations of the collection, the options overriding them and the macros each section can read                                                                                                                                         |
+| --version                   | Print the plugin version and the collection format it supports                                                                                                                                                                                                              |
+| --help                      | Print this help message                                                                                                                                                                                                                                                     |
 
 The `--<option>-<SUFFIX>` and `--oid-<NAME>` options apply to the metrics and SNMP queries of the collection given with `--json`. Use `--list-counters` to display the suffixes and names available for a collection. An empty value changes nothing.
 
@@ -333,12 +354,12 @@ All available options for a given mode can be displayed by adding the
 `--help` parameter to the command:
 
 ```bash
-/usr/lib/centreon/plugins/centreon-plugin-rust-snmp -H '10.0.0.1' -c 'my-snmp-community' -v '2c'  \
+/usr/lib/centreon/plugins/centreon-plugin-rust-snmp -H '10.0.0.1' -c 'my-snmp-community' -v '2c' \
 	--json '/usr/lib/centreon/plugins/rs-collections/applications-protocol-snmp/uptime.json' \
-	--warning-seconds='3600:' \
 	--help
 ```
 
 ## Changelog
 
+- [26.12](../releases/release-notes.md#2026-12) - Enhancement: Added SNMP v3 support (SNMP\_V3\_\* host macros).
 - [26.09](../releases/release-notes.md#2026-09) - New connector: Initial release (experimental).
