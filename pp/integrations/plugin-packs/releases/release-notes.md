@@ -9,6 +9,77 @@ import TabItem from '@theme/TabItem';
 
 ## 2026
 
+### December {#2026-12}
+
+<Tabs groupId="sync">
+<TabItem value="New connectors" label="New connectors">
+
+- [**IBM FlashSystem API**](../procedures/hardware-storage-ibm-flashsystem-restapi.md) - Initial release, based on IBM contribution [PR 6406](https://github.com/centreon/centreon-plugins/pull/6406).
+
+</TabItem>
+<TabItem value="Enhancements" label="Enhancements">
+
+- [**Arista Switch SNMP**](../procedures/network-switchs-arista-snmp.md) - Added service discovery rules on interfaces for the **Traffic** and **Packet-Errors** services (disabled by default), from a [community idea](https://thewatch.centreon.com/ideas/plugin-arista-switch-snmp-ajouter-les-interfaces-et-le-discovery-6043). Added native SNMP v3 host macros.
+- [**Centreon Experience Monitoring Rest API**](../procedures/applications-monitoring-centreon-dem-restapi.md) - Added the `FILTERPERSPECTIVE` macro (`--filter-perspective` option) to the **RUM** command, to restrict the counters to one value of the selected perspective.
+- [**Dell Me4 Rest API**](../procedures/hardware-storage-dell-me4-restapi.md) - Disconnected ports are now reported with the `disconnected` status in the **Interfaces** service. They do not alert by default: use the `CRITICALPORTSTATUS` macro to alert on them (issue [#6360](https://github.com/centreon/centreon-plugins/issues/6360)).
+- [**Generic SNMP (Rust)**](../procedures/applications-protocol-snmp-rs.md) - Added the **Numeric-Value** service template, which reads any SNMP value from service macros (OID, unit, thresholds, computation) without editing a collection file, based on community feedback. The Rust SNMP plugin now supports SNMP v1 and SNMP v3, added the SNMP v3 options (`--snmpv3-*`) to the commands.
+- [**Linux SNMP (Rust)**](../procedures/operatingsystems-linux-snmp-rs.md) - The Rust SNMP plugin now supports SNMP v1 and SNMP v3, added the SNMP v3 options (`--snmpv3-*`) to the commands.
+- [**Stormshield API**](../procedures/network-stormshield-api.md) - Added socket thresholds to the **Memory** service.
+- [**Windows SNMP (Rust)**](../procedures/operatingsystems-windows-snmp-rs.md) - The Rust SNMP plugin now supports SNMP v1 and SNMP v3, added the SNMP v3 options (`--snmpv3-*`) to the commands.
+
+</TabItem>
+<TabItem value="Breaking changes" label="Breaking changes">
+
+- [**Centreon Experience Monitoring Rest API**](../procedures/applications-monitoring-centreon-dem-restapi.md) - In the **RUM** mode, the instances of the `city` and `country` perspectives are now named after the city or the country (e.g. `Paris (FR)`, `France (FR)`) instead of the country code: graphs based on the old instance names will be split.
+- [**Dell Me4 Rest API**](../procedures/hardware-storage-dell-me4-restapi.md) - The **Interfaces** service now goes CRITICAL when the array reports a port in error. The port status values now follow the official Dell PowerVault documentation: `down` and `notInstalled` are renamed `warning` and `error`, so custom thresholds based on `%{status}` must be adapted (issue [#6360](https://github.com/centreon/centreon-plugins/issues/6360)).
+- [**IP-Label Ekara Rest API**](../procedures/applications-monitoring-iplabel-ekara-restapi.md) - The **scenarios** mode now uses the `/results-api/scenario-results/` API endpoint, which fixes scenarios returning `No execution` (API error 4404). On-premise Ekara versions that do not provide this endpoint are no longer supported. The `EKARAAPIUSERNAME` and `EKARAAPIPASSWORD` host macros are now mandatory.
+- [**Oracle Database**](../procedures/applications-databases-oracle.md) - In the **Tablespace-Usage** service, the `EXCLUDEREGEXP` macro is renamed `INCLUDEREGEXP`, since its value is a regexp of the tablespaces to include: if you had customized it, set your value again in `INCLUDEREGEXP` after the update.
+
+</TabItem>
+<TabItem value="Bug fixes" label="Bug fixes">
+
+- [**Amazon API Gateway**](../procedures/cloud-aws-apigateway.md) - Fixed the `--aws-role-arn` option with the `awscli` custom mode: the role was assumed before the source credentials were set, and checks failed with `Unable to locate credentials`.
+- [**Amazon Backup Vault**](../procedures/cloud-aws-backup.md) - Fixed the `--aws-role-arn` option with the `awscli` custom mode: the role was assumed before the source credentials were set, and checks failed with `Unable to locate credentials`.
+- [**Amazon CloudFront**](../procedures/cloud-aws-cloudfront.md) - Fixed the `--aws-role-arn` option with the `awscli` custom mode: the role was assumed before the source credentials were set, and checks failed with `Unable to locate credentials`.
+- [**Amazon CloudTrail**](../procedures/cloud-aws-cloudtrail.md) - Fixed the `--aws-role-arn` option with the `awscli` custom mode: the role was assumed before the source credentials were set, and checks failed with `Unable to locate credentials`.
+- [**Amazon CloudWatch**](../procedures/cloud-aws-cloudwatch.md) - Fixed the `--aws-role-arn` option with the `awscli` custom mode: the role was assumed before the source credentials were set, and checks failed with `Unable to locate credentials`.
+- [**Amazon CloudWatch Logs**](../procedures/cloud-aws-cloudwatchlogs.md) - Fixed the `--aws-role-arn` option with the `awscli` custom mode: the role was assumed before the source credentials were set, and checks failed with `Unable to locate credentials`.
+- [**Amazon Direct Connect**](../procedures/cloud-aws-directconnect.md) - Fixed the `--aws-role-arn` option with the `awscli` custom mode: the role was assumed before the source credentials were set, and checks failed with `Unable to locate credentials`.
+- [**Amazon EBS**](../procedures/cloud-aws-ebs.md) - Fixed the `--aws-role-arn` option with the `awscli` custom mode: the role was assumed before the source credentials were set, and checks failed with `Unable to locate credentials`.
+- [**Amazon EC2**](../procedures/cloud-aws-ec2.md) - Fixed the `--aws-role-arn` option with the `awscli` custom mode: the role was assumed before the source credentials were set, and checks failed with `Unable to locate credentials`.
+- [**Amazon EFS**](../procedures/cloud-aws-efs.md) - Fixed the `--aws-role-arn` option with the `awscli` custom mode: the role was assumed before the source credentials were set, and checks failed with `Unable to locate credentials`.
+- [**Amazon ElastiCache**](../procedures/cloud-aws-elasticache.md) - Fixed the `--aws-role-arn` option with the `awscli` custom mode: the role was assumed before the source credentials were set, and checks failed with `Unable to locate credentials`.
+- [**Amazon FSx**](../procedures/cloud-aws-fsx.md) - Fixed the `--aws-role-arn` option with the `awscli` custom mode: the role was assumed before the source credentials were set, and checks failed with `Unable to locate credentials`.
+- [**Amazon Kinesis**](../procedures/cloud-aws-kinesis.md) - Fixed the `--aws-role-arn` option with the `awscli` custom mode: the role was assumed before the source credentials were set, and checks failed with `Unable to locate credentials`.
+- [**Amazon RDS**](../procedures/cloud-aws-rds.md) - Fixed the `--aws-role-arn` option with the `awscli` custom mode: the role was assumed before the source credentials were set, and checks failed with `Unable to locate credentials`.
+- [**Amazon S3**](../procedures/cloud-aws-s3.md) - Fixed the `--aws-role-arn` option with the `awscli` custom mode: the role was assumed before the source credentials were set, and checks failed with `Unable to locate credentials`.
+- [**Amazon SES**](../procedures/cloud-aws-ses.md) - Fixed the `--aws-role-arn` option with the `awscli` custom mode: the role was assumed before the source credentials were set, and checks failed with `Unable to locate credentials`.
+- [**Amazon SNS**](../procedures/cloud-aws-sns.md) - Fixed the `--aws-role-arn` option with the `awscli` custom mode: the role was assumed before the source credentials were set, and checks failed with `Unable to locate credentials`.
+- [**Amazon SQS**](../procedures/cloud-aws-sqs.md) - Fixed the `--aws-role-arn` option with the `awscli` custom mode: the role was assumed before the source credentials were set, and checks failed with `Unable to locate credentials`.
+- [**AWS Billing**](../procedures/cloud-aws-billing.md) - Fixed the `--aws-role-arn` option with the `awscli` custom mode: the role was assumed before the source credentials were set, and checks failed with `Unable to locate credentials`.
+- [**AWS Discover**](../procedures/cloud-aws-cloudwatch-discover.md) - Fixed the `--aws-role-arn` option with the `awscli` custom mode: the role was assumed before the source credentials were set, and checks failed with `Unable to locate credentials`.
+- [**AWS ELB**](../procedures/cloud-aws-elb.md) - Fixed the `--aws-role-arn` option with the `awscli` custom mode: the role was assumed before the source credentials were set, and checks failed with `Unable to locate credentials`.
+- [**AWS Health**](../procedures/cloud-aws-health.md) - Fixed the `--aws-role-arn` option with the `awscli` custom mode: the role was assumed before the source credentials were set, and checks failed with `Unable to locate credentials`.
+- [**AWS Lambda**](../procedures/cloud-aws-lambda.md) - Fixed the `--aws-role-arn` option with the `awscli` custom mode: the role was assumed before the source credentials were set, and checks failed with `Unable to locate credentials`.
+- [**AWS Transit Gateway**](../procedures/cloud-aws-transitgateway.md) - Fixed the `--aws-role-arn` option with the `awscli` custom mode: the role was assumed before the source credentials were set, and checks failed with `Unable to locate credentials`.
+- [**AWS VPN**](../procedures/cloud-aws-vpn.md) - Fixed the `--aws-role-arn` option with the `awscli` custom mode: the role was assumed before the source credentials were set, and checks failed with `Unable to locate credentials`.
+- [**Azure Network Interface**](../procedures/cloud-azure-network-networkinterface.md) - Removed the **Health** service template, which used a mode that does not exist in the plugin.
+- [**Azure SQL Server**](../procedures/cloud-azure-database-sqlserver.md) - Fixed the host template, which used a **health** mode that does not exist in the plugin: hosts were DOWN with `mode 'health' doesn't exist`.
+- [**Azure Virtual Network**](../procedures/cloud-azure-network-virtualnetwork.md) - Fixed the host template, which used a **health** mode that does not exist in the plugin: hosts were DOWN with `mode 'health' doesn't exist`.
+- [**Centreon Experience Monitoring Rest API**](../procedures/applications-monitoring-centreon-dem-restapi.md) - Fixed the **RUM** mode with the `city` perspective, which returned the countries instead of the cities. The **User-Journey-Statistics** service now returns UNKNOWN when the API returns no data, instead of OK without metrics, and its `TIMEFRAME` default value is now 86400. Open incidents are displayed without an end time in the **user-journey-incidents** mode.
+- [**Centreon Log Management Rest API**](../procedures/applications-monitoring-centreon-clm-restapi.md) - Fixed requests rejected by the protection of the API: the connector now sends a User-Agent header (`Centreon-Plugin-CLM/1.0`).
+- [**EMC Data Domain SNMP**](../procedures/hardware-storage-emc-datadomain-snmp.md) - Fixed the **filesystems** mode on systems with a Cloud Tier: the values of a filesystem changed on every check, taken from the Active Tier, the Cloud Tier or the total.
+- [**Fortinet Fortigate SNMP**](../procedures/network-firewalls-fortinet-fortigate-snmp.md) - Fixed the SD-WAN service discovery command, which queried the poller instead of the Fortigate: no SD-WAN link was discovered.
+- [**IBM AS400 Connector**](../procedures/operatingsystems-as400-connector.md) - Updated for the new version of the AS400 daemon, which fixes authentication failures (`Password is incorrect`) on IBM i V7R6 (issue [#6517](https://github.com/centreon/centreon-plugins/issues/6517)).
+- [**Microsoft WSUS CMA**](../procedures/applications-wsus-cma.md) - Fixed the **synchronisation-status** mode, which returned UNKNOWN (`Could not find a suitable Specio implementation`) with the Windows executable `centreon_plugins.exe`.
+- [**Microsoft WSUS NSClient**](../procedures/applications-wsus-nsclient.md) - Fixed the **synchronisation-status** mode, which returned UNKNOWN (`Could not find a suitable Specio implementation`) with the Windows executable `centreon_plugins.exe`.
+- [**MySQL/MariaDB**](../procedures/applications-databases-mysql.md) - Fixed the **replication** mode on MySQL 8.4 and later, which no longer accept the `SHOW SLAVE STATUS` statement. Connection issues to the source are detected again on MySQL 8.x.
+- [**Stormshield API**](../procedures/network-stormshield-api.md) - Fixed authentication on SNS 5 (`Cannot get cookie`, issue [#6562](https://github.com/centreon/centreon-plugins/issues/6562)), from community contribution [PR 6563](https://github.com/centreon/centreon-plugins/pull/6563). Fixed the **memory** mode on SNS 4.7 and later, which returned an empty output or `No data!`. Fixed the `--add-system-info` option of the **uptime** mode on SNS 4.3.30 and later (issue [#5347](https://github.com/centreon/centreon-plugins/issues/5347)); this option no longer supports firmwares older than SNS 4.3.30. Virtual appliances without temperature sensors no longer produce an invalid temperature metric in the **hardware** mode.
+- [**Windows NSClient 0.5 NRPE**](../procedures/operatingsystems-windows-nsclient-05-nrpe.md) - Fixed the **sessions** mode, which did not parse the `qwinsta` output with some system languages: the `--filter-sessionname` option did not always work.
+
+</TabItem>
+</Tabs>
+
 ### November {#2026-11}
 
 <Tabs groupId="sync">
