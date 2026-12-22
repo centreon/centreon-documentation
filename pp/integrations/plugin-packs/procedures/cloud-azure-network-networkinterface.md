@@ -176,6 +176,8 @@ yum install centreon-plugin-Cloud-Azure-Network-NetworkInterface-Api
 | AZURERESOURCEGROUP | Set resource group (required if resource's name is used)                                                                   |                   |             |
 | AZURESUBSCRIPTION  | Set Azure subscription ID                                                                                                  |                   | X           |
 | AZURETENANT        | Set Azure tenant ID                                                                                                        |                   | X           |
+| DUMMYOUTPUT        | Host check output. Default is 'This host template brings no host status checks'. Customize it with your own if needed      | This host template brings no host status checks |             |
+| DUMMYSTATUS        | Host state. Default is OK, do not modify it unless you know what you are doing                                             | OK                |             |
 | PROXYURL           | Proxy URL. Example: http://my.proxy:3128                                                                                   |                   |             |
 | EXTRAOPTIONS       | Any extra option you may want to add to every command (a --verbose flag for example). All options are listed [here](#available-options).                       |                   |             |
 
@@ -382,5 +384,6 @@ All available options for a given mode can be displayed by adding the
 
 ## Changelog
 
+- [26.12](../releases/release-notes.md#2026-12) - Bug fix: Removed the **Health** service template, which used a mode that does not exist in the plugin.
 - [26.06](../releases/release-notes.md#2026-06) - Enhancement: Changed host status checks output.
 - [25.08](../releases/release-notes.md#2025-08) - Bug fix: Fixed host discovery issue.

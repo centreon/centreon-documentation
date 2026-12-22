@@ -1370,6 +1370,7 @@ All available options for a given mode can be displayed by adding the
 
 ## Changelog
 
+- [26.12](../releases/release-notes.md#2026-12) - Breaking change: In the **Tablespace-Usage** service, the `EXCLUDEREGEXP` macro is renamed `INCLUDEREGEXP`, since its value is a regexp of the tablespaces to include: if you had customized it, set your value again in `INCLUDEREGEXP` after the update.
 - [26.10](../releases/release-notes.md#2026-10) - Bug fix: Fixed **rman** mode unusable with the option `--sqlmode` set to `sqlpluscmd`.
 - [26.07](../releases/release-notes.md#2026-07) - Enhancement: Added RMAN Catalog support.
 - [25.12](../releases/release-notes.md#2025-12) - Bug fix: Fixed wrong tablespace size calculation in **tablespace-usage** mode.

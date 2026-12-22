@@ -173,6 +173,8 @@ yum install centreon-plugin-Cloud-Azure-Database-SqlServer-Api
 | AZURESQLSERVERNAME | Filter server name (can be a regexp)                                                                                       |                   |             |
 | AZURESUBSCRIPTION  | Set Azure subscription (required if logged to several subscriptions)                                                       |                   | X           |
 | AZURETENANT        | Set Azure tenant ID                                                                                                        |                   | X           |
+| DUMMYOUTPUT        | Host check output. Default is 'This host template brings no host status checks'. Customize it with your own if needed      | This host template brings no host status checks |             |
+| DUMMYSTATUS        | Host state. Default is OK, do not modify it unless you know what you are doing                                             | OK                |             |
 | PROXYURL           | Proxy URL if any                                                                                                           |                   |             |
 | EXTRAOPTIONS       | Any extra option you may want to add to every command (a --verbose flag for example). Toutes les options sont listées [ici](#options-disponibles).                       |                   |             |
 
@@ -189,16 +191,20 @@ yum install centreon-plugin-Cloud-Azure-Database-SqlServer-Api
 | AZURERESOURCEGROUP | Set resource group                                                                                                         |                   |             |
 | AZURESQLSERVERNAME | Filter server name (can be a regexp)                                                                                       |                   |             |
 | AZURESUBSCRIPTION  | Set Azure subscription (required if logged to several subscriptions)                                                       |                   | X           |
+| DUMMYOUTPUT        | Host check output. Default is 'This host template brings no host status checks'. Customize it with your own if needed      | This host template brings no host status checks |             |
+| DUMMYSTATUS        | Host state. Default is OK, do not modify it unless you know what you are doing                                             | OK                |             |
 | PROXYURL           | Proxy URL if any                                                                                                           |                   |             |
 | EXTRAOPTIONS       | Any extra option you may want to add to every command (a --verbose flag for example). Toutes les options sont listées [ici](#options-disponibles).                       |                   |             |
 
 </TabItem>
 </Tabs>
 
-> Deux méthodes peuvent être utilisées pour définir l'authentification :
->
-> * Utilisation de l'ID complet de la ressource (de type `/subscriptions/<subscription_id>/resourceGroups/<resourcegroup_id>/providers/XXXXXX/XXXXXXX/<resource_name>`) dans la macro **AZURERESOURCE**.
-> * Utilisation du nom de la ressource dans la macro **AZURERESOURCE** et du nom du groupe de ressources dans la macro **AZURERESOURCEGROUP**.
+> L'hôte contrôle les serveurs SQL de la souscription, ou seulement ceux du
+> groupe de ressources défini dans la macro **AZURERESOURCEGROUP**. Pour ne
+> cibler qu'un seul serveur, renseignez son nom dans la macro
+> **AZURESQLSERVERNAME**. Cette macro est une expression régulière : utilisez
+> `^<nom_du_serveur>$` pour exclure les autres serveurs. La macro
+> **AZURELOCATION** filtre aussi les serveurs selon leur emplacement.
 
 5. [Déployez la configuration](/docs/monitoring/monitoring-servers/deploying-a-configuration). L'hôte apparaît dans la liste des hôtes supervisés, et dans la page **Statut des ressources**. La commande envoyée par le connecteur est indiquée dans le panneau de détails de l'hôte : celle-ci montre les valeurs des macros.
 
@@ -422,6 +428,7 @@ affichée en ajoutant le paramètre `--help` à la commande :
 
 ## Historique des modifications
 
+- [26.12](../releases/release-notes.md#2026-12) - Bug fix: Fixed the host template, which used a **health** mode that does not exist in the plugin: hosts were DOWN with `mode 'health' doesn't exist`.
 - [26.07](../releases/release-notes.md#2026-07) - Enhancement: Changed host status checks output.
 - [25.08](../releases/release-notes.md#2025-08) - Bug fix: Fixed host discovery issue.
 - [22.01](../releases/release-notes.md#2022-01) - Breaking change: Rewrite and extend.
