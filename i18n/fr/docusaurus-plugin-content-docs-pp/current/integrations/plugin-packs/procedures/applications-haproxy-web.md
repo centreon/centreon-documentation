@@ -26,7 +26,7 @@ Le connecteur de supervision **HAProxy Web** apporte un modèle d'hôte :
 Le connecteur apporte les modèles de service suivants
 (classés selon le modèle d'hôte auquel ils sont rattachés) :
 
-<Tabs groupId="sync">
+<Tabs groupId="sync" queryString>
 <TabItem value="App-Haproxy-Web-custom" label="App-Haproxy-Web-custom">
 
 > Ce modèle d'hôte n'a pas de service associé par défaut. Utilisez les règles de découverte de services pour déployer vos services.
@@ -62,7 +62,7 @@ pour en savoir plus sur la découverte automatique de services et sa [planificat
 
 Voici le tableau des services pour ce connecteur, détaillant les métriques et statuts rattachés à chaque service.
 
-<Tabs groupId="sync">
+<Tabs groupId="sync" queryString>
 <TabItem value="Backend-Usage" label="Backend-Usage">
 
 | Nom                                                  | Unité |
@@ -123,6 +123,8 @@ Voici le tableau des services pour ce connecteur, détaillant les métriques et 
 
 ## Prérequis
 
+> HAProxy 2.1 minimum est requis : le connecteur utilise l'export JSON de la page de statistiques (`;json`), disponible depuis HAProxy 2.1 (voir le [changelog de HAProxy 2.1](https://www.haproxy.org/download/2.1/src/CHANGELOG)).
+
 Pour superviser les statistiques HAProxy via API vous devez activer l’interface des statistiques dans HAProxy.
 Dans votre fichier de configuration `haproxy.cfg`, ajoutez ou modifiez cette section :
 
@@ -136,8 +138,11 @@ listen stats
 ```
 
 > `bind *:8404` : Expose la page des statistiques sur le port 8404.
+> 
 > `stats uri /haproxy?stats` : Définit l’URL d’accès aux statistiques.
+> 
 > `stats auth username:password` : Définit l’authentification (choisissez le couple username/password)
+> 
 > `stats refresh 10s` : Rafraîchit les statistiques toutes les 10 secondes (vous pouvez ajuster cette valeur à votre cas).
 
 Vous pouvez vérifier l'accès à la page API (depuis un navigateur ou avec curl) :
@@ -156,7 +161,7 @@ Au contraire, si la plateforme utilise une licence *offline*, installez le paque
 sur le **serveur central** via la commande correspondant au gestionnaire de paquets
 associé à sa distribution :
 
-<Tabs groupId="sync">
+<Tabs groupId="sync" queryString>
 <TabItem value="Alma / RHEL / Oracle Linux 8" label="Alma / RHEL / Oracle Linux 8">
 
 ```bash
@@ -201,7 +206,7 @@ que vous ne souhaitez pas découvrir des éléments pour la première fois, alor
 
 Utilisez les commandes ci-dessous en fonction du gestionnaire de paquets de votre système d'exploitation :
 
-<Tabs groupId="sync">
+<Tabs groupId="sync" queryString>
 <TabItem value="Alma / RHEL / Oracle Linux 8" label="Alma / RHEL / Oracle Linux 8">
 
 ```bash
@@ -255,7 +260,7 @@ yum install centreon-plugin-Applications-Haproxy-Web
 1. Si vous avez utilisé un modèle d'hôte et coché la case **Créer aussi les services liés aux modèles**, les services associés au modèle ont été créés automatiquement, avec les modèles de services correspondants. Sinon, [créez les services désirés manuellement](/docs/monitoring/basic-objects/services) et appliquez-leur un modèle de service.
 2. Renseignez les macros désirées (par exemple, ajustez les seuils d'alerte). Les macros indiquées ci-dessous comme requises (**Obligatoire**) doivent être renseignées.
 
-<Tabs groupId="sync">
+<Tabs groupId="sync" queryString>
 <TabItem value="Backend-Usage" label="Backend-Usage">
 
 | Macro                             | Description                                                                                                                                                                                                                        | Valeur par défaut | Obligatoire |
@@ -509,7 +514,7 @@ Les options génériques sont listées ci-dessous :
 
 Les options disponibles pour chaque modèle de services sont listées ci-dessous :
 
-<Tabs groupId="sync">
+<Tabs groupId="sync" queryString>
 <TabItem value="Backend-Usage" label="Backend-Usage">
 
 | Option                                  | Description                                                                                                                                                                                                                            |

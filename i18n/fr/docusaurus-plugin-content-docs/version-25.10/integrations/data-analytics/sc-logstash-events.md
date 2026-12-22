@@ -25,7 +25,7 @@ Faites l'installation sur le serveur qui enverra les données à Logstash (serve
 
 2. Exécutez la commande suivante :
 
-<Tabs groupId="sync">
+<Tabs groupId="os" queryString>
 <TabItem value="Alma / RHEL / Oracle Linux 8" label="Alma / RHEL / Oracle Linux 8">
 
 ```shell
@@ -90,7 +90,13 @@ Cliquez sur le lien **+Add a new entry** en-dessous du tableau **Filter category
 
 8. [Déployez la configuration](../../monitoring/monitoring-servers/deploying-a-configuration.md).
 
-9. Redémarrez **centengine** sur tous les collecteurs :
+9. Redémarrez **cbd** sur le serveur central :
+
+   ```shell
+   systemctl restart cbd
+   ```
+
+10. Redémarrez **centengine** sur tous les collecteurs :
 
    ```shell
    systemctl restart centengine

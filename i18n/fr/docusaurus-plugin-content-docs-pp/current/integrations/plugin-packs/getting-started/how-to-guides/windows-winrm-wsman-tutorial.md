@@ -13,7 +13,7 @@ WS-Management est une spécification du DMTF définissant un protocole de commun
 
 ## Configuration de WinRM
 
-<Tabs groupId="sync">
+<Tabs groupId="sync" queryString>
 <TabItem value="Configuration Locale" label="Configuration Locale">
 
 ### Configuration de WSMAN

@@ -25,7 +25,7 @@ Le connecteur de supervision **Generic SNMP (Rust)** apporte un modèle d'hôte 
 Le connecteur apporte les modèles de service suivants
 (classés selon le modèle d'hôte auquel ils sont rattachés) :
 
-<Tabs groupId="sync">
+<Tabs groupId="sync" queryString>
 <TabItem value="App-Protocol-SNMP-Rs-custom" label="App-Protocol-SNMP-Rs-custom">
 
 | Alias  | Modèle de service                  | Description                                               |
@@ -97,7 +97,7 @@ Au contraire, si la plateforme utilise une licence *offline*, installez le paque
 sur le **serveur central** via la commande correspondant au gestionnaire de paquets
 associé à sa distribution :
 
-<Tabs groupId="sync">
+<Tabs groupId="sync" queryString>
 <TabItem value="Alma / RHEL / Oracle Linux 8" label="Alma / RHEL / Oracle Linux 8">
 
 ```bash
@@ -142,7 +142,7 @@ que vous ne souhaitez pas découvrir des éléments pour la première fois, alor
 
 Utilisez les commandes ci-dessous en fonction du gestionnaire de paquets de votre système d'exploitation :
 
-<Tabs groupId="sync">
+<Tabs groupId="sync" queryString>
 <TabItem value="Alma / RHEL / Oracle Linux 8" label="Alma / RHEL / Oracle Linux 8">
 
 ```bash

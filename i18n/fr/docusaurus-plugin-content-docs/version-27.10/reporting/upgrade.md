@@ -77,7 +77,7 @@ Vous pouvez maintenant procéder à la montée de version :
 
 2. Puis mettez à jour les paquets, en exécutant la commande suivante :
 
-<Tabs groupId="os">
+<Tabs groupId="os" queryString>
 <TabItem value="Alma / RHEL / Oracle Linux 9" label="Alma / RHEL / Oracle Linux 9">
 
 ```shell

@@ -29,7 +29,7 @@ hostnamectl set-hostname poller1
 
 #### Dépendances
 
-<Tabs groupId="sync">
+<Tabs groupId="os" queryString>
 <TabItem value="Alma 9" label="Alma 9">
 
 
@@ -108,7 +108,7 @@ apt update && apt install lsb-release ca-certificates apt-transport-https softwa
 
 #### Dépôt Centreon
 
-<Tabs groupId="sync">
+<Tabs groupId="os" queryString>
 <TabItem value="Alma / RHEL / Oracle Linux 9" label="Alma / RHEL / Oracle Linux 9">
 
 ```shell
@@ -150,7 +150,7 @@ apt update
 
 Pour installer le moteur de supervision, exécutez la commande suivante :
 
-<Tabs groupId="sync">
+<Tabs groupId="os" queryString>
 <TabItem value="Alma / RHEL / Oracle Linux 9" label="Alma / RHEL / Oracle Linux 9">
 
 ```shell

@@ -16,21 +16,19 @@ Dans le bandeau supérieur, cliquez sur l'icône profil et utilisez le bouton po
 
 - Mode clair :
 
-![image](../../assets/getting-started/light_mode_switch.png)
+![image](../../assets/getting-started/menu_light_mode.png)
 
 - Mode sombre :
 
-![image](../../assets/getting-started/dark_mode_switch.png)
+![image](../../assets/getting-started/menu_dark_mode.png)
 
 ## Changer la langue de l'interface utilisateur
 
-Dans le bandeau, cliquez sur l'icône profil, puis cliquez sur **Editer Le Profil**:
-
-![image](../../assets/getting-started/change_language_1.png)
+Dans le bandeau, cliquez sur l'icône profil, puis cliquez sur **Editer le profil**.
 
 Dans la liste de sélection des langues, sélectionnez la vôtre :
 
-![image](../../assets/getting-started/change_language_2.png)
+![image](../../assets/getting-started/change_language.png)
 
 Puis cliquez sur **Sauvegarder**. Votre interface est maintenant traduite dans votre
 langue.
@@ -66,7 +64,7 @@ Vous pouvez configurer la page qui sera affichée par défaut lorsque vous vous 
 
 Suivez cette procédure pour définir une page par défaut :
 
-<Tabs groupId="sync">
+<Tabs groupId="sync" queryString>
 <TabItem value="Pour un utilisateur" label="Pour un utilisateur">
 
   1. Allez à la page **Configuration > Utilisateurs > Contacts/Utilisateurs**.
@@ -116,7 +114,7 @@ Suivez cette procédure pour définir une page par défaut :
   
 3. Suivez ensuite cette procédure pour définir une page par défaut. Exécutez ces commandes avec vos identifiants personnalisés :
 
-<Tabs groupId="sync">
+<Tabs groupId="sync" queryString>
 <TabItem value="Pour un utilisateur" label="Pour un utilisateur">
 
 - En modifiant un utilisateur existant (où `200` est le numéro associé à la page Statut des ressources) :

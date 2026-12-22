@@ -49,7 +49,7 @@ The MCP server does not support the OAuth sign-in flow yet. You can therefore on
 
 In the examples below, replace `<organization>` with the name of your organization and `<token>` with your API token.
 
-<Tabs groupId="mcp-client">
+<Tabs groupId="mcp-client" queryString>
 <TabItem value="Claude Code" label="Claude Code" default>
 
 Run the following command:

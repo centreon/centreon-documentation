@@ -42,7 +42,7 @@ sudo mkdir -p /out/CA
 
 For each certificate:
 
-<Tabs groupId="sync">
+<Tabs groupId="sync" queryString>
 <TabItem value="Web server certificate" label="Web server certificate">
 
 ```shell
@@ -89,7 +89,7 @@ sudo openssl req -x509 -new -key /out/CA/rootCA.key \
 
 This is the private key for the actual server (the central/remote server or the database). It's separate from the CA key. The server should never share a key with the CA.
 
-<Tabs groupId="sync">
+<Tabs groupId="sync" queryString>
 <TabItem value="Web server certificate" label="Web server certificate">
 
 ```shell
@@ -112,7 +112,7 @@ A CSR is a request document, generated from the server's private key, that says 
 
 Replace **centreon.example.com** or **db.example.com** with the FQDN of your server. Use the same name as the first DNS entry of the **.ext** file in Step 6.
 
-<Tabs groupId="sync">
+<Tabs groupId="sync" queryString>
 <TabItem value="Web server certificate" label="Web server certificate">
 
 ```shell
@@ -137,7 +137,7 @@ This is the step that actually produces the usable server certificate: the CA (i
 
 First, create a file that defines the certificate's extensions. The `subjectAltName` entries must match the names and IP addresses that clients use to reach the server. Otherwise, the connection is rejected.
 
-<Tabs groupId="sync">
+<Tabs groupId="sync" queryString>
 <TabItem value="Web server certificate" label="Web server certificate">
 
 Replace **centreon.example.com** and **192.168.1.10** with the FQDN and IP address that users and Gorgone use to reach the web interface:
@@ -186,7 +186,7 @@ Then sign the certificate. The command uses the following options:
 * `-CAcreateserial`: creates a serial number tracking file (rootCA.srl) the first time it runs, and increments it on future signings, so every certificate issued by this CA gets a unique serial number.
 * `-extfile` / `-extensions v3_req`: adds the extensions defined in the **.ext** file, including the names and IP addresses the certificate is valid for (`subjectAltName`).
 
-<Tabs groupId="sync">
+<Tabs groupId="sync" queryString>
 <TabItem value="Web server certificate" label="Web server certificate">
 
 ```shell
@@ -246,7 +246,7 @@ You now have the files you need in your **/out** folder. You can copy them to th
 
 2. On the central/remote server:
 
-  <Tabs groupId="os">
+  <Tabs groupId="os" queryString>
   <TabItem value="Alma / RHEL / Oracle Linux 9" label="Alma / RHEL / Oracle Linux 9">
 
   ```shell
@@ -277,7 +277,7 @@ You now have the files you need in your **/out** folder. You can copy them to th
 
 * If your database is local, run these commands on the central server:
 
-  <Tabs groupId="os">
+  <Tabs groupId="os" queryString>
   <TabItem value="Alma / RHEL / Oracle Linux 9" label="Alma / RHEL / Oracle Linux 9">
 
   ```shell
@@ -306,7 +306,7 @@ You now have the files you need in your **/out** folder. You can copy them to th
 
 * If your database is remote, create the folder on the database server:
 
-  <Tabs groupId="os">
+  <Tabs groupId="os" queryString>
   <TabItem value="Alma / RHEL / Oracle Linux 9" label="Alma / RHEL / Oracle Linux 9">
 
   ```shell
@@ -332,7 +332,7 @@ You now have the files you need in your **/out** folder. You can copy them to th
 
   Then, on the central server, copy the files to the database server using a secure method, as **db-key.pem** is a private key. Replace **db.example.com** with the address of your database server:
 
-  <Tabs groupId="os">
+  <Tabs groupId="os" queryString>
   <TabItem value="Alma / RHEL / Oracle Linux 9" label="Alma / RHEL / Oracle Linux 9">
 
   ```shell
@@ -364,7 +364,7 @@ You now have the files you need in your **/out** folder. You can copy them to th
 
   Then, on the database server, move them to the right folder:
 
-  <Tabs groupId="os">
+  <Tabs groupId="os" queryString>
   <TabItem value="Alma / RHEL / Oracle Linux 9" label="Alma / RHEL / Oracle Linux 9">
 
   ```shell

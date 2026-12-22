@@ -99,7 +99,7 @@ You can now log in using the **admin** account and [initialize the monitoring](#
 
 Apply the following permissions:
 
-<Tabs groupId="os">
+<Tabs groupId="os" queryString>
 <TabItem value="Alma / RHEL / Oracle Linux 9" label="Alma / RHEL / Oracle Linux 9">
 
 ```shell
@@ -167,9 +167,7 @@ According to your Centreon edition, you may have to [add a license](../administr
 ## Install available extensions
 
 Go to **Administration > Extensions > Manager** and click
-**Install all**:
-
-![image](../assets/installation/extensions-manager.png)
+**Install all**.
 
 ## Secure your platform
 

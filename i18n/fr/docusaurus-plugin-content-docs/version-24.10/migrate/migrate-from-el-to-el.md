@@ -37,7 +37,7 @@ Si vous utilisez un fournisseur Open Ticket avec des configurations personnalis�
 
 3. Réalisez les mises à jour logicielle et système :
 
-<Tabs groupId="sync">
+<Tabs groupId="os" queryString>
 <TabItem value="Alma / RHEL / Oracle Linux 8" label="Alma / RHEL / Oracle Linux 8">
 
 ```shell
@@ -162,7 +162,7 @@ dnf update
 
 Si vous n'utilisez que des plugins Centreon, réinstallez-les sur le nouveau serveur:
 
-<Tabs groupId="sync">
+<Tabs groupId="os" queryString>
 <TabItem value="Alma / RHEL / Oracle Linux 8" label="Alma / RHEL / Oracle Linux 8">
 
 ```shell
@@ -227,7 +227,7 @@ rsync -avz /usr/share/centreon/www/img/media root@<IP_NEW_CENTREON>:/usr/share/c
    - Éditez la configuration de l'ensemble des modules Broker de vos collecteurs et modifiez l'adresse IP de
    connexion au serveur Centreon central (output IPv4). Consultez le chapitre
    [Configuration
-   avancée](../monitoring/monitoring-servers/advanced-configuration.md#tcp-outputs)
+   avancée](../monitoring/monitoring-servers/advanced-configuration.md#sorties-tcp)
    pour plus d'information.
    - L'empreinte de votre plateforme a également changé : [contactez Centreon](mailto:support@centreon.com) pour obtenir une nouvelle licence.
 

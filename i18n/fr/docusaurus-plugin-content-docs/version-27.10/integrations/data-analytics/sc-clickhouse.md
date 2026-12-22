@@ -66,7 +66,7 @@ PRIMARY KEY (timestamp, host, service, metric_name, metric_id)
 
 Faites l'installation sur le serveur qui enverra les données à Clickhouse (serveur central, serveur distant, collecteur).
 
-<Tabs groupId="sync">
+<Tabs groupId="os" queryString>
 <TabItem value="Alma / RHEL / Oracle Linux 9" label="Alma / RHEL / Oracle Linux 9">
 
 1. Connectez-vous en tant que `root` en utilisant votre client SSH préféré.
@@ -175,7 +175,13 @@ Assurez-vous que Clickhouse puisse recevoir les données envoyées par Centreon 
 
 8. [Déployez la configuration](../../monitoring/monitoring-servers/deploying-a-configuration.md).
 
-9. Redémarrez **centengine** sur tous les collecteurs :
+9. Redémarrez **cbd** sur le serveur central :
+
+   ```shell
+   systemctl restart cbd
+   ```
+
+10. Redémarrez **centengine** sur tous les collecteurs :
 
    ```shell
    systemctl restart centengine

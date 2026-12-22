@@ -21,7 +21,7 @@ The Monitoring Connector **base-generic** brings 4 host templates:
 
 The connector brings the following service templates (sorted by the host template they are attached to):
 
-<Tabs groupId="sync">
+<Tabs groupId="sync" queryString>
 <TabItem value="generic-active-host-custom" label="generic-active-host-custom">
 
 | Service Alias | Service Template | Service Description      |
@@ -55,7 +55,7 @@ This host template is not linked to any service template.
 
 Here is the list of services for this connector, detailing all metrics linked to each service.
 
-<Tabs groupId="sync">
+<Tabs groupId="sync" queryString>
 <TabItem value="Base-Ping-LAN" label="Base-Ping-LAN">
 
 | Metric name | Unit |
@@ -76,7 +76,7 @@ This Monitoring Connector has no specific prerequisites except the Nagios ICMP p
 
 ### Using a host template provided by the connector
 
-<Tabs groupId="sync">
+<Tabs groupId="sync" queryString>
 <TabItem value="generic-dummy-host" label="generic-dummy-host">
 
 1. Log into Centreon and add a new host through **Configuration > Hosts**.
@@ -106,7 +106,7 @@ This Monitoring Connector has no specific prerequisites except the Nagios ICMP p
 1. If you have used a host template and checked **Create Services linked to the Template too**, the services linked to the template have been created automatically, using the corresponding service templates. Otherwise, [create manually the services you want](/docs/monitoring/basic-objects/services) and apply a service template to them.
 2. Fill in the macros you want (e.g. to change the thresholds for the alerts). Some macros are mandatory (see the table below).
 
-<Tabs groupId="sync">
+<Tabs groupId="sync" queryString>
 <TabItem value="Ping" label="Ping">
 
 | Macro        | Description                     | Default Value |
@@ -187,7 +187,7 @@ All generic options are listed here:
 
 All available options for each service template are listed below:
 
-<Tabs groupId="sync">
+<Tabs groupId="sync" queryString>
 <TabItem value="Base-Ping-LAN" label="Base-Ping-LAN">
 
 | Option                      | Description                                                          |

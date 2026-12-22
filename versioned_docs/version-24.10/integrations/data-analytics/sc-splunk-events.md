@@ -25,7 +25,7 @@ Perform the installation on the server that will send data to Splunk (central se
 
 2. Run the following command:
 
-<Tabs groupId="sync">
+<Tabs groupId="os" queryString>
 <TabItem value="Alma / RHEL / Oracle Linux 8" label="Alma / RHEL / Oracle Linux 8">
 
 ```shell
@@ -89,7 +89,13 @@ The correct sourcetype for the stream connector is "_json". Other useful informa
 
 8. [Deploy the configuration](../../monitoring/monitoring-servers/deploying-a-configuration.md).
 
-9. Restart **centengine** on all pollers:
+9. Restart **cbd** on the central server:
+
+   ```shell
+   systemctl restart cbd
+   ```
+
+10. Restart **centengine** on all pollers:
 
    ```shell
    systemctl restart centengine

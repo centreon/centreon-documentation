@@ -24,7 +24,7 @@ Le connecteur de supervision **VMware vCenter v6** apporte un modèle d'hôte :
 Le connecteur apporte les modèles de service suivants
 (classés selon le modèle d'hôte auquel ils sont rattachés) :
 
-<Tabs groupId="sync">
+<Tabs groupId="sync" queryString>
 <TabItem value="Virt-VMWare2-VCenter-6-custom" label="Virt-VMWare2-VCenter-6-custom">
 
 | Alias              | Modèle de service                       | Description                                                                                      |
@@ -49,7 +49,7 @@ Le connecteur apporte les modèles de service suivants
 
 Voici le tableau des services pour ce connecteur, détaillant les métriques et statuts rattachés à chaque service.
 
-<Tabs groupId="sync">
+<Tabs groupId="sync" queryString>
 <TabItem value="Vm-Limit-Global" label="Vm-Limit-Global">
 
 | Nom           | Unité |
@@ -90,7 +90,7 @@ fonctionner ce programme (généralement les collecteurs).
 
 Installez le daemon sur tous les collecteurs :
 
-<Tabs groupId="sync">
+<Tabs groupId="sync" queryString>
 <TabItem value="Debian 11 & 12" label="Debian 11 & 12">
 
 - Installation du paquet et d'outils nécessaires
@@ -187,7 +187,7 @@ cp ./vsan-sdk-perl/bindings/VIM25Vsanmgmt* /usr/local/share/perl5/VMware/
 
 ### Configuration du connecteur Centreon VMWare
 
-<Tabs groupId="sync">
+<Tabs groupId="sync" queryString>
 <TabItem value="Centreon Cloud et OnPrem à partir de la 24.10" label="Centreon Cloud et OnPrem à partir de la 24.10">
 
 Allez à la page [**Configuration > Connecteurs > Configurations additionnelles**](../getting-started/how-to-guides/acc.md) pour configurer la connexion à votre vCenter.
@@ -279,7 +279,7 @@ Au contraire, si la plateforme utilise une licence *offline*, installez le paque
 sur le **serveur central** via la commande correspondant au gestionnaire de paquets
 associé à sa distribution :
 
-<Tabs groupId="sync">
+<Tabs groupId="sync" queryString>
 <TabItem value="Alma / RHEL / Oracle Linux 8" label="Alma / RHEL / Oracle Linux 8">
 
 ```bash
@@ -324,7 +324,7 @@ que vous ne souhaitez pas découvrir des éléments pour la première fois, alor
 
 Utilisez les commandes ci-dessous en fonction du gestionnaire de paquets de votre système d'exploitation :
 
-<Tabs groupId="sync">
+<Tabs groupId="sync" queryString>
 <TabItem value="Alma / RHEL / Oracle Linux 8" label="Alma / RHEL / Oracle Linux 8">
 
 ```bash
@@ -378,7 +378,7 @@ yum install centreon-plugin-Virtualization-Vmware2-Connector-Plugin
 1. Si vous avez utilisé un modèle d'hôte et coché la case **Créer aussi les services liés aux modèles**, les services associés au modèle ont été créés automatiquement, avec les modèles de services correspondants. Sinon, [créez les services désirés manuellement](/docs/monitoring/basic-objects/services) et appliquez-leur un modèle de service.
 2. Renseignez les macros désirées (par exemple, ajustez les seuils d'alerte). Les macros indiquées ci-dessous comme requises (**Obligatoire**) doivent être renseignées.
 
-<Tabs groupId="sync">
+<Tabs groupId="sync" queryString>
 <TabItem value="Vm-Limit-Global" label="Vm-Limit-Global">
 
 | Macro                | Description                                                                                                                                              | Valeur par défaut                                              | Obligatoire |
@@ -569,7 +569,7 @@ Les options génériques sont listées ci-dessous :
 
 Les options disponibles pour chaque modèle de services sont listées ci-dessous :
 
-<Tabs groupId="sync">
+<Tabs groupId="sync" queryString>
 <TabItem value="Vm-Limit-Global" label="Vm-Limit-Global">
 
 | Option                   | Description                                                                                                                                                                                                                               |

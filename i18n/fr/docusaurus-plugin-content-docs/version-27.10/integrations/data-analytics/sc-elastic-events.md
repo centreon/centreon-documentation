@@ -16,7 +16,7 @@ Un index template adapté est créé automatiquement par le stream connector afi
 
 Faites l'installation en tant que `root` sur le serveur qui enverra les données vers Elasticsearch (serveur central, serveur distant, collecteur).
 
-<Tabs groupId="sync">
+<Tabs groupId="os" queryString>
 <TabItem value="Alma / RHEL / Oracle Linux 9" label="Alma / RHEL / Oracle Linux 9">
 
 ```shell
@@ -92,7 +92,13 @@ Sur votre serveur Elasticsearch, vous aurez besoin de :
 
 8. [Déployez la configuration](https://docs.centreon.com/fr/docs/monitoring/monitoring-servers/deploying-a-configuration/).
 
-9. Redémarrez **centengine** sur tous les collecteurs :
+9. Redémarrez **cbd** sur le serveur central :
+
+   ```shell
+   systemctl restart cbd
+   ```
+
+10. Redémarrez **centengine** sur tous les collecteurs :
 
    ```shell
    systemctl restart centengine
@@ -198,4 +204,5 @@ curl -u elastic:centreon-es-passwd --header 'content-type: application/json'  -X
 
 ## Historique des modifications
 
+- [26.12](../stream-connectors-rn.md#2026-12) - Bug fix: The package now declares its **lua-sec** dependency. For more technical information, see [PR 428](https://github.com/centreon/centreon-stream-connector-scripts/pull/428).
 - [21.12](../stream-connectors-rn.md#2021-12) - Enhancement: New version of the stream connector based on the Centreon stream connectors library.

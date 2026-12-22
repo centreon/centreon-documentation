@@ -26,7 +26,7 @@ Faites l'installation sur le serveur qui enverra les données à InfluxDB 2 (ser
 
 2. Exécutez la commande suivante :
 
-<Tabs groupId="sync">
+<Tabs groupId="os" queryString>
 <TabItem value="Alma / RHEL / Oracle Linux 8" label="Alma / RHEL / Oracle Linux 8">
 
 ```shell
@@ -43,7 +43,7 @@ dnf install centreon-stream-connector-influxdb
 
 </TabItem>
 
-<TabItem value="Debian 11 & 12" label="Debian_11_&_12">
+<TabItem value="Debian 12" label="Debian 12">
 
 ```shell
 apt install centreon-stream-connector-influxdb
@@ -90,7 +90,13 @@ Assurez-vous que InfluxDB 2 puisse recevoir les données envoyées par Centreon 
 
 8. [Déployez la configuration](../../monitoring/monitoring-servers/deploying-a-configuration.md).
 
-9. Redémarrez **centengine** sur tous les collecteurs :
+9. Redémarrez **cbd** sur le serveur central :
+
+   ```shell
+   systemctl restart cbd
+   ```
+
+10. Redémarrez **centengine** sur tous les collecteurs :
 
    ```shell
    systemctl restart centengine

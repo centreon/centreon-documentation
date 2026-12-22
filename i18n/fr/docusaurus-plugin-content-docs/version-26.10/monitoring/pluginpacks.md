@@ -35,7 +35,7 @@ recommandé de rester à jour sur ce composant.
 
 Pour mettre à jour le module, lancez la commande :
 
-<Tabs groupId="sync">
+<Tabs groupId="os" queryString>
 <TabItem value="Alma / RHEL / Oracle Linux 9" label="Alma / RHEL / Oracle Linux 9">
 
 ```shell
@@ -93,7 +93,7 @@ Un connecteur de supervision s'installe en 4 étapes :
   - installez ou mettez à jour le catalogue des connecteurs de supervision
 depuis votre serveur central :
 
-<Tabs groupId="sync">
+<Tabs groupId="os" queryString>
 <TabItem value="Alma / RHEL / Oracle Linux 9" label="Alma / RHEL / Oracle Linux 9">
 
 ```shell
@@ -157,7 +157,7 @@ que les prérequis nécessaires à son fonctionnement. Cliquez sur l'icône ``i`
 
 1. [Installez le pack](#installer-le-pack).
 2. Vérifiez dans la [procédure de supervision](#vérifier-la-procédure-de-supervision) si des étapes de configuration supplémentaires sont requises.
-3. À la page **Configuration > Connecteurs > Connecteurs de supervision**, réglez **Installation automatique des plugins** sur **ON**.
+3. À la page **Configuration > Connecteurs > Connecteurs de supervision**, réglez **Installation automatique des plugins** sur **ACTIVÉ**.
 4. Utilisez un modèle fourni par le pack pour mettre en supervision un hôte ou un service.
 5. [Déployez la configuration](../monitoring/monitoring-servers/deploying-a-configuration.md) des collecteurs qui superviseront cet hôte ou ce service : les plugins correspondants seront installés automatiquement sur ces collecteurs.
 
@@ -167,7 +167,7 @@ La procédure de supervision comprend une section **Installation** qui vous indi
 
 La commande d'installation suit le modèle suivant :
 
-<Tabs groupId="sync">
+<Tabs groupId="os" queryString>
 <TabItem value="Alma / RHEL / Oracle Linux 9" label="Alma / RHEL / Oracle Linux 9">
 
 ```shell
@@ -193,7 +193,7 @@ apt install centreon-plugin-$PLUGIN-PACK$
 
 dans laquelle ``$PLUGIN-PACK$`` correspond au nom du pack. Exemple :
 
-<Tabs groupId="sync">
+<Tabs groupId="os" queryString>
 <TabItem value="Alma / RHEL / Oracle Linux 9" label="Alma / RHEL / Oracle Linux 9">
 
 ```shell
@@ -258,13 +258,13 @@ Attention, vous devrez quand même [mettre à jour les plugins](#mettre-à-jour-
 
 ### Mettre à jour les plugins
 
-À la page **Configuration > Connecteurs > Connecteurs de supervision**, si **Installation automatique des plugins** est à **ON**, les plugins seront mis à jour automatiquement lorsque vous déploierez la configuration d'un collecteur qui supervise un hôte ou un service qui utilise ce plugin.
+À la page **Configuration > Connecteurs > Connecteurs de supervision**, si **Installation automatique des plugins** est à **ACTIVÉ**, les plugins seront mis à jour automatiquement lorsque vous déploierez la configuration d'un collecteur qui supervise un hôte ou un service qui utilise ce plugin.
 
 Si **Installation automatique des plugins** est à **OFF**, utilisez la commande suivante pour mettre à jour les plugins :
 
 1. Exécutez la commande suivante sur **tous les collecteurs**:
 
-<Tabs groupId="sync">
+<Tabs groupId="os" queryString>
 <TabItem value="Alma / RHEL / Oracle Linux 9" label="Alma / RHEL / Oracle Linux 9">
 
 ```shell

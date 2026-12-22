@@ -50,13 +50,17 @@ activity from a single screen:
 
   ![image](../assets/service-mapping/bam-config-2.gif)
 
-- **Save all your changes at once**: make several changes across the tree,
-  then save them together instead of one node at a time.
+- **Save all your changes at once**: make several changes across the tree
+  (for example, add indicators to several nodes), then save them together
+  instead of one node at a time. Note that changes made in a node's side
+  panel (name, calculation method, thresholds, etc.) are saved as soon as
+  you click the panel's save icon.
 
   ![image](../assets/service-mapping/bam-config-3.gif)
 
 - **Expand or collapse the tree in one click**: use the **Expand tree** and **Collapse tree**
-buttons to open or close every node of the tree at once,
-instead of clicking through each branch individually.
+buttons to open every node of the tree at once, or to fold it back so that
+only the business activity and its direct children are displayed, instead
+of clicking through each branch individually.
 
   ![image](../assets/service-mapping/bam-config-4.gif)

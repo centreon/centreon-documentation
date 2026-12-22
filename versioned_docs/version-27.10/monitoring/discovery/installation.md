@@ -10,7 +10,7 @@ import TabItem from '@theme/TabItem';
 
 1. To install packages, execute the following command on the Central server:
 
-<Tabs groupId="sync">
+<Tabs groupId="os" queryString>
 <TabItem value="Alma / RHEL / Oracle Linux 9" label="Alma / RHEL / Oracle Linux 9">
 
 ``` shell
@@ -41,9 +41,7 @@ products and go to the **Administration > Extensions > Manager** menu.
  up to date before installing the **Auto Discovery** module.
 
 4. Click the Installation icon corresponding to the **Auto Discovery** module.
-    The module is now installed:
-
-    ![image](../../assets/monitoring/discovery/install-after.png)
+    The module is now installed.
 
 5. To get ready-to-use discovery rules, go to the **Configuration > Plugin
 Packs** page and [install the Monitoring Connectors](../pluginpacks.md#installing-the-pack) for the 

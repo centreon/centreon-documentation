@@ -91,6 +91,42 @@ describe('code blocks', () => {
   });
 });
 
+describe('Mermaid diagrams', () => {
+  // src/theme/Mermaid: the build has the source only, the browser adds the SVG.
+  const diagram = (rendered = '') =>
+    `<figure class=theme-mermaid>${rendered}<pre class="theme-mermaid-source language-mermaid" hidden>` +
+    '<code class=language-mermaid>flowchart LR\n  accTitle: Pollers\n  central["Central server"]:::central\n' +
+    '  central --&gt; poller1(["Poller 1"]):::poller</code></pre></figure>';
+  const fence =
+    '```mermaid\nflowchart LR\n  accTitle: Pollers\n  central["Central server"]:::central\n' +
+    '  central --> poller1(["Poller 1"]):::poller\n```\n';
+
+  it('outputs the Mermaid source as a mermaid code block', async () => {
+    assert.equal(await convert(diagram()), fence);
+  });
+
+  it('ignores the drawn diagram', async () => {
+    const rendered =
+      '<div class="docusaurus-mermaid-container container_x"><svg aria-roledescription=flowchart-v2>' +
+      '<g class="node central"><foreignObject><div><span class=nodeLabel><p>Central server</p></span></div></foreignObject></g>' +
+      '</svg></div>';
+    assert.equal(await convert(diagram(rendered)), fence);
+  });
+});
+
+describe('architecture diagrams', () => {
+  // src/components/ArchitectureDiagram: the drawing and its legend are
+  // dropped, the hidden caption that describes them is kept.
+  it('keeps the caption only', async () => {
+    const figure =
+      '<figure><svg role=img><text>Web server</text></svg>' +
+      '<div aria-hidden=true><span>Flow between Centreon components</span></div>' +
+      '<figcaption hidden><p>Users access the web server.</p><ul><li>Users → Web server (TCP 80/443)</li></ul></figcaption>' +
+      '</figure>';
+    assert.equal(await convert(figure), 'Users access the web server.\n\n- Users → Web server (TCP 80/443)\n');
+  });
+});
+
 describe('admonitions and details', () => {
   const admonition = (inner) =>
     '<div class="theme-admonition theme-admonition-warning admonition_x alert alert--warning">' +

@@ -18,7 +18,7 @@ This step is performed via the central server's interface. (It is also possible 
 On your central server, install the monitoring connector which will provide the templates and commands you need to configure the hosts and services monitored in Centreon. 
 In the case of a Cloud platform, these connectors are already installed.
 
-<Tabs groupId="sync">
+<Tabs groupId="os" queryString>
 <TabItem value="Linux" label="Linux">
 
 1. On your central server, go to **Configuration > Connectors > Monitoring Connectors**.
@@ -47,13 +47,13 @@ In the case of a Cloud platform, these connectors are already installed.
 
 #### CMA authentication token behavior: deactivation/expiration/revocation
 
-<Tabs groupId="sync">
-<TabItem value="Agent connects to poller" label="Agent connects to poller">
+<Tabs groupId="cmaConnect" queryString>
+<TabItem value="The agent connects to the poller" label="The agent connects to the poller">
 
 * The monitoring engine checks the presence and validity of the token, and disconnects if the token is missing (because it has been disabled or revoked) or has expired. The message **Token expired** appears in the [poller and agent logs](cma-troubleshooting.md#location-of-poller-and-agent-logs).
 
 </TabItem>
-<TabItem value="Poller connects to agent" label="Poller connects to agent">
+<TabItem value="The poller connects to the agent" label="The poller connects to the agent">
 
 * The agent checks the presence and validity of the token and disconnects if the token is missing (because it has been disabled or revoked) or has expired. The message **Token expired** appears in the [poller and agent logs](cma-troubleshooting.md#location-of-poller-and-agent-logs).
 
@@ -71,7 +71,7 @@ In the case of a Cloud platform, these connectors are already installed.
 3. Select the connection direction (default: the agent connects to the poller).
 4. Select an encryption mode.
 
-<Tabs groupId="sync">
+<Tabs groupId="cmaConnect" queryString>
 <TabItem value="The agent connects to the poller" label="The agent connects to the poller">
 
 5. In the **Parameters** section, select the poller(s) that will receive data from the agent.
@@ -104,7 +104,7 @@ This section applies:
 * if the poller initiates the connection to the agent
 * if the agent initiates the connection to the poller but the option **Create hosts automatically** is not selected.
 
-<Tabs groupId="sync">
+<Tabs groupId="os" queryString>
 <TabItem value="Linux" label="Linux">
 
 On the central server, [create the host](../monitoring/basic-objects/hosts.md) and apply the **OS-Linux-Centreon-Monitoring-Agent-custom** host template to it. The template includes the **Enable passive checks** option, which is set to **On**.
@@ -131,7 +131,7 @@ This step is performed on the poller.
 
 ### Configure the firewall
 
-<Tabs groupId="sync">
+<Tabs groupId="cmaConnect" queryString>
 <TabItem value="The agent connects to the poller" label="The agent connects to the poller">
 
 > These commands need to be adapted depending on the OS.
@@ -160,7 +160,15 @@ See the [dedicated section](cma-certificates.md) to determine which files are re
 
 ### Add CMA commands to your custom whitelists
 
-If you are using whitelists on the poller, these must allow CMA commands. On the poller, in your custom whitelist file (e.g., **/etc/centreon-engine-whitelist/my-whitelist.yml**), include the following lines in the **cma-whitelist** block:
+If you are using whitelists on the poller, these must allow CMA commands. The behavior is as follows:
+
+* If the **whitelist** block is filled in and the **cma-whitelist** block is absent, the monitoring engine will apply its whitelist (it will only allow the specified commands) and CMA will not apply a whitelist (all commands will be allowed).
+* If both the **whitelist** and **cma-whitelist** blocks are filled in, the monitoring engine will apply the **whitelist** block and CMA will apply the **cma-whitelist** block (they will only allow the specified commands).
+* If the **whitelist** block is absent and the **cma-whitelist** block is filled in, the monitoring engine will not apply a whitelist (all commands will be allowed) and CMA will apply the **cma-whitelist** block (it will only allow specified commands).  
+* If no block is filled in, no whitelist will be applied: all commands will be allowed.
+* If you are using a host-specific whitelist, it will replace the default whitelist. You must manually re-add the filters of the default whitelist to this custom one.
+
+On the poller, in your custom whitelist file (e.g., **/etc/centreon-engine-whitelist/my-whitelist.yml**), include the following lines in the **cma-whitelist** block:
 
 ```text
 whitelist:
@@ -217,27 +225,20 @@ chown root:centreon-engine /etc/centreon-engine-whitelist
 chmod 750 /etc/centreon-engine-whitelist
 ```
 
-The behavior is as follows:
-
-* If the **whitelist** block is filled in and the **cma-whitelist** block is absent, the monitoring engine will apply its whitelist (it will only allow the specified commands) and CMA will not apply a whitelist (all commands will be allowed).
-* If both the **whitelist** and **cma-whitelist** blocks are filled in, the monitoring engine will apply the **whitelist** block and CMA will apply the **cma-whitelist** block (they will only allow the specified commands).
-* If the **whitelist** block is absent and the **cma-whitelist** block is filled in, the monitoring engine will not apply a whitelist (all commands will be allowed) and CMA will apply the **cma-whitelist** block (it will only allow specified commands).  
-* If no block is filled in, no whitelist will be applied: all commands will be allowed.
-
 ## Step 3: Prepare the host
 
 This step is performed on the monitored host.
 
 ### Download and install the agent
 
-<Tabs groupId="sync">
+<Tabs groupId="os" queryString>
 <TabItem value="Linux" label="Linux">
 
 #### Install the Centreon repository and the agent
 
 Install the Centreon repository and agent using the following commands:
 
-<Tabs groupId="sync">
+<Tabs groupId="os" queryString>
 <TabItem value="Alma / RHEL / Oracle Linux 8" label="Alma / RHEL / Oracle Linux 8">
 
 ```shell
@@ -319,8 +320,8 @@ apt install centreon-monitoring-agent
 
 Replace the contents of the **/etc/centreon-monitoring-agent/centagent.json** file with the following parameters :
 
-<Tabs groupId="sync">
-<TabItem value="Agent connects to poller" label="Agent connects to poller">
+<Tabs groupId="cmaConnect" queryString>
+<TabItem value="The agent connects to the poller" label="The agent connects to the poller">
 
 ```json
 {
@@ -337,7 +338,7 @@ Replace the contents of the **/etc/centreon-monitoring-agent/centagent.json** fi
 ```
 
 </TabItem>
-<TabItem value="Poller connects to agent" label="Poller connects to agent">
+<TabItem value="The poller connects to the agent" label="The poller connects to the agent">
 
 ```json
 {
@@ -404,7 +405,7 @@ systemctl status centagent
 
 The CMA installer can be executed in 2 modes:
 
-<Tabs groupId="sync">
+<Tabs groupId="sync" queryString>
 <TabItem value="Interactive mode" label="Interactive mode">
 
 > The installer must be launched with the "Run as administrator" option.
@@ -418,13 +419,13 @@ The CMA installer can be executed in 2 modes:
    * **Host name in Centreon**. This must be the name of the host as you have defined it in the Centreon interface.
      > Warning : This name will be the unique key for mapping data to the right Centreon host. It must be strictly identical to the Centreon host name (case sensitive).
 
-<Tabs groupId="sync">
-<TabItem value="Agent connects to poller" label="Agent connects to poller">
+<Tabs groupId="cmaConnect" queryString>
+<TabItem value="The agent connects to the poller" label="The agent connects to the poller">
 
    * In **Poller endpoint**, enter the poller's IP/DNS, followed by CMA listening port, usually 4317. For example, 192.168.45.32:4317.
 
 </TabItem>
-<TabItem value="Poller connects to agent" label="Poller connects to agent">
+<TabItem value="The poller connects to the agent" label="The poller connects to the agent">
 
    * **Listening interface** can keep the default value (0.0.0.0:4317) and will be the interface through which the agent accepts incoming connections from the poller. (0.0.0.0) means 'all interfaces'. You can restrict this value for security reasons.
 
@@ -533,7 +534,7 @@ If you are using Centreon connectors and non-native controls on Linux:
 This repository will provide you our packaged plugins as well as **the dependencies that are not available in the
 standard distribution repositories**.
 
-<Tabs groupId="sync">
+<Tabs groupId="os" queryString>
 <TabItem value="Alma / RHEL / Oracle Linux 8" label="Alma / RHEL / Oracle Linux 8">
 
 ```bash
@@ -809,7 +810,7 @@ Each instance has its own configuration and executes it independently of other i
 
 #### Configuration
 
-<Tabs groupId="sync">
+<Tabs groupId="os" queryString>
 <TabItem value="Linux" label="Linux">
 
 The configuration for each instance is stored in a dedicated JSON file on the host.
@@ -835,7 +836,7 @@ Ordinateur\HKEY_LOCAL_MACHINE\SOFTWARE\Centreon\NomDuService
 
 > Running multiple instances configured with the same \<endpoint; host\> pair will cause duplicate metrics in the database for that host. It is mandatory to change the endpoint and/or host values when deploying a new instance.
 
-<Tabs groupId="sync">
+<Tabs groupId="os" queryString>
 <TabItem value="Linux" label="Linux">
 
 1. Make a copy of the configuration file created during the initial deployment of CMA.
@@ -889,7 +890,7 @@ systemctl restart centagent1
 </TabItem>
 <TabItem value="Windows" label="Windows">
 
-<Tabs groupId="sync">
+<Tabs groupId="sync" queryString>
 <TabItem value="Interactive mode" label="Interactive mode">
 
 When the installer is run, the **Agent instance** field suggests a default (unique) instance name that can be modified.
@@ -912,7 +913,7 @@ centreon-monitoring-agent-xxx.exe /VERYSILENT /AGENTINSTANCE="ServiceName"  /COM
 
 #### Editing a named instance
 
-<Tabs groupId="sync">
+<Tabs groupId="os" queryString>
 <TabItem value="Linux" label="Linux">
 
 1. Make the desired changes in the JSON file for the instance.
@@ -925,7 +926,7 @@ systemctl restart centagent1
 </TabItem>
 <TabItem value="Windows" label="Windows">
 
-<Tabs groupId="sync">
+<Tabs groupId="sync" queryString>
 <TabItem value="Interactive mode" label="Interactive mode">
 
 Run **centreon-monitoring-agent-modify.exe**, located in the CMA installation directory.
@@ -954,7 +955,7 @@ See [**Uninstalling the agent**](#uninstalling-the-agent).
 
 ### Updating an existing configuration
 
-<Tabs groupId="sync">
+<Tabs groupId="os" queryString>
 <TabItem value="Linux" label="Linux">
 
 1. Edit the following file: **/etc/centreon-monitoring-agent/centagent.json**.
@@ -980,12 +981,12 @@ centreon-monitoring-agent-modify.exe /VERYSILENT /AGENTINSTANCE "ServiceName"
 
 ### Updating the agent
 
-<Tabs groupId="sync">
+<Tabs groupId="os" queryString>
 <TabItem value="Linux" label="Linux">
 
 Update the agent using your package manager.
 
-<Tabs groupId="sync">
+<Tabs groupId="os" queryString>
 <TabItem value="Alma / RHEL / Oracle Linux 8" label="Alma / RHEL / Oracle Linux 8">
 
 ```shell
@@ -1050,7 +1051,7 @@ On Debian/Ubuntu, replace `dnf update` with `apt-get update && apt-get upgrade`.
 
 [Download the new CMA installer](https://download.centreon.com) (**Custom Platform** tab then **Monitoring Agent** tab).
 
-<Tabs groupId="sync">
+<Tabs groupId="sync" queryString>
 <TabItem value="Interactive mode" label="Interactive mode">
 
 > The installer must be launched with the "Run as administrator" option.
@@ -1095,7 +1096,7 @@ net start "ServiceName"
 
 For fleet-wide deployments, you may want to schedule the upgrade instead of running it manually on each host. The examples below use cron (Linux) and Task Scheduler (Windows); adapt them to your configuration management tool (Ansible, Puppet, GPO, etc.) if you manage a large number of hosts.
 
-<Tabs groupId="sync">
+<Tabs groupId="os" queryString>
 <TabItem value="Linux" label="Linux">
 
 1. Create an upgrade script, for example **/usr/local/bin/update-centagent.sh**:
@@ -1171,7 +1172,7 @@ schtasks /create /tn "CentreonMonitoringAgentUpdate" /tr "powershell.exe -Execut
 
 ### Uninstalling the agent
 
-<Tabs groupId="sync">
+<Tabs groupId="os" queryString>
 <TabItem value="Linux" label="Linux">
 
 To uninstall an instance, run the following commands, adapting the name of the service and configuration file:
@@ -1202,7 +1203,7 @@ delgroup centreon-monitoring-agent
 </TabItem>
 <TabItem value="Windows" label="Windows">
 
-<Tabs groupId="sync">
+<Tabs groupId="sync" queryString>
 <TabItem value="Interactive mode" label="Interactive mode">
 
 Run **unins000.exe**, located in the CMA installation directory.

@@ -31,7 +31,7 @@ GRANT SELECT ON *.* TO 'username'@'IP_POLLER';
 
 Installez le plugin suivant sur le collecteur qui supervisera votre base de données :
 
-<Tabs groupId="sync">
+<Tabs groupId="os" queryString>
 <TabItem value="Alma / RHEL / Oracle Linux 9" label="Alma / RHEL / Oracle Linux 9">
 
 ``` shell
@@ -61,10 +61,6 @@ La base de données sera supervisée à l'aide du [connecteur de supervision **M
 Rendez-vous dans le menu **Configuration > Connecteurs > Connecteurs de supervision** et installez le connecteur de supervision **MySQL/MariaDB** :
 
 ![image](../assets/getting-started/quick_start_mysql_0.gif)
-
-:::note
-Cette animation peut montrer une version antérieure de l'interface. Les étapes décrites restent valables.
-:::
 
 ## Configurer l'hôte et déployer la configuration
 
@@ -100,11 +96,7 @@ Cette animation peut montrer une version antérieure de l'interface. Les étapes
 
 7. [Déployez la supervision](first-supervision.md#déployer-une-configuration).
 
-8. À la page **Supervision > Status des ressources**, sélectionnez la valeur **Tous** pour le
-filtre **Afficher les détails**. Dans un premier temps, les ressources apparaissent avec le statut **En attente**, ce qui signifie qu'aucun contrôle n'a encore été exécuté. Après quelques minutes, les premiers résultats de la supervision apparaissent :
+8. À la page **Supervision > Statut des ressources**, sélectionnez **Toutes** dans la liste des filtres
+à côté de la barre de recherche. Dans un premier temps, les ressources apparaissent avec le statut **En attente**, ce qui signifie qu'aucun contrôle n'a encore été exécuté. Après quelques minutes, les premiers résultats de la supervision apparaissent :
 
   ![image](../assets/getting-started/quick_start_mysql_4.gif)
-
-  :::note
-  Cette animation peut montrer une version antérieure de l'interface. Les étapes décrites restent valables.
-  :::

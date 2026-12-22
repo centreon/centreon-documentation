@@ -1,4 +1,5 @@
 import { themes as prismThemes } from 'prism-react-renderer';
+import { lastUpdateVcs } from './tools/last-update/index.mjs';
 
 import availableVersions from './versions.json';
 import archivedVersions from './archivedVersions.json';
@@ -87,6 +88,10 @@ const config = {
       ssgWorkerThreads: process.env.DOCUSAURUS_SSG_WORKER_THREADS === '1',
       mdxCrossCompilerCache: process.env.DOCUSAURUS_MDX_CROSS_COMPILER_CACHE === '1',
     },
+    // "Last updated" dates from one read of the Git history, without the
+    // commits that do not change the content (skip-last-update label,
+    // .lastupdate-ignore-revs). See tools/last-update/README.md.
+    experimental_vcs: lastUpdateVcs,
   },
 
   title: 'Centreon Documentation',
@@ -95,6 +100,8 @@ const config = {
   baseUrl,
   onBrokenLinks: archivedVersion || !cloud || !pp || !experienceMonitoring || !logmanagement ? 'log' : 'throw',
   markdown: {
+    // ```mermaid code blocks are drawn as diagrams (see src/theme/Mermaid).
+    mermaid: true,
     hooks: {
       onBrokenMarkdownLinks: archivedVersion || !cloud || !pp || !experienceMonitoring || !logmanagement ? 'log' : 'throw',
     }
@@ -185,13 +192,14 @@ const config = {
           priority: null,
         },
         theme: {
-          customCss: ['./src/css/custom.css'],
+          customCss: ['./src/css/custom.css', './src/css/mermaid.css'],
         },
       }),
     ],
   ],
 
   themes: [
+    '@docusaurus/theme-mermaid',
     [
       require.resolve('@easyops-cn/docusaurus-search-local'),
       /** @type {import("@easyops-cn/docusaurus-search-local").PluginOptions} */
@@ -271,6 +279,8 @@ const config = {
       // Cookie banner and Google Analytics after consent, as on www.centreon.com
       // (replaces the gtag option of the preset, which did not ask).
       ['./src/plugins/cookie-consent', { gaId: 'G-BGL69N5GPJ' }],
+      // Copies the .cnf and .sql files the docs link to for download.
+      './src/plugins/download-files',
       // Writes the llms.txt files (https://llmstxt.org) of each locale build.
       // The root one comes from src/plugins/llms-txt/editorial/; on-prem pages
       // are indexed for the latest version only ('all' for every built one).
@@ -362,6 +372,23 @@ const config = {
   themeConfig:
     /** @type {import('@docusaurus/preset-classic').ThemeConfig} */
     ({
+      // Node colors come from classes styled in src/css/mermaid.css, so that
+      // diagrams follow the light and dark themes without per-diagram styles.
+      mermaid: {
+        theme: { light: 'base', dark: 'dark' },
+        options: {
+          // Same font as the text (custom.css): Mermaid measures labels with it.
+          fontFamily: "'Red Hat Display', sans-serif",
+          flowchart: {
+            curve: 'basis',
+            htmlLabels: true,
+            padding: 12,
+            wrappingWidth: 220,
+            // Room for the title of a group above its first node.
+            subGraphTitleMargin: { top: 6, bottom: 10 },
+          },
+        },
+      },
       zoom: {
         selector: '.markdown img',
         background: {
@@ -548,6 +575,10 @@ const config = {
               {
                 label: 'Download',
                 href: 'https://download.centreon.com/',
+              },
+              {
+                label: 'Feedback and suggestions',
+                to: '/feedback-and-suggestions',
               },
             ],
           };

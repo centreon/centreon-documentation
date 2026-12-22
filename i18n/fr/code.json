@@ -586,26 +586,6 @@
     "message": "Mis à jour en {date}",
     "description": "Content page redesign (Programme Bijou)"
   },
-  "doc.feedback.question": {
-    "message": "Cette page vous a-t-elle aidé ?",
-    "description": "Content page redesign (Programme Bijou)"
-  },
-  "doc.feedback.yes": {
-    "message": "Oui",
-    "description": "Content page redesign (Programme Bijou)"
-  },
-  "doc.feedback.no": {
-    "message": "Non",
-    "description": "Content page redesign (Programme Bijou)"
-  },
-  "doc.feedback.thanks": {
-    "message": "Merci pour votre retour !",
-    "description": "Content page redesign (Programme Bijou)"
-  },
-  "doc.feedback.thanksNo": {
-    "message": "Merci ! Dites-nous ce qui manquait dans le formulaire qui vient de s'ouvrir.",
-    "description": "Content page redesign (Programme Bijou)"
-  },
   "reader.settings": {
     "message": "Options de lecture",
     "description": "Reader preferences (Programme Bijou)"
@@ -917,5 +897,25 @@
   "navbar.version.archived": {
     "message": "Versions archivées",
     "description": "navbar.version.archived"
+  },
+  "architectureDiagram.legend.flow": {
+    "message": "Flux entre composants Centreon",
+    "description": "Legend of the solid arrows of an architecture diagram"
+  },
+  "architectureDiagram.legend.check": {
+    "message": "Contrôles vers les ressources supervisées",
+    "description": "Legend of the dashed arrows of an architecture diagram"
+  },
+  "architectureDiagram.legend.tag": {
+    "message": "Port et protocole du flux",
+    "description": "Legend of the labels on the arrows of an architecture diagram"
+  },
+  "diagram.zoom.open": {
+    "message": "Agrandir le schéma",
+    "description": "Button and dialog label to enlarge a diagram"
+  },
+  "diagram.zoom.close": {
+    "message": "Fermer",
+    "description": "Button to close an enlarged diagram"
   }
 }

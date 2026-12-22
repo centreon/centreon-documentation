@@ -16,7 +16,7 @@ The script will perform all installation steps. You must then [attach the poller
 
 1. Update your system:
 
-   <Tabs groupId="os">
+   <Tabs groupId="os" queryString>
    <TabItem value="RHEL 9" label="RHEL 9">
 
    ```shell
@@ -65,7 +65,7 @@ The script will perform all installation steps. You must then [attach the poller
 2. Download the script:
 
    ```shell
-   curl -L https://raw.githubusercontent.com/centreon/centreon/26.10-latest/centreon/unattended.sh --output /tmp/unattended.sh
+   curl -L https://raw.githubusercontent.com/centreon/centreon/refs/tags/26.10-latest/centreon/unattended.sh --output /tmp/unattended.sh
    ```
 
 ## Installation procedure

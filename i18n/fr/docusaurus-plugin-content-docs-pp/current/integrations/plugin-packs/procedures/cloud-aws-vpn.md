@@ -23,7 +23,7 @@ Le connecteur de supervision **AWS VPN** apporte un modèle d'hôte :
 Le connecteur apporte les modèles de service suivants
 (classés selon le modèle d'hôte auquel ils sont rattachés) :
 
-<Tabs groupId="sync">
+<Tabs groupId="sync" queryString>
 <TabItem value="Cloud-Aws-Vpn-custom" label="Cloud-Aws-Vpn-custom">
 
 | Alias       | Modèle de service                | Description                                    |
@@ -58,7 +58,7 @@ Rendez-vous sur la [documentation dédiée](/docs/monitoring/discovery/hosts-dis
 
 Voici le tableau des services pour ce connecteur, détaillant les métriques et statuts rattachés à chaque service.
 
-<Tabs groupId="sync">
+<Tabs groupId="sync" queryString>
 <TabItem value="Vpn-Traffic" label="Vpn-Traffic">
 
 | Nom                               | Unité |
@@ -97,7 +97,7 @@ Afin de récupérer les informations nécessaires via les APIs AWS, il est possi
 
 > **Attention**, il n'est pas possible d'utiliser *paws* si la connexion s'effectue au travers d'un proxy.
 
-<Tabs groupId="sync">
+<Tabs groupId="sync" queryString>
 <TabItem value="perl-Paws-installation" label="perl-Paws-installation">
 
 ```bash
@@ -128,7 +128,7 @@ Au contraire, si la plateforme utilise une licence *offline*, installez le paque
 sur le **serveur central** via la commande correspondant au gestionnaire de paquets
 associé à sa distribution :
 
-<Tabs groupId="sync">
+<Tabs groupId="sync" queryString>
 <TabItem value="Alma / RHEL / Oracle Linux 8" label="Alma / RHEL / Oracle Linux 8">
 
 ```bash
@@ -173,7 +173,7 @@ que vous ne souhaitez pas découvrir des éléments pour la première fois, alor
 
 Utilisez les commandes ci-dessous en fonction du gestionnaire de paquets de votre système d'exploitation :
 
-<Tabs groupId="sync">
+<Tabs groupId="sync" queryString>
 <TabItem value="Alma / RHEL / Oracle Linux 8" label="Alma / RHEL / Oracle Linux 8">
 
 ```bash
@@ -231,7 +231,7 @@ yum install centreon-plugin-Cloud-Aws-Vpn-Api
 1. Si vous avez utilisé un modèle d'hôte et coché la case **Créer aussi les services liés aux modèles**, les services associés au modèle ont été créés automatiquement, avec les modèles de services correspondants. Sinon, [créez les services désirés manuellement](/docs/monitoring/basic-objects/services) et appliquez-leur un modèle de service.
 2. Renseignez les macros désirées (par exemple, ajustez les seuils d'alerte). Les macros indiquées ci-dessous comme requises (**Obligatoire**) doivent être renseignées.
 
-<Tabs groupId="sync">
+<Tabs groupId="sync" queryString>
 <TabItem value="Vpn-Traffic" label="Vpn-Traffic">
 
 | Macro                 | Description                                                                                                                                      | Valeur par défaut | Obligatoire |
@@ -402,7 +402,7 @@ Les options génériques sont listées ci-dessous :
 
 Les options disponibles pour chaque modèle de services sont listées ci-dessous :
 
-<Tabs groupId="sync">
+<Tabs groupId="sync" queryString>
 <TabItem value="Vpn-Traffic" label="Vpn-Traffic">
 
 | Option              | Description                                                                                                                           |

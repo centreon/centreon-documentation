@@ -1,7 +1,7 @@
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
-<Tabs groupId="os">
+<Tabs groupId="os" queryString>
 <TabItem value="Alma / RHEL / Oracle Linux 9" label="Alma / RHEL / Oracle Linux 9">
 
 1. Configure Apache TLS:
@@ -51,7 +51,7 @@ sed -e 's|/etc/pki/tls/certs/ca.crt|/etc/pki/centreon-tls/web.pem|g' \
 systemctl daemon-reload
 ```
 
-<Tabs groupId="db">
+<Tabs groupId="db" queryString>
 
 <TabItem value="MariaDB" label="MariaDB">
 

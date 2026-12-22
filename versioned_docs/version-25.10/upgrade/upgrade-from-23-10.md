@@ -12,7 +12,7 @@ This chapter describes how to upgrade your Centreon platform from version 23.10 
 
 > If you want to migrate your Centreon platform to another server/OS, follow the [migration procedure](../migrate/introduction.md). If your Centreon platform has HA, please contact your Centreon sales representative to discuss any migration scenario.
 
-> Business edition users: MAP Legacy is no longer available in Centreon 25.10. If you are still using MAP Legacy, you will need to migrate to MAP. See [MAP Legacy end of life](https://docs.centreon.com/docs/graph-views/map-legacy-eol/).
+> Business edition users: MAP Legacy is no longer available in Centreon 25.10. If you are still using MAP Legacy, you will need to migrate to MAP. See [MAP Legacy end of life](https://docs.centreon.com/docs/24.10/graph-views/map-legacy-eol/).
 
 > Version 25.10 means the end of support for Debian 11. If you were using Debian 11, you must first migrate to Debian 12 before you can upgrade Centreon. See [Migrate from Debian 11 to Debian 12](../migrate/migrate-from-debian-to-debian.md).
 
@@ -40,7 +40,7 @@ If you use Open Ticket providers with custom configurations, [make a backup of t
 
 Before upgrading your Centreon platform, make sure the following package repositories are enabled:
 
-<Tabs groupId="sync">
+<Tabs groupId="os" queryString>
 <TabItem value="EL" label="EL">
 
 * EPEL
@@ -59,15 +59,6 @@ Before upgrading your Centreon platform, make sure the following package reposit
 * centreon-modules, if you are using Centreon Business Edition.
 
 </TabItem>
-<TabItem value="Debian 12" label="Debian 12">
-
-* bookworm, bookworm-updates, bookworm-backports and bookworm security
-* BaseOS
-* AppStream
-* centreon
-* centreon-modules, if you are using Centreon Business Edition.
-
-</TabItem>
 </Tabs>
 
 ## Upgrade the Centreon Central server
@@ -76,7 +67,9 @@ Before upgrading your Centreon platform, make sure the following package reposit
 
 ### Install the new repositories
 
-<Tabs groupId="sync">
+> Centreon 23.10 has reached its end of life: its packages are now in the archived repositories. If the commands below do not work for your OS, see [Repositories for archived versions](archived-repos.md) to find the repository for your version and OS.
+
+<Tabs groupId="os" queryString>
 <TabItem value="Alma / RHEL / Oracle Linux 8" label="Alma / RHEL / Oracle Linux 8">
 
 1. Update your Centreon 23.10 to the latest minor version.
@@ -130,25 +123,6 @@ dnf config-manager --add-repo https://packages.centreon.com/rpm-standard/25.10/e
 ```
 
 </TabItem>
-<TabItem value="Debian 12" label="Debian 12">
-
-1. Update your Centreon 23.10 to the latest minor version.
-2. Run the following commands:
-
-```shell
-rm -f /etc/apt/sources.list.d/centreon.list
-echo "deb https://packages.centreon.com/apt-standard/ $(lsb_release -sc)-25.10-stable main" | tee -a /etc/apt/sources.list.d/centreon-25.10-stable.list
-echo "deb https://packages.centreon.com/apt-plugins-stable/ $(lsb_release -sc) main" | tee /etc/apt/sources.list.d/centreon-plugins.list
-```
-
-3. Then import the repository key:
-
-```shell
-wget -O- https://apt-key.centreon.com | gpg --dearmor | tee /etc/apt/trusted.gpg.d/centreon.gpg > /dev/null 2>&1
-apt update
-```
-
-</TabItem>
 </Tabs>
 
 > If you have an [offline license](../administration/licenses.md#types-of-license), also remove the old Monitoring Connectors repository, then install the new one.
@@ -161,7 +135,7 @@ apt update
 
 2. If you have installed Business extensions, delete the configuration of the 23.10 repository: 
 
-<Tabs groupId="sync">
+<Tabs groupId="os" queryString>
 <TabItem value="Alma / RHEL / Oracle Linux 8" label="Alma / RHEL / Oracle Linux 8">
 
 ```shell
@@ -174,14 +148,6 @@ rm /etc/yum.repos.d/centreon-business-23.10.repo
 
 ```shell
 rm /etc/yum.repos.d/centreon-business-23.10.repo
-```
-
-</TabItem>
-
-<TabItem value="Debian" label="Debian">
-
-```shell
-rm /etc/apt/sources.list.d/centreon-business.list
 ```
 
 </TabItem>
@@ -207,7 +173,7 @@ rm /var/lib/centreon-broker/* -f
 
 Centreon 25.10 uses PHP in version 8.2.
 
-<Tabs groupId="sync">
+<Tabs groupId="os" queryString>
 <TabItem value="Alma / RHEL / Oracle Linux 8" label="Alma / RHEL / Oracle Linux 8">
 
 You need to change the PHP stream from version 8.1 to 8.2 by executing the following commands and answering **y**
@@ -220,6 +186,14 @@ dnf module disable php:remi-8.1
 rm -rf /etc/yum.repos.d/remi*
 dnf module reset php
 ```
+
+<div className="admonition-no-label">
+
+:::caution
+The `--allowerasing` option removes the packages that conflict with PHP 8.2, including some monitoring connectors and extensions. Before you confirm, write down the packages that `dnf` lists for removal. After the upgrade, you must reinstall them: monitoring connectors from **Configuration > Connectors > Monitoring Connectors**, extensions from **Administration > Extensions > Manager**.
+:::
+
+</div>
 
 ```shell
 dnf module enable php:8.2
@@ -250,23 +224,13 @@ dnf module enable php:8.2
 Ensure the `memory_limit` parameter in `/etc/php.d/50-centreon.ini` is set to at least 256mb. If it isn't, insert it manually. 
 
 </TabItem>
-<TabItem value="Debian 12" label="Debian 12">
-
-```shell
-systemctl stop php8.1-fpm
-systemctl disable php8.1-fpm
-```
-
-Ensure the `memory_limit` parameter in `/etc/php/8.2/fpm/conf.d/50-centreon.ini` is set to at least 256mb. If it isn't, insert it manually. 
-
-</TabItem>
 </Tabs>
 
 Then, finish upgrading the Centreon solution.
 
 1. Clean the cache:
 
-<Tabs groupId="sync">
+<Tabs groupId="os" queryString>
 <TabItem value="Alma / RHEL / Oracle Linux 8" label="Alma / RHEL / Oracle Linux 8">
    
 ```shell
@@ -278,14 +242,6 @@ dnf clean all --enablerepo=*
    
 ```shell
 dnf clean all --enablerepo=*
-```
-
-</TabItem>
-<TabItem value="Debian" label="Debian">
-   
-```shell
-apt clean all
-apt update
 ```
 
 </TabItem>
@@ -293,7 +249,7 @@ apt update
 
 2. Then upgrade all the components with the following command:
 
-<Tabs groupId="sync">
+<Tabs groupId="os" queryString>
 <TabItem value="Alma / RHEL / Oracle Linux 8" label="Alma / RHEL / Oracle Linux 8">
 
 ```shell
@@ -305,13 +261,6 @@ dnf update centreon\* php-pecl-gnupg
 
 ```shell
 dnf update centreon\* php-pecl-gnupg
-```
-
-</TabItem>
-<TabItem value="Debian 12" label="Debian 12">
-
-```shell
-apt install --only-upgrade centreon
 ```
 
 </TabItem>
@@ -323,7 +272,7 @@ apt install --only-upgrade centreon
 
 This section only applies if you customized your Apache configuration. 
 
-<Tabs groupId="sync">
+<Tabs groupId="os" queryString>
 <TabItem value="Alma / RHEL / Oracle Linux 8" label="Alma / RHEL / Oracle Linux 8">
 
 When you upgrade your platform, the Apache configuration file is not upgraded automatically. The new configuration file brought by the rpm does not replace the old file. You must copy the changes manually to your customized configuration file.
@@ -447,54 +396,6 @@ If everything is ok, you should have:
            ├─1487 /usr/sbin/httpd -DFOREGROUND
            └─1887 /usr/sbin/httpd -DFOREGROUND
 
-```
-
-</TabItem>
-<TabItem value="Debian 12" label="Debian 12">
-
-Use the backup file you created in the previous step to copy your customizations to the file **/etc/apache2/sites-available/centreon.conf**.
-
-Check that Apache is configured properly by running the following command:
-
-```shell
-apache2ctl configtest
-```
-
-The expected result is the following:
-
-```shell
-Syntax OK
-```
-
-Check the status of Apache:
-
-```shell
-systemctl status apache2
-```
-
-If everything is ok, you should have:
-
-```shell
-● apache2.service - The Apache HTTP Server
-    Loaded: loaded (/lib/systemd/system/apache2.service; enabled; vendor pres>
-     Active: active (running) since Tue 2022-08-09 05:01:36 UTC; 3h 56min ago
-       Docs: https://httpd.apache.org/docs/2.4/
-   Main PID: 518 (apache2)
-      Tasks: 11 (limit: 2356)
-     Memory: 18.1M
-        CPU: 1.491s
-     CGroup: /system.slice/apache2.service
-             ├─ 518 /usr/sbin/apache2 -k start
-             ├─1252 /usr/sbin/apache2 -k start
-             ├─1254 /usr/sbin/apache2 -k start
-             ├─1472 /usr/sbin/apache2 -k start
-             ├─3857 /usr/sbin/apache2 -k start
-             ├─3858 /usr/sbin/apache2 -k start
-             ├─3859 /usr/sbin/apache2 -k start
-             ├─3860 /usr/sbin/apache2 -k start
-             ├─3876 /usr/sbin/apache2 -k start
-             ├─6261 /usr/sbin/apache2 -k start
-             └─6509 /usr/sbin/apache2 -k start
 ```
 
 </TabItem>
@@ -518,7 +419,7 @@ AddOutputFilterByType DEFLATE text/html text/plain text/xml text/css text/javasc
 Before starting the web upgrade process, upgrade the [Centreon BAM module](../service-mapping/upgrade.md) and reload the Apache server with the
 following command:
 
-<Tabs groupId="sync">
+<Tabs groupId="os" queryString>
 <TabItem value="Alma / RHEL / Oracle Linux 8" label="Alma / RHEL / Oracle Linux 8">
 
 ```shell
@@ -533,22 +434,11 @@ systemctl reload php-fpm httpd
 ```
 
 </TabItem>
-<TabItem value="Debian 12" label="Debian 12">
-
-```shell
-apt autoremove
-systemctl daemon-reload
-systemctl enable php8.2-fpm
-systemctl start php8.2-fpm
-systemctl restart apache2
-```
-
-</TabItem>
 </Tabs>
 
 Then you need to finalize the upgrade process:
 
-  <Tabs groupId="sync">
+  <Tabs groupId="sync" queryString>
   <TabItem value="Using the wizard" label="Using the wizard">
 
 1. Log on to the Centreon web interface to continue the update process. Click **Next**:
@@ -643,7 +533,7 @@ Finally, restart Broker, Engine and Gorgone on the central server by running thi
 
 Add the **apache** user to the **centreon-broker** group and vice versa.
 
-<Tabs groupId="sync">
+<Tabs groupId="os" queryString>
 <TabItem value="Alma / RHEL / Oracle Linux 8" label="Alma / RHEL / Oracle Linux 8">
 
 ```shell
@@ -657,14 +547,6 @@ usermod -a -G apache centreon-broker
 ```shell
 usermod -a -G centreon-broker apache
 usermod -a -G apache centreon-broker
-```
-
-</TabItem>
-<TabItem value="Debian 12" label="Debian 12">
-
-```shell
-usermod -a -G centreon-broker www-data
-usermod -a -G www-data centreon-broker
 ```
 
 </TabItem>
@@ -695,7 +577,7 @@ with the following:
 
 3. [Deploy the configuration](../monitoring/monitoring-servers/deploying-a-configuration.md).
 
-<Tabs groupId="sync">
+<Tabs groupId="os" queryString>
 <TabItem value="Alma / RHEL / Oracle Linux 8" label="Alma / RHEL / Oracle Linux 8">
    
 > Starting with version 25.10, dynamic substitution of variables (also called string interpolation) is no longer allowed in auto-discovery commands related to connectors.
@@ -712,15 +594,6 @@ with the following:
 > If you use custom commands that rely on string interpolation, you must update them to remain compatible.
 > 
 > This new rule is enforced in `/etc/centreon-gorgone/config.d/41-autodiscovery.yaml.rpm` via the `no_shell_interpretation: true` parameter. If you previously customized this file, your version will be saved in the same directory as `41-autodiscovery.yaml.rpmnew` and must be manually merged to include this parameter.
-
-</TabItem>
-<TabItem value="Debian" label="Debian">
-   
-> Starting with version 25.10, dynamic substitution of variables (also called string interpolation) is no longer allowed in auto-discovery commands related to connectors.
-> 
-> If you use custom commands that rely on string interpolation, you must update them to remain compatible.
-> 
-> This new rule is enforced in `/etc/centreon-gorgone/config.d/41-autodiscovery.yaml` via the `no_shell_interpretation: true` parameter. If you previously customized this file, you will be prompted to resolve the potential conflicts.
 
 </TabItem>
 </Tabs>
@@ -769,7 +642,7 @@ systemctl restart centengine
 
 Run the following command:
 
-<Tabs groupId="sync">
+<Tabs groupId="os" queryString>
 <TabItem value="Alma / RHEL / Oracle Linux 8" label="Alma / RHEL / Oracle Linux 8">
 
 ```shell
@@ -788,22 +661,13 @@ dnf config-manager --add-repo https://packages.centreon.com/rpm-standard/25.10/e
 ```
 
 </TabItem>
-<TabItem value="Debian 12" label="Debian 12">
-
-```shell
-rm -f /etc/apt/sources.list.d/centreon*
-echo "deb https://packages.centreon.com/apt-standard/ $(lsb_release -sc)-25.10-stable main" | tee -a /etc/apt/sources.list.d/centreon-25.10-stable.list
-apt update
-```
-
-</TabItem>
 </Tabs>
 
 ### Upgrade the Centreon solution
 
 Clean the cache:
 
-<Tabs groupId="sync">
+<Tabs groupId="os" queryString>
 <TabItem value="Alma / RHEL / Oracle Linux 8" label="Alma / RHEL / Oracle Linux 8">
 
 ```shell
@@ -815,14 +679,6 @@ dnf clean all --enablerepo=*
 
 ```shell
 dnf clean all --enablerepo=*
-```
-
-</TabItem>
-<TabItem value="Debian 12" label="Debian 12">
-
-```shell
-apt clean all
-apt update
 ```
 
 </TabItem>
@@ -830,7 +686,7 @@ apt update
 
 Then upgrade all the components with the following command:
 
-<Tabs groupId="sync">
+<Tabs groupId="os" queryString>
 <TabItem value="Alma / RHEL / Oracle Linux 8" label="Alma / RHEL / Oracle Linux 8">
 
 ```shell
@@ -842,13 +698,6 @@ dnf update centreon\*
 
 ```shell
 dnf update centreon\*
-```
-
-</TabItem>
-<TabItem value="Debian 12" label="Debian 12">
-
-```shell
-apt install --only-upgrade centreon-poller
 ```
 
 </TabItem>

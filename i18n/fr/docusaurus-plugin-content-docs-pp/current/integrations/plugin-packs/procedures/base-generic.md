@@ -21,7 +21,7 @@ Le connecteur de supervision **base-generic** apporte 4 modèles d'hôte :
 
 Le connecteur apporte les modèles de service suivants (classés selon le modèle d'hôte auquel ils sont rattachés) :
 
-<Tabs groupId="sync">
+<Tabs groupId="sync" queryString>
 <TabItem value="generic-active-host-custom" label="generic-active-host-custom">
 
 | Alias | Modèle de service | Description              |
@@ -58,7 +58,7 @@ Ce modèle d'hôte n'est associé à aucun modèle de service.
 
 Voici le tableau des services pour ce connecteur, détaillant les métriques rattachées à chaque service.
 
-<Tabs groupId="sync">
+<Tabs groupId="sync" queryString>
 <TabItem value="Base-Ping-LAN" label="Base-Ping-LAN">
 
 | Métrique | Unité |
@@ -79,7 +79,7 @@ Ce connecteur de supervision n'a aucun prérequis spécifique hormis le check IC
 
 ### Utiliser un modèle d'hôte issu du connecteur
 
-<Tabs groupId="sync">
+<Tabs groupId="sync" queryString>
 <TabItem value="generic-dummy-host" label="generic-dummy-host">
 
 1. Ajoutez un hôte à Centreon depuis la page **Configuration > Hôtes**.
@@ -109,7 +109,7 @@ Ce connecteur de supervision n'a aucun prérequis spécifique hormis le check IC
 1. Si vous avez utilisé un modèle d'hôte et coché la case **Créer aussi les services liés aux modèles**, les services associés au modèle ont été créés automatiquement, avec les modèles de services correspondants. Sinon, [créez les services désirés manuellement](/docs/monitoring/basic-objects/services) et appliquez-leur un modèle de service.
 2. Renseignez les macros désirées (par exemple, ajustez les seuils d'alerte).
 
-<Tabs groupId="sync">
+<Tabs groupId="sync" queryString>
 <TabItem value="Ping" label="Ping">
 
 | Macro        | Description                     | Valeur par défaut |
@@ -191,7 +191,7 @@ Les options génériques sont listées ci-dessous :
 
 Les options disponibles pour chaque modèle de services sont listées ci-dessous :
 
-<Tabs groupId="sync">
+<Tabs groupId="sync" queryString>
 <TabItem value="Base-Ping-LAN" label="Base-Ping-LAN">
 
 | Option                      | Description                                                          |

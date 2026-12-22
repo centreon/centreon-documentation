@@ -21,7 +21,7 @@ Réalisez l'installation en `root` sur le serveur qui enverra les données vers 
 
 1. Installez les dépendances :
 
-<Tabs groupId="sync">
+<Tabs groupId="os" queryString>
 <TabItem value="Alma / RHEL / Oracle Linux 9" label="Alma / RHEL / Oracle Linux 9">
 
 ```shell
@@ -49,7 +49,7 @@ apt install luarocks make gcc lua-curl lua-devel wget
 
 2. Installez les bibliothèques Centreon Lua pour les stream connectors :
 
-<Tabs groupId="sync">
+<Tabs groupId="os" queryString>
 <TabItem value="Alma / RHEL / Oracle Linux 9" label="Alma / RHEL / Oracle Linux 9">
 
 ```shell
@@ -77,7 +77,7 @@ luarocks install centreon-stream-connectors-lib
 
 3. Installez le stream connector :
 
-<Tabs groupId="sync">
+<Tabs groupId="os" queryString>
 <TabItem value="Alma / RHEL / Oracle Linux 9" label="Alma / RHEL / Oracle Linux 9">
 
 ```shell
@@ -159,7 +159,13 @@ de groupes de services envoyés) | 0 |
 
 8. [Déployez la configuration](https://docs.centreon.com/fr/docs/monitoring/monitoring-servers/deploying-a-configuration/).
 
-9. Redémarrez **centengine** sur tous les collecteurs :
+9. Redémarrez **cbd** sur le serveur central :
+
+   ```shell
+   systemctl restart cbd
+   ```
+
+10. Redémarrez **centengine** sur tous les collecteurs :
 
    ```shell
    systemctl restart centengine
@@ -325,6 +331,7 @@ metrics"},"template":{"mappings":{"properties":{"service.groups":
 
 ## Historique des modifications
 
+- [26.12](../stream-connectors-rn.md#2026-12) - Bug fix: The package now declares its **lua-sec** dependency. For more technical information, see [PR 428](https://github.com/centreon/centreon-stream-connector-scripts/pull/428).
 - [24.01](../stream-connectors-rn.md#2024-01) - Enhancement: Made elastic username and password optional.
 - [24.01](../stream-connectors-rn.md#2024-01) - Enhancement: Added min/max property with thresholds (warning/critical) in the template.
 - [23.07](../stream-connectors-rn.md#2023-07) - New stream connector: Initial release of Elastic Metrics.

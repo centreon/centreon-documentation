@@ -14,7 +14,7 @@ Centreon depuis la version 23.10 vers la version 24.10.
 > Si vous souhaitez migrer votre serveur Centreon vers Oracle Linux
 > / RHEL 8, vous devez suivre la [procédure de migration](../migrate/introduction.md). Si vous utilisez la HA sur votre plateforme, contactez votre représentant commercial Centreon pour discuter des scénarios de migration possibles.
 
-> Utilisateurs de la Business edition : MAP Legacy n'est plus disponible dans Centreon 24.10. Si vous utilisiez toujours MAP Legacy, vous devez migrer vers MAP. Consultez la page [Fin de vie de MAP Legacy](https://docs.centreon.com/docs/graph-views/map-legacy-eol/).
+> Utilisateurs de la Business edition : MAP Legacy n'est plus disponible dans Centreon 24.10. Si vous utilisiez toujours MAP Legacy, vous devez migrer vers MAP. Consultez la page [Fin de vie de MAP Legacy](../graph-views/map-legacy-eol.md).
 
 > La version 24.10 marque la fin de support pour Debian 11. Si vous utilisiez Debian 11, vous devez d'abord migrer en Debian 12 avant d'upgrader Centreon. Voir [Migrer depuis Debian 11 vers Debian 12](../migrate/migrate-from-debian-to-debian.md). Si vous utilisez la HA sur votre plateforme, contactez votre représentant commercial Centreon pour discuter des scénarios de migration possibles.
 
@@ -42,7 +42,7 @@ Si vous utilisez un fournisseur Open Ticket avec des configurations personnalis�
 
 Avant de réaliser la montée de version de votre plateforme Centreon, assurez-vous que les dépôts de paquets suivants sont activés :
 
-<Tabs groupId="sync">
+<Tabs groupId="os" queryString>
 <TabItem value="EL" label="EL">
 
 * EPEL
@@ -61,15 +61,6 @@ Avant de réaliser la montée de version de votre plateforme Centreon, assurez-v
 * centreon-modules, if you are using Centreon Business Edition.
 
 </TabItem>
-<TabItem value="Debian 12" label="Debian 12">
-
-* bookworm, bookworm-updates, bookworm-backports and bookworm security
-* BaseOS
-* AppStream
-* centreon
-* centreon-modules, if you are using Centreon Business Edition.
-
-</TabItem>
 </Tabs>
 
 ## Montée de version du serveur Centreon Central
@@ -78,7 +69,9 @@ Avant de réaliser la montée de version de votre plateforme Centreon, assurez-v
 
 ### Installation du nouveau dépôt Centreon
 
-<Tabs groupId="sync">
+> Centreon 23.10 est arrivé en fin de vie : ses paquets se trouvent désormais dans les dépôts archivés. Si les commandes ci-dessous ne fonctionnent pas pour votre OS, consultez [Dépôts des versions archivées](archived-repos.md) pour trouver le dépôt correspondant à votre version et à votre OS.
+
+<Tabs groupId="os" queryString>
 <TabItem value="Alma / RHEL / Oracle Linux 8" label="Alma / RHEL / Oracle Linux 8">
 
 1. Mettez à jour votre Centreon 23.10 jusqu'à la dernière version mineure.
@@ -130,24 +123,6 @@ dnf config-manager --add-repo https://packages.centreon.com/rpm-standard/24.10/e
 ```
 
 </TabItem>
-<TabItem value="Debian 12" label="Debian 12">
-
-1. Mettez à jour votre Centreon 23.10 jusqu'à la dernière version mineure.
-2. Exécutez les commandes suivantes :
-
-```shell
-echo "deb https://packages.centreon.com/apt-standard-24.10-stable/ $(lsb_release -sc) main" | tee /etc/apt/sources.list.d/centreon.list
-echo "deb https://packages.centreon.com/apt-plugins-stable/ $(lsb_release -sc) main" | tee /etc/apt/sources.list.d/centreon-plugins.list
-```
-
-3. Ensuite, importez la clé du dépôt :
-
-```shell
-wget -O- https://apt-key.centreon.com | gpg --dearmor | tee /etc/apt/trusted.gpg.d/centreon.gpg > /dev/null 2>&1
-apt update
-```
-
-</TabItem>
 </Tabs>
 
 > Si vous avez une [licence offline](../administration/licenses.md#types-de-licences), supprimez également l'ancien dépôt des connecteurs de supervision, puis installez le nouveau dépôt.
@@ -162,7 +137,7 @@ apt update
 
 2. Si vous avez des extensions Business installées, supprimez la configuration du dépôt 23.10 :
 
-<Tabs groupId="sync">
+<Tabs groupId="os" queryString>
 <TabItem value="Alma / RHEL / Oracle Linux 8" label="Alma / RHEL / Oracle Linux 8">
 
 ```shell
@@ -175,14 +150,6 @@ rm /etc/yum.repos.d/centreon-business-23.10.repo
 
 ```shell
 rm /etc/yum.repos.d/centreon-business-23.10.repo
-```
-
-</TabItem>
-
-<TabItem value="Debian" label="Debian">
-
-```shell
-rm /etc/apt/sources.list.d/centreon-business.list
 ```
 
 </TabItem>
@@ -208,7 +175,7 @@ rm /var/lib/centreon-broker/* -f
 
 Centreon 24.10 utilise PHP en version 8.2.
 
-<Tabs groupId="sync">
+<Tabs groupId="os" queryString>
 <TabItem value="Alma / RHEL / Oracle Linux 8" label="Alma / RHEL / Oracle Linux 8">
 
 Vous devez changer le flux PHP de la version 8.1 à 8.2 en exécutant les commandes suivantes et en répondant **y**
@@ -221,6 +188,14 @@ dnf module disable php:remi-8.1
 rm -rf /etc/yum.repos.d/remi*
 dnf module reset php
 ```
+
+<div className="admonition-no-label">
+
+:::caution
+L'option `--allowerasing` supprime les paquets en conflit avec PHP 8.2, dont certains connecteurs de supervision et certaines extensions. Avant de confirmer, notez les paquets que `dnf` indique comme devant être supprimés. Après la montée de version, vous devez impérativement les réinstaller : les connecteurs de supervision depuis **Configuration > Connecteurs > Connecteurs de supervision**, les extensions depuis **Administration > Extensions > Gestionnaire**.
+:::
+
+</div>
 
 ```shell
 dnf module enable php:8.2
@@ -244,21 +219,13 @@ dnf module enable php:8.2
 ```
 
 </TabItem>
-<TabItem value="Debian 12" label="Debian 12">
-
-```shell
-systemctl stop php8.1-fpm
-systemctl disable php8.1-fpm
-```
-
-</TabItem>
 </Tabs>
 
 Puis, terminez la montée de version de la solution Centreon.
 
 1. Videz le cache :
 
-<Tabs groupId="sync">
+<Tabs groupId="os" queryString>
 <TabItem value="Alma / RHEL / Oracle Linux 8" label="Alma / RHEL / Oracle Linux 8">
 
 ```shell
@@ -270,14 +237,6 @@ dnf clean all --enablerepo=*
 
 ```shell
 dnf clean all --enablerepo=*
-```
-
-</TabItem>
-<TabItem value="Debian" label="Debian">
-
-```shell
-apt clean all
-apt update
 ```
 
 </TabItem>
@@ -285,7 +244,7 @@ apt update
 
 2. Mettez à jour l'ensemble des composants :
 
-<Tabs groupId="sync">
+<Tabs groupId="os" queryString>
 <TabItem value="Alma / RHEL / Oracle Linux 8" label="Alma / RHEL / Oracle Linux 8">
 
 ```shell
@@ -297,13 +256,6 @@ yum update centreon\* php-pecl-gnupg
 
 ```shell
 yum update centreon\* php-pecl-gnupg
-```
-
-</TabItem>
-<TabItem value="Debian 12" label="Debian 12">
-
-```shell
-apt install --only-upgrade centreon\*
 ```
 
 </TabItem>
@@ -315,7 +267,7 @@ apt install --only-upgrade centreon\*
 
 Cette section s'applique uniquement si vous avez personnalisé votre configuration Apache. 
 
-<Tabs groupId="sync">
+<Tabs groupId="os" queryString>
 <TabItem value="Alma / RHEL / Oracle Linux 8" label="Alma / RHEL / Oracle Linux 8">
 
 Lors de la montée de version, le fichier de configuration Apache n'est pas mis à jour automatiquement : le nouveau fichier de configuration amené par le rpm ne remplace pas l'ancien. Vous devez reporter les changements manuellement dans votre fichier de configuration personnalisée.
@@ -439,54 +391,6 @@ Si tout est correct, vous devriez avoir quelque chose comme :
            ├─1487 /usr/sbin/httpd -DFOREGROUND
            └─1887 /usr/sbin/httpd -DFOREGROUND
 
-```
-
-</TabItem>
-<TabItem value="Debian 12" label="Debian 12">
-
-Utilisez la sauvegarde que vous avez effectuée à l'étape précédente pour reporter vos personnalisations dans le fichier **/etc/apache2/sites-available/centreon.conf**.
-
-Vérifiez qu'Apache est bien configuré, en exécutant la commande suivante :
-
-```shell
-apache2ctl configtest
-```
-
-Le résultat attendu est le suivant :
-
-```shell
-Syntax OK
-```
-
-Vérifiez le statut d'Apache :
-
-```shell
-systemctl status apache2
-```
-
-Si tout est correct, vous devriez avoir quelque chose comme :
-
-```shell
-● apache2.service - The Apache HTTP Server
-    Loaded: loaded (/lib/systemd/system/apache2.service; enabled; vendor pres>
-     Active: active (running) since Tue 2022-08-09 05:01:36 UTC; 3h 56min ago
-       Docs: https://httpd.apache.org/docs/2.4/
-   Main PID: 518 (apache2)
-      Tasks: 11 (limit: 2356)
-     Memory: 18.1M
-        CPU: 1.491s
-     CGroup: /system.slice/apache2.service
-             ├─ 518 /usr/sbin/apache2 -k start
-             ├─1252 /usr/sbin/apache2 -k start
-             ├─1254 /usr/sbin/apache2 -k start
-             ├─1472 /usr/sbin/apache2 -k start
-             ├─3857 /usr/sbin/apache2 -k start
-             ├─3858 /usr/sbin/apache2 -k start
-             ├─3859 /usr/sbin/apache2 -k start
-             ├─3860 /usr/sbin/apache2 -k start
-             ├─3876 /usr/sbin/apache2 -k start
-             ├─6261 /usr/sbin/apache2 -k start
-             └─6509 /usr/sbin/apache2 -k start
 ```
 
 </TabItem>
@@ -509,7 +413,7 @@ AddOutputFilterByType DEFLATE text/html text/plain text/xml text/css text/javasc
 
 Avant de démarrer la montée de version via l'interface web, mettez à jour [Centreon BAM avec cette procédure](../service-mapping/upgrade.md) puis rechargez le serveur Apache avec les commandes suivantes :
 
-<Tabs groupId="sync">
+<Tabs groupId="os" queryString>
 <TabItem value="Alma / RHEL / Oracle Linux 8" label="Alma / RHEL / Oracle Linux 8">
 
 ```shell
@@ -524,22 +428,11 @@ systemctl reload php-fpm httpd
 ```
 
 </TabItem>
-<TabItem value="Debian 12" label="Debian 12">
-
-```shell
-apt autoremove
-systemctl daemon-reload
-systemctl enable php8.2-fpm
-systemctl start php8.2-fpm
-systemctl restart apache2
-```
-
-</TabItem>
 </Tabs>
 
 Vous devez ensuite finaliser le processus de mise à jour :
 
-  <Tabs groupId="sync">
+  <Tabs groupId="sync" queryString>
   <TabItem value="Avec l'assistant d'interface" label="Avec l'assistant d'interface">
 
 1. Connectez-vous à l'interface web Centreon, l'assistant d'interface s'affiche. Cliquez sur **Next** :
@@ -631,7 +524,7 @@ Enfin, redémarrez Broker, Engine et Gorgone sur le serveur Central en exécutan
 
 Ajoutez l'utilisateur **apache** au groupe **centreon-broker** et vice versa.
 
-<Tabs groupId="sync">
+<Tabs groupId="os" queryString>
 <TabItem value="Alma / RHEL / Oracle Linux 8" label="Alma / RHEL / Oracle Linux 8">
 
 ```shell
@@ -645,14 +538,6 @@ usermod -a -G apache centreon-broker
 ```shell
 usermod -a -G centreon-broker apache
 usermod -a -G apache centreon-broker
-```
-
-</TabItem>
-<TabItem value="Debian 12" label="Debian 12">
-
-```shell
-usermod -a -G centreon-broker www-data
-usermod -a -G www-data centreon-broker
 ```
 
 </TabItem>
@@ -709,7 +594,7 @@ Central.
 
 Exécutez la commande suivante :
 
-<Tabs groupId="sync">
+<Tabs groupId="os" queryString>
 <TabItem value="Alma / RHEL / Oracle Linux 8" label="Alma / RHEL / Oracle Linux 8">
 
 ```shell
@@ -726,21 +611,13 @@ dnf config-manager --add-repo https://packages.centreon.com/rpm-standard/24.10/e
 ```
 
 </TabItem>
-<TabItem value="Debian 12" label="Debian 12">
-
-```shell
-echo "deb https://packages.centreon.com/apt-standard-24.10-stable/ $(lsb_release -sc) main" | tee /etc/apt/sources.list.d/centreon.list
-apt update
-```
-
-</TabItem>
 </Tabs>
 
 ### Montée de version de la solution Centreon
 
 Videz le cache :
 
-<Tabs groupId="sync">
+<Tabs groupId="os" queryString>
 <TabItem value="Alma / RHEL / Oracle Linux 8" label="Alma / RHEL / Oracle Linux 8">
 
 ```shell
@@ -752,14 +629,6 @@ dnf clean all --enablerepo=*
 
 ```shell
 dnf clean all --enablerepo=*
-```
-
-</TabItem>
-<TabItem value="Debian 12" label="Debian 12">
-
-```shell
-apt clean all
-apt update
 ```
 
 </TabItem>
@@ -767,7 +636,7 @@ apt update
 
 Mettez à jour l'ensemble des composants :
 
-<Tabs groupId="sync">
+<Tabs groupId="os" queryString>
 
 <TabItem value="Alma / RHEL / Oracle Linux 8" label="Alma / RHEL / Oracle Linux 8">
 
@@ -783,14 +652,6 @@ dnf update centreon\*
 ```
 
 </TabItem>
-<TabItem value="Debian 12" label="Debian 12">
-
-```shell
-apt install --only-upgrade centreon-poller
-```
-
-</TabItem>
-
 </Tabs>
 
 > Acceptez les nouvelles clés GPG des dépôts si nécessaire.

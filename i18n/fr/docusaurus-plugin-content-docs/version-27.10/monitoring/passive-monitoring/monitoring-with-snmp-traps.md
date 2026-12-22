@@ -6,11 +6,11 @@ description: "Créez des services passifs pour superviser des traps SNMP dans Ce
 
 ## Configuration de la supervision
 
-Rendez-vous dans le menu **Configuration > Services > Services by host** et cliquez sur **Add**.
+Rendez-vous dans le menu **Configuration > Services > Services par hôte** et cliquez sur **Ajouter**.
 
-* Dans le champ **Name**, saisissez un nom pour le service
-* Dans le champ **Hosts**, sélectionnez l'hôte auquel attacher ce service
-* Dans le champ **Template**, sélectionnez le modèle de service **generic-passive-service-custom**
+* Dans le champ **Nom**, saisissez un nom pour le service
+* Dans le champ **Hôtes**, sélectionnez l'hôte auquel attacher ce service
+* Dans le champ **Modèle**, sélectionnez le modèle de service **generic-passive-service-custom**
 
 ![image](../../assets/configuration/06createpassiveservice.png)
 
@@ -18,7 +18,7 @@ Rendez-vous dans le menu **Configuration > Services > Services by host** et cliq
 
 ![image](../../assets/configuration/06servicetrapsrelation.png)
 
-* Cliquez sur **Save**
+* Cliquez sur **Sauvegarder**
 
 ## Appliquer les changements
 
@@ -79,7 +79,7 @@ Le contrôle actif défini au niveau du service est alors effectué.
 #### Executer une commande spéciale
 
 Centreontrapd peut éxecuter une commande spéciale suite à la réception d’un trap SNMP. Pour utiliser cela, il suffit de
-cocher l’option **Execute special command** et d’écrire la commande voulue.
+cocher l’option **Executer une commande spéciale** et d’écrire la commande voulue.
 
 #### Utiliser l’ensemble des arguments (via les OID)
 
@@ -96,7 +96,7 @@ Link down on interface: @{.1.3.6.1.2.1.2.2.1.2} (index: @{.1.3.6.1.2.1.2.2.1.1})
 
 Il est également possible de modifier le message de sortie en récupérant des informations via des scripts ou commandes
 externes et de récupérer le résultat pour l’insérer au sein du message. Pour cela, au sein de la définition de votre
-trap SNMP, rendez-vous dans l’onglet **Advanced** et ajoutez une (ou plusieurs) commande(s) PREEXEC.
+trap SNMP, rendez-vous dans l’onglet **Avancé** et ajoutez une (ou plusieurs) commande(s) PREEXEC.
 
 Exemple :
 ![image](../../assets/configuration/kpreexec.png)
@@ -153,7 +153,7 @@ Pour cela, exécutez la procédure suivante :
 | Default Status | Statut par défaut du trap      |
 | Output Message | Message de sortie personnalisé |
 
-* Dans l'onglet **Advanced**:
+* Dans l'onglet **Avancé** :
 
 | Attributes       | Description                                                                                                       |
 | ---------------- | ----------------------------------------------------------------------------------------------------------------- |

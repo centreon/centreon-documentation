@@ -89,7 +89,7 @@ To interact with the Amazon APIs, you can use either use the *awscli* binary pro
 
 > Please note that you cannot use paws if you are connecting via a proxy.
 
-<Tabs groupId="sync">
+<Tabs groupId="sync" queryString>
 <TabItem value="perl-Paws-installation" label="perl-Paws-installation">
 
 ```bash
@@ -121,7 +121,7 @@ instruction below as it is not required to have the connector displayed within t
 If the platform uses an *offline* license, install the package on the **central server**
 with the command corresponding to the operating system's package manager:
 
-<Tabs groupId="sync">
+<Tabs groupId="sync" queryString>
 <TabItem value="Alma / RHEL / Oracle Linux 8" label="Alma / RHEL / Oracle Linux 8">
 
 ```bash
@@ -168,7 +168,7 @@ You still have to manually install the plugin on the poller(s) when:
 
 Use the commands below according to your operating system's package manager:
 
-<Tabs groupId="sync">
+<Tabs groupId="sync" queryString>
 <TabItem value="Alma / RHEL / Oracle Linux 8" label="Alma / RHEL / Oracle Linux 8">
 
 ```bash

@@ -65,7 +65,7 @@ PRIMARY KEY (timestamp, host, service, metric_name, metric_id)
 
 Perform the installation on the server that will send data to Clickhouse (central server, remote server, poller).
 
-<Tabs groupId="sync">
+<Tabs groupId="os" queryString>
 <TabItem value="Alma / RHEL / Oracle Linux 8" label="Alma / RHEL / Oracle Linux 8">
 
 1. Login as `root` using your favorite SSH client.
@@ -174,7 +174,13 @@ Make sure Clickhouse is able to receive data sent by Centreon: flows must not be
 
 8. [Deploy the configuration](../../monitoring/monitoring-servers/deploying-a-configuration.md).
 
-9. Restart **centengine** on all pollers:
+9. Restart **cbd** on the central server:
+
+   ```shell
+   systemctl restart cbd
+   ```
+
+10. Restart **centengine** on all pollers:
 
    ```shell
    systemctl restart centengine

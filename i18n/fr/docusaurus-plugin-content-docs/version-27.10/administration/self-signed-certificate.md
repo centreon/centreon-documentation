@@ -42,7 +42,7 @@ sudo mkdir -p /out/CA
 
 Pour chaque certificat :
 
-<Tabs groupId="sync">
+<Tabs groupId="sync" queryString>
 <TabItem value="Certificat du serveur web" label="Certificat du serveur web">
 
 ```shell
@@ -89,7 +89,7 @@ sudo openssl req -x509 -new -key /out/CA/rootCA.key \
 
 Il s'agit de la clé privée du serveur lui-même (du serveur central/distant ou de la base de données). Elle est distincte de la clé de l'autorité de certification : le serveur ne doit jamais partager une clé avec l'autorité de certification.
 
-<Tabs groupId="sync">
+<Tabs groupId="sync" queryString>
 <TabItem value="Certificat du serveur web" label="Certificat du serveur web">
 
 ```shell
@@ -112,7 +112,7 @@ Une CSR (Certificate Signing Request) est une demande générée à partir de la
 
 Remplacez **centreon.example.com** ou **db.example.com** par le FQDN de votre serveur. Utilisez le même nom que la première entrée DNS du fichier **.ext** à l'étape 6.
 
-<Tabs groupId="sync">
+<Tabs groupId="sync" queryString>
 <TabItem value="Certificat du serveur web" label="Certificat du serveur web">
 
 ```shell
@@ -137,7 +137,7 @@ C'est cette étape qui produit le certificat du serveur utilisable : l'autorité
 
 Créez d'abord un fichier qui définit les extensions du certificat. Les entrées `subjectAltName` doivent correspondre aux noms et adresses IP que les clients utilisent pour joindre le serveur. Sinon, la connexion est refusée.
 
-<Tabs groupId="sync">
+<Tabs groupId="sync" queryString>
 <TabItem value="Certificat du serveur web" label="Certificat du serveur web">
 
 Remplacez **centreon.example.com** et **192.168.1.10** par le FQDN et l'adresse IP que les utilisateurs et Gorgone utilisent pour accéder à l'interface web :
@@ -186,7 +186,7 @@ Puis signez le certificat. La commande utilise les options suivantes :
 * `-CAcreateserial` : crée, lors de la première exécution, un fichier de suivi des numéros de série (rootCA.srl), puis l'incrémente à chaque nouvelle signature. Chaque certificat émis par cette autorité de certification reçoit ainsi un numéro de série unique.
 * `-extfile` / `-extensions v3_req` : ajoute les extensions définies dans le fichier **.ext**, notamment les noms et adresses IP pour lesquels le certificat est valide (`subjectAltName`).
 
-<Tabs groupId="sync">
+<Tabs groupId="sync" queryString>
 <TabItem value="Certificat du serveur web" label="Certificat du serveur web">
 
 ```shell
@@ -246,7 +246,7 @@ Vous disposez maintenant des fichiers nécessaires dans votre dossier **/out**. 
 
 2. Sur le serveur central/distant :
 
-  <Tabs groupId="os">
+  <Tabs groupId="os" queryString>
   <TabItem value="Alma / RHEL / Oracle Linux 9" label="Alma / RHEL / Oracle Linux 9">
 
   ```shell
@@ -277,7 +277,7 @@ Vous disposez maintenant des fichiers nécessaires dans votre dossier **/out**. 
 
 * Si votre base de données est locale, exécutez ces commandes sur le serveur central :
 
-  <Tabs groupId="os">
+  <Tabs groupId="os" queryString>
   <TabItem value="Alma / RHEL / Oracle Linux 9" label="Alma / RHEL / Oracle Linux 9">
 
   ```shell
@@ -306,7 +306,7 @@ Vous disposez maintenant des fichiers nécessaires dans votre dossier **/out**. 
 
 * Si votre base de données est distante, créez le dossier sur le serveur de base de données :
 
-  <Tabs groupId="os">
+  <Tabs groupId="os" queryString>
   <TabItem value="Alma / RHEL / Oracle Linux 9" label="Alma / RHEL / Oracle Linux 9">
 
   ```shell
@@ -332,7 +332,7 @@ Vous disposez maintenant des fichiers nécessaires dans votre dossier **/out**. 
 
   Ensuite, sur le serveur central, copiez les fichiers vers le serveur de base de données à l'aide d'une méthode sécurisée, car **db-key.pem** est une clé privée. Remplacez **db.example.com** par l'adresse de votre serveur de base de données :
 
-  <Tabs groupId="os">
+  <Tabs groupId="os" queryString>
   <TabItem value="Alma / RHEL / Oracle Linux 9" label="Alma / RHEL / Oracle Linux 9">
 
   ```shell
@@ -364,7 +364,7 @@ Vous disposez maintenant des fichiers nécessaires dans votre dossier **/out**. 
 
   Puis, sur le serveur de base de données, déplacez-les dans le bon dossier :
 
-  <Tabs groupId="os">
+  <Tabs groupId="os" queryString>
   <TabItem value="Alma / RHEL / Oracle Linux 9" label="Alma / RHEL / Oracle Linux 9">
 
   ```shell

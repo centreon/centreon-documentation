@@ -31,7 +31,7 @@ GRANT SELECT ON *.* TO 'username'@'IP_POLLER';
 
 Install the following plugin on the poller that will monitor your database:
 
-<Tabs groupId="sync">
+<Tabs groupId="os" queryString>
 <TabItem value="Alma / RHEL / Oracle Linux 9" label="Alma / RHEL / Oracle Linux 9">
 
 ``` shell
@@ -62,10 +62,6 @@ The database will be monitored using the [**MySQL/MariaDB** Monitoring Connector
 Go to **Configuration > Connectors > Monitoring Connectors** and install the **MySQL/MariaDB** Monitoring Connector:
 
 ![image](../assets/getting-started/quick_start_mysql_0.gif)
-
-:::note
-This animation may show an earlier version of the interface. The steps described remain valid.
-:::
 
 ## Set up the host and deploy the configuration
 
@@ -100,12 +96,8 @@ This animation may show an earlier version of the interface. The steps described
 
 7. [Deploy the configuration](first-supervision.md#deploying-a-configuration).
 
-8. Go to **Monitoring > Status Details > Services** and select **All**
-for the **Service Status** filter. At first, the resources appear with the status **Pending**,
+8. Go to **Monitoring > Resources Status** and select **All** in the filter list
+next to the search bar. At first, the resources appear with the status **Pending**,
  which means that no checks have been executed yet. After a few minutes, the first results of the monitoring appear:
 
   ![image](../assets/getting-started/quick_start_mysql_4.gif)
-
-  :::note
-  This animation may show an earlier version of the interface. The steps described remain valid.
-  :::

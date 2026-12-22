@@ -3,93 +3,92 @@ id: ot-matrix42
 title: Matrix42
 ---
 
-The Matrix42 Open Tickets provider uses the Matrix42 Enterprise REST API to open (and close) incidents or
-service requests about your monitoring alerts. It can also fetch users, responsible roles (groups), services,
-assets and categories directly from your Matrix42 instance so that you don't have to maintain them by hand as
-custom lists.
+Le fournisseur Open Tickets Matrix42 utilise l'API REST Matrix42 Enterprise pour ouvrir (et fermer) des incidents
+ou des demandes de service à partir de vos alertes de supervision. Il peut aussi récupérer directement depuis votre
+instance Matrix42 les utilisateurs, les rôles responsables (groupes), les services, les actifs et les catégories.
+Vous n'avez ainsi pas besoin de les maintenir manuellement sous forme de listes personnalisées.
 
-## Features information
+## Fonctionnalités
 
-| Open ticket | Close ticket (from Centreon to Matrix42) | Handle custom fields |
+| Ouvrir un ticket | Fermer un ticket (de Centreon vers Matrix42) | Gérer les champs personnalisés |
 | -- | -- | -- |
 | ✓ | ✓ | ✘ |
 
-## Requirements
+## Prérequis
 
-### Network flow
+### Flux réseau
 
-| Source | Destination | Protocol/Port |
+| Source | Destination | Protocole/Port |
 | -- | -- | -- |
-| Centreon central server | Matrix42 instance | TCP/443 (https) or TCP/80 (http) |
+| Serveur central Centreon | Instance Matrix42 | TCP/443 (https) ou TCP/80 (http) |
 
-### Account
+### Compte
 
-You need the following information:
+Vous avez besoin des informations suivantes :
 
-- Address of your Matrix42 instance
-- An **API Token**
+- Adresse de votre instance Matrix42
+- Un **jeton d'API**
 
-The aforementioned API Token must at least be able to open a ticket through the **Ticket API**
+Ce jeton d'API doit au minimum permettre d'ouvrir un ticket via la **Ticket API**
 (`POST /m42Services/api/ticket/Create`).
 
-The connector will also try to access the following API endpoints depending on the configuration of your
-open ticket rule:
+Selon la configuration de votre règle Open Tickets, le connecteur tentera également d'accéder aux endpoints d'API suivants :
 
-- `/ApiToken/GenerateAccessTokenFromApiToken/`, to exchange the configured API Token for a short-lived
-  access token used to authenticate every other call.
-- `/ticket/close`, to close a ticket back from Centreon.
-- `/data/fragments/{ddname}`, to list users, responsible roles (groups), services, assets and categories.
+- `/ApiToken/GenerateAccessTokenFromApiToken/`, pour échanger le jeton d'API configuré contre un jeton d'accès
+  de courte durée, utilisé pour authentifier tous les autres appels.
+- `/ticket/close`, pour fermer un ticket depuis Centreon.
+- `/data/fragments/{ddname}`, pour lister les utilisateurs, les rôles responsables (groupes), les services, les actifs et les catégories.
 
-Some test commands that you can run from your Centreon central server are available in the
-[Test commands](#test-commands) section.
+La section [Commandes de test](#commandes-de-test) présente des commandes de test que vous pouvez exécuter
+depuis votre serveur central Centreon.
 
-## Retrieved data
+## Données récupérées
 
-This open ticket connector can retrieve the following information from your Matrix42 instance, through the
-Matrix42 **Fragments Data Service** API:
+Ce connecteur Open Tickets peut récupérer les informations suivantes depuis votre instance Matrix42, via l'API
+Matrix42 **Fragments Data Service** :
 
-- Users
-- Responsible roles (groups)
+- Utilisateurs
+- Rôles responsables (groupes)
 - Services
-- Assets
-- Categories
+- Actifs
+- Catégories
 
-Each of these is read from a Matrix42 "Data Definition" (its technical object name). Centreon ships with the
-following defaults:
+Chacune de ces listes est lue depuis une « Data Definition » Matrix42 (le nom technique de l'objet). Centreon
+fournit les valeurs par défaut suivantes :
 
-| List | Default data definition name |
+| Liste | Nom de la Data Definition par défaut |
 | -- | -- |
-| Users | `SPSUserClassBase` |
-| Responsible roles (groups) | `SPSScRoleClassBase` |
-| Assets | `SPSComputerClassBase` |
-| Categories | `SPSScCategoryClassBase` |
+| Utilisateurs | `SPSUserClassBase` |
+| Rôles responsables (groupes) | `SPSScRoleClassBase` |
+| Actifs | `SPSComputerClassBase` |
+| Catégories | `SPSScCategoryClassBase` |
 | Services | `SPSArticleClassBase` |
 
-> If you need more information regarding retrieved data from an open ticket connector, please read the
-> [retrieved data chapter](../../alerts-notifications/ticketing/mapping.md) from the Open Ticket global
-> documentation.
+> Pour plus d'informations sur les données récupérées par un connecteur Open Tickets, consultez le
+> [chapitre sur les données récupérées](../../alerts-notifications/ticketing/mapping.md) de la documentation
+> générale d'Open Tickets.
 
-### Filters
+### Filtres
 
-You can filter data retrieved from Matrix42 using their A-SQL syntax in the Filter field. For more information, head over Matrix42's documentation.
+Vous pouvez filtrer les données récupérées depuis Matrix42 en utilisant la syntaxe A-SQL de Matrix42 dans le champ Filter. Pour plus d'informations, consultez la documentation de Matrix42.
 
-## Additional data
+## Données supplémentaires
 
-This open ticket connector can also send the following information when opening a ticket:
+Ce connecteur Open Tickets peut également envoyer les informations suivantes lors de l'ouverture d'un ticket :
 
-- Priority
+- Priorité
 - Impact
-- Urgency
+- Urgence
 
-## Test commands
+## Commandes de test
 
-The curl commands listed below must be run from your central server. You need to replace everything between
-`<>`. For example `<matrix42_address>` may be replaced with `mycompany.matrix42.cloud`.
+Exécutez les commandes curl ci-dessous depuis votre serveur central. Remplacez tous les éléments entre `<>`.
+Par exemple, remplacez `<matrix42_address>` par `mycompany.matrix42.cloud`.
 
-### Get an access token
+### Obtenir un jeton d'accès
 
-Matrix42 API Tokens can't be used directly: they must first be exchanged for a short-lived access token,
-which is the token actually sent as a bearer token on every other call.
+Les jetons d'API Matrix42 ne peuvent pas être utilisés directement : vous devez d'abord les échanger contre un
+jeton d'accès de courte durée. C'est ce jeton d'accès qui est envoyé comme jeton bearer dans tous les autres appels.
 
 ```bash
 curl --location 'https://<matrix42_address>/m42Services/api/ApiToken/GenerateAccessTokenFromApiToken/' \
@@ -98,7 +97,7 @@ curl --location 'https://<matrix42_address>/m42Services/api/ApiToken/GenerateAcc
 --data '{}'
 ```
 
-### Get Matrix42 users
+### Récupérer les utilisateurs Matrix42
 
 ```bash
 curl --location 'https://<matrix42_address>/m42Services/api/data/fragments/SPSUserClassBase?columns=ID' \
@@ -106,7 +105,7 @@ curl --location 'https://<matrix42_address>/m42Services/api/data/fragments/SPSUs
 --header 'Content-Type: application/json;charset=UTF-8'
 ```
 
-### Get Matrix42 responsible roles (groups)
+### Récupérer les rôles responsables (groupes) Matrix42
 
 ```bash
 curl --location 'https://<matrix42_address>/m42Services/api/data/fragments/SPSScRoleClassBase?columns=ID' \
@@ -114,7 +113,7 @@ curl --location 'https://<matrix42_address>/m42Services/api/data/fragments/SPSSc
 --header 'Content-Type: application/json;charset=UTF-8'
 ```
 
-### Get Matrix42 services
+### Récupérer les services Matrix42
 
 ```bash
 curl --location 'https://<matrix42_address>/m42Services/api/data/fragments/SPSArticleClassBase?columns=ID' \
@@ -122,7 +121,7 @@ curl --location 'https://<matrix42_address>/m42Services/api/data/fragments/SPSAr
 --header 'Content-Type: application/json;charset=UTF-8'
 ```
 
-### Get Matrix42 assets
+### Récupérer les actifs Matrix42
 
 ```bash
 curl --location 'https://<matrix42_address>/m42Services/api/data/fragments/SPSComputerClassBase?columns=ID' \
@@ -130,7 +129,7 @@ curl --location 'https://<matrix42_address>/m42Services/api/data/fragments/SPSCo
 --header 'Content-Type: application/json;charset=UTF-8'
 ```
 
-### Get Matrix42 categories
+### Récupérer les catégories Matrix42
 
 ```bash
 curl --location 'https://<matrix42_address>/m42Services/api/data/fragments/SPSScCategoryClassBase?columns=ID' \
@@ -138,12 +137,12 @@ curl --location 'https://<matrix42_address>/m42Services/api/data/fragments/SPSSc
 --header 'Content-Type: application/json;charset=UTF-8'
 ```
 
-### Open a ticket
+### Ouvrir un ticket
 
-Keep in mind that the data in the command below is just an example: `Priority`, `Impact`, `Urgency`,
-`User`, `ResponsibleUser`, `ResponsibleRole`, `Service`, `Asset` and `Category` are all optional, and
-`User`/`ResponsibleUser`/`ResponsibleRole`/`Service`/`Asset`/`Category` expect the id (guid) of the
-corresponding Matrix42 object.
+Les données de la commande ci-dessous ne sont qu'un exemple. Les champs `Priority`, `Impact`, `Urgency`,
+`User`, `ResponsibleUser`, `ResponsibleRole`, `Service`, `Asset` et `Category` sont tous facultatifs.
+Les champs `User`/`ResponsibleUser`/`ResponsibleRole`/`Service`/`Asset`/`Category` attendent l'identifiant (guid)
+de l'objet Matrix42 correspondant.
 
 ```bash
 curl --location 'https://<matrix42_address>/m42Services/api/ticket/Create?activityType=<activity_type_id>' \
@@ -156,7 +155,7 @@ curl --location 'https://<matrix42_address>/m42Services/api/ticket/Create?activi
 }'
 ```
 
-### Close a ticket
+### Fermer un ticket
 
 ```bash
 curl --location 'https://<matrix42_address>/m42Services/api/ticket/close' \

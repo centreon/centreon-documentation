@@ -27,8 +27,6 @@ Intervals are:
 
 These intervals are configurable.
 
-![image](../../assets/reporting/guide/available-reports/HG-Traffic-By-Interface-And-Bandwith-Ranges_1.png)
-
 #### Following pages
 
 The following pages are automatically generated for all interfaces of
