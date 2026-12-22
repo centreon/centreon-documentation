@@ -362,4 +362,5 @@ affichée en ajoutant le paramètre `--help` à la commande :
 
 ## Historique des modifications
 
+- [26.12](../releases/release-notes.md#2026-12) - Enhancement: Added the **Numeric-Value** service template, which reads any SNMP value from service macros (OID, unit, thresholds, computation) without editing a collection file, based on community feedback. The Rust SNMP plugin now supports SNMP v1 and SNMP v3, added the SNMP v3 options (`--snmpv3-*`) to the commands.
 - [26.09](../releases/release-notes.md#2026-09) - New connector: Initial release (experimental).

@@ -359,5 +359,6 @@ All available options for a given mode can be displayed by adding the
 
 ## Changelog
 
+- [26.12](../releases/release-notes.md#2026-12) - Bug fix: Fixed the host template, which used a **health** mode that does not exist in the plugin: hosts were DOWN with `mode 'health' doesn't exist`.
 - [26.07](../releases/release-notes.md#2026-07) - Enhancement: Changed host status checks output.
 - [22.01](../releases/release-notes.md#2022-01) - Bug fix: Fixed resource macro.

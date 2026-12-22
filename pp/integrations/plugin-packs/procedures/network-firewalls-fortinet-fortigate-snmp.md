@@ -1211,6 +1211,7 @@ All available options for a given mode can be displayed by adding the
 
 ## Changelog
 
+- [26.12](../releases/release-notes.md#2026-12) - Bug fix: Fixed the SD-WAN service discovery command, which queried the poller instead of the Fortigate: no SD-WAN link was discovered.
 - [26.06](../releases/release-notes.md#2026-06) - Enhancement: Added native SNMP v3 host macro.
 - [26.04](../releases/release-notes.md#2026-04) - Enhancement: Added option in **sdwan** mode to filter by interface name (from a [The Watch idea](https://thewatch.centreon.com/ideas/plugin-network-fortinet-fortigate-snmp-plugin-mode-sdwan-interface-filter-3023)). Handled more than one VPN phase 2 connection status in **vpn** mode (issue [#4337](https://github.com/centreon/centreon-plugins/issues/4337)). Added service discovery for **sdwan** (based on a [The Watch idea](https://thewatch.centreon.com/ideas/fortigate-s-sdwan-service-discovery-5071)) and **vpn** modes (based on a [The Watch idea](https://thewatch.centreon.com/ideas/network-fortinet-fortigate-snmp-plugin-mode-vpn-service-discovery-3910)).
 - [26.02](../releases/release-notes.md#2026-02) - Bug fix: Fixed an error in the bandwidth calculation for the **SDWan** service (issue [#5959](https://github.com/centreon/centreon-plugins/issues/5959)).

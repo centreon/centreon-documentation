@@ -481,6 +481,7 @@ All available options for a given mode can be displayed by adding the
 
 ## Changelog
 
+- [26.12](../releases/release-notes.md#2026-12) - Bug fix: Fixed the `--aws-role-arn` option with the `awscli` custom mode: the role was assumed before the source credentials were set, and checks failed with `Unable to locate credentials`.
 - [26.07](../releases/release-notes.md#2026-07) - Enhancement: Changed host status checks output.
 - [26.05](../releases/release-notes.md#2026-05) - Bug fix: Changed `FILESYSTEM` host macro to `AWSFILESYSTEM`.
 - [26.02](../releases/release-notes.md#2026-02) - Bug fix: Fixed a mix-up between `data-write-ops` and `data-write-bytes` for the **Fsx-DataUsage** service (issue [#5944](https://github.com/centreon/centreon-plugins/issues/5944)).

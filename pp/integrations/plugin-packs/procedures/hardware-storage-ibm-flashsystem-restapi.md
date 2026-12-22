@@ -1093,3 +1093,7 @@ All available options for a given mode can be displayed by adding the
 	--mode=system-status \
 	--help
 ```
+
+## Changelog
+
+- [26.12](../releases/release-notes.md#2026-12) - New connector: Initial release, from community contribution [PR 6406](https://github.com/centreon/centreon-plugins/pull/6406), in collaboration with IBM.

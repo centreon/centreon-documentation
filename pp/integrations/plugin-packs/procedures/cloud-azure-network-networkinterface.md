@@ -384,5 +384,6 @@ All available options for a given mode can be displayed by adding the
 
 ## Changelog
 
+- [26.12](../releases/release-notes.md#2026-12) - Bug fix: Removed the **Health** service template, which used a mode that does not exist in the plugin.
 - [26.06](../releases/release-notes.md#2026-06) - Enhancement: Changed host status checks output.
 - [25.08](../releases/release-notes.md#2025-08) - Bug fix: Fixed host discovery issue.
