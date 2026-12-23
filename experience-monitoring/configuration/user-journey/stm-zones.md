@@ -36,8 +36,7 @@ Save your token. You will need it to create the probe in the next step.
 
 ## Step 3: Associate a probe to the STM zone
 
-Click **Associate a probe** to the right of your zone. A window with multiple commands opens.
-Execute the Docker command to log in to the registry.
+Click **Associate a probe** to the right of your zone. A window opens, showing the `docker run` commands you will need at [step 4](#step-4-create-and-launch-the-probe).
 
 ## Step 4: Create and launch the probe
 
@@ -86,12 +85,15 @@ To check which version your probes run, see [Internal probe versions](stm-zones-
 
 To update a probe:
 
-1. On your organization page, in the **Synthetic Monitoring Zones** tab, click **Associate a probe** to the right of your zone, and execute the Docker command to log in to the registry.
-2. On the machine that hosts the probe, download the latest version of the image. Use the image name that appears in the probe command:
+1. On your organization page, in the **Synthetic Monitoring Zones** tab, click **Associate a probe** to the right of your zone. The window that opens shows the `docker run` command of the probe.
+2. On the machine that hosts the probe, download the latest version of the image. Use the image name that appears in the `docker run` command:
 
    ```shell
    docker pull <probe image>
    ```
 
+   If you do not specify a tag, Docker downloads `latest`, which is the latest published version. To target a specific version, add its number as a tag (e.g., `<probe image>:1.0.6`), and use the same tag in the `docker run` command.
+
 3. Stop and remove the container of the current probe.
-4. Execute the probe command again with your probe token, as in [step 4](#step-4-create-and-launch-the-probe). The probe starts with the latest version of the image.
+4. Create the probe again: execute the `docker run` command with your probe token, as in [step 4](#step-4-create-and-launch-the-probe). The probe starts with the version you downloaded.
+5. Check that the probe runs the new version: see [How do I know my probe's version?](stm-zones-versions.md#how-do-i-know-my-probes-version)

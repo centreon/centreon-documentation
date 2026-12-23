@@ -36,8 +36,7 @@ Gardez votre jeton. Vous en aurez besoin pour créer la sonde lors de la prochai
 
 ## Étape 3 : Associer une sonde à la zone STM
 
-Cliquez sur **Associer une sonde** à droite de votre zone. Une fenêtre contenant plusieurs commandes s'ouvre.
-Exécutez la commande Docker pour vous connecter au registre.
+Cliquez sur **Associer une sonde** à droite de votre zone. Une fenêtre s'ouvre et affiche les commandes `docker run` dont vous aurez besoin à l'[étape 4](#étape-4--créer-et-démarrer-la-sonde).
 
 ## Étape 4 : Créer et démarrer la sonde
 
@@ -86,13 +85,16 @@ Pour savoir dans quelle version sont vos sondes, consultez [Versions de la sonde
 
 Pour mettre à jour une sonde :
 
-1. Sur la page de votre organisation, dans l'onglet **Zones de Monitoring Synthétique**, cliquez sur **Associer une sonde** à droite de votre zone, puis exécutez la commande Docker de connexion au registre.
-2. Sur la machine qui héberge la sonde, téléchargez la dernière version de l'image. Utilisez le nom de l'image qui figure dans la commande de la sonde :
+1. Sur la page de votre organisation, dans l'onglet **Zones de Monitoring Synthétique**, cliquez sur **Associer une sonde** à droite de votre zone. La fenêtre qui s'ouvre affiche la commande `docker run` de la sonde.
+2. Sur la machine qui héberge la sonde, téléchargez la dernière version de l'image. Utilisez le nom de l'image qui figure dans la commande `docker run` :
 
    ```shell
    docker pull <image de la sonde>
    ```
 
+   Si vous ne précisez pas de tag, Docker télécharge `latest`, qui correspond à la dernière version publiée. Pour cibler une version précise, ajoutez son numéro comme tag (ex. : `<image de la sonde>:1.0.6`) et utilisez le même tag dans la commande `docker run`.
+
 3. Arrêtez et supprimez le conteneur de la sonde actuelle.
-4. Exécutez à nouveau la commande de la sonde avec votre jeton de sonde, comme à l'[étape 4](#étape-4--créer-et-démarrer-la-sonde). La sonde démarre avec la dernière version de l'image.
+4. Recréez la sonde : exécutez la commande `docker run` avec votre jeton de sonde, comme à l'[étape 4](#étape-4--créer-et-démarrer-la-sonde). La sonde démarre avec la version téléchargée.
+5. Vérifiez que la sonde utilise bien la nouvelle version : consultez [Comment connaître la version de ma sonde ?](stm-zones-versions.md#comment-connaître-la-version-de-ma-sonde-)
 
