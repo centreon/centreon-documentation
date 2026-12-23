@@ -37,7 +37,6 @@ Save your token. You will need it to create the probe in the next step.
 ## Step 3: Associate a probe to the STM zone
 
 Click **Associate a probe** to the right of your zone. A window with multiple commands opens.
-Execute the Docker command to log in to the registry.
 
 ## Step 4: Create and launch the probe
 
@@ -86,7 +85,7 @@ To check which version your probes run, see [Internal probe versions](stm-zones-
 
 To update a probe:
 
-1. On your organization page, in the **Synthetic Monitoring Zones** tab, click **Associate a probe** to the right of your zone, and execute the Docker command to log in to the registry.
+1. On your organization page, in the **Synthetic Monitoring Zones** tab, click **Associate a probe** to the right of your zone.
 2. On the machine that hosts the probe, download the latest version of the image. Use the image name that appears in the probe command:
 
    ```shell
