@@ -212,6 +212,7 @@ Le menu d'action à trois points situé à la fin de la ligne de la liste de dif
 | Diagramme d'activité métier           | Affiche graphiquement et permet la navigation dans la hiérarchie d'une activité métier.   |
 | Historique du statut d’une Activité Métier           | Affiche la répartition des statuts actuels sur une activité métier, sous forme de frise chronologique pour une période donnée.   |
 | Horloge/Minuteur           | Affiche l'heure en fonction du fuseau horaire sélectionné, ou un minuteur.   |
+| [Équipements](equipment-widget.md) | Dessine chaque hôte comme l'équipement qu'il est (switch, serveur, pompe, camion, etc.), avec ses ports, ses disques ou ses mesures, de la couleur de leur statut. |
 | Texte générique           | Permet d'ajouter du texte libre à vos tableaux de bord (titres de sections, informations, etc.).   |
 | Group monitoring           | Affiche la répartition des statuts actuels pour les groupes de ressources sélectionnés, sous forme de tableau.   |
 | Historique de la disponibilité des groupes d’hôtes | Affiche l’historique de la disponibilité d’hôtes, catégories d’hôtes ou groupes d’hôtes. |

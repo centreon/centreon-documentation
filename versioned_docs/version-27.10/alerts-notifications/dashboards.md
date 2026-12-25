@@ -212,6 +212,7 @@ The three dots action menu at the end of a playlist row allows you to edit prope
 | Business Activity Diagram           | Displays graphically a business activity hierarchy of KPIs and lets you navigate through it.   |
 | Business Activity status timeline           | Displays the distribution of current statuses on a Business Activity, as a chronological timeline for a given time period. |
 | Clock/Timer           | Displays the time according to the selected time zone, or a timer.   |
+| [Equipment](equipment-widget.md) | Draws each host as the equipment it is (switch, server, pump, truck, etc.), with its ports, disks or measures in the color of their status. |
 | Generic text           | Allows you to add free text to your dashboards (section titles, information, etc.).   |
 | Group monitoring           | Displays the distribution of current statuses on selected groups of resources, as a table.   |
 | Hostgroup availability history | Displays the availability history of hosts, host categories or hostgroups. |

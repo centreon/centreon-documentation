@@ -103,6 +103,14 @@
     "message": "Personnaliser les tickets",
     "description": "The label for category Customizing tickets in sidebar docs"
   },
+  "sidebar.docs.category.Dashboards": {
+    "message": "Tableaux de bord",
+    "description": "The label for category Dashboards in sidebar docs"
+  },
+  "sidebar.docs.category.Widgets": {
+    "message": "Widgets",
+    "description": "The label for category Widgets in sidebar docs"
+  },
   "sidebar.docs.category.Performance graphs": {
     "message": "Graphiques de performance",
     "description": "The label for category Performance graphs in sidebar docs"

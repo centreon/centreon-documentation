@@ -793,8 +793,27 @@
       },
       "items": [
         {
-          "type": "doc",
-          "id": "alerts-notifications/dashboards"
+          "type": "category",
+          "label": "Dashboards",
+          "link": {
+            "type": "doc",
+            "id": "alerts-notifications/dashboards"
+          },
+          "items": [
+            {
+              "type": "category",
+              "label": "Widgets",
+              "link": {
+                "type": "generated-index"
+              },
+              "items": [
+                {
+                  "type": "doc",
+                  "id": "alerts-notifications/equipment-widget"
+                }
+              ]
+            }
+          ]
         },
         {
           "type": "category",
