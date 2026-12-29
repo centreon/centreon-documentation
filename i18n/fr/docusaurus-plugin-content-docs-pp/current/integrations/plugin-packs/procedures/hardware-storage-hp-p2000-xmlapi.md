@@ -6,6 +6,16 @@ description: "Supervisez les baies de stockage HP P2000 via l'API XML : état du
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
+## Compatibilité
+
+Ce connecteur a été conçu pour superviser les baies de stockage **HP P2000** via leur API XML.
+
+Il a également été constaté qu'il fonctionne avec les baies **HPE MSA 2070C**, avec les limitations suivantes :
+* l'option **--digest-sha256** doit être ajoutée aux commandes (par exemple dans la macro d'hôte **EXTRAOPTIONS**),
+* le mode **Vdisks** ne fonctionne pas.
+
+> Cette compatibilité a été remontée par un utilisateur. Les autres modèles HPE MSA n'ont pas été testés.
+
 ## Dépendances du connecteur de supervision
 
 Les connecteurs de supervision suivants sont automatiquement installés lors de l'installation du connecteur **HP P2000** 

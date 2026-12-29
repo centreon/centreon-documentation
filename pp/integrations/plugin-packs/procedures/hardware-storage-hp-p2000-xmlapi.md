@@ -6,6 +6,16 @@ description: "Monitor HP P2000 storage arrays via XML API with a dedicated accou
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
+## Compatibility
+
+This connector is designed to monitor **HP P2000** storage arrays through their XML API.
+
+It has also been reported to work with **HPE MSA 2070C** arrays, with the following limitations:
+* the **--digest-sha256** option must be added to the commands (for example in the **EXTRAOPTIONS** host macro),
+* the **Vdisks** mode does not work.
+
+> This compatibility was reported by a user. Other HPE MSA models have not been tested.
+
 ## Connector dependencies
 
 The following monitoring connectors will be installed when you install the **HP P2000** connector through the
