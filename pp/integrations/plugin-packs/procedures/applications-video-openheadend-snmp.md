@@ -1,6 +1,6 @@
 ---
 id: applications-video-openheadend-snmp
-title: OpenHeadend
+title: OpenHeadend SNMP
 description: "Monitor OpenHeadend video platforms via SNMP: node status and bitrate usage and operation status, with SNMP agent host discovery."
 ---
 import Tabs from '@theme/Tabs';

@@ -1,6 +1,6 @@
 ---
 id: applications-slack-restapi
-title: Slack
+title: Slack Rest API
 description: "Monitor Slack via REST API: number of channels and members per channel, total member count, and status of Slack services, with service discovery."
 ---
 import Tabs from '@theme/Tabs';

@@ -1,6 +1,6 @@
 ---
 id: applications-video-openheadend-snmp
-title: OpenHeadend
+title: OpenHeadend SNMP
 description: "Supervisez les plateformes vidéo OpenHeadend via SNMP en suivant l'utilisation des nœuds (bitrate) et le statut des opérations."
 ---
 import Tabs from '@theme/Tabs';

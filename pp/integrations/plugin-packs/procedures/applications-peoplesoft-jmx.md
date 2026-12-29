@@ -1,6 +1,6 @@
 ---
 id: applications-peoplesoft-jmx
-title: Peoplesoft
+title: Peoplesoft JMX
 description: "Monitor PeopleSoft applications via JMX with the Jolokia agent deployed on the JVM: track queue length and the number of currently open sessions."
 ---
 import Tabs from '@theme/Tabs';

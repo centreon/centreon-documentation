@@ -1,6 +1,6 @@
 ---
 id: applications-trendmicro-iwsva-snmp
-title: TrendMicro Iwsva
+title: TrendMicro Iwsva SNMP
 description: "Monitor Trend Micro IWSVA appliances via SNMP: CPU, memory, disk usage, load, swap, proxy connections, and network traffic."
 ---
 import Tabs from '@theme/Tabs';

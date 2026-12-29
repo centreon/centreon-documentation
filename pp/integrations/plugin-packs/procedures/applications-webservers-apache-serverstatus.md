@@ -1,6 +1,6 @@
 ---
 id: applications-webservers-apache-serverstatus
-title: Apache Server
+title: Apache Server Web
 description: "Monitor Apache web servers via the mod_status page: request rates and traffic, response time, worker slot states, CPU load, and busy/idle workers."
 ---
 import Tabs from '@theme/Tabs';

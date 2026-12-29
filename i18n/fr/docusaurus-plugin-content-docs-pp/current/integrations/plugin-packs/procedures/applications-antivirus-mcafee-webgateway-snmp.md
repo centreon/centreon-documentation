@@ -1,6 +1,6 @@
 ---
 id: applications-antivirus-mcafee-webgateway-snmp
-title: McAfee Web Gateway
+title: McAfee Web Gateway SNMP
 description: "Ce connecteur SNMP McAfee Web Gateway est obsolète ; utilisez plutôt la supervision SNMP de Skyhigh Security Web Gateway."
 ---
 

@@ -1,6 +1,6 @@
 ---
 id: applications-graylog-restapi
-title: Graylog
+title: Graylog Rest API
 description: "Monitor Graylog servers via REST API: count total, normal, and urgent system notifications, and the number of messages matching a Lucene query."
 ---
 import Tabs from '@theme/Tabs';

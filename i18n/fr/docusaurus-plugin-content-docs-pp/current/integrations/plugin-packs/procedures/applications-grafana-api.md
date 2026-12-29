@@ -1,6 +1,6 @@
 ---
 id: applications-grafana-api
-title: Grafana
+title: Grafana API
 description: "Supervisez Grafana via son API REST : contrôlez l'état de santé du serveur Grafana et de sa base de données grâce au modèle d'hôte App-Grafana-Api-custom."
 ---
 import Tabs from '@theme/Tabs';

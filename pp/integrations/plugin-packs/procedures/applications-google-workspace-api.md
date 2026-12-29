@@ -1,6 +1,6 @@
 ---
 id: applications-google-workspace-api
-title: Google Workspace
+title: Google Workspace API
 description: "Monitor the availability of Google Workspace services such as Gmail, Drive, or Meet via the Workspace status API over HTTPS, with service discovery."
 ---
 import Tabs from '@theme/Tabs';

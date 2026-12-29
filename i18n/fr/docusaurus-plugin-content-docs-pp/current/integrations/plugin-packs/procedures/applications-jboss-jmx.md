@@ -1,6 +1,6 @@
 ---
 id: applications-jboss-jmx
-title: JBoss Server
+title: JBoss Server JMX
 description: "Supervisez JBoss Server via JMX/Jolokia : mémoire Java (heap et non-heap), pools de mémoire, classes, threads et utilisation des datasources."
 ---
 import Tabs from '@theme/Tabs';

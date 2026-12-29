@@ -1,6 +1,6 @@
 ---
 id: applications-php-fpm-web
-title: PHP FPM
+title: PHP FPM Web
 description: "Supervisez PHP-FPM via sa page de statut web en HTTP ou HTTPS : processus actifs et inactifs, longueur de la file d'attente et requêtes par seconde."
 ---
 import Tabs from '@theme/Tabs';

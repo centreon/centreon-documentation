@@ -1,6 +1,6 @@
 ---
 id: applications-apache-cxf-jmx
-title: Apache CXF
+title: Apache CXF JMX
 description: "Supervisez Apache CXF via JMX/Jolokia : découverte des services, invocations, requêtes en cours et défauts applicatifs, logiques ou runtime par service."
 ---
 import Tabs from '@theme/Tabs';

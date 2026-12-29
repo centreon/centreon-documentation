@@ -1,6 +1,6 @@
 ---
 id: applications-rudder-restapi
-title: Rudder
+title: Rudder Rest API
 description: "Supervisez la conformité de configuration Rudder via l'API REST : conformité des noeuds, des règles, conformité globale et statistiques clés."
 ---
 import Tabs from '@theme/Tabs';

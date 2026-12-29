@@ -1,6 +1,6 @@
 ---
 id: applications-monitoring-speedtest
-title: Speedtest
+title: Speedtest CLI
 description: "Supervisez la qualité de votre connexion internet avec Speedtest CLI : latence, gigue et bande passante montante/descendante."
 ---
 import Tabs from '@theme/Tabs';

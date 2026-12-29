@@ -1,6 +1,6 @@
 ---
 id: applications-pineapp-securemail-snmp
-title: PineApp Mail Secure
+title: PineApp Mail Secure SNMP
 description: "Monitor PineApp Mail Secure via SNMP: system load, message queues (inbound, outbound, priority), storage status, and service status."
 ---
 import Tabs from '@theme/Tabs';

@@ -1,6 +1,6 @@
 ---
 id: applications-jboss-jmx
-title: JBoss Server
+title: JBoss Server JMX
 description: "Monitor JBoss Server via JMX/Jolokia: Java heap and non-heap memory, memory pools, class count, threads, and datasource usage."
 ---
 import Tabs from '@theme/Tabs';

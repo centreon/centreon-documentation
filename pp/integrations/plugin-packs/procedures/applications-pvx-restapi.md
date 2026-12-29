@@ -1,6 +1,6 @@
 ---
 id: applications-pvx-restapi
-title: PVX
+title: PVX Rest API
 description: "Monitor PVX (Accedian Skylight) via REST API: HTTP hits and errors, connection ratios, traffic, and end-user experience by application, instance, or IP."
 ---
 import Tabs from '@theme/Tabs';

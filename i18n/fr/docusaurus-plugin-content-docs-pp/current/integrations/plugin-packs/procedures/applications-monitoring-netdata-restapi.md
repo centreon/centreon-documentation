@@ -1,6 +1,6 @@
 ---
 id: applications-monitoring-netdata-restapi
-title: Netdata RestAPI
+title: Netdata Rest API
 description: "Supervisez Netdata via son API REST : alarmes actives, CPU, mémoire, espace disque, inodes, charge, swap et trafic réseau, avec découverte des disques."
 ---
 import Tabs from '@theme/Tabs';

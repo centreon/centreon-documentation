@@ -1,6 +1,6 @@
 ---
 id: applications-ibm-tsm-dsmadmc
-title: IBM Tivoli Storage M
+title: IBM Tivoli Storage Manager CLI
 description: "Monitor IBM Tivoli Storage Manager (TSM) via the dsmadmc CLI: activity log messages, drive states, nodes, sessions, and storage volumes."
 ---
 import Tabs from '@theme/Tabs';

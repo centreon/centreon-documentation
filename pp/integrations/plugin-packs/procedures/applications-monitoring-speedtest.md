@@ -1,6 +1,6 @@
 ---
 id: applications-monitoring-speedtest
-title: Speedtest
+title: Speedtest CLI
 description: "Monitor internet connection quality with the Speedtest CLI installed on the poller: ping latency, jitter, and download and upload bandwidth."
 ---
 import Tabs from '@theme/Tabs';

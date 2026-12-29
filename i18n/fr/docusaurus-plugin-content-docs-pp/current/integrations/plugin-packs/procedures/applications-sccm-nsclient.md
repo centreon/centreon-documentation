@@ -1,6 +1,6 @@
 ---
 id: applications-sccm-nsclient
-title: Microsoft SCCM
+title: Microsoft SCCM NSClient++
 description: "Supervisez Microsoft SCCM via NRPE ou REST API (agent centreon-nsclient) : état de la réplication des bases et des sites."
 ---
 import Tabs from '@theme/Tabs';

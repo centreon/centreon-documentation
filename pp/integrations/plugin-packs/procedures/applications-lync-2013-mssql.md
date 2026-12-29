@@ -1,6 +1,6 @@
 ---
 id: applications-lync-2013-mssql
-title: Lync 2013
+title: Lync 2013 Database
 description: "Monitor Microsoft Lync 2013 via its MSSQL database: audio, video, and app sharing QoE, session types, poor calls, and frontend user counts."
 ---
 import Tabs from '@theme/Tabs';

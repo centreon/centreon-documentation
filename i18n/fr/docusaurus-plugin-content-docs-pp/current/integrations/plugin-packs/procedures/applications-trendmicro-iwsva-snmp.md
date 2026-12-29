@@ -1,6 +1,6 @@
 ---
 id: applications-trendmicro-iwsva-snmp
-title: TrendMicro Iwsva
+title: TrendMicro Iwsva SNMP
 description: "Supervisez les appliances Trend Micro IWSVA via SNMP : CPU, mémoire, espace disque, charge, swap, connexions proxy et trafic réseau."
 ---
 import Tabs from '@theme/Tabs';

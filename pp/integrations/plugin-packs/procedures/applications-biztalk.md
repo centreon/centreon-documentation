@@ -1,6 +1,6 @@
 ---
 id: applications-biztalk
-title: MS Biztalk
+title: MS Biztalk Database
 description: "Monitor Microsoft BizTalk Server via SQL queries on the BizTalkMgmtDb database: count the disabled receive locations and alert above a threshold."
 ---
 import Tabs from '@theme/Tabs';

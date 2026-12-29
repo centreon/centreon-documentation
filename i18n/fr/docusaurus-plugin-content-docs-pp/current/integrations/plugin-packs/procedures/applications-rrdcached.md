@@ -1,6 +1,6 @@
 ---
 id: applications-rrdcached
-title: RRDCached
+title: RRDCached TCP/Socket
 description: "Supervisez RRDcached en TCP ou socket UNIX : disponibilité via PING et statistiques de file d'attente et de mises à jour en cache."
 ---
 import Tabs from '@theme/Tabs';

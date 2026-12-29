@@ -1,6 +1,6 @@
 ---
 id: applications-cisco-ise-restapi
-title: Cisco ISE
+title: Cisco ISE Rest API
 description: "Monitor Cisco Identity Services Engine (ISE) via REST API: number of active sessions, postured endpoints, and Profiler service sessions."
 ---
 import Tabs from '@theme/Tabs';

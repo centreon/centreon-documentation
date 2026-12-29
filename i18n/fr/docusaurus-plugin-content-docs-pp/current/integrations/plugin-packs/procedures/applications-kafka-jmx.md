@@ -1,6 +1,6 @@
 ---
 id: applications-kafka-jmx
-title: Kafka
+title: Kafka JMX
 description: "Supervisez Apache Kafka via JMX/Jolokia : leaders, contrôleurs actifs, partitions hors ligne ou sous-répliquées, trafic entrant/sortant et requêtes fetch."
 ---
 import Tabs from '@theme/Tabs';

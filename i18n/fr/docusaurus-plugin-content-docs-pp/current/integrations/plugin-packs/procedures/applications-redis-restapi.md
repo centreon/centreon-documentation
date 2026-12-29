@@ -1,6 +1,6 @@
 ---
 id: applications-redis-restapi
-title: Redis Restapi (déprécié)
+title: Redis Rest API (déprécié)
 description: "Ce connecteur de supervision Redis REST API est déprécié et a été remplacé par le connecteur Redis Labs Enterprise Cluster REST API."
 ---
 
