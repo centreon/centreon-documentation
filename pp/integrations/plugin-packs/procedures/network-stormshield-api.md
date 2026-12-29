@@ -128,6 +128,7 @@ Here is the list of services for this connector, detailing all metrics and statu
 | memory.data_tracking.percentage  | %     |
 | memory.dynamic.percentage        | %     |
 | memory.ether_state.percentage    | %     |
+| memory.socket.percentage         | %     |
 
 </TabItem>
 <TabItem value="Uptime" label="Uptime">
@@ -158,6 +159,9 @@ Here is the list of services for this connector, detailing all metrics and statu
 ## Prerequisites
 
 To monitor, a user with read privileges on the API is required.
+
+The `--add-system-info` option of the **Uptime** service requires SNS 4.3.30
+or later.
 
 ## Installing the monitoring connector
 
@@ -375,6 +379,8 @@ yum install centreon-plugin-Network-Stormshield-Api
 | CRITICALHOST       | Threshold                                                                                                                              |               |           |
 | WARNINGICMP        | Threshold                                                                                                                              |               |           |
 | CRITICALICMP       | Threshold                                                                                                                              |               |           |
+| WARNINGSOCKET      | Threshold                                                                                                                              |               |           |
+| CRITICALSOCKET     | Threshold                                                                                                                              |               |           |
 | EXTRAOPTIONS       | Any extra option you may want to add to the command (a --verbose flag for example). All options are listed [here](#available-options). |               |           |
 
 </TabItem>
@@ -441,13 +447,15 @@ is able to monitor a resource using a command like this one (replace the sample 
 	--warning-dyn='' \
 	--critical-dyn='' \
 	--warning-etherstate='' \
-	--critical-etherstate='' 
+	--critical-etherstate='' \
+	--warning-socket='' \
+	--critical-socket='' 
 ```
 
 The expected command output is shown below:
 
 ```bash
-OK: protected host: 99 % fragmented: 34 % connections: 78 % icmp: 87 % data tracking: 72 % dynamic: 51 % ether state: 8 % | 'memory.protected_host.percentage'=99%;;;0;100'memory.fragmented.percentage'=34%;;;0;100'memory.connections.percentage'=78%;;;0;100'memory.icmp.percentage'=87%;;;0;100'memory.data_tracking.percentage'=72%;;;0;100'memory.dynamic.percentage'=51%;;;0;100'memory.ether_state.percentage'=8%;;;0;100
+OK: Memory usage protected host: 2.00 %, fragmented: 0.00 %, connections: 0.00 %, icmp: 2.00 %, data tracking: 0.00 %, dynamic: 2.00 %, ether state: 0.00 %, socket: 0.00 % | 'memory.protected_host.percentage'=2.00%;;;0;100 'memory.fragmented.percentage'=0.00%;;;0;100 'memory.connections.percentage'=0.00%;;;0;100 'memory.icmp.percentage'=2.00%;;;0;100 'memory.data_tracking.percentage'=0.00%;;;0;100 'memory.dynamic.percentage'=2.00%;;;0;100 'memory.ether_state.percentage'=0.00%;;;0;100 'memory.socket.percentage'=0.00%;;;0;100
 ```
 
 ### Troubleshooting
@@ -634,7 +642,22 @@ All available options for each service template are listed below:
 | Option                   | Description                                                                                                                   |
 |:-------------------------|:------------------------------------------------------------------------------------------------------------------------------|
 | --filter-counters        |   Only display some counters (regexp can be used). Example to check SSL connections only : --filter-counters='^xxxx\|yyyy$'   |
-| --warning-* --critical-* |   Thresholds. Can be: 'host', 'frag', 'conn', 'icmp', 'dtrack', 'dyn', 'etherstate'.                                          |
+| --warning-host           |   Threshold.                                                                                                                  |
+| --warning-frag           |   Threshold.                                                                                                                  |
+| --warning-conn           |   Threshold.                                                                                                                  |
+| --warning-icmp           |   Threshold.                                                                                                                  |
+| --warning-dtrack         |   Threshold.                                                                                                                  |
+| --warning-dyn            |   Threshold.                                                                                                                  |
+| --warning-etherstate     |   Threshold.                                                                                                                  |
+| --warning-socket         |   Threshold.                                                                                                                  |
+| --critical-host          |   Threshold.                                                                                                                  |
+| --critical-frag          |   Threshold.                                                                                                                  |
+| --critical-conn          |   Threshold.                                                                                                                  |
+| --critical-icmp          |   Threshold.                                                                                                                  |
+| --critical-dtrack        |   Threshold.                                                                                                                  |
+| --critical-dyn           |   Threshold.                                                                                                                  |
+| --critical-etherstate    |   Threshold.                                                                                                                  |
+| --critical-socket        |   Threshold.                                                                                                                  |
 
 </TabItem>
 <TabItem value="Uptime" label="Uptime">
@@ -642,9 +665,10 @@ All available options for each service template are listed below:
 | Option                   | Description                                                                                                                                                      |
 |:-------------------------|:-----------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | --filter-counters        |   Only display some counters (regexp can be used). Example to check SSL connections only : --filter-counters='^xxxx\|yyyy$'                                      |
-| --add-system-info        |   Display product and firmware informations                                                                                                                      |
+| --add-system-info        |   Display product and firmware information.                                                                                                                      |
 | --unit                   |   Select the unit for performance data and thresholds. May be 's' for seconds, 'm' for minutes, 'h' for hours, 'd' for days, 'w' for weeks. Default is seconds   |
-| --warning-* --critical-* |   Thresholds. Can be: 'uptime'.                                                                                                                                  |
+| --warning-uptime         |   Threshold.                                                                                                                                                     |
+| --critical-uptime        |   Threshold.                                                                                                                                                     |
 
 </TabItem>
 <TabItem value="Vpn-Tunnels" label="Vpn-Tunnels">
@@ -673,6 +697,8 @@ All available options for a given mode can be displayed by adding the
 
 ## Changelog
 
+- [26.12](../releases/release-notes.md#2026-12) - Enhancement: Added socket thresholds to the **Memory** service.
+- [26.12](../releases/release-notes.md#2026-12) - Bug fix: Fixed authentication on SNS 5 (`Cannot get cookie`, issue [#6562](https://github.com/centreon/centreon-plugins/issues/6562)), from community contribution [PR 6563](https://github.com/centreon/centreon-plugins/pull/6563). Fixed the **memory** mode on SNS 4.7 and later, which returned an empty output or `No data!`. Fixed the `--add-system-info` option of the **uptime** mode on SNS 4.3.30 and later (issue [#5347](https://github.com/centreon/centreon-plugins/issues/5347)); this option no longer supports firmwares older than SNS 4.3.30. Virtual appliances without temperature sensors no longer produce an invalid temperature metric in the **hardware** mode.
 - [25.05](../releases/release-notes.md#2025-05) - Enhancement: Added new **vpn-tunnels** mode and **list-vpn-tunnels** discovery rule, based on community contribution [PR 5048](https://github.com/centreon/centreon-plugins/pull/5048).
 - [25.01](../releases/release-notes.md#2025-01) - Breaking change: Fixed mapped values for **state** and **plugged in interfaces** modes.
 - [23.12](../releases/release-notes.md#2023-12) - Bug fix: Fixed an incorrect option in the HA command.

@@ -381,4 +381,5 @@ affichée en ajoutant le paramètre `--help` à la commande :
 
 ## Historique des modifications
 
+- [26.12](../releases/release-notes.md#2026-12) - Bug fix: Fixed requests rejected by the protection of the API: the connector now sends a User-Agent header (`Centreon-Plugin-CLM/1.0`).
 - [26.06](../releases/release-notes.md#2026-06) - New connector: Initial release.

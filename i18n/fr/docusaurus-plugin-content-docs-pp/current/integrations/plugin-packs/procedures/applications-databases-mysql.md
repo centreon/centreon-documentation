@@ -886,6 +886,7 @@ affichée en ajoutant le paramètre `--help` à la commande :
 
 ## Historique des modifications
 
+- [26.12](../releases/release-notes.md#2026-12) - Bug fix: Fixed the **replication** mode on MySQL 8.4 and later, which no longer accept the `SHOW SLAVE STATUS` statement. Connection issues to the source are detected again on MySQL 8.x.
 - [25.07](../releases/release-notes.md#2025-07) - Bug fix: Fixed an error occurring when retrieving the server version.
 - [25.04](../releases/release-notes.md#2025-04) - Enhancement: Enhance uptime date display in **uptime** mode, based on community contribution [PR 4853](https://github.com/centreon/centreon-plugins/pull/4853).
 - [25.03](../releases/release-notes.md#2025-03) - Bug fix: Fixed an unsafe eval for unknown status option in **collection** mode, based on a community contribution [PR 5151](https://github.com/centreon/centreon-plugins/pull/5151).

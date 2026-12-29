@@ -457,6 +457,7 @@ affichée en ajoutant le paramètre `--help` à la commande :
 
 ## Historique des modifications
 
+- [26.12](../releases/release-notes.md#2026-12) - Breaking change: The **scenarios** mode now uses the `/results-api/scenario-results/` API endpoint, which fixes scenarios returning `No execution` (API error 4404). On-premise Ekara versions that do not provide this endpoint are no longer supported. The `EKARAAPIUSERNAME` and `EKARAAPIPASSWORD` host macros are now mandatory.
 - [26.04](../releases/release-notes.md#2026-04) - Bug fix: Fixed host discovery macros (based on a community feedback on [The Watch](https://thewatch.centreon.com/infra-monitoring-product-how-to-21/tutorial-connect-centreon-with-ekara-by-ip-label-to-track-users-digital-experience-and-infrastructure-and-applications-health-736)).
 - [25.08](../releases/release-notes.md#2025-08) - Enhancement: Added a new authentication method using the `api-key` option.
 - [25.04](../releases/release-notes.md#2025-04) - Enhancement: Steps are now displayed in the actual step order instead of alphabetical order.

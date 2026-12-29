@@ -462,5 +462,6 @@ cd "C:/Program Files/Centreon/Plugins/"
 
 ## Changelog
 
+- [26.12](../releases/release-notes.md#2026-12) - Bug fix: Fixed the **synchronisation-status** mode, which returned UNKNOWN (`Could not find a suitable Specio implementation`) with the Windows executable `centreon_plugins.exe`.
 - [25.12](../releases/release-notes.md#2025-12) - Enhancement: All templates inherit **Generic-Passive-CMA-Service** from **base-generic** to avoid multiple notifications.
 - [25.10](../releases/release-notes.md#2025-10) - New connector: Initial release of WSUS Microsoft CMA.

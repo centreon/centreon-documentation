@@ -173,6 +173,8 @@ yum install centreon-plugin-Cloud-Azure-Network-VirtualNetwork-Api
 | AZURERESOURCEGROUP | Set resource group (required)                                                                                              |                   |             |
 | AZURESUBSCRIPTION  | Set Azure subscription ID                                                                                                  |                   | X           |
 | AZURETENANT        | Set Azure tenant ID                                                                                                        |                   | X           |
+| DUMMYOUTPUT        | Host check output. Default is 'This host template brings no host status checks'. Customize it with your own if needed      | This host template brings no host status checks |             |
+| DUMMYSTATUS        | Host state. Default is OK, do not modify it unless you know what you are doing                                             | OK                |             |
 | PROXYURL           | Proxy URL. Example: http://my.proxy:3128                                                                                   |                   |             |
 | EXTRAOPTIONS       | Any extra option you may want to add to every command (a --verbose flag for example). Toutes les options sont listées [ici](#options-disponibles).                       |                   |             |
 
@@ -359,5 +361,6 @@ affichée en ajoutant le paramètre `--help` à la commande :
 
 ## Historique des modifications
 
+- [26.12](../releases/release-notes.md#2026-12) - Bug fix: Fixed the host template, which used a **health** mode that does not exist in the plugin: hosts were DOWN with `mode 'health' doesn't exist`.
 - [26.07](../releases/release-notes.md#2026-07) - Enhancement: Changed host status checks output.
 - [22.01](../releases/release-notes.md#2022-01) - Bug fix: Fixed resource macro.

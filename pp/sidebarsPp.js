@@ -2888,6 +2888,10 @@ module.exports = {
             },
             {
               type: "doc",
+              id: "integrations/plugin-packs/procedures/hardware-storage-ibm-flashsystem-restapi",
+            },
+            {
+              type: "doc",
               id: "integrations/plugin-packs/procedures/hardware-storage-ibm-storwize-ssh",
             },
             {
