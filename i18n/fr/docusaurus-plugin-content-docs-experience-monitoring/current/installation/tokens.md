@@ -40,7 +40,7 @@ Les autres types de jetons se voient automatiquement attribuer un rôle appelé 
    | --- | --- |
    | Sonde ([zone STM](../configuration/user-journey/stm-zones.md)) | Zone STM que le jeton permettra de sonder |
    | Agent système | Site dont la machine hôte sera supervisée |
-   | API de données (organisation et personnel) | Portée (organisation/site), [Rôle (autorisations des jetons)](#autorisations-des-jetons).<br/>Basez vos autorisations sur le principe du moindre privilège. |
+   | API de données (organisation et personnel) | Cible (organisation/site), [Rôle (autorisations des jetons)](#autorisations-des-jetons).<br/>Basez vos autorisations sur le principe du moindre privilège. |
    | Évènements personnalisés ([marqueurs d'évènements](./monitor-production-events.md)) | Le site sur lequel vous souhaitez placer les marqueurs d'évènements<br />L'icône personnalisée que vous souhaitez afficher pour votre marqueur d'évènement. |
 
 5. Cliquez sur **Créer un jeton d'accès**. Le jeton s'affiche dans le champ **Jeton d'accès**. Copiez-le immédiatement : il ne s'affiche qu'une seule fois. Une fois la fenêtre fermée, le secret ne peut plus être récupéré, restauré ni affiché à nouveau. Si un jeton est perdu avant d'être stocké en toute sécurité dans votre environnement d'intégration, vous devez [révoquer](#révoquer-un-jeton-daccès) le jeton existant et en générer un nouveau.
@@ -54,4 +54,4 @@ Dans la liste des jetons, cliquez sur l'icône **Révoquer et supprimer** associ
 ## Bonnes pratiques de sécurité
 
 * Rotation des jetons : mettez à jour vos jetons régulièrement.
-* Minimisation de la portée : privilégiez **Leture seule** plutôt que **Admin** lorsque cela est possible.
+* Minimisation des autorisations : privilégiez **Lecture seule** plutôt que **Admin** lorsque cela est possible.

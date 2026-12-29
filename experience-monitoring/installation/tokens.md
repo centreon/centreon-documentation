@@ -40,7 +40,7 @@ Other types of tokens are automatically given a role called **Push**: writing is
    | --- | --- |
    | Probe ([STM zone](../configuration/user-journey/stm-zones.md)) | STM zone that the token will allow to probe |
    | System agent | Site whose host machine will be monitored |
-   | Data API (both organization and personal) | Scope (organization/site), [Role (token permissions)](#token-permissions).<br/>Base your permissions on the principle of least privilege. |
+   | Data API (both organization and personal) | Target (organization/site), [Role (token permissions)](#token-permissions).<br/>Base your permissions on the principle of least privilege. |
    | Custom events ([event markers](./monitor-production-events.md)) | Which site you want to plot event markers on<br />Which custom icon you want your event marker to display. |
 
 5. Click **Create an access token**. The token is displayed in the **Access token** field. Copy it immediately: it is displayed only once. Once the window is closed, the secret cannot be retrieved, recovered, or displayed again. If a token is lost before it is securely stored in your integration environment, you must [revoke](#revoking-an-access-token) the existing token and generate a new one.
