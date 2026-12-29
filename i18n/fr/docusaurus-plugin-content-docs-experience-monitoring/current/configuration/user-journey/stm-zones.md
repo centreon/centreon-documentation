@@ -37,7 +37,6 @@ Gardez votre jeton. Vous en aurez besoin pour créer la sonde lors de la prochai
 ## Étape 3 : Associer une sonde à la zone STM
 
 Cliquez sur **Associer une sonde** à droite de votre zone. Une fenêtre contenant plusieurs commandes s'ouvre.
-Exécutez la commande Docker pour vous connecter au registre.
 
 ## Étape 4 : Créer et démarrer la sonde
 
@@ -86,7 +85,7 @@ Pour savoir dans quelle version sont vos sondes, consultez [Versions de la sonde
 
 Pour mettre à jour une sonde :
 
-1. Sur la page de votre organisation, dans l'onglet **Zones de Monitoring Synthétique**, cliquez sur **Associer une sonde** à droite de votre zone, puis exécutez la commande Docker de connexion au registre.
+1. Sur la page de votre organisation, dans l'onglet **Zones de Monitoring Synthétique**, cliquez sur **Associer une sonde** à droite de votre zone.
 2. Sur la machine qui héberge la sonde, téléchargez la dernière version de l'image. Utilisez le nom de l'image qui figure dans la commande de la sonde :
 
    ```shell
