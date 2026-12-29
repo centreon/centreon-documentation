@@ -53,6 +53,8 @@ Our probes can query your site on ports 80 (HTTP) and 443 (HTTPS) or use the ICM
 
 </details>
 
+To monitor non-public journeys from a [private STM zone](../configuration/user-journey/stm-zones.md), the machine that hosts the probe must be allowed outgoing HTTPS connections to `exp.mycentreon.com` (port 443). No incoming connection is needed. See the [STM probe FAQ](../configuration/user-journey/stm-probe-faq.md) for the full list of network flows.
+
 ## [Real User Monitoring (RUM)](../rum/rum-intro.md)
 
 Real User Monitoring installs like any marketing tag: by inserting a JavaScript tag into your site's HEAD element. For the full procedure and installation instructions, see [Setting up RUM](./real-user-monitoring-installation.md).
