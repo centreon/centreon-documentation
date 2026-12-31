@@ -26,7 +26,7 @@ Définissez le nom de la règle **Rule name** et sélectionnez le **Provider**:
 
 ![image](../assets/alerts/open_tickets_add_provider_02.png)
 
-Un nouveau formulaire appraît. Configurez ce dernier en fonction de ses
+Un nouveau formulaire apparaît. Configurez ce dernier en fonction de ses
 spécificités.
 
 ### Hôtes et services
@@ -127,7 +127,7 @@ tickets ouverts.
 ## Configuration avancée
 
 Ce module propose des fournisseurs prêts à l'emploi. Cependant, selon la
-configuration de votre ITSM, il peut être nécessaire de modifiez-les
+configuration de votre ITSM, il peut être nécessaire de les modifier
 pour les adapter à votre environnement.
 
 ### Définition de liste

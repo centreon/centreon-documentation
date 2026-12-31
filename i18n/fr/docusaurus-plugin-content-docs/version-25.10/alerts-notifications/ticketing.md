@@ -26,8 +26,15 @@ Définissez le nom de la règle **Rule name** et sélectionnez le **Provider**:
 
 ![image](../assets/alerts/open_tickets_add_provider_02.png)
 
-Un nouveau formulaire appraît. Configurez ce dernier en fonction de ses
+Un nouveau formulaire apparaît. Configurez ce dernier en fonction de ses
 spécificités.
+
+#### Sécuriser la connexion au fournisseur (HTTPS)
+
+Si Centreon se connecte à votre fournisseur en HTTPS, configurez les options suivantes dans la règle :
+
+- **SSL Verify Peer** : cochez cette case pour vous assurer que la connexion HTTPS utilise un certificat valide.
+- **Certificate Authority Info** : si vous avez coché **SSL Verify Peer** et que votre fournisseur utilise un certificat autosigné, saisissez le chemin vers le certificat de l'autorité de certification, par exemple `/etc/pki/tls/certs/my_ca.crt`. Le fichier doit se trouver sur le serveur central.
 
 ### Hôtes et services
 
@@ -128,7 +135,7 @@ tickets ouverts.
 ## Configuration avancée
 
 Ce module propose des fournisseurs prêts à l'emploi. Cependant, selon la
-configuration de votre ITSM, il peut être nécessaire de modifiez-les
+configuration de votre ITSM, il peut être nécessaire de les modifier
 pour les adapter à votre environnement.
 
 ### Définition de liste

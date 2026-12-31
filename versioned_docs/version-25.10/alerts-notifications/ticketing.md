@@ -27,6 +27,13 @@ Define **Rule name** and select **Provider**:
 
 A new form appears: configure the provider.
 
+#### Secure the connection to the provider (HTTPS)
+
+If Centreon connects to your provider using HTTPS, configure the following options in the rule:
+
+- **SSL Verify Peer**: select this option to make sure that the HTTPS connection uses a valid certificate.
+- **Certificate Authority Info**: if you have selected **SSL Verify Peer** and your provider uses a self-signed certificate, enter the path to the certificate of the certificate authority, for example `/etc/pki/tls/certs/my_ca.crt`. The file must be located on the central server.
+
 ### Hosts & services
 
 In order for resources (hosts and services) to receive a ticket number,
