@@ -23,6 +23,25 @@ Fill in the **Rule name** field and select a **Provider**.
 
 A new form appears: configure the provider.
 
+#### Secure the connection to the provider (HTTPS)
+
+If Centreon connects to your provider using HTTPS, configure the following options in the rule:
+
+- **SSL Verify Peer**: select this option to make sure that the HTTPS connection uses a valid certificate.
+- **Certificate Authority Info**: if you have selected **SSL Verify Peer** and your provider uses a self-signed certificate, enter the path to the certificate of the certificate authority, for example `/etc/pki/tls/certs/my_ca.crt`. The file must be located on the central server.
+
+#### Debug a rule
+
+Use the **Log level** field of the rule to define which messages about the Open Tickets module and your provider are logged: **Error** (default value), **Info** or **Debug**.
+
+Messages are logged in the following file on the central server: `/var/log/centreon/prod.web.log`.
+
+Example of a message logged at the **Debug** level:
+
+```text
+[2026-12-31T11:16:48.540889+01:00] web.INFO: [open-tickets][GLPI][debug] API response: {"id": 960355, "message": "Item successfully added: 960355"} {"apiAddress":"http://192.168.100.193:3111/glpi/apirest.php/Ticket","method":1,"peerVerify":true,"verifyHost":2,"caCertPath":"","headers":{"1":"Content-Type: application/json"},"httpCode":201,"curlError":""} {"uid":"3be0182","url":"/centreon/widgets/open-tickets/src/ajax/callforwardmodule.php","ip":"192.168.100.191","http_method":"POST","server":"192.168.100.193","referrer":"http://192.168.100.193/centreon/main.get.php?p=103","unique_id":"azYrjnEFFcWK8YWi4sGuhgAAANQ"}
+```
+
 ### Hosts & services
 
 In order for resources (hosts and services) to receive a ticket number,

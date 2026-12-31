@@ -22,8 +22,27 @@ bouton **Add**.
 
 Renseignez le champ **Rule name** et sélectionnez un **Provider**.
 
-Un nouveau formulaire appraît. Configurez ce dernier en fonction de ses
+Un nouveau formulaire apparaît. Configurez ce dernier en fonction de ses
 spécificités.
+
+#### Sécuriser la connexion au fournisseur (HTTPS)
+
+Si Centreon se connecte à votre fournisseur en HTTPS, configurez les options suivantes dans la règle :
+
+- **SSL Verify Peer** : cochez cette case pour vous assurer que la connexion HTTPS utilise un certificat valide.
+- **Certificate Authority Info** : si vous avez coché **SSL Verify Peer** et que votre fournisseur utilise un certificat autosigné, saisissez le chemin vers le certificat de l'autorité de certification, par exemple `/etc/pki/tls/certs/my_ca.crt`. Le fichier doit se trouver sur le serveur central.
+
+#### Débuguer une règle
+
+Utilisez le champ **Log level** de la règle pour définir quels messages concernant le module Open Tickets et votre fournisseur sont journalisés : **Error** (valeur par défaut), **Info** ou **Debug**.
+
+Les messages sont enregistrés dans le fichier suivant sur le serveur central : `/var/log/centreon/prod.web.log`.
+
+Exemple de message journalisé au niveau **Debug** :
+
+```text
+[2026-12-31T11:16:48.540889+01:00] web.INFO: [open-tickets][GLPI][debug] API response: {"id": 960355, "message": "Item successfully added: 960355"} {"apiAddress":"http://192.168.100.193:3111/glpi/apirest.php/Ticket","method":1,"peerVerify":true,"verifyHost":2,"caCertPath":"","headers":{"1":"Content-Type: application/json"},"httpCode":201,"curlError":""} {"uid":"3be0182","url":"/centreon/widgets/open-tickets/src/ajax/callforwardmodule.php","ip":"192.168.100.191","http_method":"POST","server":"192.168.100.193","referrer":"http://192.168.100.193/centreon/main.get.php?p=103","unique_id":"azYrjnEFFcWK8YWi4sGuhgAAANQ"}
+```
 
 ### Hôtes et services
 
@@ -120,7 +139,7 @@ tickets ouverts.
 ## Configuration avancée
 
 Ce module propose des fournisseurs prêts à l'emploi. Cependant, selon la
-configuration de votre ITSM, il peut être nécessaire de modifiez-les
+configuration de votre ITSM, il peut être nécessaire de les modifier
 pour les adapter à votre environnement.
 
 ### Définition de liste
